@@ -124,7 +124,7 @@ export function MonoGallery() {
           <motion.div className="md:col-span-5 md:col-start-8" {...fadeUp(0.1)}>
             <p className="text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
               Fotografia profissional, renders à escala, plantas e orçamento de obra. O comprador vê o potencial da casa antes da
-              visita. Tudo por nossa conta. Se não vendermos, as fotos e os renders ficam consigo.
+              visita. Tudo por nossa conta. Se não vendermos, fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
             </p>
           </motion.div>
         </div>
@@ -481,7 +481,7 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
 }
 
 const QUOTE =
-  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos em 60 dias, saímos — e fica com as fotos e os renders.";
+  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos em 60 dias, saímos — e fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.";
 
 export function MonoQuote() {
   const ref = useRef(null);

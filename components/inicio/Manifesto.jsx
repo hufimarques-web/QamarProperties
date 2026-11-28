@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 const textRevealContent =
-  "Diga-nos quanto quer receber na carteira. Antes disso, mostramos-lhe o estudo de mercado: o valor a que casas como a sua se vendem de facto, o valor a que se anunciam e quanto lhe ficaria com uma imobiliária comum. Depois vendemos em 60 dias. Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos, saímos e fica com as fotos e os renders.";
+  "Diga-nos quanto quer receber na carteira. Antes disso, mostramos-lhe o estudo de mercado: o valor a que casas como a sua se vendem de facto, o valor a que se anunciam e quanto lhe ficaria com uma imobiliária comum. Depois vendemos em 60 dias. Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos, saímos e fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.";
 
 const words = textRevealContent.split(" ");
 

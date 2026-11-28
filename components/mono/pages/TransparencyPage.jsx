@@ -17,7 +17,7 @@ const COMPARE_ROWS = [
   ["Comissão", "Percentagem sobre o preço, descontada ao que recebe.", "0 € a somar. Recebe o valor que nos disse."],
   ["Como ganhamos", "Ganha sempre, venda por quanto vender.", "Só com o que vendermos acima do seu valor."],
   ["Prazo", "Contrato de meses, sem prazo de venda.", "60 dias. Se não vendermos, saímos."],
-  ["Fotos e renders", "Fotografias do anúncio.", "Fotografia, renders e plantas por nossa conta. Ficam consigo."],
+  ["Materiais da venda", "Fotografias do anúncio.", "Estudo de mercado, fotografia, renders, plantas e dossier por nossa conta. Ficam consigo."],
   ["Para quem compra", "Mostra-se o lado positivo.", "Motivos para não comprar, por escrito, em cada casa."],
   ["Propostas", "Negociação caso a caso.", "Janela de propostas com data limite, cada uma registada."],
   ["Depois da escritura", "O processo acaba.", "3 meses de acompanhamento."],
@@ -26,7 +26,7 @@ const COMPARE_ROWS = [
 const EXAMPLE = [
   { k: "Vendemos por 200.000 €", you: "200.000 €", us: "0 €", note: "Vendemos pelo seu valor: não ganhamos nada." },
   { k: "Vendemos por 215.000 €", you: "200.000 €", us: "15.000 €", note: "O que passa do seu valor é a nossa remuneração." },
-  { k: "Não vendemos em 60 dias", you: "A casa", us: "0 €", note: "Saímos. Fica com as fotos e os renders." },
+  { k: "Não vendemos em 60 dias", you: "A casa", us: "0 €", note: "Saímos. Fica com todo o material que produzimos." },
 ];
 
 const ROWS = [
