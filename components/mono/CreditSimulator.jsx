@@ -517,7 +517,6 @@ export function CreditSimulator({ onContinue }) {
             <Block title="No fim do crédito">
               <Row k="Juros" v={eur0(r.totalJuros)} />
               <Row k="Impostos, seguros e comissões" v={eur0(r.mtic - r.montante - r.totalJuros)} />
-              <Row k="Total que paga ao banco (MTIC)" v={eur0(r.mtic)} strong />
             </Block>
 
             <div className="border-t border-neutral-200 pt-5">
