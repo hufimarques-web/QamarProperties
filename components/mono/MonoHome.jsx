@@ -7,7 +7,7 @@ import { faqs } from "@/lib/faqs";
 import { SANS } from "./MonoHero";
 import { CompactSim, StickyCta } from "./Conversion";
 import { RoomTunnel } from "./RoomTunnel";
-import { MobileCascade, useIsMobile } from "@/components/shared/MobileCascade";
+import { useIsMobile } from "@/components/shared/MobileCascade";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
 // branco, Inter, muito espaço, imagens grandes e transições presas ao scroll.
@@ -190,8 +190,8 @@ export function MonoStages() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const mobile = useIsMobile();
   const scale = useTransform(p, [0, 0.62], [1.18, 1]);
-  // telemóvel: a imagem fecha-se num cartão; as colunas laterais só aparecem no computador
-  const clip = useTransform(p, [0.64, 0.95], ["inset(0% 0% 0% 0%)", mobile ? "inset(12% 6% 14% 6%)" : "inset(9% 23% 9% 23%)"]);
+  // a imagem fecha-se num cartão e as outras duas fotos entram: ao lado (computador) ou em cima e em baixo (telemóvel)
+  const clip = useTransform(p, [0.64, 0.95], ["inset(0% 0% 0% 0%)", mobile ? "inset(36% 5% 36% 5%)" : "inset(9% 23% 9% 23%)"]);
   const shade = useTransform(p, [0, 0.62, 0.8], [0.45, 0.4, 0.1]);
   const leftX = useTransform(p, [0.68, 0.98], ["-110%", "0%"]);
   const rightX = useTransform(p, [0.68, 0.98], ["110%", "0%"]);
@@ -210,10 +210,10 @@ export function MonoStages() {
             <Stage key={s.t} p={p} i={i} s={s} />
           ))}
         </motion.div>
-        <motion.div className="absolute bottom-[9%] left-[2vw] top-[9%] hidden w-[19vw] overflow-hidden md:block" style={{ x: leftX }}>
+        <motion.div className="absolute left-[5vw] right-[5vw] top-[11%] h-[23%] overflow-hidden md:bottom-[9%] md:left-[2vw] md:right-auto md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: leftX }}>
           <img src="/opt/p-sala2.jpg" alt="Sala com tetos trabalhados e janelas altas" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
-        <motion.div className="absolute bottom-[9%] right-[2vw] top-[9%] hidden w-[19vw] overflow-hidden md:block" style={{ x: rightX }}>
+        <motion.div className="absolute bottom-[11%] left-[5vw] right-[5vw] h-[23%] overflow-hidden md:bottom-[9%] md:left-auto md:right-[2vw] md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: rightX }}>
           <img src="/opt/p-cozinha.jpg" alt="Cozinha com ilha em mármore e madeira escura" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
       </div>
@@ -245,7 +245,7 @@ export function MonoGrow() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
           {/* nota de relatório: o defeito escrito, como o comprador o recebe */}
           <motion.div
-            className="absolute right-5 top-[calc(5.5rem+env(safe-area-inset-top))] w-[min(78vw,300px)] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:right-[6vw] md:top-[16vh]"
+            className="absolute right-[6vw] top-[16vh] hidden w-[300px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:block"
             style={{ opacity: textOpacity, y: textY }}
           >
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">Relatório da casa · Exemplo</p>
@@ -257,6 +257,14 @@ export function MonoGrow() {
             <p className="mt-2 text-[12px] leading-snug text-neutral-500">Escrito e enviado ao comprador antes da visita.</p>
           </motion.div>
           <motion.div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-[12vh] md:px-[6vw]" style={{ opacity: textOpacity, y: textY }}>
+            {/* telemóvel: a nota do relatório entra no texto, para não tapar o título */}
+            <div className="mb-6 w-full max-w-[320px] bg-white px-4 py-3 text-[#0A0A0A] shadow-[0_14px_40px_rgba(0,0,0,0.35)] md:hidden">
+              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">Relatório da casa · Exemplo</p>
+              <div className="mt-1.5 flex items-baseline justify-between gap-3">
+                <p className="text-[14px] font-medium leading-snug">Infiltração no teto da sala</p>
+                <p className="shrink-0 text-[13px] font-medium tabular-nums">2 800 €</p>
+              </div>
+            </div>
             <Eyebrow light>Transparência</Eyebrow>
             <h2 className="mt-4 max-w-3xl font-medium tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.6vw, 80px)", lineHeight: 1.02 }}>
               Mostramos os defeitos antes da visita.
@@ -346,7 +354,7 @@ export function MonoCards() {
 const nfStat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
 const STATS = [
   { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias` },
-  { k: "Comissão a somar", parts: [{ from: 11070, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 11 070 €" },
+  { k: "Comissão a somar", parts: [{ from: 11070, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 11\u00a0070\u00a0€" },
   { k: "Sinal no CPCV", parts: [{ from: 0, to: 5 }, { from: 0, to: 10 }], fmt: ([a, b]) => `${a}–${b} %` },
   { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}` },
 ];
@@ -655,29 +663,26 @@ export function MonoFooter() {
   );
 }
 
-// ── Página completa no telemóvel: o mesmo design, em cascata ──
-// Cada secção fica presa ao ecrã e a seguinte sobe por cima (MobileCascade).
-// As secções com scroll próprio (frases, etapas, imagem que cresce, túnel)
-// correm por inteiro antes de a seguinte subir.
+// ── Página completa no telemóvel: o mesmo design e as mesmas cenas do computador ──
+// As secções seguem-se umas às outras (sem cascata). As cenas presas ao scroll
+// (frases, túnel, etapas, imagem que cresce) tocam como no computador.
 export function MonoMobileHome() {
   return (
     <div className="mono-root md:hidden" style={{ fontFamily: SANS }}>
-      <MobileCascade overlapFirst>
-        <MonoStatement data-cascade-bg="bg-white" />
-        <MonoGallery data-cascade-bg="bg-white" />
-        <RoomTunnel data-cascade-bg="bg-[#0A0A0A]" />
-        {/* o processo (túnel) e, logo a seguir, quanto sobrava numa imobiliária comum */}
-        <section className="bg-white px-5 pb-20 pt-16" data-cascade-bg="bg-white">
-          <CompactSim />
-        </section>
-        <MonoStages data-cascade-bg="bg-[#0A0A0A]" />
-        <MonoGrow data-cascade-bg="bg-black" />
-        <MonoCards data-cascade-bg="bg-white" />
-        <MonoStats data-cascade-bg="bg-white" />
-        <MonoQuote data-cascade-bg="bg-black" />
-        <MonoFaq data-cascade-bg="bg-white" />
-        <MonoFooter data-cascade-bg="bg-white" />
-      </MobileCascade>
+      <MonoStatement />
+      <MonoGallery />
+      <RoomTunnel />
+      {/* o processo (túnel) e, logo a seguir, quanto sobrava numa imobiliária comum */}
+      <section className="bg-white px-5 pb-20 pt-16">
+        <CompactSim />
+      </section>
+      <MonoStages />
+      <MonoGrow />
+      <MonoCards />
+      <MonoStats />
+      <MonoQuote />
+      <MonoFaq />
+      <MonoFooter />
     </div>
   );
 }

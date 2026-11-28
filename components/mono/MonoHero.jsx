@@ -24,18 +24,31 @@ const SIDES = [
 // largura da coluna e espaço entre colunas (vw): computador / telemóvel
 const LAYOUT = {
   desktop: { col: 19, gap: 1.25, top: 12, bottom: 6 },
-  mobile: { col: 62, gap: 3, top: 16, bottom: 14 },
+  mobile: { col: 44, gap: 2, top: 16, bottom: 14 },
 };
 
-function SideColumn({ p, img, layout }) {
+function SideColumn({ p, img, layout, mobile }) {
   const y = useTransform(p, [img.from, img.from + 0.26], ["110%", "0%"]);
   const opacity = useTransform(p, [img.from, img.from + 0.12], [0, 1]);
-  const left = `calc(50% + ${img.x * (layout.col + layout.gap)}vw - ${layout.col / 2}vw)`;
+  let box;
+  if (mobile) {
+    // telemóvel: as quatro fotos à volta da casa, duas de cada lado (em cima e em baixo)
+    const side = (100 - layout.col - 4 * layout.gap) / 2;
+    const left = img.x < 0 ? `${layout.gap}vw` : `${50 + layout.col / 2 + layout.gap}vw`;
+    const mid = (layout.top + (100 - layout.bottom)) / 2;
+    const top = Math.abs(img.x) === 2;
+    box = {
+      left,
+      width: `${side}vw`,
+      top: top ? `${layout.top}%` : `${mid + 0.75}%`,
+      bottom: top ? `${100 - mid + 0.75}%` : `${layout.bottom}%`,
+    };
+  } else {
+    const left = `calc(50% + ${img.x * (layout.col + layout.gap)}vw - ${layout.col / 2}vw)`;
+    box = { left, width: `${layout.col}vw`, top: `${layout.top}%`, bottom: `${layout.bottom}%` };
+  }
   return (
-    <motion.div
-      className="absolute overflow-hidden bg-neutral-100"
-      style={{ left, width: `${layout.col}vw`, top: `${layout.top}%`, bottom: `${layout.bottom}%`, y, opacity }}
-    >
+    <motion.div className="absolute overflow-hidden bg-neutral-100" style={{ ...box, y, opacity }}>
       <img src={img.src} alt={img.alt} className="h-full w-full object-cover" loading="lazy" />
     </motion.div>
   );
@@ -210,7 +223,7 @@ export function MonoHero({ ready = true }) {
   // a casa aproxima-se e fecha-se na coluna do meio
   const mobile = useIsMobile();
   const layout = mobile ? LAYOUT.mobile : LAYOUT.desktop;
-  const sides = mobile ? SIDES.filter((s) => Math.abs(s.x) === 1) : SIDES;
+  const sides = SIDES;
   const zoom = useTransform(p, [0, 0.5], [1, mobile ? 1.35 : 1.9]);
   const inset = ((100 - layout.col) / 2).toFixed(2);
   const clip = useTransform(p, [0.04, 0.46], [
@@ -219,8 +232,6 @@ export function MonoHero({ ready = true }) {
   ]);
   const tagOpacity = useTransform(p, [0, 0.1], [1, 0]);
   const stripY = useTransform(p, [0.6, 1], ["0%", "-6%"]);
-  // telemóvel: escurece enquanto a secção seguinte sobe por cima (cascata)
-  const cascadeShade = useTransform(p, [0.55, 1], [0, 0.6]);
   // QAMAR em repouso, atrás da casa (passa a palavra que voa assim que começa o scroll)
   const restOpacity = useTransform(p, (v) => (v <= REST ? 1 : 0));
 
@@ -326,10 +337,9 @@ export function MonoHero({ ready = true }) {
 
           {/* Quatro colunas que entram dos lados */}
           {sides.map((img) => (
-            <SideColumn key={img.src} p={p} img={img} layout={layout} />
+            <SideColumn key={img.src} p={p} img={img} layout={layout} mobile={mobile} />
           ))}
         </motion.div>
-        <motion.div className="pointer-events-none absolute inset-0 z-20 bg-black md:hidden" style={{ opacity: cascadeShade }} />
       </div>
     </section>
   );
