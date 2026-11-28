@@ -40,7 +40,8 @@ function Photo({ s, i }) {
         style={{ scale: zoom, y: first ? 0 : y }}
         loading={first ? "eager" : "lazy"}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/30" />
+      {/* no computador o texto fica sobre a foto; no telemóvel fica por baixo, por isso sem véu */}
+      <div className="absolute inset-0 md:bg-gradient-to-t md:from-black/75 md:via-black/10 md:to-black/30" />
       <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
     </motion.div>
   );
@@ -102,12 +103,15 @@ export function RoomTunnel({ className = "", ...rest }) {
     >
       <div className="sticky top-0 h-[100svh] md:grid md:grid-cols-[1.4fr_1fr]">
         {/* Fotos em cortina e pilha */}
-        <div className="relative h-full overflow-hidden bg-black">
-          {ROOMS.map((r, i) => (
-            <Photo key={r.n} s={s} i={i} />
-          ))}
+        <div className="relative h-full overflow-hidden bg-[#0A0A0A]">
+          {/* telemóvel: foto inteira numa moldura 4:3 por baixo do título; computador: ecrã inteiro */}
+          <div className="absolute inset-x-0 top-[calc(10.5rem+env(safe-area-inset-top))] aspect-[4/3] overflow-hidden md:inset-0 md:aspect-auto">
+            {ROOMS.map((r, i) => (
+              <Photo key={r.n} s={s} i={i} />
+            ))}
+          </div>
 
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-black/80 to-transparent px-5 pb-16 pt-24 md:px-10 md:pt-28">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 px-5 pb-6 pt-[calc(4.5rem+env(safe-area-inset-top))] md:bg-gradient-to-b md:from-black/80 md:to-transparent md:px-10 md:pb-16 md:pt-28">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/55">Por dentro da venda</p>
             <h2 className="mt-3 max-w-md text-[30px] font-medium leading-[1.02] tracking-[-0.035em] text-white md:text-[34px]">
               Da primeira visita à escritura.
@@ -115,7 +119,7 @@ export function RoomTunnel({ className = "", ...rest }) {
           </div>
 
           {/* texto da etapa */}
-          <div className="pointer-events-none absolute inset-x-5 bottom-[calc(7.5rem+env(safe-area-inset-bottom))] z-10 h-[46%] md:inset-x-10 md:bottom-20">
+          <div className="pointer-events-none absolute inset-x-5 bottom-[calc(7.5rem+env(safe-area-inset-bottom))] z-10 h-[30%] md:inset-x-10 md:bottom-20 md:h-[46%]">
             {ROOMS.map((r, i) => (
               <Caption key={r.n} s={s} i={i} />
             ))}

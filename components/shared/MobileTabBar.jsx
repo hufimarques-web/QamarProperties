@@ -98,7 +98,8 @@ export function MobileTabBar() {
       {visible && (
         <motion.nav
           aria-label="Navegação rápida"
-          className="fixed inset-x-0 bottom-0 z-[990] border-t border-white/10 bg-[#1C1719] pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="fixed inset-x-0 bottom-0 z-[990] border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+          style={{ fontFamily: "Inter, system-ui, sans-serif" }}
           initial={{ y: "100%" }}
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
@@ -108,8 +109,8 @@ export function MobileTabBar() {
             {items.map((item) => {
               const content = (
                 <span
-                  className={`flex h-[60px] flex-col items-center justify-center gap-1 font-body text-[10px] uppercase tracking-[0.12em] transition-colors ${
-                    item.active ? "text-gold" : "text-white/70 active:text-white"
+                  className={`flex h-[60px] flex-col items-center justify-center gap-1 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors ${
+                    item.active ? "text-[#0A0A0A]" : "text-neutral-400 active:text-[#0A0A0A]"
                   }`}
                 >
                   <Icon name={item.icon} />
@@ -119,7 +120,7 @@ export function MobileTabBar() {
               return (
                 <li key={item.key} className="relative">
                   {item.active && (
-                    <span className="absolute inset-x-5 top-0 h-px bg-gold" aria-hidden="true" />
+                    <span className="absolute inset-x-5 top-0 h-[2px] bg-[#0A0A0A]" aria-hidden="true" />
                   )}
                   {item.external ? (
                     <a href={item.href} target="_blank" rel="noopener noreferrer">

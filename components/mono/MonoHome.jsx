@@ -302,7 +302,7 @@ export function MonoCards() {
           {CARDS.map((c, i) => {
             const inner = (
               <>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-neutral-100">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-neutral-100 md:aspect-[4/5]">
                   <img
                     src={c.img}
                     alt=""
@@ -310,12 +310,12 @@ export function MonoCards() {
                     className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
                   />
                 </div>
-                <div className="mt-5 flex items-start justify-between gap-6 text-left">
-                  <div>
+                <div className="mt-4 flex flex-col gap-1 text-left md:mt-5 md:flex-row md:items-start md:justify-between md:gap-6">
+                  <div className="md:order-1">
                     <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{c.title}</h3>
                     <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-neutral-500">{c.text}</p>
                   </div>
-                  <p className="shrink-0 text-[15px] font-medium text-[#0A0A0A]">{c.meta}</p>
+                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500 md:order-2 md:shrink-0 md:text-[15px] md:normal-case md:tracking-normal md:text-[#0A0A0A]">{c.meta}</p>
                 </div>
               </>
             );

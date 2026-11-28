@@ -108,9 +108,9 @@ export function Navbar14() {
       <motion.header
         className={`fixed inset-x-0 top-0 z-[1000] transition-all duration-300 ${
           nav.isMobileMenuOpen
-            ? "bg-[#2A2129] py-2"
+            ? (isMono ? "bg-white py-2" : "bg-[#2A2129] py-2")
             : nav.isScrolled
-              ? "bg-[#F5F2ED] py-1.5 shadow-[0_1px_0_rgba(76,61,74,0.08)]"
+              ? (isMono ? "bg-white/[0.97] py-1.5 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-1.5 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
               : "bg-transparent py-3 md:py-4"
         } ${
           nav.isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
@@ -236,7 +236,7 @@ export function Navbar14() {
               <motion.span
                 key={i}
                 className={`h-px w-6 transition-colors duration-300 ${
-                  isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
+                  isMono ? "bg-[#0A0A0A]" : isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
                 }`}
                 animate={
                   nav.isMobileMenuOpen
@@ -260,7 +260,7 @@ export function Navbar14() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="overflow-hidden border-t border-white/10 bg-[#4C3D4A]/95 backdrop-blur-md"
+              className={isMono ? "overflow-hidden border-t border-neutral-200 bg-white" : "overflow-hidden border-t border-white/10 bg-[#4C3D4A]/95 backdrop-blur-md"}
             >
               <nav className="flex flex-col px-6 py-4">
                 {[...navLinks, ...dropdownLinks].map(({ href, label }) => {
@@ -269,9 +269,11 @@ export function Navbar14() {
                     <Link
                       key={href + label}
                       href={href}
-                      className={`border-b border-white/10 py-4 font-body text-base font-medium last:border-0 hover:text-gold ${
-                        isActive ? "text-gold font-semibold" : "text-cream/80"
-                      }`}
+                      className={
+                        isMono
+                          ? `border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] last:border-0 ${isActive ? "text-[#0A0A0A]" : "text-neutral-500"}`
+                          : `border-b border-white/10 py-4 font-body text-base font-medium last:border-0 hover:text-gold ${isActive ? "text-gold font-semibold" : "text-cream/80"}`
+                      }
                       onClick={() => nav.setIsMobileMenuOpen(false)}
                     >
                       {label}
@@ -281,15 +283,19 @@ export function Navbar14() {
                 <div className="mt-5 flex flex-col gap-3">
                   <Link
                     href="/oportunidades#formulario-comprador"
-                    className="btn-lux btn-lux--ghost-light w-full"
+                    className={`btn-lux w-full ${isMono ? "btn-lux--ghost-dark" : "btn-lux--ghost-light"}`}
                     onClick={() => nav.setIsMobileMenuOpen(false)}
                   >
                     Sou comprador
                   </Link>
                   <Link
                     href="/#formulario"
-                    className="btn-lux btn-lux--solid-light w-full"
-                    onClick={() => nav.setIsMobileMenuOpen(false)}
+                    className={`btn-lux w-full ${isMono ? "btn-lux--solid-dark" : "btn-lux--solid-light"}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      nav.setIsMobileMenuOpen(false);
+                      window.dispatchEvent(new Event("open-investment-form"));
+                    }}
                   >
                     Vender a minha casa
                   </Link>
