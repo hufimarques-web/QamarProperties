@@ -17,7 +17,6 @@ import { CreditSimulator } from "../CreditSimulator";
 
 const TIPOS = ["Apartamento", "Moradia", "Indiferente"];
 const ZONAS = ["Aveiro (centro)", "Esgueira / Aradas / Glória e Vera Cruz", "Ílhavo / Gafanhas", "Qualquer zona da Região de Aveiro"];
-const ORCAMENTOS = ["Até 150.000 €", "150.000 € a 250.000 €", "250.000 € a 400.000 €"];
 
 // Antes do mercado: o caminho de uma casa que entra na Qamar
 const OFF_MARKET = [
@@ -94,7 +93,7 @@ const FAQS = [
 // passa a simulação para o formulário de comprador, já preenchido
 function enterWithSim(v, r) {
   const preco = v.preco || 0;
-  const orcamento = preco < 150000 ? "Até 150.000 €" : preco < 250000 ? "150.000 € a 250.000 €" : "250.000 € a 400.000 €";
+  const orcamento = String(Math.round(preco));
   const share = preco ? r.entradaReal / preco : 0;
   const capital = share < 0.1 ? "Menos de 10% do preço" : share <= 0.2 ? "10% a 20% do preço" : "Mais de 20% do preço";
   window.dispatchEvent(new CustomEvent("open-buyer-form", { detail: { orcamento, capital, credito: "Fiz uma simulação" } }));
@@ -144,11 +143,19 @@ function BuyerStart() {
         <option value="">Escolher</option>
         {ZONAS.map((z) => <option key={z} value={z} className="text-[#0A0A0A]">{z}</option>)}
       </select>
-      <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Orçamento</p>
-      <div className="mt-2 grid grid-cols-1 gap-2">
-        {ORCAMENTOS.map((o) => (
-          <OptionChip key={o} active={orcamento === o} onClick={() => setOrcamento(orcamento === o ? "" : o)}>{o}</OptionChip>
-        ))}
+      <label htmlFor="buyer-orcamento" className="mt-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Orçamento</label>
+      <div className="relative mt-2">
+        <input
+          id="buyer-orcamento"
+          type="text"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder="Ex.: 250 000"
+          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#0A0A0A] outline-none placeholder:text-neutral-400 focus:border-[#0A0A0A]"
+          value={orcamento ? orcamento.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""}
+          onChange={(e) => setOrcamento(e.target.value.replace(/\D/g, "").slice(0, 9))}
+        />
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[14px] text-neutral-500">€</span>
       </div>
       <button type="button" onClick={go} className="btn-lux btn-lux--solid-dark mt-6 w-full">Continuar</button>
       <p className="mt-3 text-center text-[12px] text-neutral-400">A si não cobramos nada.</p>

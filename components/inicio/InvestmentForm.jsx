@@ -115,7 +115,8 @@ const VARIANTS = {
       {
         id: "orcamento",
         question: "Qual o seu orçamento?",
-        options: ["Até 150.000 €", "150.000 € a 250.000 €", "250.000 € a 400.000 €"],
+        input: "money",
+        placeholder: "Ex.: 250 000",
       },
       {
         id: "capital",
@@ -256,7 +257,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
     const pre = {};
     questions.forEach((q) => {
       const v = params.get(q.id);
-      if (v && q.options?.includes(v)) pre[q.id] = v;
+      if (v && (q.options ? q.options.includes(v) : true)) pre[q.id] = q.input === "money" ? v.replace(/\D/g, "") : v;
     });
     if (Object.keys(pre).length) {
       setData((d) => ({ ...d, ...pre }));
@@ -412,7 +413,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
                         ) : (
                           <Select id={`${cfg.sectionId}-${q.id}`} value={data[q.id]} onChange={set(q.id)} options={q.options} />
                         )}
-                        {q.input === "money" && data.simulacao ? (
+                        {isSeller && q.input === "money" && data.simulacao ? (
                           <p className="mt-2 font-body text-[12px] leading-snug text-[#6B6157]">
                             Numa venda tradicional sobravam cerca de {eur(data.simulacao.liquido)}.
                           </p>
