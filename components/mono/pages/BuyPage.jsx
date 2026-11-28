@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   MonoPage, Section, SectionHead, ValueCards, StepsWithImage, StatsRow, DarkCta, FaqList, Btn, Eyebrow, Title, Lead,
-  Serif, WordReveal, ExpandImage, HorizontalScroll, EditorialHero, ArchImage, fadeUp, openBuyer, EASE,
+  Serif, WordReveal, ExpandImage, HorizontalScroll, EditorialHero, ArchImage, Columns, fadeUp, openBuyer, EASE,
 } from "../MonoKit";
 import { SANS } from "../MonoHero";
 import { CreditSimulator } from "../CreditSimulator";
@@ -18,6 +18,20 @@ import { CreditSimulator } from "../CreditSimulator";
 const TIPOS = ["Apartamento", "Moradia", "Indiferente"];
 const ZONAS = ["Aveiro (centro)", "Esgueira / Aradas / Glória e Vera Cruz", "Ílhavo / Gafanhas", "Qualquer zona da Região de Aveiro"];
 const ORCAMENTOS = ["Até 150.000 €", "150.000 € a 250.000 €", "250.000 € a 400.000 €"];
+
+// Antes do mercado: o caminho de uma casa que entra na Qamar
+const OFF_MARKET = [
+  { meta: "1 · Entra na Qamar", title: "A casa fica pronta para vender.", text: "Estudo de mercado, fotografia, renders e dossier. Ainda não está em lado nenhum." },
+  { meta: "2 · Base de compradores", title: "Só quem está na base a vê.", text: "Recebe-a com preço, dossier e o crédito já simulado. Pode visitar e propor antes de toda a gente." },
+  { meta: "3 · Portais", title: "Só vai para os portais se não vender.", text: "Aí passa a concorrer com todo o mercado. Muitas casas nunca chegam a esta fase." },
+];
+const BASE_VS_PORTAL = [
+  { k: "Quem a vê", base: "Só os compradores da base", portal: "Toda a gente, no mesmo dia" },
+  { k: "Concorrência", base: "Poucos interessados", portal: "Dezenas de visitas e propostas" },
+  { k: "Preço", base: "Melhor: sem disputa a fazer subir o preço", portal: "Propostas acima do pedido" },
+  { k: "Custos da venda", base: "Sem portais, anúncios nem meses à espera", portal: "Anúncios, visitas e meses parada, pagos no preço" },
+  { k: "Tempo para decidir", base: "Com o dossier e o crédito à frente", portal: "À pressa, antes que outro compre" },
+];
 
 const VALUES = [
   { title: "Antes dos portais.", text: "Cada casa que vendemos vai primeiro para a base de compradores. Só depois chega ao Idealista e aos outros portais." },
@@ -158,25 +172,13 @@ export function BuyPage() {
       <EditorialHero
         label="Para quem compra"
         lines={["A casa antes", "dos portais."]}
-        text="Casas na Região de Aveiro com renders à escala, orçamento de obra, cenários de crédito e relatório técnico. E, em cada casa, os motivos para não comprar, por escrito."
+        text="Muitas das casas que vendemos na Região de Aveiro nunca chegam aos portais: ficam com quem está na base de compradores, antes do mercado e a um preço melhor, porque a venda não gasta tempo nem dinheiro. Cada uma com renders, orçamento de obra, cenários de crédito e os motivos para não comprar, por escrito."
         image="/real/apt-quarto-janela.jpg"
         imageAlt="Quarto com janela grande"
       >
         <Btn href="#simulador">Simular crédito</Btn>
         <Btn href="#comecar" variant="ghost-dark">Começar aqui</Btn>
       </EditorialHero>
-
-      {/* Simulador de crédito completo */}
-      <Section id="simulador" tone="grey">
-        <SectionHead
-          eyebrow="Simulador de crédito"
-          title={<>Quanto pode comprar, ao euro.</>}
-          text="Prestação, TAEG, impostos, seguros e o dinheiro de que precisa até à escritura. Com as regras que o banco vai usar."
-        />
-        <div className="mt-12 md:mt-16">
-          <CreditSimulator onContinue={enterWithSim} />
-        </div>
-      </Section>
 
       {/* Moldura ameixa que se abre até ao ecrã inteiro (ERA Residence) */}
       <ExpandImage
@@ -189,6 +191,75 @@ export function BuyPage() {
           </p>
         }
       />
+
+      {/* Antes do mercado: muitas casas vendem-se na base e nunca chegam aos portais */}
+      <Section id="antes-do-mercado">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-10">
+          <motion.div className="md:col-span-7" {...fadeUp()}>
+            <Eyebrow>Antes do mercado</Eyebrow>
+            <Title className="mt-6">Muitas casas nunca chegam aos portais.</Title>
+          </motion.div>
+          <motion.div className="md:col-span-5 md:pt-12" {...fadeUp(0.1)}>
+            <Lead>
+              Quando uma casa entra na Qamar, mostramo-la primeiro a quem está na base de compradores. Se encaixar no que procura e no que
+              pode pagar, compra-a antes de ir para o Idealista e para os outros portais, sem disputa com dezenas de interessados. E a um
+              preço melhor: vendida na base, a casa não gasta tempo nem dinheiro em portais, anúncios, meses de visitas e casa parada, e
+              essa poupança fica no preço.
+            </Lead>
+          </motion.div>
+        </div>
+
+        <Columns items={OFF_MARKET} />
+
+        {/* telemóvel: comparação em lista */}
+        <motion.div className="mt-14 divide-y divide-neutral-200 border-y border-neutral-200 md:hidden" {...fadeUp()}>
+          {BASE_VS_PORTAL.map((r) => (
+            <div key={r.k} className="py-5">
+              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-500">{r.k}</p>
+              <p className="mt-2 text-[15px] font-medium text-[#0A0A0A]">Na base: {r.base}</p>
+              <p className="mt-1 text-[14px] text-neutral-500">Nos portais: {r.portal}</p>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div className="mt-24 hidden md:block" {...fadeUp()}>
+          <table className="w-full text-left text-[15px]">
+            <thead>
+              <tr className="border-b border-neutral-300 text-[12px] uppercase tracking-[0.18em] text-neutral-500">
+                <th className="w-[28%] py-4 font-medium"></th>
+                <th className="w-[36%] py-4 font-medium text-[#0A0A0A]">Na base de compradores</th>
+                <th className="w-[36%] py-4 font-medium">Nos portais</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BASE_VS_PORTAL.map((r) => (
+                <tr key={r.k} className="border-b border-neutral-200">
+                  <td className="py-5 pr-4 text-neutral-500">{r.k}</td>
+                  <td className="py-5 pr-4 font-medium text-[#0A0A0A]">{r.base}</td>
+                  <td className="py-5 text-neutral-500">{r.portal}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </motion.div>
+
+        <div className="mt-12 flex flex-wrap gap-3">
+          <Btn href="#comecar">Entrar na base de compradores</Btn>
+          <Btn href="#simulador" variant="ghost-dark">Simular crédito</Btn>
+        </div>
+      </Section>
+
+      {/* Simulador de crédito completo */}
+      <Section id="simulador" tone="grey">
+        <SectionHead
+          eyebrow="Simulador de crédito"
+          title={<>Quanto pode comprar, ao euro.</>}
+          text="Prestação, TAEG, impostos, seguros e o dinheiro de que precisa até à escritura. Com as regras que o banco vai usar."
+        />
+        <div className="mt-12 md:mt-16">
+          <CreditSimulator onContinue={enterWithSim} />
+        </div>
+      </Section>
 
       {/* Primeiro passo do formulário (Compass põe o formulário logo no início) */}
       <Section id="comecar">

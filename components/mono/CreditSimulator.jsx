@@ -335,9 +335,9 @@ export function CreditSimulator({ onContinue }) {
   const ok = r.dsti <= DSTI_MAX && r.falta === 0;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" style={{ fontFamily: SANS }}>
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16" style={{ fontFamily: SANS }}>
       {/* ── dados ── */}
-      <div className="space-y-8">
+      <div className="min-w-0 space-y-8">
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Money id="cs-preco" label="Preço da casa" value={v.preco} onChange={set("preco")} />
@@ -428,7 +428,7 @@ export function CreditSimulator({ onContinue }) {
       </div>
 
       {/* ── resultado ── */}
-      <div className="lg:sticky lg:top-28 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
         <div className="border border-neutral-200 bg-white p-6 md:p-8">
           <div className={`mb-6 flex items-start gap-3 px-4 py-3 text-[14px] leading-snug ${ok ? "bg-[#F1F5EF] text-[#24402A]" : "bg-[#FBF1EE] text-[#7A2E1F]"}`}>
             <span aria-hidden="true" className="mt-0.5">{ok ? "✓" : "!"}</span>
