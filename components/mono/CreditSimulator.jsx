@@ -514,10 +514,6 @@ export function CreditSimulator({ onContinue }) {
               </Block>
             ) : null}
 
-            <Block title="No fim do crédito">
-              <Row k="Juros" v={eur0(r.totalJuros)} />
-              <Row k="Impostos, seguros e comissões" v={eur0(r.mtic - r.montante - r.totalJuros)} />
-            </Block>
 
             <div className="border-t border-neutral-200 pt-5">
               <button type="button" onClick={() => setPlano((p) => !p)} className="flex w-full items-center justify-between text-[14px] font-medium text-[#0A0A0A]">
