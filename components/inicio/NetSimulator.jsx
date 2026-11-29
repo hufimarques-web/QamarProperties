@@ -117,7 +117,7 @@ function Row({ label, sub, value, minus, strong }) {
   );
 }
 
-export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim" }) {
+export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", eyebrow = "Passo 1 de 2 · As contas" }) {
   const [v, setV] = useState({ ...SIM_DEFAULTS, ...(initial || {}) });
   const [adjust, setAdjust] = useState(false);
   const set = (k) => (val) => setV((s) => ({ ...s, [k]: val }));
@@ -126,7 +126,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim" }) 
 
   return (
     <div>
-      <p className="font-body text-[11px] font-medium uppercase tracking-[0.3em] text-[#6B6157]">Passo 1 de 2 · As contas</p>
+      <p className="font-body text-[11px] font-medium uppercase tracking-[0.3em] text-[#6B6157]">{eyebrow}</p>
       <h2
         id={`${idPrefix}-title`}
         className="mt-3 font-light leading-[1.02] text-[#1C1719]"

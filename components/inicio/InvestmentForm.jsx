@@ -5,25 +5,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import { NetSimulator, eur } from "./NetSimulator";
 
-// Formulário de venda / compra ao estilo do "Get in touch" da Emaar:
-// cartão claro, título serifado, legendas pequenas em maiúsculas,
-// campos retangulares finos e um botão escuro a toda a largura.
-// Telemóvel: ocupa o ecrã todo, com scroll e área segura do iPhone.
+// Formulário de venda / compra: uma pergunta por ecrã, com botões grandes e barra de
+// progresso ("Passo 3 de 7"). Só se escreve o valor e, no fim, o nome e o telemóvel.
+// Quem vende passa primeiro pelas contas da venda tradicional (passo 1).
+// Telemóvel: ocupa o ecrã todo, com área segura do iPhone.
 
 const SERIF = "'Cormorant Garamond', Georgia, serif";
 const INK = "#1C1719";
-
-// legendas curtas para cada pergunta
-const LABELS = {
-  tipo: "Tipo de imóvel",
-  situacao: "Situação da venda",
-  zona: "Zona",
-  licenca: "Licença de habitação",
-  valor: "Quanto quer receber",
-  orcamento: "Orçamento",
-  capital: "Capital próprio",
-  credito: "Simulação de crédito",
-};
 
 const VARIANTS = {
   vendedor: {
@@ -57,8 +45,7 @@ const VARIANTS = {
       {
         id: "zona",
         question: "Onde fica o imóvel?",
-        input: "text",
-        placeholder: "Ex.: Esgueira, Aveiro",
+        options: ["Aveiro (centro)", "Esgueira / Aradas / Glória e Vera Cruz", "Ílhavo / Gafanhas", "Outra zona da Região de Aveiro"],
       },
       {
         id: "licenca",
@@ -75,7 +62,7 @@ const VARIANTS = {
       },
       {
         id: "contact",
-        question: "Para onde enviamos o estudo de mercado?",
+        question: "Para quem é o estudo de mercado?",
         subtext: "Ligamos-lhe para combinar uma visita à casa.",
         isFinal: true,
       },
@@ -143,71 +130,270 @@ const VARIANTS = {
 };
 
 
+const SANS = "Inter, system-ui, sans-serif";
 const fieldCls =
-  "h-14 w-full rounded-none border border-[#CFC8BF] bg-white px-4 font-body text-base text-[#1C1719] outline-none transition-colors placeholder:text-[#9A9089] focus:border-[#1C1719] focus:ring-1 focus:ring-[#1C1719]";
-const labelCls = "mb-2 block font-body text-[11px] font-medium uppercase tracking-[0.22em] text-[#6B6157]";
-
-function Select({ id, value, onChange, options }) {
-  return (
-    <div className="relative">
-      <select
-        id={id}
-        value={value || ""}
-        onChange={(e) => onChange(e.target.value)}
-        className={`${fieldCls} appearance-none pr-10 ${value ? "" : "text-[#9A9089]"}`}
-      >
-        <option value="">Escolher</option>
-        {options.map((o) => (
-          <option key={o} value={o} className="text-[#1C1719]">
-            {o}
-          </option>
-        ))}
-      </select>
-      <svg
-        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#6B6157]"
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        aria-hidden="true"
-      >
-        <path d="m6 9 6 6 6-6" />
-      </svg>
-    </div>
-  );
-}
+  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0A0A0A]";
+const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500";
 
 // valor em euros, escrito à mão (só algarismos, com espaços a separar os milhares)
-function MoneyInput({ id, value, onChange, placeholder }) {
+function MoneyInput({ id, value, onChange, placeholder, onEnter }) {
   const digits = String(value || "").replace(/\D/g, "");
   const shown = digits ? Number(digits).toLocaleString("pt-PT").replace(/\./g, " ") : "";
   return (
     <div className="relative">
       <input
         id={id}
-        required
+        autoFocus
         type="text"
         inputMode="numeric"
         autoComplete="off"
         placeholder={placeholder}
-        className={`${fieldCls} pr-10`}
+        className={`${fieldCls} pr-12 tabular-nums`}
         value={shown}
         onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 9))}
+        onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), onEnter?.())}
       />
-      <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-body text-base text-[#6B6157]">€</span>
+      <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[20px] text-neutral-500">€</span>
+    </div>
+  );
+}
+
+// barra de progresso: "Passo 3 de 7" e uma linha que enche
+function Progress({ n, total }) {
+  return (
+    <div style={{ fontFamily: SANS }}>
+      <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-500">
+        <span>
+          Passo <span className="text-[#0A0A0A]">{n}</span> de {total}
+        </span>
+        <span className="tabular-nums">{Math.round((n / total) * 100)}%</span>
+      </div>
+      <div className="mt-3 h-[3px] w-full bg-neutral-200">
+        <motion.div
+          className="h-full bg-[#0A0A0A]"
+          initial={false}
+          animate={{ width: `${(n / total) * 100}%` }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function CloseButton({ onClick, className = "" }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Fechar"
+      className={`flex size-11 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] ${className}`}
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
+    </button>
+  );
+}
+
+// ── Uma pergunta por ecrã ──
+// Botões grandes; ao tocar numa resposta passa sozinho à seguinte.
+// Só se escreve o valor (e, no fim, o nome e o telemóvel para o contacto).
+function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submitting }) {
+  const questions = cfg.steps.filter((st) => !st.isFinal);
+  const contact = cfg.steps.find((st) => st.isFinal);
+  const offset = isSeller ? 1 : 0; // quem vende já passou pelas contas (passo 1)
+  const total = questions.length + 1 + offset;
+  const answered = (q) => (q.input === "money" ? Number(data[q.id] || 0) > 0 : !!data[q.id]);
+  const [i, setI] = useState(() => {
+    const k = questions.findIndex((q) => !answered(q));
+    return k === -1 ? questions.length : k;
+  });
+  const [dir, setDir] = useState(1);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const go = (to) => {
+    setDir(to > i ? 1 : -1);
+    setI(to);
+  };
+  const back = () => (i > 0 ? go(i - 1) : isSeller ? onEditSim() : null);
+  const pick = (q, o) => {
+    set(q.id)(o);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => go(i + 1), 260); // dá tempo de ver a escolha
+  };
+
+  const q = questions[i];
+  const isContact = i >= questions.length;
+  const canBack = i > 0 || isSeller;
+  const phoneOk = String(data.phone || "").replace(/\D/g, "").length >= 9;
+  const nameOk = String(data.name || "").trim().length >= 2;
+
+  return (
+    <div
+      className="flex min-h-full flex-col px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] md:min-h-[600px] md:px-12 md:py-10"
+      style={{ fontFamily: SANS }}
+    >
+      <div className="flex items-center gap-5">
+        <div className="flex-1">
+          <Progress n={i + 1 + offset} total={total} />
+        </div>
+        <CloseButton onClick={onClose} />
+      </div>
+
+      <div className="relative mt-10 flex-1 md:mt-12">
+        <AnimatePresence mode="wait" initial={false} custom={dir}>
+          <motion.div
+            key={isContact ? "contact" : q.id}
+            custom={dir}
+            initial={{ opacity: 0, x: 40 * dir }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 * dir }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {!isContact ? (
+              <>
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[36px]">
+                  {q.question}
+                </h2>
+                {q.subtext && <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{q.subtext}</p>}
+
+                {q.input === "money" ? (
+                  <div className="mt-8">
+                    <MoneyInput
+                      id={`${cfg.sectionId}-${q.id}`}
+                      value={data[q.id]}
+                      onChange={set(q.id)}
+                      placeholder={q.placeholder}
+                      onEnter={() => answered(q) && go(i + 1)}
+                    />
+                    {isSeller && data.simulacao ? (
+                      <p className="mt-3 text-[13px] leading-snug text-neutral-500">
+                        Numa venda tradicional sobravam-lhe cerca de {eur(data.simulacao.liquido)}.
+                      </p>
+                    ) : null}
+                    <button
+                      type="button"
+                      disabled={!answered(q)}
+                      onClick={() => go(i + 1)}
+                      className="btn-lux btn-lux--solid-dark btn-lux--no-arrow mt-6 min-h-[60px] w-full disabled:opacity-30"
+                    >
+                      Continuar
+                    </button>
+                  </div>
+                ) : (
+                  <div className="mt-8 grid gap-3" role="radiogroup" aria-label={q.question}>
+                    {q.options.map((o) => {
+                      const on = data[q.id] === o;
+                      return (
+                        <button
+                          key={o}
+                          type="button"
+                          role="radio"
+                          aria-checked={on}
+                          onClick={() => pick(q, o)}
+                          className={`flex min-h-[64px] w-full items-center justify-between gap-4 border px-5 py-4 text-left text-[17px] transition-colors ${
+                            on ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-neutral-300 bg-white text-[#0A0A0A] hover:border-[#0A0A0A]"
+                          }`}
+                        >
+                          <span>{o}</span>
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={on ? "opacity-100" : "opacity-30"}>
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                          </svg>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (nameOk && phoneOk) onSubmit();
+                }}
+              >
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[36px]">
+                  {contact.question}
+                </h2>
+                {contact.subtext && <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{contact.subtext}</p>}
+                <div className="mt-8 space-y-5">
+                  <div>
+                    <label htmlFor={`${cfg.sectionId}-name`} className={labelCls}>
+                      Nome
+                    </label>
+                    <input
+                      id={`${cfg.sectionId}-name`}
+                      required
+                      type="text"
+                      name="name"
+                      autoComplete="name"
+                      placeholder="O seu nome"
+                      className={fieldCls}
+                      value={data.name || ""}
+                      onChange={(e) => set("name")(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor={`${cfg.sectionId}-tel`} className={labelCls}>
+                      Telemóvel
+                    </label>
+                    <div className="flex gap-3">
+                      <span className="flex h-16 shrink-0 items-center border border-neutral-300 bg-white px-4 text-[17px] text-[#0A0A0A]">+351</span>
+                      <input
+                        id={`${cfg.sectionId}-tel`}
+                        required
+                        type="tel"
+                        name="tel"
+                        autoComplete="tel-national"
+                        inputMode="tel"
+                        placeholder="912 345 678"
+                        className={fieldCls}
+                        value={data.phone || ""}
+                        onChange={(e) => set("phone")(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  disabled={submitting || !nameOk || !phoneOk}
+                  className="btn-lux btn-lux--solid-dark btn-lux--no-arrow mt-7 min-h-[60px] w-full disabled:opacity-30"
+                >
+                  {submitting ? "A enviar…" : cfg.submitLabel}
+                </button>
+                <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">
+                  Sem compromisso. Ao enviar, aceita a nossa{" "}
+                  <a href="#" className="underline underline-offset-2">
+                    política de privacidade
+                  </a>
+                  .
+                </p>
+              </form>
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {canBack && (
+        <button
+          type="button"
+          onClick={back}
+          className="mt-8 flex items-center gap-2 self-start py-2 text-[14px] text-neutral-500 transition-colors hover:text-[#0A0A0A]"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          {i === 0 ? "Voltar às contas" : "Voltar"}
+        </button>
+      )}
     </div>
   );
 }
 
 export function InvestmentForm({ variant = "vendedor", sectionClassName = "", sectionId }) {
   const cfg = VARIANTS[variant] || VARIANTS.vendedor;
-  // perguntas curtas primeiro (aos pares), as de muitas opções no fim, a toda a largura
-  const questions = cfg.steps
-    .filter((st) => !st.isFinal)
-    .sort((a, b) => ((a.options?.length || 0) > 4) - ((b.options?.length || 0) > 4));
-  const contactStep = cfg.steps.find((st) => st.isFinal);
+  const questions = cfg.steps.filter((st) => !st.isFinal);
+  const total = questions.length + 1 + (variant === "vendedor" ? 1 : 0);
 
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
@@ -215,6 +401,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [view, setView] = useState("form"); // "form" | "sim"
+  const [openId, setOpenId] = useState(0); // recomeça as perguntas a cada abertura
   const scrollRef = useRef(null);
   const isSeller = variant === "vendedor";
   // quem vende passa sempre primeiro pela calculadora da venda tradicional
@@ -228,6 +415,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
   };
   const openWith = (v = "form") => {
     setDone(false);
+    setOpenId((n) => n + 1);
     setView(isSeller ? (simDone.current ? v : "sim") : "form");
     setOpen(true);
   };
@@ -281,8 +469,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
   const set = (k) => (v) => setData((d) => ({ ...d, [k]: v }));
 
   // TODO: ligar a um destino real (email / CRM). Por agora só simula o envio.
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     setSubmitting(true);
     setTimeout(() => {
       setSubmitting(false);
@@ -308,193 +495,58 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
 
           <motion.div
             ref={scrollRef}
-            className={`relative h-full w-full overflow-y-auto bg-[#FAF8F4] md:h-auto md:max-h-[92vh] ${
-              view === "sim" && !done ? "md:max-w-[1040px]" : "md:max-w-[620px]"
+            className={`relative h-full w-full overflow-y-auto md:h-auto md:max-h-[92vh] ${
+              view === "sim" && !done ? "bg-[#FAF8F4] md:max-w-[1040px]" : "bg-white md:max-w-[620px]"
             }`}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            {view === "sim" && !done ? (
-              <div className="relative px-6 pt-[max(1.5rem,env(safe-area-inset-top))] md:px-14 md:py-14">
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Fechar"
-                  className="absolute right-5 top-[max(1.25rem,env(safe-area-inset-top))] flex size-12 items-center justify-center rounded-full border border-[#CFC8BF] text-[#1C1719] transition-colors hover:border-[#1C1719] md:right-10 md:top-10"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
+            {done ? (
+              <div className="flex min-h-full flex-col px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] md:min-h-0 md:px-12 md:py-10" style={{ fontFamily: SANS }}>
+                <div className="flex items-center gap-5">
+                  <div className="flex-1">
+                    <Progress n={total} total={total} />
+                  </div>
+                  <CloseButton onClick={() => setOpen(false)} />
+                </div>
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="mt-12 text-[36px] font-medium leading-[1.02] tracking-[-0.03em] text-[#0A0A0A]">
+                  Pedido recebido.
+                </h2>
+                <p className="mt-4 max-w-md text-[16px] leading-relaxed text-neutral-600">{cfg.successText}</p>
+                <button type="button" onClick={() => setOpen(false)} className="btn-lux btn-lux--solid-dark mt-10 w-full">
+                  Voltar ao site
                 </button>
+              </div>
+            ) : view === "sim" ? (
+              <div className="relative px-6 pt-[max(1.5rem,env(safe-area-inset-top))] md:px-14 md:py-14">
+                <div className="mb-8 flex items-center gap-5">
+                  <div className="flex-1">
+                    <Progress n={1} total={total} />
+                  </div>
+                  <CloseButton onClick={() => setOpen(false)} />
+                </div>
                 <NetSimulator
                   idPrefix={`${cfg.sectionId}-sim`}
+                  eyebrow="As contas numa imobiliária comum"
                   initial={data.simulacao ? { ...data.simulacao } : undefined}
                   onContinue={onSimContinue}
                 />
                 <div className="h-6 md:hidden" />
               </div>
             ) : (
-            <div className="px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] md:px-14 md:py-14">
-              <div className="flex items-start justify-between gap-6">
-                <div>
-                  <h2
-                    id={`${cfg.sectionId}-title`}
-                    className="font-light leading-[1.05] text-[#1C1719]"
-                    style={{ fontFamily: SERIF, fontSize: "clamp(2.2rem, 5vw, 3rem)" }}
-                  >
-                    {done ? "Pedido recebido." : cfg.modalTitle}
-                  </h2>
-                  <p className="mt-3 max-w-md font-body text-[15px] leading-relaxed text-[#4A423C]">
-                    {done ? cfg.successText : cfg.modalText}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Fechar"
-                  className="flex size-12 shrink-0 items-center justify-center rounded-full border border-[#CFC8BF] text-[#1C1719] transition-colors hover:border-[#1C1719]"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
-                </button>
-              </div>
-
-              {done ? (
-                <button type="button" onClick={() => setOpen(false)} className="btn-lux btn-lux--solid-dark mt-10 w-full">
-                  Voltar ao site
-                </button>
-              ) : (
-                <form onSubmit={handleSubmit} className="mt-9 space-y-6">
-                  {/* Simulação feita (só para quem vende) */}
-                  {isSeller &&
-                    (data.simulacao ? (
-                      <div className="flex items-center justify-between gap-4 border border-[#CFC8BF] bg-white px-5 py-4">
-                        <div>
-                          <p className="font-body text-[11px] font-medium uppercase tracking-[0.22em] text-[#6B6157]">A sua simulação</p>
-                          <p className="mt-1 font-body text-[14px] leading-snug text-[#1C1719]">
-                            Anúncio de {eur(data.simulacao.preco)}: sobram cerca de{" "}
-                            <span className="font-medium">{eur(data.simulacao.liquido)}</span> em {data.simulacao.meses} meses.
-                          </p>
-                        </div>
-                        <button type="button" onClick={() => goTo("sim")} className="shrink-0 font-body text-[13px] text-[#1C1719] underline underline-offset-4">
-                          Editar
-                        </button>
-                      </div>
-                    ) : null)}
-
-                  {/* Sobre a casa */}
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    {questions.map((q) => (
-                      <div key={q.id} className={(q.options?.length || 0) > 4 ? "sm:col-span-2" : ""}>
-                        <label htmlFor={`${cfg.sectionId}-${q.id}`} className={labelCls}>
-                          {LABELS[q.id] || q.question}
-                        </label>
-                        {q.input === "text" ? (
-                          <input
-                            id={`${cfg.sectionId}-${q.id}`}
-                            required
-                            type="text"
-                            autoComplete="address-level2"
-                            placeholder={q.placeholder}
-                            className={fieldCls}
-                            value={data[q.id] || ""}
-                            onChange={(e) => set(q.id)(e.target.value)}
-                          />
-                        ) : q.input === "money" ? (
-                          <MoneyInput
-                            id={`${cfg.sectionId}-${q.id}`}
-                            value={data[q.id]}
-                            onChange={set(q.id)}
-                            placeholder={q.placeholder}
-                          />
-                        ) : (
-                          <Select id={`${cfg.sectionId}-${q.id}`} value={data[q.id]} onChange={set(q.id)} options={q.options} />
-                        )}
-                        {isSeller && q.input === "money" && data.simulacao ? (
-                          <p className="mt-2 font-body text-[12px] leading-snug text-[#6B6157]">
-                            Numa venda tradicional sobravam cerca de {eur(data.simulacao.liquido)}.
-                          </p>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="h-px bg-[#E4DED6]" />
-
-                  {/* Contacto */}
-                  <div>
-                    <label htmlFor={`${cfg.sectionId}-name`} className={labelCls}>
-                      Nome completo
-                    </label>
-                    <input
-                      id={`${cfg.sectionId}-name`}
-                      required
-                      type="text"
-                      name="name"
-                      autoComplete="name"
-                      placeholder="O seu nome"
-                      className={fieldCls}
-                      value={data.name || ""}
-                      onChange={(e) => set("name")(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor={`${cfg.sectionId}-email`} className={labelCls}>
-                      Email
-                    </label>
-                    <input
-                      id={`${cfg.sectionId}-email`}
-                      required
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      inputMode="email"
-                      placeholder="nome@exemplo.pt"
-                      className={fieldCls}
-                      value={data.email || ""}
-                      onChange={(e) => set("email")(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor={`${cfg.sectionId}-tel`} className={labelCls}>
-                      Telemóvel
-                    </label>
-                    <div className="flex gap-3">
-                      <span className="flex h-14 shrink-0 items-center gap-2 border border-[#CFC8BF] bg-white px-4 font-body text-base text-[#1C1719]">
-                        <span aria-hidden="true">🇵🇹</span> +351
-                      </span>
-                      <input
-                        id={`${cfg.sectionId}-tel`}
-                        required
-                        type="tel"
-                        name="tel"
-                        autoComplete="tel-national"
-                        inputMode="tel"
-                        placeholder="912 345 678"
-                        className={fieldCls}
-                        value={data.phone || ""}
-                        onChange={(e) => set("phone")(e.target.value)}
-                      />
-                    </div>
-                  </div>
-
-                  <p className="font-body text-[13px] leading-relaxed text-[#6B6157]">
-                    {contactStep?.subtext ? `${contactStep.subtext} ` : ""}Ao enviar, aceita a nossa{" "}
-                    <a href="#" className="underline underline-offset-2">
-                      política de privacidade
-                    </a>
-                    .
-                  </p>
-
-                  <button type="submit" disabled={submitting} className="btn-lux btn-lux--solid-dark btn-lux--no-arrow w-full min-h-[60px]">
-                    {submitting ? "A enviar…" : cfg.submitLabel}
-                  </button>
-                </form>
-              )}
-            </div>
+              <Wizard
+                key={openId}
+                cfg={cfg}
+                data={data}
+                set={set}
+                isSeller={isSeller}
+                onEditSim={() => goTo("sim")}
+                onClose={() => setOpen(false)}
+                onSubmit={handleSubmit}
+                submitting={submitting}
+              />
             )}
           </motion.div>
         </motion.div>
