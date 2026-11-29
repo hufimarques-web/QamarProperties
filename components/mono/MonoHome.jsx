@@ -33,47 +33,41 @@ function Eyebrow({ children, light }) {
   );
 }
 
-// ── 1. Frases que entram uma a uma (como "Sustainable Architecture.") ──
+// ── 1. Frases que sobem com o scroll (como "Sustainable Architecture.") ──
+// Seguem o scroll: cada frase sobe de baixo, pára ao centro para se ler e continua a subir
+// enquanto a seguinte já vem a entrar. Nunca há ecrã vazio: a primeira já está ao centro.
 function Phrase({ p, i, n, children }) {
   const s = i / n;
   const e = (i + 1) / n;
   const first = i === 0;
   const last = i === n - 1;
-  // Nunca há ecrã vazio: a primeira frase já está à vista quando a secção chega,
-  // e a troca entre frases é cruzada (a seguinte entra enquanto a anterior sai).
   const at = [];
   const op = [];
   const ys = [];
-  const bl = [];
   if (!first) {
-    at.push(s - 0.035, s + 0.045);
+    at.push(s - 0.09, s + 0.05);
     op.push(0, 1);
-    ys.push(60, 0);
-    bl.push("blur(14px)", "blur(0px)");
+    ys.push("38vh", "0vh");
   } else {
     at.push(0);
     op.push(1);
-    ys.push(0);
-    bl.push("blur(0px)");
+    ys.push("0vh");
   }
   if (!last) {
-    at.push(e - 0.045, e + 0.035);
+    at.push(e - 0.05, e + 0.09);
     op.push(1, 0);
-    ys.push(0, -60);
-    bl.push("blur(0px)", "blur(14px)");
+    ys.push("0vh", "-38vh");
   } else {
     at.push(1);
     op.push(1);
-    ys.push(0);
-    bl.push("blur(0px)");
+    ys.push("0vh");
   }
   const opacity = useTransform(p, at, op);
   const y = useTransform(p, at, ys);
-  const blur = useTransform(p, at, bl);
   return (
     <motion.h2
-      className="absolute inset-x-0 px-6 text-center font-medium tracking-[-0.035em] text-[#0A0A0A]"
-      style={{ opacity, y, filter: blur, fontSize: "clamp(42px, 5.6vw, 96px)", lineHeight: 1 }}
+      className="absolute inset-x-0 px-6 text-center font-medium tracking-[-0.035em] text-[#0A0A0A] will-change-transform"
+      style={{ opacity, y, fontSize: "clamp(42px, 5.6vw, 96px)", lineHeight: 1 }}
     >
       {children}
     </motion.h2>
@@ -85,7 +79,7 @@ export function MonoStatement() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const lines = ["Diga quanto quer receber.", "Vendemos em 60 dias.", "Sem comissão a somar."];
   return (
-    <section ref={ref} data-scene data-scene-duration="3" className="relative h-[300vh] bg-white">
+    <section ref={ref} className="relative h-[300vh] bg-white">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
         {lines.map((l, i) => (
           <Phrase key={l} p={p} i={i} n={lines.length}>
