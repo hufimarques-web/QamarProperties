@@ -319,3 +319,76 @@ figcaption {
 @media (prefers-reduced-motion: reduce) {
   .q-rise { animation: none; }
 }
+
+/* ── Movimento 3D ligado ao scroll, feito pelo próprio browser (sem JavaScript por frame) ──
+   CSS scroll-driven animations: o browser calcula o movimento na GPU, sincronizado com o scroll,
+   por isso nunca treme. Onde não houver suporte, tudo fica simplesmente no estado final. */
+@supports (animation-timeline: view()) {
+  /* entrada 3D de cartões, imagens e blocos enquanto sobem no ecrã */
+  .q3d-rise {
+    animation: q3dRise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 32%;
+    transform-origin: 50% 100%;
+  }
+  .q3d-rise-soft {
+    animation: q3dRiseSoft linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+    transform-origin: 50% 100%;
+  }
+  /* topo: ao sair, a casa inclina e afasta-se, a palavra recua */
+  .q3d-hero-house {
+    animation: q3dHeroHouse linear both;
+    animation-range: exit 0% exit 100%;
+    transform-origin: 50% 100%;
+  }
+  .q3d-hero-word {
+    animation: q3dHeroWord linear both;
+    animation-range: exit 0% exit 70%;
+  }
+  /* painéis empilhados: o novo sobe inclinado e endireita-se; o anterior recua e escurece */
+  .q3d-panel-in {
+    animation: q3dPanelIn linear both;
+    animation-range: entry 0% entry 100%;
+    transform-origin: 50% 100%;
+  }
+  .q3d-panel-out {
+    animation: q3dPanelOut linear both;
+    animation-range: entry 0% entry 100%;
+    transform-origin: 50% 0%;
+  }
+  .q3d-panel-shade {
+    animation: q3dShade linear both;
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@keyframes q3dRise {
+  from { opacity: 0; transform: perspective(1200px) translate3d(0, 90px, -60px) rotateX(24deg) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes q3dRiseSoft {
+  from { opacity: 0; transform: perspective(1400px) translate3d(0, 50px, 0) rotateX(12deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes q3dHeroHouse {
+  to { transform: perspective(1200px) translate3d(0, -6%, -80px) rotateX(10deg) scale(1.06); opacity: 0.5; }
+}
+@keyframes q3dHeroWord {
+  to { transform: perspective(1200px) translate3d(0, 28%, -200px) scale(0.92); opacity: 0; }
+}
+@keyframes q3dPanelIn {
+  from { transform: perspective(1600px) rotateX(12deg) scale(0.92) translateY(4%); }
+  to { transform: none; }
+}
+@keyframes q3dPanelOut {
+  to { transform: perspective(1600px) translate3d(0, -2%, -110px) rotateX(-5deg) scale(0.93); }
+}
+@keyframes q3dShade {
+  from { opacity: 0; }
+  to { opacity: 0.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q3d-rise, .q3d-rise-soft, .q3d-hero-house, .q3d-hero-word, .q3d-panel-in, .q3d-panel-out, .q3d-panel-shade { animation: none !important; }
+}

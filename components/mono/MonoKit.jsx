@@ -137,7 +137,7 @@ export function RevealImage({ src, alt = "", className = "", parallax = true, de
   const inView = useInView(ref, { once: true, amount: 0.25 });
   // o observador fica na caixa de fora (sem recorte), senão nunca "entra" no ecrã
   return (
-    <div ref={ref} className={`relative ${className}`}>
+    <div ref={ref} className={`q3d-rise relative ${className}`}>
       <motion.div
         className="absolute inset-0 overflow-hidden rounded-[3px] bg-neutral-100"
         initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
@@ -284,9 +284,10 @@ export function ExpandImage({ src, alt = "", caption, title }) {
       {title && (
         <motion.div
           className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-white"
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
+          style={{ transformPerspective: 900, transformOrigin: "50% 100%" }}
+          initial={{ opacity: 0, rotateX: -60, y: 30 }}
+          animate={inView ? { opacity: 1, rotateX: 0, y: 0 } : {}}
+          transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
         >
           <p className="font-normal tracking-[-0.02em]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)", lineHeight: 1 }}>{title}</p>
         </motion.div>

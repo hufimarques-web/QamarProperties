@@ -53,11 +53,11 @@ export function HomeHero({ ready = true }) {
     transition: { duration: 1.1, ease: EASE, delay },
   });
   return (
-    <section id="topo" className="mono-root relative h-[100svh] min-h-[600px] overflow-hidden bg-white" style={{ fontFamily: SANS }}>
+    <section id="topo" className="mono-root relative h-[100svh] min-h-[600px] overflow-hidden bg-white" style={{ fontFamily: SANS, viewTimelineName: "--hero" }}>
       {/* palavra QAMAR atrás da casa */}
+      <div aria-hidden="true" className="q3d-hero-word pointer-events-none absolute inset-x-0 top-[17svh] flex justify-center md:top-[10vh]" style={{ animationTimeline: "--hero" }}>
       <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[17svh] flex justify-center md:top-[10vh]"
+        className="flex justify-center"
         initial={{ opacity: 0, y: "6%" }}
         animate={ready ? { opacity: 1, y: "0%" } : { opacity: 0, y: "6%" }}
         transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
@@ -69,19 +69,28 @@ export function HomeHero({ ready = true }) {
           QAMAR
         </span>
       </motion.div>
+      </div>
 
-      {/* casa recortada: visível desde o primeiro instante (LCP); a entrada é só um ligeiro zoom */}
+      {/* casa recortada: visível desde o primeiro instante (LCP); entrada em 3D e inclinação ao sair */}
       <div className="absolute bottom-0 left-1/2 aspect-video h-[66svh] -translate-x-1/2 md:left-0 md:h-auto md:w-full md:translate-x-0">
+        <div className="q3d-hero-house h-full w-full" style={{ perspective: 1100, animationTimeline: "--hero" }}>
+        {/* a câmara entra rasante sobre o canal até à casa */}
+        <motion.div
+          className="h-full w-full"
+          style={{ transformOrigin: "50% 100%" }}
+          initial={{ rotateX: 22, y: "10%", scale: 1.25 }}
+          animate={ready ? { rotateX: 0, y: "0%", scale: 1 } : { rotateX: 22, y: "10%", scale: 1.25 }}
+          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+        >
         <motion.img
           {...rimg("/mono/hero-cut.webp", "(max-width: 767px) 120svh, 100vw", 80)}
           fetchPriority="high"
           loading="eager"
           alt="Casa tradicional com azulejos junto a um canal de Aveiro"
           className="h-full w-full object-cover"
-          initial={{ scale: 1.06 }}
-          animate={ready ? { scale: 1 } : { scale: 1.06 }}
-          transition={{ duration: 2.2, ease: EASE }}
         />
+        </motion.div>
+        </div>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52svh] bg-gradient-to-t from-black/65 via-black/25 to-transparent md:h-[44vh]" />
 
@@ -134,9 +143,18 @@ export function Chapter({ kicker, title, text, id }) {
         <motion.div {...reveal(0)}>
           <Kicker light>{kicker}</Kicker>
         </motion.div>
-        <motion.h2 className="mt-6 font-normal leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(34px, 4.4vw, 68px)" }} {...reveal(0.08)}>
-          {title}
-        </motion.h2>
+        <div style={{ perspective: 900 }}>
+          <motion.h2
+            className="mt-6 font-normal leading-[1.05] tracking-[-0.02em]"
+            style={{ fontSize: "clamp(34px, 4.4vw, 68px)", transformOrigin: "50% 100%" }}
+            initial={{ opacity: 0, rotateX: -70, y: 30 }}
+            whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 1.3, ease: EASE, delay: 0.08 }}
+          >
+            {title}
+          </motion.h2>
+        </div>
         {text && (
           <motion.p className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-white/75 md:text-[18px]" {...reveal(0.16)}>
             {text}
@@ -160,38 +178,50 @@ const STEPS = [
 ];
 
 function Panel({ s, i, total }) {
+  const own = `--qp${i}`;
+  const next = i < total - 1 ? `--qp${i + 1}` : null;
   return (
-    <section className="sticky top-0 h-[100svh] overflow-hidden bg-black" style={{ zIndex: i + 1 }} aria-label={`${s.n}. ${s.t}`}>
-      <motion.img
-        {...rimg(s.src)}
-        alt={s.alt}
-        className="absolute inset-0 h-full w-full object-cover"
-        initial={{ scale: 1.08 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 2.4, ease: EASE }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
-      <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
-        <div className="mx-auto max-w-[1400px]">
-          <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/70" {...reveal(0.05, 16)}>
-            Etapa {s.n} de 0{total}
-          </motion.p>
-          <motion.h3 className="mt-3 font-normal leading-[1.02] tracking-[-0.02em]" style={{ fontSize: "clamp(40px, 5.6vw, 96px)" }} {...reveal(0.12, 16)}>
-            {s.t}
-          </motion.h3>
-          <motion.p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-white/85 md:text-[18px]" {...reveal(0.2, 16)}>
-            {s.d}
-          </motion.p>
+    <section
+      className="sticky top-0 h-[100svh] overflow-hidden bg-black"
+      style={{ zIndex: i + 1, viewTimelineName: own }}
+      aria-label={`${s.n}. ${s.t}`}
+    >
+      {/* recua em profundidade enquanto o painel seguinte sobe por cima */}
+      <div className="absolute inset-0" style={next ? { animationTimeline: next } : undefined} {...(next ? { className: "q3d-panel-out absolute inset-0" } : {})}>
+        {/* sobe inclinado e endireita-se ao entrar */}
+        <div className={`absolute inset-0 ${i > 0 ? "q3d-panel-in" : ""}`} style={i > 0 ? { animationTimeline: own } : undefined}>
+          <img {...rimg(s.src)} alt={s.alt} className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
+          <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
+            <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
+              <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/70" {...reveal(0.05, 16)}>
+                Etapa {s.n} de 0{total}
+              </motion.p>
+              <motion.h3
+                className="mt-3 font-normal leading-[1.02] tracking-[-0.02em]"
+                style={{ fontSize: "clamp(40px, 5.6vw, 96px)", transformOrigin: "50% 100%" }}
+                initial={{ opacity: 0, rotateX: -60, y: 24 }}
+                whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 1.2, ease: EASE, delay: 0.1 }}
+              >
+                {s.t}
+              </motion.h3>
+              <motion.p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-white/85 md:text-[18px]" {...reveal(0.25, 16)}>
+                {s.d}
+              </motion.p>
+            </div>
+          </div>
         </div>
       </div>
+      {next && <div className="q3d-panel-shade pointer-events-none absolute inset-0 bg-black" style={{ animationTimeline: next }} />}
     </section>
   );
 }
 
 export function StackPanels() {
   return (
-    <div className="relative" style={{ fontFamily: SANS }}>
+    <div className="relative" style={{ fontFamily: SANS, timelineScope: STEPS.map((_, i) => `--qp${i}`).join(", ") }}>
       {STEPS.map((s, i) => (
         <Panel key={s.n} s={s} i={i} total={STEPS.length} />
       ))}
@@ -218,9 +248,9 @@ export function SimSection() {
             Todas as ferramentas
           </Link>
         </motion.div>
-        <motion.div className="border border-neutral-200 bg-white p-5 md:col-span-6 md:col-start-7 md:p-10" {...reveal(0.1)}>
+        <div className="q3d-rise-soft border border-neutral-200 bg-white p-5 md:col-span-6 md:col-start-7 md:p-10">
           <CompactSim />
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -231,7 +261,7 @@ export function ReportSection() {
   return (
     <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10">
-        <motion.div className="relative md:col-span-7" {...reveal()}>
+        <div className="q3d-rise relative md:col-span-7">
           <div className="overflow-hidden rounded-[2px] bg-neutral-100">
             <img {...rimg("/real/defeito-infiltracao.jpg", "(min-width: 768px) 58vw, 100vw")} alt="Teto com infiltração e estuque a cair" className="aspect-[4/3] w-full object-cover" />
           </div>
@@ -247,7 +277,7 @@ export function ReportSection() {
               <span className="font-medium">Incluído</span>
             </div>
           </div>
-        </motion.div>
+        </div>
         <motion.div className="pt-6 md:col-span-4 md:col-start-9 md:pt-0" {...reveal(0.1)}>
           <Kicker>Transparência</Kicker>
           <h2 className="mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#0A0A0A]" style={{ fontSize: "clamp(32px, 3.4vw, 54px)" }}>

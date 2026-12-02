@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useInView, animate, AnimatePresence } from "framer-motion";
+import { motion, useInView, useSpring, animate, AnimatePresence } from "framer-motion";
 import { faqs } from "@/lib/faqs";
 import { SITE } from "@/lib/site";
 import { CONCELHOS } from "@/lib/locais";
@@ -86,7 +86,7 @@ export function MonoGallery() {
           {DELIVERABLES.map((d, i) => (
             <motion.li
               key={d.t}
-              className="flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-300/70 bg-white/60 p-5 md:w-auto md:bg-transparent md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
+              className="q3d-rise-soft flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-300/70 bg-white/60 p-5 md:w-auto md:bg-transparent md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
               {...fadeUp((i % 3) * 0.08)}
             >
               <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
@@ -100,21 +100,14 @@ export function MonoGallery() {
 
         <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:mt-16 md:auto-rows-[clamp(200px,19vw,290px)] md:grid-cols-4 md:gap-4">
           {TILES.map((t, i) => (
-            <motion.figure
-              key={t.src}
-              className={`group relative overflow-hidden rounded-[2px] bg-[#E9E6DF] ${t.cls}`}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.9, ease: EASE, delay: (i % 4) * 0.08 }}
-            >
+            <figure key={t.src} className={`q3d-rise group relative overflow-hidden rounded-[2px] bg-[#E9E6DF] ${t.cls}`}>
               <img
                 {...rimg(t.src)}
                 alt={t.alt}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
               />
-            </motion.figure>
+            </figure>
           ))}
         </div>
       </div>
@@ -123,6 +116,29 @@ export function MonoGallery() {
 }
 
 // ── 5. Três cartões (como "Compact / Standard / Premium") ──
+// Cartão que se inclina em 3D a seguir o rato (só no computador; no telemóvel fica parado)
+function TiltCard({ children, className = "" }) {
+  const rx = useSpring(0, { stiffness: 160, damping: 18 });
+  const ry = useSpring(0, { stiffness: 160, damping: 18 });
+  const onMove = (e) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 12);
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
+  };
+  const reset = () => {
+    rx.set(0);
+    ry.set(0);
+  };
+  return (
+    <div className={className} style={{ perspective: 1000 }}>
+      <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} onPointerMove={onMove} onPointerLeave={reset}>
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
 const CARDS = [
   { title: "Vender", alt: "Ilustração 3D de notas e moedas com uma chave: vender a casa pelo valor que quer receber", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/ilustracoes/porta-vender.jpg", action: openSeller },
   { title: "Comprar", alt: "Ilustração 3D de uma casa nova com a chave à porta: comprar casa em Aveiro", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/ilustracoes/porta-comprar.jpg", href: "/oportunidades" },
@@ -169,7 +185,7 @@ export function MonoCards() {
               </>
             );
             return (
-              <motion.div key={c.title} className="w-[78vw] shrink-0 snap-start md:w-auto" {...fadeUp(i * 0.1)}>
+              <TiltCard key={c.title} className="q3d-rise w-[78vw] shrink-0 snap-start md:w-auto">
                 {c.href ? (
                   <Link href={c.href} className="group block">
                     {inner}
@@ -179,7 +195,7 @@ export function MonoCards() {
                     {inner}
                   </button>
                 )}
-              </motion.div>
+              </TiltCard>
             );
           })}
       </div>
@@ -213,7 +229,7 @@ export function MonoPeople() {
       {/* telemóvel: fila que desliza na horizontal; computador: três colunas */}
       <div className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-auto md:mt-16 md:grid md:max-w-[1400px] md:grid-cols-3 md:gap-4 md:overflow-visible md:px-[5vw] [&::-webkit-scrollbar]:hidden">
         {MOMENTS.map((m, i) => (
-          <motion.figure key={m.src} className="w-[78vw] shrink-0 snap-start md:w-auto" {...fadeUp(i * 0.08)}>
+          <figure key={m.src} className="q3d-rise w-[78vw] shrink-0 snap-start md:w-auto">
             <div className="overflow-hidden rounded-[3px] bg-neutral-100">
               <img {...rimg(m.src)} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03]" />
             </div>
@@ -221,7 +237,7 @@ export function MonoPeople() {
               <p className="text-[18px] font-medium tracking-[-0.015em] text-[#0A0A0A]">{m.t}</p>
               <p className="mt-1 text-[14px] leading-relaxed text-neutral-500">{m.d}</p>
             </figcaption>
-          </motion.figure>
+          </figure>
         ))}
       </div>
     </section>
