@@ -142,7 +142,7 @@ export function Navbar14() {
               alt="Qamar Properties"
               width={912}
               height={144}
-              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-8" : ""}`}
+              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-8" : ""} ${pathname === "/" && !nav.isMobileMenuOpen ? "q-navlogo" : ""}`}
             />
           </Link>
 

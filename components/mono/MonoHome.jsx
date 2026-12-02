@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { CONCELHOS } from "@/lib/locais";
 import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
-import { Chapter, StackPanels, SimSection, ReportSection } from "@/components/home/HomeSections";
+import { Chapter, StackPanels, SimSection, PhrasesScene, GrowScene } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -677,16 +677,17 @@ export function MonoFooter() {
 export function MonoHome() {
   return (
     <div className="mono-root" style={{ fontFamily: SANS }}>
+      <PhrasesScene />
+      <MonoGallery />
       <Chapter
-        id="modelo"
-        kicker="Gestores de propriedades"
-        title="Diga quanto quer receber."
-        text="Mostramos-lhe o estudo de mercado, preparamos a casa com relatório e orçamentos de obra, e vendemos em 60 dias. Se vendermos pelo seu valor, não paga comissão."
+        id="processo"
+        kicker="Por dentro da venda"
+        title="Da primeira visita à escritura."
+        text="Cinco etapas, cada uma com o seu responsável e tudo por escrito. Se não vendermos em 60 dias, saímos e fica com todo o material que produzimos."
       />
       <StackPanels />
       <SimSection />
-      <MonoGallery />
-      <ReportSection />
+      <GrowScene />
       <MonoCards />
       <MonoPeople />
       <MonoStats />

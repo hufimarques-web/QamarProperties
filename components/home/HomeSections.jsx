@@ -39,11 +39,23 @@ export function ScrollCue({ light = true, label = "Scroll para explorar", classN
   );
 }
 
-// ── 1. Topo: um só ecrã ──
+// ── 1. Topo (assinatura Qamar + barra Emaar) ──
+// A palavra QAMAR atrás da casa. Com o scroll, a casa aproxima-se e fecha-se numa coluna,
+// sobem quatro fotografias dos lados, a palavra recua e o logótipo aparece no menu.
+// Tudo com animações de scroll do próprio browser (CSS, na GPU): sem JavaScript por frame.
+// Sem suporte, o topo fica num ecrã normal e estático.
 const HELP = [
   { k: "Quero vender", d: "Quanto recebo?", onClick: () => openSeller({ view: "sim" }) },
   { k: "Quero comprar", d: "Quanto posso comprar?", href: "/oportunidades#simulador" },
   { k: "Estudo de mercado", d: "Grátis e sem compromisso", onClick: () => openSeller() },
+];
+
+// colunas laterais: posição no computador (md:) e no telemóvel
+const SIDES = [
+  { src: "/real/lisboa-azulejo.jpg", alt: "Prédio de habitação com fachada de azulejo", cls: "left-[2vw] top-[16%] bottom-[49.25%] w-[24vw] md:left-[calc(50%-50vw)] md:top-[12%] md:bottom-[6%] md:w-[19vw]", d: "q-side-far" },
+  { src: "/real/apt-cozinha.jpg", alt: "Cozinha de um apartamento com azulejo verde", cls: "left-[2vw] top-[51.75%] bottom-[14%] w-[24vw] md:left-[calc(50%-29.75vw)] md:top-[12%] md:bottom-[6%] md:w-[19vw]", d: "q-side-near" },
+  { src: "/real/apt-sala-mesa.jpg", alt: "Sala e cozinha de um apartamento", cls: "left-[74vw] top-[51.75%] bottom-[14%] w-[24vw] md:left-[calc(50%+10.75vw)] md:top-[12%] md:bottom-[6%] md:w-[19vw]", d: "q-side-near" },
+  { src: "/real/aveiro-canal-fachadas.jpg", alt: "Fachadas junto ao canal central de Aveiro", cls: "left-[74vw] top-[16%] bottom-[49.25%] w-[24vw] md:left-[calc(50%+31vw)] md:top-[12%] md:bottom-[6%] md:w-[19vw]", d: "q-side-far" },
 ];
 
 export function HomeHero({ ready = true }) {
@@ -53,84 +65,113 @@ export function HomeHero({ ready = true }) {
     transition: { duration: 1.1, ease: EASE, delay },
   });
   return (
-    <section id="topo" className="mono-root relative h-[100svh] min-h-[600px] overflow-hidden bg-white" style={{ fontFamily: SANS, viewTimelineName: "--hero" }}>
-      {/* palavra QAMAR atrás da casa */}
-      <div aria-hidden="true" className="q3d-hero-word pointer-events-none absolute inset-x-0 top-[17svh] flex justify-center md:top-[10vh]" style={{ animationTimeline: "--hero" }}>
-      <motion.div
-        className="flex justify-center"
-        initial={{ opacity: 0, y: "6%" }}
-        animate={ready ? { opacity: 1, y: "0%" } : { opacity: 0, y: "6%" }}
-        transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
-      >
-        <span
-          className="block select-none whitespace-nowrap font-light leading-[0.8] text-[#111]"
-          style={{ fontFamily: SERIF, fontSize: "25.3vw", letterSpacing: "0.012em", paddingLeft: "0.012em" }}
-        >
-          QAMAR
-        </span>
-      </motion.div>
-      </div>
+    <section id="topo" className="q-hero mono-root relative bg-white" style={{ fontFamily: SANS, viewTimelineName: "--hero" }}>
+      <div className="q-hero-stick relative h-[100svh] min-h-[600px] overflow-hidden">
+        {/* coluna do meio: a cena inteira, recortada com o scroll */}
+        <div className="q-hero-clip absolute inset-0 bg-white">
+          {/* palavra QAMAR atrás da casa */}
+          <div aria-hidden="true" className="q-hero-word pointer-events-none absolute inset-x-0 top-[17svh] flex justify-center md:top-[10vh]">
+            <motion.span
+              className="block select-none whitespace-nowrap font-light leading-[0.8] text-[#111]"
+              style={{ fontFamily: SERIF, fontSize: "25.3vw", letterSpacing: "0.012em", paddingLeft: "0.012em" }}
+              initial={{ opacity: 0, y: "6%" }}
+              animate={ready ? { opacity: 1, y: "0%" } : { opacity: 0, y: "6%" }}
+              transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
+            >
+              QAMAR
+            </motion.span>
+          </div>
 
-      {/* casa recortada: visível desde o primeiro instante (LCP); entrada em 3D e inclinação ao sair */}
-      <div className="absolute bottom-0 left-1/2 aspect-video h-[66svh] -translate-x-1/2 md:left-0 md:h-auto md:w-full md:translate-x-0">
-        <div className="q3d-hero-house h-full w-full" style={{ perspective: 1100, animationTimeline: "--hero" }}>
-        {/* a câmara entra rasante sobre o canal até à casa */}
-        <motion.div
-          className="h-full w-full"
-          style={{ transformOrigin: "50% 100%" }}
-          initial={{ rotateX: 22, y: "10%", scale: 1.25 }}
-          animate={ready ? { rotateX: 0, y: "0%", scale: 1 } : { rotateX: 22, y: "10%", scale: 1.25 }}
-          transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-        >
-        <motion.img
-          {...rimg("/mono/hero-cut.webp", "(max-width: 767px) 120svh, 100vw", 80)}
-          fetchPriority="high"
-          loading="eager"
-          alt="Casa tradicional com azulejos junto a um canal de Aveiro"
-          className="h-full w-full object-cover"
-        />
-        </motion.div>
+          {/* casa recortada: visível desde o primeiro instante (LCP); câmara 3D na entrada, zoom com o scroll */}
+          <div className="absolute bottom-0 left-1/2 aspect-video h-[66svh] -translate-x-1/2 md:left-0 md:h-auto md:w-full md:translate-x-0">
+            <div className="q-hero-zoom h-full w-full" style={{ perspective: 1100 }}>
+              <motion.div
+                className="h-full w-full"
+                style={{ transformOrigin: "50% 100%" }}
+                initial={{ rotateX: 22, y: "10%", scale: 1.25 }}
+                animate={ready ? { rotateX: 0, y: "0%", scale: 1 } : { rotateX: 22, y: "10%", scale: 1.25 }}
+                transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <img
+                  {...rimg("/mono/hero-cut.webp", "(max-width: 767px) 120svh, 100vw", 80)}
+                  fetchPriority="high"
+                  loading="eager"
+                  alt="Casa tradicional com azulejos junto a um canal de Aveiro"
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+            </div>
+          </div>
+
+          {/* título e barra "Como podemos ajudar?" (como a barra de pesquisa da Emaar) */}
+          <div className="q-hero-ui">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52svh] bg-gradient-to-t from-black/65 via-black/25 to-transparent md:h-[44vh]" />
+            <div className="absolute inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 px-4 md:bottom-10 md:px-[5vw]">
+              <div className="mx-auto max-w-[1400px]">
+                <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/75" {...show(0.5)}>
+                  Parceiros imobiliários · Região de Aveiro
+                </motion.p>
+                <motion.h1
+                  className="mt-3 max-w-[18ch] font-normal leading-[1.08] tracking-[-0.015em] text-white [text-shadow:0_1px_24px_rgba(0,0,0,0.25)]"
+                  style={{ fontSize: "clamp(30px, 3.6vw, 56px)" }}
+                  {...show(0.65)}
+                >
+                  Vender ou comprar casa, com tudo por escrito.
+                </motion.h1>
+                <motion.div className="mt-6 grid grid-cols-3 overflow-hidden border border-white/25 bg-black/30 backdrop-blur-md md:mt-8 md:max-w-[880px]" {...show(0.85)}>
+                  {HELP.map((h, i) => {
+                    const cls = `group flex min-h-[64px] flex-col justify-center px-3 py-3 text-left text-white transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A] md:min-h-[76px] md:px-6 ${i > 0 ? "border-l border-white/20" : ""}`;
+                    const inner = (
+                      <>
+                        <span className="text-[13px] font-medium md:text-[15px]">{h.k}</span>
+                        <span className="mt-0.5 hidden text-[12px] opacity-70 sm:block">{h.d}</span>
+                      </>
+                    );
+                    return h.href ? (
+                      <a key={h.k} href={h.href} className={cls}>
+                        {inner}
+                      </a>
+                    ) : (
+                      <button key={h.k} type="button" onClick={h.onClick} className={cls}>
+                        {inner}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              </div>
+            </div>
+            <ScrollCue className="absolute bottom-6 right-[5vw] z-10 hidden md:flex" />
+          </div>
         </div>
-      </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52svh] bg-gradient-to-t from-black/65 via-black/25 to-transparent md:h-[44vh]" />
 
-      {/* título e barra "Como podemos ajudar?" (como a barra de pesquisa da Emaar) */}
-      <div className="absolute inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 px-4 md:bottom-10 md:px-[5vw]">
-        <div className="mx-auto max-w-[1400px]">
-          <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/75" {...show(0.5)}>
-            Parceiros imobiliários · Região de Aveiro
-          </motion.p>
-          <motion.h1
-            className="mt-3 max-w-[18ch] font-normal leading-[1.08] tracking-[-0.015em] text-white [text-shadow:0_1px_24px_rgba(0,0,0,0.25)]"
-            style={{ fontSize: "clamp(30px, 3.6vw, 56px)" }}
-            {...show(0.65)}
+        {/* quatro fotografias que sobem dos lados (só com suporte de animação de scroll) */}
+        {SIDES.map((img) => (
+          <div key={img.src} className={`q-side ${img.d} absolute overflow-hidden bg-neutral-100 ${img.cls}`} aria-hidden="true">
+            <img {...rimg(img.src, "(min-width: 768px) 20vw, 26vw")} loading="eager" fetchPriority="low" alt="" className="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ── 2. As três frases (assinatura Qamar): sobem uma a uma, presas ao ecrã ──
+const PHRASES = ["Diga quanto quer receber.", "A venda mais rápida do mercado.", "Sem comissão a somar."];
+
+export function PhrasesScene() {
+  return (
+    <section className="q-phr mono-root relative bg-white" style={{ fontFamily: SANS, viewTimelineName: "--phr" }}>
+      <div className="q-phr-stick flex flex-col items-center justify-center gap-10 px-4 py-24">
+        {PHRASES.map((t, i) => (
+          <h2
+            key={t}
+            className={`q-phr-${i + 1} text-center font-normal tracking-[-0.03em] text-[#0A0A0A]`}
+            style={{ fontSize: "clamp(40px, 5.6vw, 96px)", lineHeight: 1 }}
           >
-            Vender ou comprar casa, com tudo por escrito.
-          </motion.h1>
-
-          <motion.div className="mt-6 grid grid-cols-3 overflow-hidden border border-white/25 bg-black/30 backdrop-blur-md md:mt-8 md:max-w-[880px]" {...show(0.85)}>
-            {HELP.map((h, i) => {
-              const cls = `group flex min-h-[64px] flex-col justify-center px-3 py-3 text-left text-white transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A] md:min-h-[76px] md:px-6 ${i > 0 ? "border-l border-white/20" : ""}`;
-              const inner = (
-                <>
-                  <span className="text-[13px] font-medium md:text-[15px]">{h.k}</span>
-                  <span className="mt-0.5 hidden text-[12px] opacity-70 sm:block">{h.d}</span>
-                </>
-              );
-              return h.href ? (
-                <a key={h.k} href={h.href} className={cls}>
-                  {inner}
-                </a>
-              ) : (
-                <button key={h.k} type="button" onClick={h.onClick} className={cls}>
-                  {inner}
-                </button>
-              );
-            })}
-          </motion.div>
-        </div>
+            {t}
+          </h2>
+        ))}
       </div>
-      <ScrollCue className="absolute bottom-6 right-[5vw] z-10 hidden md:flex" />
     </section>
   );
 }
@@ -256,16 +297,17 @@ export function SimSection() {
   );
 }
 
-// ── Relatório da casa: imagem + nota de relatório + texto ──
-export function ReportSection() {
+// ── Os defeitos antes da visita (assinatura Qamar): a imagem cresce de cartão até ao ecrã inteiro ──
+export function GrowScene() {
   return (
-    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10">
-        <div className="q3d-rise relative md:col-span-7">
-          <div className="overflow-hidden rounded-[2px] bg-neutral-100">
-            <img {...rimg("/real/defeito-infiltracao.jpg", "(min-width: 768px) 58vw, 100vw")} alt="Teto com infiltração e estuque a cair" className="aspect-[4/3] w-full object-cover" />
-          </div>
-          <div className="absolute -bottom-6 right-4 w-[min(320px,80%)] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_24px_60px_rgba(0,0,0,0.18)] md:-right-8 md:bottom-10">
+    <section className="q-grow mono-root relative bg-black" style={{ fontFamily: SANS, viewTimelineName: "--grow" }}>
+      <div className="q-grow-stick relative h-[100svh] min-h-[600px] overflow-hidden">
+        <div className="q-grow-box absolute inset-0 overflow-hidden">
+          <img {...rimg("/real/defeito-infiltracao.jpg")} alt="Teto com infiltração e estuque a cair" className="q-grow-img absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+        </div>
+        <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]">
+          <div className="mb-6 w-full max-w-[340px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
             <p className="mt-2 text-[15px] font-medium leading-snug">Infiltração no teto da sala</p>
             <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">
@@ -277,21 +319,19 @@ export function ReportSection() {
               <span className="font-medium">Incluído</span>
             </div>
           </div>
-        </div>
-        <motion.div className="pt-6 md:col-span-4 md:col-start-9 md:pt-0" {...reveal(0.1)}>
-          <Kicker>Transparência</Kicker>
-          <h2 className="mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#0A0A0A]" style={{ fontSize: "clamp(32px, 3.4vw, 54px)" }}>
-            Os defeitos, antes da visita.
+          <Kicker light>Transparência</Kicker>
+          <h2 className="mt-4 max-w-3xl font-normal tracking-[-0.02em]" style={{ fontSize: "clamp(38px, 4.6vw, 80px)", lineHeight: 1.02 }}>
+            Mostramos os defeitos antes da visita.
           </h2>
-          <p className="mt-6 text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
+          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[17px]">
             Infiltrações, fissuras, obras por legalizar: o que encontrarmos vai por escrito, com a reparação estimada e o orçamento de
             obra, para agir de imediato se for preciso. Tudo é conhecido antes da escritura.
           </p>
-          <Link href="/depoimentos" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#0A0A0A]">
-            <span className="block h-px w-10 bg-[#0A0A0A]" />
+          <Link href="/depoimentos" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-white">
+            <span className="block h-px w-10 bg-white" />
             Como trabalhamos
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
