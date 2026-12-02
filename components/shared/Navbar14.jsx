@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
-import { RxChevronDown } from "react-icons/rx";
 import { img as rimg } from "@/lib/img";
 
 function useNavbar() {
@@ -103,7 +102,6 @@ export function Navbar14() {
     nav.setIsMobileMenuOpen(false);
     window.dispatchEvent(new Event("open-investment-form"));
   };
-  const iconColor = isHomepage ? "text-white" : "text-[#4C3D4A]";
 
   return (
     <>
@@ -132,6 +130,8 @@ export function Navbar14() {
         animate={{ y: 0, opacity: nav.isPastHero ? 0 : 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
+        {/* linha de progresso do scroll (animação do próprio browser) */}
+        <span aria-hidden="true" className="q-progress pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-[#0A0A0A]/70" />
         <div className={`relative mx-auto flex h-[56px] max-w-[1400px] items-center justify-between px-4 md:h-[64px] md:px-[5vw] ${isMono ? "lg:h-[72px]" : ""}`}>
 
           {/* Inline SVG Logo with dynamic fill to match page background */}
@@ -146,42 +146,38 @@ export function Navbar14() {
             />
           </Link>
 
-          {/* Desktop nav */}
-          <nav className={`hidden items-center lg:flex ${isMono ? "gap-8" : "gap-10"}`}>
+          {/* Navegação (computador): todos os itens com a mesma altura e a mesma linha de base */}
+          <nav className="hidden h-full items-center gap-9 lg:flex" aria-label="Principal">
             {navLinks.map(({ href, label }) => {
               const isActive = pathname === href;
               return (
                 <Link
                   key={href}
                   href={href}
-                  data-text={label}
-                  className={`nav-slide ${isMono ? "text-[11px] font-medium uppercase tracking-[0.18em]" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${
-                    isActive ? activeColorClass : textColorClass
-                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`group inline-flex h-10 items-center text-[11px] font-medium uppercase leading-none tracking-[0.18em] transition-colors duration-300 ${isActive ? activeColorClass : textColorClass}`}
                 >
-                  <span>{label}</span>
+                  <span className="nav-slide" data-text={label}>
+                    <span>{label}</span>
+                  </span>
                 </Link>
               );
             })}
 
-            {/* Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => nav.setIsDropdownOpen(true)}
-              onMouseLeave={() => nav.setIsDropdownOpen(false)}
-            >
+            {/* Recursos (menu) */}
+            <div className="relative h-10" onMouseEnter={() => nav.setIsDropdownOpen(true)} onMouseLeave={() => nav.setIsDropdownOpen(false)}>
               <button
-                data-text="Recursos"
-                className={`nav-slide flex items-center gap-1.5 ${isMono ? "text-[11px] font-medium uppercase tracking-[0.18em]" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${textColorClass}`}
+                type="button"
+                aria-expanded={nav.isDropdownOpen}
+                onClick={() => nav.setIsDropdownOpen((v) => !v)}
+                className={`inline-flex h-10 items-center gap-2 text-[11px] font-medium uppercase leading-none tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}
               >
-                <span>Recursos</span>
-                <motion.span
-                  animate={{ rotate: nav.isDropdownOpen ? 180 : 0 }}
-                  transition={{ duration: 0.25 }}
-                  className="mt-0.5"
-                >
-                  <RxChevronDown className={`size-3.5 ${iconColor}`} />
-                </motion.span>
+                <span className="nav-slide" data-text="Recursos">
+                  <span>Recursos</span>
+                </span>
+                <svg width="9" height="6" viewBox="0 0 9 6" fill="none" aria-hidden="true" className={`transition-transform duration-300 ${nav.isDropdownOpen ? "rotate-180" : ""}`}>
+                  <path d="M1 1l3.5 3.5L8 1" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
               </button>
               <AnimatePresence>
                 {nav.isDropdownOpen && (
@@ -189,8 +185,8 @@ export function Navbar14() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute left-0 top-full mt-3 min-w-[220px] border border-black/[0.07] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-1/2 top-full min-w-[240px] -translate-x-1/2 border border-black/[0.07] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.10)]"
                   >
                     {dropdownLinks.map(({ href, label }) => {
                       const isActive = pathname === href;
@@ -198,7 +194,7 @@ export function Navbar14() {
                         <Link
                           key={href}
                           href={href}
-                          className={`block px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                          className={`block px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
                             isActive ? "bg-neutral-100 text-[#0A0A0A]" : "text-neutral-600 hover:bg-neutral-50 hover:text-[#0A0A0A]"
                           }`}
                         >
@@ -212,25 +208,38 @@ export function Navbar14() {
             </div>
           </nav>
 
-          {/* CTA — rounded pill */}
-          <div className="hidden items-center gap-6 lg:flex">
-            <a href="tel:+351967708397" className={`text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}>
-              +351 967 708 397
-            </a>
-            <Link
-              href="/oportunidades#formulario-comprador"
-              className={`text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}
+          {/* Ações (computador): Contacto + Vender a minha casa */}
+          <div className="hidden items-center gap-3 lg:flex">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("open-contact"))}
+              className={`inline-flex h-10 items-center gap-2 px-3 text-[11px] font-medium uppercase leading-none tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}
             >
-              Sou comprador
-            </Link>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+              </svg>
+              Contacto
+            </button>
             <Link
               href="/#formulario"
               onClick={openSeller}
-              className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] ${isHomepage ? "btn-lux--ghost-light" : "btn-lux--ghost-dark"}`}
+              className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] ${isHomepage ? "btn-lux--ghost-light" : "btn-lux--solid-dark"}`}
             >
               Vender a minha casa
             </Link>
           </div>
+
+          {/* Contacto (telemóvel e tablet) */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("open-contact"))}
+            aria-label="Contacto"
+            className="ml-auto mr-1 flex size-11 items-center justify-center text-[#0A0A0A] lg:hidden"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+            </svg>
+          </button>
 
           {/* Hamburger menu icon */}
           <button

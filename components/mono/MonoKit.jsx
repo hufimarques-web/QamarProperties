@@ -52,7 +52,7 @@ export function Eyebrow({ children, light, n }) {
 export function Title({ as: Tag = "h2", children, light, size = "md", className = "" }) {
   const fontSize = size === "xl" ? "clamp(48px, 7.2vw, 128px)" : "clamp(40px, 4.4vw, 72px)";
   return (
-    <Tag className={`font-medium leading-[1] tracking-[-0.035em] ${light ? "text-white" : "text-[#0A0A0A]"} ${className}`} style={{ fontSize }}>
+    <Tag className={`q3d-title font-medium leading-[1] tracking-[-0.035em] ${light ? "text-white" : "text-[#0A0A0A]"} ${className}`} style={{ fontSize }}>
       {children}
     </Tag>
   );

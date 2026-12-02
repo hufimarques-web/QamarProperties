@@ -39,7 +39,7 @@ function Section({ s, i }) {
   return (
     <motion.section className="border-t border-neutral-200 py-10 md:py-12" {...fadeUp(0)}>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
-        <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:col-span-4 md:text-[32px]">{s.h}</h2>
+        <h2 className="q3d-title text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:col-span-4 md:text-[32px]">{s.h}</h2>
         <div className="md:col-span-7 md:col-start-6">
           {s.p?.map((t, k) => (
             <p key={k} className="mb-4 text-[17px] leading-relaxed text-neutral-600 last:mb-0">
@@ -81,7 +81,7 @@ function Faqs({ faqs }) {
   return (
     <section className="border-t border-neutral-200 py-10 md:py-12">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
-        <h2 className="text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:col-span-4 md:text-[32px]">Perguntas frequentes</h2>
+        <h2 className="q3d-title text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:col-span-4 md:text-[32px]">Perguntas frequentes</h2>
         <div className="border-t border-neutral-200 md:col-span-7 md:col-start-6">
           {faqs.map((f) => (
             <details key={f.q} className="group border-b border-neutral-200">

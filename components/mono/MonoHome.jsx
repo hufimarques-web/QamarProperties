@@ -63,7 +63,7 @@ export function MonoGallery() {
         <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10">
           <motion.div className="md:col-span-6" {...fadeUp()}>
             <Eyebrow>Valorizar</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
+            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
               Mais do que
               <br />
               fotografias.
@@ -152,7 +152,7 @@ export function MonoCards() {
         <motion.div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10" {...fadeUp()}>
           <div>
             <Eyebrow light>Por onde começar</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)" }}>
+            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)" }}>
               Três portas de entrada.
             </h2>
           </div>
@@ -217,7 +217,7 @@ export function MonoPeople() {
         <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-7">
             <Eyebrow>Para quem vende e para quem compra</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 4.4vw, 72px)", color: INK }}>
+            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 4.4vw, 72px)", color: INK }}>
               Decisões tranquilas.
             </h2>
           </div>
@@ -298,7 +298,7 @@ export function MonoStats() {
     <section ref={ref} className="bg-[#F3F1EC] px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <motion.div className="mx-auto max-w-2xl text-center" {...fadeUp()}>
         <Eyebrow>Gestores patrimoniais</Eyebrow>
-        <h2 className="mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
+        <h2 className="q3d-title mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
           Uma forma diferente de vender.
         </h2>
         <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600">
@@ -462,7 +462,7 @@ export function MonoLinks() {
         <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-5">
             <Eyebrow>Onde trabalhamos</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 3.8vw, 60px)", color: INK }}>
+            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 3.8vw, 60px)", color: INK }}>
               Toda a Região de Aveiro.
             </h2>
           </div>
@@ -477,7 +477,7 @@ export function MonoLinks() {
               <p className="text-[13px] font-medium text-[#0A0A0A]">{c.t}</p>
               <ul className="mt-4 grid grid-cols-2 gap-x-4 border-t border-neutral-200">
                 {c.items.map((l) => (
-                  <li key={l.slug} className="border-b border-neutral-200">
+                  <li key={l.slug} className="q3d-rise-soft border-b border-neutral-200">
                     <Link href={`${c.base}/${l.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#0A0A0A]">
                       {l.nome}
                     </Link>
@@ -495,7 +495,7 @@ export function MonoLinks() {
             <p className="text-[13px] font-medium text-[#0A0A0A]">Ferramentas grátis</p>
             <ul className="mt-4 border-t border-neutral-200">
               {TOOLS.map((t) => (
-                <li key={t.slug} className="border-b border-neutral-200">
+                <li key={t.slug} className="q3d-rise-soft border-b border-neutral-200">
                   <Link href={`/ferramentas/${t.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#0A0A0A]">
                     {t.nome}
                   </Link>
@@ -518,7 +518,7 @@ export function MonoFaq() {
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-12">
         <motion.div className="md:col-span-4" {...fadeUp()}>
           <Eyebrow>Perguntas</Eyebrow>
-          <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
+          <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
             Respostas
             <br />
             claras.
@@ -531,7 +531,7 @@ export function MonoFaq() {
           {list.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="border-b border-neutral-200">
+              <div key={f.q} className="q3d-rise-soft border-b border-neutral-200">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? -1 : i)}
@@ -625,7 +625,7 @@ export function MonoFooter() {
             </p>
           </div>
           {FOOT.map((c) => (
-            <div key={c.t} className="col-span-1 md:col-span-2">
+            <div key={c.t} className="q3d-rise-soft col-span-1 md:col-span-2">
               <p className="text-[13px] font-medium text-[#0A0A0A]">{c.t}</p>
               <ul className="mt-5 space-y-3">
                 {c.l.map((l) => (
@@ -662,9 +662,16 @@ export function MonoFooter() {
             </React.Fragment>
           ))}
         </nav>
+        <p
+          aria-hidden="true"
+          className="q3d-rise-soft pointer-events-none mt-14 select-none text-center font-light leading-[0.8] text-[#0A0A0A]/[0.06]"
+          style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "24vw", letterSpacing: "0.01em" }}
+        >
+          QAMAR
+        </p>
         <div className="mt-6 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-600 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
-          <a href="#top" className="transition-colors hover:text-[#0A0A0A]">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="transition-colors hover:text-[#0A0A0A]">
             Voltar ao topo ↑
           </a>
         </div>

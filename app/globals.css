@@ -518,3 +518,56 @@ figcaption {
   .q-hero-clip, .q-hero-zoom, .q-hero-word, .q-hero-ui, .q-side, .q-navlogo, .q-phr-stick > h2, .q-grow-box, .q-grow-img, .q-grow-text { animation: none !important; }
   .q-side { opacity: 1; }
 }
+
+/* ── Mais 3D (scroll do browser) ── */
+@supports (animation-timeline: view()) {
+  /* títulos de secção: rodam para a posição ao subir */
+  .q3d-title {
+    animation: q3dTitle linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 28%;
+    transform-origin: 50% 100%;
+  }
+  /* imagens das etapas no computador: profundidade enquanto atravessam o ecrã */
+  .q3d-depth {
+    animation: q3dDepth linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+@keyframes q3dTitle {
+  from { opacity: 0; transform: perspective(900px) translate3d(0, 34px, 0) rotateX(-58deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes q3dDepth {
+  from { transform: perspective(1400px) translate3d(0, -4%, -60px) rotateX(4deg) scale(1.18); }
+  to { transform: perspective(1400px) translate3d(0, 4%, 0) rotateX(-2deg) scale(1.04); }
+}
+/* computador: as etapas seguem uma a seguir à outra (sem encaixar/desencaixar); telemóvel: empilhadas */
+@media (min-width: 768px) {
+  .q3d-panel-in, .q3d-panel-out { animation: none !important; transform: none !important; }
+  .q3d-panel-shade { display: none; }
+}
+@media (max-width: 767px) {
+  .q3d-depth { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q3d-title, .q3d-depth { animation: none !important; }
+}
+
+/* ── Detalhes ── */
+::selection { background: #0a0a0a; color: #fff; }
+:focus-visible { outline: 1px solid #0a0a0a; outline-offset: 3px; }
+.bg-black :focus-visible, .bg-\[\#0B0B0B\] :focus-visible { outline-color: #fff; }
+.q-progress { transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .q-progress {
+    animation: qProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes qProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }

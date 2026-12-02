@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 import { NetSimulator, eur } from "./NetSimulator";
+import { sendWhatsApp, fmtValue } from "@/lib/contact";
 
 // Formulário de venda / compra: uma pergunta por ecrã, com botões grandes e barra de
 // progresso ("Passo 3 de 7"). Só se escreve o valor e, no fim, o nome e o telemóvel.
@@ -68,8 +69,8 @@ const VARIANTS = {
       },
     ],
     submitLabel: "Pedir estudo de mercado",
-    successTitle: <>Pedido <br/> recebido.</>,
-    successText: "Vamos preparar o estudo de mercado da sua casa e ligamos-lhe para combinar a visita.",
+    successTitle: <>Quase <br/> pronto.</>,
+    successText: "Abrimos o WhatsApp com o seu pedido já escrito: só tem de carregar em enviar. Depois preparamos o estudo de mercado e ligamos-lhe para combinar a visita.",
   },
   comprador: {
     sectionId: "formulario-comprador",
@@ -124,8 +125,8 @@ const VARIANTS = {
       },
     ],
     submitLabel: "Entrar na base",
-    successTitle: <>Bem-vindo <br/> à base.</>,
-    successText: "Vamos ajudar com a simulação de crédito e enviamos-lhe as casas compatíveis.",
+    successTitle: <>Quase <br/> na base.</>,
+    successText: "Abrimos o WhatsApp com o seu pedido já escrito: só tem de carregar em enviar. Depois ajudamos com o crédito e enviamos-lhe as casas compatíveis.",
   },
 };
 
@@ -392,6 +393,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
 
 export function InvestmentForm({ variant = "vendedor", sectionClassName = "", sectionId }) {
   const cfg = VARIANTS[variant] || VARIANTS.vendedor;
+  const isSellerVariant = variant !== "comprador";
   const questions = cfg.steps.filter((st) => !st.isFinal);
   const total = questions.length + 1 + (variant === "vendedor" ? 1 : 0);
 
@@ -468,13 +470,23 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
 
   const set = (k) => (v) => setData((d) => ({ ...d, [k]: v }));
 
-  // TODO: ligar a um destino real (email / CRM). Por agora só simula o envio.
+  // Envio: abre o WhatsApp da Qamar com o pedido completo já escrito (ver lib/contact.js).
   const handleSubmit = () => {
     setSubmitting(true);
+    const lines = [isSellerVariant ? "Pedido de estudo de mercado (site)" : "Pedido para entrar na base de compradores (site)", ""];
+    for (const st of cfg.steps) {
+      if (st.isFinal) continue;
+      const v = data[st.id];
+      if (v !== undefined && v !== "") lines.push(`• ${st.question} ${st.input === "money" ? fmtValue(v) : v}`);
+    }
+    if (data.simulacao && data.simulacao.liquido) lines.push(`• Simulação (modelo habitual): preço ${fmtValue(Math.round(data.simulacao.preco || 0))}, ficaria com ${fmtValue(Math.round(data.simulacao.liquido))}`);
+    lines.push("", `Nome: ${String(data.name || "").trim()}`, `Telemóvel: ${String(data.phone || "").trim()}`);
+    if (data.email) lines.push(`Email: ${String(data.email).trim()}`);
+    sendWhatsApp(lines.join("\n"));
     setTimeout(() => {
       setSubmitting(false);
       setDone(true);
-    }, 1200);
+    }, 400);
   };
 
   const modal = (

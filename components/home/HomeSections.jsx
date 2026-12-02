@@ -105,14 +105,14 @@ export function HomeHero({ ready = true }) {
 
           {/* título e barra "Como podemos ajudar?" (como a barra de pesquisa da Emaar) */}
           <div className="q-hero-ui">
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52svh] bg-gradient-to-t from-black/65 via-black/25 to-transparent md:h-[44vh]" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[62svh] bg-gradient-to-t from-black/85 via-black/50 to-transparent md:h-[56vh]" />
             <div className="absolute inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-10 px-4 md:bottom-10 md:px-[5vw]">
               <div className="mx-auto max-w-[1400px]">
-                <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/75" {...show(0.5)}>
+                <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.5)]" {...show(0.5)}>
                   Parceiros imobiliários · Região de Aveiro
                 </motion.p>
                 <motion.h1
-                  className="mt-3 max-w-[18ch] font-normal leading-[1.08] tracking-[-0.015em] text-white [text-shadow:0_1px_24px_rgba(0,0,0,0.25)]"
+                  className="mt-3 max-w-[18ch] font-normal leading-[1.08] tracking-[-0.015em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.55)]"
                   style={{ fontSize: "clamp(30px, 3.6vw, 56px)" }}
                   {...show(0.65)}
                 >
@@ -223,7 +223,7 @@ function Panel({ s, i, total }) {
   const next = i < total - 1 ? `--qp${i + 1}` : null;
   return (
     <section
-      className="sticky top-0 h-[100svh] overflow-hidden bg-black"
+      className="sticky top-0 h-[100svh] overflow-hidden bg-black md:relative md:h-[92vh]"
       style={{ zIndex: i + 1, viewTimelineName: own }}
       aria-label={`${s.n}. ${s.t}`}
     >
@@ -231,7 +231,7 @@ function Panel({ s, i, total }) {
       <div className="absolute inset-0" style={next ? { animationTimeline: next } : undefined} {...(next ? { className: "q3d-panel-out absolute inset-0" } : {})}>
         {/* sobe inclinado e endireita-se ao entrar */}
         <div className={`absolute inset-0 ${i > 0 ? "q3d-panel-in" : ""}`} style={i > 0 ? { animationTimeline: own } : undefined}>
-          <img {...rimg(s.src)} alt={s.alt} className="absolute inset-0 h-full w-full object-cover" />
+          <img {...rimg(s.src)} alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
@@ -277,7 +277,7 @@ export function SimSection() {
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
         <motion.div className="md:col-span-5" {...reveal()}>
           <Kicker>Faça as contas</Kicker>
-          <h2 className="mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
+          <h2 className="q3d-title mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
             Quanto recebe pela sua casa, ao euro.
           </h2>
           <p className="mt-6 max-w-md text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">

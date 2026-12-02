@@ -5,6 +5,7 @@ import { LOCAIS } from "@/lib/locais";
 import { MobileTabBar } from "@/components/shared/MobileTabBar";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { CookiePreferences } from "@/components/legal/CookiePreferences";
+import { ContactPanel } from "@/components/shared/ContactPanel";
 
 export const viewport = {
   width: "device-width",
@@ -16,11 +17,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Imobiliária em Aveiro: vender e comprar casa | Qamar Properties",
+    default: "Parceiros imobiliários em Aveiro: vender e comprar casa | Qamar Properties",
     template: "%s | Qamar Properties",
   },
   description:
-    "Imobiliária em Aveiro para vender e comprar casa. Diga quanto quer receber: estudo de mercado, relatório da casa, orçamentos de obra e venda em 60 dias, sem comissão a somar.",
+    "Gestores patrimoniais e parceiros imobiliários em Aveiro para vender e comprar casa. Diga quanto quer receber: estudo de mercado, relatório da casa, orçamentos de obra e venda em 60 dias, sem comissão a somar.",
   keywords: [
     "imobiliária Aveiro",
     "vender casa Aveiro",
@@ -46,13 +47,13 @@ export const metadata = {
     locale: "pt_PT",
     siteName: SITE.name,
     url: "/",
-    title: "Imobiliária em Aveiro: vender e comprar casa com tudo por escrito",
+    title: "Parceiros imobiliários em Aveiro: vender e comprar casa com tudo por escrito",
     description: SITE.shortDescription,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Qamar Properties — imobiliária em Aveiro" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Qamar Properties — parceiros imobiliários em Aveiro" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Imobiliária em Aveiro: vender e comprar casa com tudo por escrito",
+    title: "Parceiros imobiliários em Aveiro: vender e comprar casa com tudo por escrito",
     description: SITE.shortDescription,
     images: ["/og.jpg"],
   },
@@ -117,6 +118,7 @@ export default function RootLayout({ children }) {
         <MobileTabBar />
         <WhatsAppButton />
         <CookiePreferences />
+        <ContactPanel />
       </body>
     </html>
   );

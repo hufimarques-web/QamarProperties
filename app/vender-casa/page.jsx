@@ -12,7 +12,7 @@ const I = INTENTS[INTENT];
 const VENDER = INTENT === "vender";
 const TITLE = VENDER ? "Vender casa em Aveiro e na Região de Aveiro" : "Comprar casa em Aveiro e na Região de Aveiro";
 const DESC = VENDER
-  ? "Imobiliária em Aveiro para vender casa com valor líquido: diga quanto quer receber. Ílhavo, Águeda, Ovar, Vagos, Albergaria, Estarreja e todas as freguesias de Aveiro."
+  ? "Gestores de propriedades em Aveiro para vender casa com valor líquido: diga quanto quer receber. Ílhavo, Águeda, Ovar, Vagos, Albergaria, Estarreja e todas as freguesias de Aveiro."
   : "Comprar casa em Aveiro, Ílhavo, Águeda, Ovar, Vagos e toda a Região de Aveiro, com relatório da casa, orçamento de obra e crédito simulado antes da visita.";
 
 export const metadata = pageMeta({ title: TITLE, description: DESC, path: I.base, keywords: [VENDER ? "vender casa Aveiro" : "comprar casa Aveiro", "imobiliária Aveiro", "casas Aveiro", "Região de Aveiro"] });
