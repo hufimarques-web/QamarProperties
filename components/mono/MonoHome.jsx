@@ -33,59 +33,118 @@ function Eyebrow({ children, light }) {
   );
 }
 
-// ── 1. Frases que sobem com o scroll (como "Sustainable Architecture.") ──
-// Seguem o scroll: cada frase sobe de baixo, pára ao centro para se ler e continua a subir
-// enquanto a seguinte já vem a entrar. Nunca há ecrã vazio: a primeira já está ao centro.
-function Phrase({ p, i, n, children }) {
+// ── 1. A promessa, em três frases presas ao scroll ──
+// Ecrã preso enquanto se desce. Cada frase ocupa um terço do caminho: as palavras
+// passam de cinzento claro a preto à medida que se lê, com uma nota por baixo.
+// Em cima, a contagem; em baixo, três barras que enchem (valor, prazo, comissão).
+const PROMISE = [
+  { k: "Valor", t: "Diga quanto quer receber.", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
+  { k: "Prazo", t: "Vendemos em 60 dias.", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
+  { k: "Comissão", t: "Sem comissão a somar.", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
+];
+
+function PromiseWord({ p, a, b, children }) {
+  const opacity = useTransform(p, [a, b], [0.14, 1]);
+  return (
+    <motion.span className="inline-block pr-[0.24em]" style={{ opacity }}>
+      {children}
+    </motion.span>
+  );
+}
+
+function PromiseLine({ p, i, n, item }) {
   const s = i / n;
   const e = (i + 1) / n;
   const first = i === 0;
   const last = i === n - 1;
-  const at = [];
-  const op = [];
-  const ys = [];
-  if (!first) {
-    at.push(s - 0.09, s + 0.05);
-    op.push(0, 1);
-    ys.push("38vh", "0vh");
-  } else {
-    at.push(0);
-    op.push(1);
-    ys.push("0vh");
-  }
+  const at = first ? [0] : [s + 0.004, s + 0.045];
+  const ys = first ? ["0%"] : ["40%", "0%"];
+  const ops = first ? [1] : [0, 1];
   if (!last) {
-    at.push(e - 0.05, e + 0.09);
-    op.push(1, 0);
-    ys.push("0vh", "-38vh");
+    at.push(e - 0.045, e - 0.004);
+    ys.push("0%", "-40%");
+    ops.push(1, 0);
   } else {
     at.push(1);
-    op.push(1);
-    ys.push("0vh");
+    ys.push("0%");
+    ops.push(1);
   }
-  const opacity = useTransform(p, at, op);
   const y = useTransform(p, at, ys);
+  const opacity = useTransform(p, at, ops);
+  const words = item.t.split(" ");
+  // as palavras enchem na primeira metade do terço; a nota entra a seguir
+  const span = (e - s) * 0.5;
+  const w0 = first ? 0 : 0.03;
+  const noteOpacity = useTransform(p, [s + w0 + span * 0.8, s + w0 + span * 1.1], [0, 1]);
   return (
-    <motion.h2
-      className="absolute inset-x-0 px-6 text-center font-medium tracking-[-0.035em] text-[#0A0A0A] will-change-transform"
-      style={{ opacity, y, fontSize: "clamp(42px, 5.6vw, 96px)", lineHeight: 1 }}
-    >
-      {children}
-    </motion.h2>
+    <motion.div className="absolute inset-x-0 top-1/2 -translate-y-1/2" style={{ opacity }} aria-hidden={i > 0}>
+      <motion.div style={{ y }}>
+        <h2
+          className="max-w-[14ch] font-medium leading-[0.98] tracking-[-0.045em] text-[#0A0A0A]"
+          style={{ fontSize: "clamp(46px, 7.4vw, 132px)" }}
+        >
+          {words.map((w, k) => (
+            <PromiseWord key={k} p={p} a={s + w0 + (k / words.length) * span} b={s + w0 + ((k + 1) / words.length) * span}>
+              {w}
+            </PromiseWord>
+          ))}
+        </h2>
+        <motion.p className="mt-8 max-w-[44ch] text-[16px] leading-relaxed text-neutral-500 md:mt-10 md:text-[18px]" style={{ opacity: noteOpacity }}>
+          {item.d}
+        </motion.p>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function PromiseBar({ p, i, n, item }) {
+  const width = useTransform(p, [i / n, (i + 1) / n], ["0%", "100%"]);
+  const color = useTransform(p, [i / n - 0.001, i / n], ["#A3A3A3", "#0A0A0A"]);
+  return (
+    <div>
+      <div className="relative h-px bg-neutral-200">
+        <motion.div className="absolute inset-y-0 left-0 bg-[#0A0A0A]" style={{ width }} />
+      </div>
+      <motion.p className="mt-3 flex gap-3 text-[12px] font-medium md:text-[13px]" style={{ color }}>
+        <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+        {item.k}
+      </motion.p>
+    </div>
+  );
+}
+
+function PromiseCount({ p, n }) {
+  const [k, setK] = useState(1);
+  useEffect(() => p.on("change", (v) => setK(Math.min(n, Math.floor(v * n) + 1))), [p, n]);
+  return (
+    <span className="tabular-nums">
+      {String(k).padStart(2, "0")} <span className="text-neutral-300">/ {String(n).padStart(2, "0")}</span>
+    </span>
   );
 }
 
 export function MonoStatement() {
   const ref = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const lines = ["Diga quanto quer receber.", "Vendemos em 60 dias.", "Sem comissão a somar."];
+  const n = PROMISE.length;
   return (
-    <section ref={ref} className="relative h-[300vh] bg-white">
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
-        {lines.map((l, i) => (
-          <Phrase key={l} p={p} i={i} n={lines.length}>
-            {l}
-          </Phrase>
-        ))}
+    <section ref={ref} className="relative h-[320vh] bg-white" style={{ fontFamily: SANS }}>
+      <h2 className="sr-only">{PROMISE.map((x) => x.t).join(" ")}</h2>
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
+        <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+          <span>A nossa promessa</span>
+          <PromiseCount p={p} n={n} />
+        </div>
+        <div className="mt-6 grid grid-cols-3 gap-4 md:gap-8">
+          {PROMISE.map((item, i) => (
+            <PromiseBar key={item.k} p={p} i={i} n={n} item={item} />
+          ))}
+        </div>
+        <div className="relative flex-1">
+          {PROMISE.map((item, i) => (
+            <PromiseLine key={item.k} p={p} i={i} n={n} item={item} />
+          ))}
+        </div>
       </div>
     </section>
   );
