@@ -324,7 +324,7 @@ export function MonoHero({ ready = true }) {
                 >
                   Vai vender? Faça as contas →
                 </button>
-                <a href="/oportunidades#simulador" className="underline-offset-4 transition-colors hover:text-white hover:underline">
+                <a href="/ferramentas/simulador-credito-habitacao" className="underline-offset-4 transition-colors hover:text-white hover:underline">
                   Vai comprar? Simule o crédito →
                 </a>
               </motion.div>

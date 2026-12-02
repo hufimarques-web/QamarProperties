@@ -5,10 +5,11 @@ import Link from "next/link";
 import { motion, useScroll, useTransform, useInView, animate, AnimatePresence } from "framer-motion";
 import { faqs } from "@/lib/faqs";
 import { SITE } from "@/lib/site";
+import { CONCELHOS } from "@/lib/locais";
+import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
 import { CompactSim, StickyCta } from "./Conversion";
 import { RoomTunnel } from "./RoomTunnel";
-import { CreditSimulator } from "./CreditSimulator";
 import { useIsMobile } from "@/components/shared/MobileCascade";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -96,13 +97,12 @@ export function MonoStatement() {
 // ── 2. O que entregamos + grelha de fotos reais (bento) ──
 // Fotografias reais de casas em Portugal: cozinhas e salas primeiro.
 const TILES = [
-  { src: "/real/apt-cozinha.jpg", label: "Cozinha · Porto", cls: "col-span-2 row-span-2" },
-  { src: "/real/lisboa-azulejo.jpg", label: "Fachada · Lisboa", cls: "" },
-  { src: "/real/apt-sala-mesa.jpg", label: "Sala · Porto", cls: "row-span-2" },
-  { src: "/real/lisboa-quarto.jpg", label: "Quarto · Lisboa", cls: "" },
-  { src: "/real/apt-cozinha-mesa.jpg", label: "Cozinha e sala · Porto", cls: "col-span-2" },
-  { src: "/real/lisboa-varanda.jpg", label: "Prédio · Lisboa", cls: "" },
-  { src: "/real/aveiro-azulejos.jpg", label: "Azulejo · Aveiro", cls: "" },
+  { src: "/casas/cozinha.jpg", alt: "Cozinha moderna com bancada em madeira e luz natural", cls: "col-span-2 row-span-2" },
+  { src: "/casas/sala.jpg", alt: "Sala ampla e luminosa com lareira", cls: "row-span-2" },
+  { src: "/casas/quarto.jpg", alt: "Quarto com luz natural", cls: "" },
+  { src: "/casas/casa-de-banho.jpg", alt: "Casa de banho com banheira de pousar", cls: "" },
+  { src: "/casas/pormenor.jpg", alt: "Pormenor de cozinha", cls: "col-span-2" },
+  { src: "/casas/acabamentos.jpg", alt: "Acabamentos interiores", cls: "col-span-2" },
 ];
 
 // o que cada casa leva, além de fotografias
@@ -160,17 +160,13 @@ export function MonoGallery() {
             >
               <img
                 src={t.src}
-                alt={t.label}
+                alt={t.alt}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
               />
-              <figcaption className="absolute bottom-3 left-3 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-neutral-700 backdrop-blur">
-                {t.label}
-              </figcaption>
             </motion.figure>
           ))}
         </div>
-        <p className="mt-4 text-[12px] text-neutral-400">Fotografias reais de casas em Portugal.</p>
       </div>
     </section>
   );
@@ -310,9 +306,9 @@ export function MonoGrow() {
 
 // ── 5. Três cartões (como "Compact / Standard / Premium") ──
 const CARDS = [
-  { title: "Vender", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/mono/sk-fachada.jpg", action: openSeller },
-  { title: "Comprar", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/mono/sk-cozinha.jpg", href: "/oportunidades" },
-  { title: "Fazer as contas", text: "Quanto lhe sobra numa venda tradicional?", meta: "Simulador", img: "/mono/sk-planta.jpg", action: openSim },
+  { title: "Vender", alt: "Ilustração 3D de notas e moedas com uma chave: vender a casa pelo valor que quer receber", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/ilustracoes/porta-vender.jpg", action: openSeller },
+  { title: "Comprar", alt: "Ilustração 3D de uma casa nova com a chave à porta: comprar casa em Aveiro", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/ilustracoes/porta-comprar.jpg", href: "/oportunidades" },
+  { title: "Fazer as contas", alt: "Ilustração 3D de uma calculadora: simular quanto recebe na venda", text: "Quanto lhe sobra numa venda tradicional?", meta: "Simulador", img: "/ilustracoes/porta-contas.jpg", action: openSim },
 ];
 
 export function MonoCards() {
@@ -335,10 +331,10 @@ export function MonoCards() {
           {CARDS.map((c, i) => {
             const inner = (
               <>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-neutral-100 md:aspect-[4/5]">
+                <div className="relative aspect-square overflow-hidden rounded-[3px] bg-[#F4F3F0] md:aspect-[4/5]">
                   <img
                     src={c.img}
-                    alt=""
+                    alt={c.alt}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
                   />
@@ -578,42 +574,60 @@ export function MonoQuote() {
   );
 }
 
-// ── 7b. Para quem compra: o simulador de crédito completo ──
-function enterBuyerWithSim(v, r) {
-  const preco = v.preco || 0;
-  const share = preco ? r.entradaReal / preco : 0;
-  const capital = share < 0.1 ? "Menos de 10% do preço" : share <= 0.2 ? "10% a 20% do preço" : "Mais de 20% do preço";
-  window.dispatchEvent(
-    new CustomEvent("open-buyer-form", { detail: { orcamento: String(Math.round(preco)), capital, credito: "Fiz uma simulação" } })
-  );
-}
-
-export function MonoCredit() {
+// ── 7c. Onde trabalhamos: ligações internas para as zonas e as ferramentas (SEO) ──
+export function MonoLinks() {
+  const cols = [
+    { t: "Vender casa em", base: "/vender-casa", all: "Todas as zonas", items: CONCELHOS },
+    { t: "Comprar casa em", base: "/comprar-casa", all: "Todas as zonas", items: CONCELHOS },
+  ];
   return (
-    <section id="simulador-credito" className="bg-[#F4F3F0] px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
-          <div className="md:col-span-7">
-            <Eyebrow>Para quem compra</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
-              Quanto pode comprar,
-              <br />
-              ao euro.
+        <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-5">
+            <Eyebrow>Onde trabalhamos</Eyebrow>
+            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 3.8vw, 60px)", color: INK }}>
+              Toda a Região de Aveiro.
             </h2>
           </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <p className="text-[16px] leading-relaxed text-neutral-600">
-              Prestação, TAEG, IMT, Imposto do Selo, seguros e o dinheiro de que precisa até à escritura. Com as regras que o banco
-              vai usar, antes de visitar qualquer casa.
-            </p>
-            <Link href="/oportunidades" className="btn-lux btn-lux--link mt-6 text-[#0A0A0A]">
-              Ver casas antes dos portais
-            </Link>
+          <p className="text-[16px] leading-relaxed text-neutral-600 md:col-span-5 md:col-start-8">
+            Do centro de Aveiro às praias de Ílhavo e Vagos, da Bairrada a Ovar. Escolha a zona, ou use as ferramentas para fazer as
+            contas antes de decidir.
+          </p>
+        </motion.div>
+        <div className="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-3">
+          {cols.map((c) => (
+            <div key={c.t}>
+              <p className="text-[13px] font-medium text-[#0A0A0A]">{c.t}</p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 border-t border-neutral-200">
+                {c.items.map((l) => (
+                  <li key={l.slug} className="border-b border-neutral-200">
+                    <Link href={`${c.base}/${l.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#0A0A0A]">
+                      {l.nome}
+                    </Link>
+                  </li>
+                ))}
+                <li className="border-b border-neutral-200">
+                  <Link href={c.base} className="block py-2.5 text-[14px] font-medium text-[#0A0A0A]">
+                    {c.all} →
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          ))}
+          <div>
+            <p className="text-[13px] font-medium text-[#0A0A0A]">Ferramentas grátis</p>
+            <ul className="mt-4 border-t border-neutral-200">
+              {TOOLS.map((t) => (
+                <li key={t.slug} className="border-b border-neutral-200">
+                  <Link href={`/ferramentas/${t.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#0A0A0A]">
+                    {t.nome}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
-        <motion.div className="mt-12 md:mt-16" {...fadeUp(0.1)}>
-          <CreditSimulator onContinue={enterBuyerWithSim} />
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -682,7 +696,11 @@ const FOOT = [
       { label: "Vender a minha casa", onClick: openSeller },
       { label: "Fazer as contas", onClick: openSim },
       { label: "Comprar casa", href: "/oportunidades" },
-      { label: "Simulador de crédito", href: "/oportunidades#simulador" },
+      { label: "Vender casa por zona", href: "/vender-casa" },
+      { label: "Comprar casa por zona", href: "/comprar-casa" },
+      { label: "Ferramentas", href: "/ferramentas" },
+      { label: "Simulador de crédito", href: "/ferramentas/simulador-credito-habitacao" },
+      { label: "Guias", href: "/guias" },
       { label: "Perguntas frequentes", href: "/perguntas-frequentes" },
     ],
   },
@@ -692,6 +710,8 @@ const FOOT = [
       { label: "Equipa", href: "/equipe" },
       { label: "Transparência", href: "/depoimentos" },
       { label: "O dossier da casa", href: "/oportunidade" },
+      { label: "Domaine XXV · Oliveirinha", href: "/projetos/domaine-xxv-oliveirinha" },
+      { label: "Grupo Freitas Renovações", href: "https://grupofreitasrenovacoes.pt", external: true },
     ],
   },
   {
@@ -755,7 +775,18 @@ export function MonoFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-14 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-400 md:mt-20 md:flex-row md:items-center md:justify-between">
+        <nav aria-label="Zonas" className="mt-14 border-t border-neutral-200 pt-6 text-[12px] leading-relaxed text-neutral-500 md:mt-20">
+          <span className="font-medium text-[#0A0A0A]">Vender e comprar casa em: </span>
+          {CONCELHOS.map((l, i) => (
+            <React.Fragment key={l.slug}>
+              {i > 0 && " · "}
+              <Link href={`/vender-casa/${l.slug}`} className="transition-colors hover:text-[#0A0A0A]">
+                {l.nome}
+              </Link>
+            </React.Fragment>
+          ))}
+        </nav>
+        <div className="mt-6 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-400 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
           <a href="#top" className="transition-colors hover:text-[#0A0A0A]">
             Voltar ao topo ↑
@@ -782,9 +813,9 @@ export function MonoMobileHome() {
       <MonoStages />
       <MonoGrow />
       <MonoCards />
-      <MonoCredit />
       <MonoStats />
       <MonoQuote />
+      <MonoLinks />
       <MonoFaq />
       <MonoFooter />
     </div>
@@ -801,9 +832,9 @@ export function MonoHome() {
       <MonoStages />
       <MonoGrow />
       <MonoCards />
-      <MonoCredit />
       <MonoStats />
       <MonoQuote />
+      <MonoLinks />
       <MonoFaq />
       <MonoFooter />
       <StickyCta />

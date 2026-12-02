@@ -23,36 +23,42 @@ const NUMBERS = [
 const PEOPLE = [
   {
     initial: "AQ",
+    img: "/ilustracoes/equipa-financeiro.jpg",
     name: "André Barbosa Queiroz",
     role: "Gestor financeiro e de processos",
     text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
   },
   {
     initial: "HM",
+    img: "/ilustracoes/equipa-compradores.jpg",
     name: "Hugo Marques",
     role: "Gestor de compradores e visitas",
     text: "Base de compradores, visitas acompanhadas, propostas e negociação até ao CPCV.",
   },
   {
     initial: "Vendas",
+    img: "/ilustracoes/equipa-vendas.jpg",
     name: "Equipa de vendas",
     role: "Estudo de mercado e estratégia",
     text: "Estudo de mercado com vendas reais, preço, plano de venda e relação com quem vende.",
   },
   {
     initial: "Obras",
+    img: "/ilustracoes/equipa-obras.jpg",
     name: "Equipa de obras",
     role: "Fiscalização e orçamentos",
     text: "Relatório do estado da casa, orçamentos de obra e execução quando é preciso agir de imediato.",
   },
   {
     initial: "3D",
+    img: "/ilustracoes/equipa-imagem.jpg",
     name: "Equipa 3D e imagem",
     role: "Fotografia, plantas e 3D",
     text: "Fotografia profissional, plantas à escala e visualizações 3D do potencial da casa.",
   },
   {
     initial: "Jurídico",
+    img: "/ilustracoes/equipa-juridico.jpg",
     name: "Equipa jurídica e de crédito",
     role: "Advogado, solicitador e crédito",
     text: "Certidões, licenças, contratos e intermediação de crédito, em cada processo.",
@@ -60,7 +66,7 @@ const PEOPLE = [
 ];
 
 const PARTNERS = [
-  { title: "Freitas Renovações", text: "Obras e relatório técnico (empresa do grupo)." },
+  { title: "Grupo Freitas Renovações", text: "Obras, remodelações e relatório técnico em Aveiro (empresa do grupo).", href: "https://grupofreitasrenovacoes.pt" },
   { title: "Intermediário de crédito", text: "Confirma os casos com taxa de esforço mais alta." },
   { title: "Advogado e solicitador", text: "Contratos, documentos e escritura." },
   { title: "Engenheiro externo", text: "Estrutura e humidades, com olhar independente." },
@@ -141,10 +147,13 @@ export function TeamPage() {
         <div className="mt-12 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-3 md:gap-4">
           {PEOPLE.map((p, i) => (
             <motion.div key={p.name} className="flex flex-col" {...fadeUp(i * 0.08)}>
-              <div className="flex aspect-[4/3] items-center justify-center rounded-[3px] bg-white">
-                <span className="font-medium tracking-[-0.05em] text-[#0A0A0A]/80" style={{ fontSize: p.initial.length > 3 ? "clamp(36px, 3.6vw, 56px)" : "clamp(64px, 7vw, 120px)" }} aria-hidden="true">
-                  {p.initial}
-                </span>
+              <div className="overflow-hidden rounded-[3px] bg-[#F4F3F0]">
+                <img
+                  src={p.img}
+                  alt={`${p.role}: ${p.name}`}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
+                />
               </div>
               <div className="border-t border-neutral-200 pt-6 mt-6">
                 <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">{p.role}</p>

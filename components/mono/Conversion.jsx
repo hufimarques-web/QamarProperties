@@ -11,87 +11,35 @@ import { SIM_DEFAULTS, calcNet, eur } from "@/components/inicio/NetSimulator";
 //  StickyCta     → barra fixa no computador (no telemóvel já existe a barra de baixo)
 
 const EASE = [0.16, 1, 0.3, 1];
-const TIPOS = ["Apartamento", "Moradia", "Outro"];
 
 export const openSeller = (detail = {}) =>
   window.dispatchEvent(new CustomEvent("open-investment-form", { detail }));
 
 // ── Primeiro passo: vender ou comprar ──
-// Não assume nada: primeiro a pessoa diz se vem vender ou comprar.
-// Comprar → página de compra (base de compradores e simulador de crédito).
-// Vender → escolhe o tipo de casa e continua para o formulário já preenchido.
+// Não assume nada: a pessoa diz se vem vender ou comprar e segue logo para a ferramenta certa.
+// Vender → calculadora "quanto recebe" (abre o formulário na vista do simulador).
+// Comprar → simulador de crédito completo.
 export function FirstStep({ tone = "light", className = "", compact = false }) {
-  const [intent, setIntent] = useState(null); // null | "vender"
-  const [tipo, setTipo] = useState("");
   const dark = tone === "dark";
-  const optCls = (on) =>
-    `min-h-[48px] border px-2 text-[14px] transition-colors duration-300 ${
-      dark
-        ? on
-          ? "border-white bg-white text-[#0A0A0A]"
-          : "border-white/30 text-white hover:border-white/70"
-        : on
-          ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
-          : "border-neutral-300 text-[#0A0A0A] hover:border-[#0A0A0A]"
-    }`;
+  const optCls = `flex min-h-[52px] flex-col items-center justify-center border px-2 text-center text-[14px] transition-colors duration-300 ${
+    dark ? "border-white/30 text-white hover:border-white hover:bg-white hover:text-[#0A0A0A]" : "border-neutral-300 text-[#0A0A0A] hover:border-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white"
+  }`;
   const sub = dark ? "text-white/60" : "text-neutral-500";
   const ink = dark ? "text-white" : "text-[#0A0A0A]";
   return (
     <div className={className}>
-      <AnimatePresence mode="wait" initial={false}>
-        {intent !== "vender" ? (
-          <motion.div
-            key="intent"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: EASE }}
-          >
-            {!compact && (
-              <p className={`mb-2 text-[11px] font-medium uppercase tracking-[0.2em] ${sub}`}>Comece aqui · Sem compromisso</p>
-            )}
-            <p className={`${compact ? "text-[17px]" : "text-[20px]"} font-medium tracking-[-0.01em] ${ink}`}>Como podemos ajudar?</p>
-            <div className={`${compact ? "mt-3" : "mt-4"} grid grid-cols-2 gap-2`}>
-              <button type="button" onClick={() => setIntent("vender")} className={optCls(false)}>
-                Quero vender
-              </button>
-              <a href="/oportunidades" className={`${optCls(false)} flex items-center justify-center`}>
-                Quero comprar
-              </a>
-            </div>
-            <p className={`mt-3 text-[12px] leading-relaxed ${sub}`}>
-              Vender: estudo de mercado, relatório da casa e orçamentos de obra. Comprar: casas antes dos portais e crédito simulado.
-            </p>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="vender"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35, ease: EASE }}
-          >
-            <button type="button" onClick={() => setIntent(null)} className={`mb-2 text-[11px] font-medium uppercase tracking-[0.2em] ${sub} hover:underline`}>
-              ← Vender · Passo 1 de 2
-            </button>
-            <p className={`${compact ? "text-[17px]" : "text-[20px]"} font-medium tracking-[-0.01em] ${ink}`}>Que tipo de casa tem?</p>
-            <div className={`${compact ? "mt-3" : "mt-4"} grid grid-cols-3 gap-2`} role="radiogroup" aria-label="Que tipo de casa tem?">
-              {TIPOS.map((t) => (
-                <button key={t} type="button" role="radio" aria-checked={tipo === t} onClick={() => setTipo(t)} className={optCls(tipo === t)}>
-                  {t}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => openSeller(tipo ? { tipo } : {})}
-              className={`btn-lux mt-3 w-full ${dark ? "btn-lux--solid-light" : "btn-lux--solid-dark"}`}
-            >
-              Continuar
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {!compact && <p className={`mb-2 text-[11px] font-medium uppercase tracking-[0.2em] ${sub}`}>Comece aqui · Sem compromisso</p>}
+      <p className={`${compact ? "text-[17px]" : "text-[20px]"} font-medium tracking-[-0.01em] ${ink}`}>Como podemos ajudar?</p>
+      <div className={`${compact ? "mt-3" : "mt-4"} grid grid-cols-2 gap-2`}>
+        <button type="button" onClick={() => openSeller({ view: "sim" })} className={optCls}>
+          <span>Quero vender</span>
+          <span className="mt-0.5 text-[11px] opacity-60">Quanto recebo?</span>
+        </button>
+        <a href="/ferramentas/simulador-credito-habitacao" className={optCls}>
+          <span>Quero comprar</span>
+          <span className="mt-0.5 text-[11px] opacity-60">Quanto posso comprar?</span>
+        </a>
+      </div>
     </div>
   );
 }

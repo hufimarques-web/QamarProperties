@@ -19,7 +19,7 @@ const BUYER = [
 ];
 
 const PROCESS = [
-  { q: "Que documentos preciso para vender?", a: "Caderneta predial, certidão do registo predial, licença de utilização, certificado energético e, se for o caso, ficha técnica da habitação e declaração do condomínio. Se faltar algum, tratamos dele consigo e juntamos tudo ao dossier." },
+  { q: "Que documentos preciso para vender?", a: "Caderneta predial, certidão do registo predial, certificado energético e, nos apartamentos, declaração do condomínio. A licença de utilização e a ficha técnica já não são exigidas na escritura, mas o banco do comprador costuma pedi-las. Se faltar algum documento, tratamos dele consigo e juntamos tudo ao dossier." },
   { q: "Quem trata da burocracia?", a: "A nossa equipa financeira e de processos, com o advogado e o solicitador parceiros: certidões, licenças, distrate do crédito, CPCV e marcação da escritura." },
   { q: "O que acontece depois da escritura?", a: "Acompanhamos vendedor e comprador durante 3 meses a partir da escritura: mudanças de contratos de água, luz e gás, condomínio, IMI e qualquer questão que surja com a casa." },
   { q: "Quanto custa uma imobiliária comum, ao certo?", a: "Normalmente 5% sobre o preço, mais IVA a 23%. Numa casa de 200.000 €, são 10.000 € de comissão mais 2.300 € de IVA: 12.300 €. Connosco, se vendermos pelo seu valor, não paga comissão." },

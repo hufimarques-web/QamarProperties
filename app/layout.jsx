@@ -1,6 +1,7 @@
 import "./globals.css";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { SITE, SITE_URL } from "@/lib/site";
+import { LOCAIS } from "@/lib/locais";
 import { MobileTabBar } from "@/components/shared/MobileTabBar";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { CookiePreferences } from "@/components/legal/CookiePreferences";
@@ -15,23 +16,28 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Vender casa em Aveiro com valor líquido | Qamar Properties",
+    default: "Imobiliária em Aveiro: vender e comprar casa | Qamar Properties",
     template: "%s | Qamar Properties",
   },
   description:
-    "Quer vender casa em Aveiro? Diga quanto quer receber. Mostramos-lhe o estudo de mercado, vendemos em 60 dias e só ganhamos com o que vendermos acima do seu valor.",
+    "Imobiliária em Aveiro para vender e comprar casa. Diga quanto quer receber: estudo de mercado, relatório da casa, orçamentos de obra e venda em 60 dias, sem comissão a somar.",
   keywords: [
+    "imobiliária Aveiro",
     "vender casa Aveiro",
+    "comprar casa Aveiro",
     "vender apartamento Aveiro",
     "vender moradia Aveiro",
-    "imobiliária Aveiro",
-    "mediação imobiliária Aveiro",
-    "valor líquido",
-    "vender casa sem comissão",
-    "comprar casa Aveiro",
     "casas à venda Aveiro",
+    "apartamentos à venda Aveiro",
+    "moradias à venda Aveiro",
+    "avaliação casa Aveiro",
+    "vender casa sem comissão",
+    "valor líquido",
+    "simulador crédito habitação",
+    "Região de Aveiro",
     "Ílhavo",
     "Esgueira",
+    "Aradas",
   ],
   applicationName: SITE.name,
   alternates: { canonical: "/" },
@@ -40,23 +46,25 @@ export const metadata = {
     locale: "pt_PT",
     siteName: SITE.name,
     url: "/",
-    title: "Diga quanto quer receber. Vendemos em 60 dias.",
+    title: "Imobiliária em Aveiro: vender e comprar casa com tudo por escrito",
     description: SITE.shortDescription,
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Qamar Properties — venda com valor líquido em Aveiro" }],
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Qamar Properties — imobiliária em Aveiro" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Diga quanto quer receber. Vendemos em 60 dias.",
+    title: "Imobiliária em Aveiro: vender e comprar casa com tudo por escrito",
     description: SITE.shortDescription,
     images: ["/og.jpg"],
   },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   formatDetection: { telephone: true },
+  // Google Search Console: pôr aqui o código de verificação (meta tag), se usar esse método
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } : undefined,
 };
 
 const organizationLd = {
   "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
+  "@type": ["RealEstateAgent", "LocalBusiness"],
   "@id": `${SITE_URL}/#empresa`,
   name: SITE.name,
   url: SITE_URL,
@@ -64,15 +72,22 @@ const organizationLd = {
   image: `${SITE_URL}/og.jpg`,
   description: SITE.shortDescription,
   telephone: SITE.phone,
-  ...(SITE.email ? { email: SITE.email } : {}),
+  email: SITE.email,
+  priceRange: "€€",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Aveiro",
     addressRegion: "Aveiro",
     addressCountry: "PT",
   },
-  areaServed: SITE.areaServed.map((name) => ({ "@type": "Place", name })),
+  geo: { "@type": "GeoCoordinates", latitude: 40.6405, longitude: -8.6538 },
+  areaServed: LOCAIS.map((l) => ({ "@type": l.tipo === "concelho" ? "City" : "Place", name: l.tipo === "freguesia" ? `${l.nome}, ${l.concelho}` : l.nome })),
+  knowsAbout: ["Venda de imóveis", "Compra de casa", "Crédito habitação", "IMT", "Mais-valias", "Relatório técnico de imóveis", "Orçamentos de obra"],
   knowsLanguage: ["pt-PT"],
+  makesOffer: [
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Venda de casa com valor líquido", url: `${SITE_URL}/vender-casa` } },
+    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Apoio na compra de casa", url: `${SITE_URL}/comprar-casa` } },
+  ],
   ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
 };
 

@@ -408,14 +408,14 @@ export function IntroHero() {
             >
               Vender casa em Aveiro · Valor líquido
             </motion.p>
-            <motion.h1
+            <motion.p
               className="font-light leading-[0.98] tracking-tight"
               style={{ fontFamily: SERIF, fontSize: "clamp(44px, 7.4vw, 124px)" }}
               {...fade(0.1)}
             >
               <span className="block">Diga quanto quer</span>
               <em className="block italic">receber.</em>
-            </motion.h1>
+            </motion.p>
             <motion.a
               href="/oportunidades"
               className="mt-8 font-body text-[11px] uppercase tracking-[0.28em] text-white/80 transition-colors hover:text-white"

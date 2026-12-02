@@ -505,7 +505,14 @@ export function Columns({ items, cols = 3, light }) {
               it.big ? "text-[34px] leading-[1.05] md:text-[44px]" : "text-[20px] leading-snug md:text-[22px]"
             }`}
           >
-            {it.title}
+            {it.href ? (
+              <a href={it.href} {...(/^https?:/.test(it.href) ? { target: "_blank", rel: "noopener" } : {})} className="underline-offset-4 hover:underline">
+                {it.title}
+                {/^https?:/.test(it.href) ? " ↗" : ""}
+              </a>
+            ) : (
+              it.title
+            )}
           </h3>
           {it.text && <p className={`mt-3 text-[15px] leading-relaxed ${light ? "text-white/70" : "text-neutral-600"}`}>{it.text}</p>}
           {it.children}

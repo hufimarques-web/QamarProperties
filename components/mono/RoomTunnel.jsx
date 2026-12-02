@@ -12,10 +12,10 @@ import { CompactSim } from "./Conversion";
 
 const ROOMS = [
   { src: "/real/aveiro-moliceiros.jpg", n: "01", t: "Estudo de mercado", d: "Vendas reais, não anúncios. Antes de nos dizer o seu valor." },
-  { src: "/real/defeito-infiltracao.jpg", n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
+  { src: "/opt/estudar.jpg", n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
   { src: "/real/apt-cozinha-mesa.jpg", n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
-  { src: "/real/lisboa-predios-janela.jpg", n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com 5 ou mais interessados, propostas com data limite." },
-  { src: "/real/aveiro-canal-tarde.jpg", n: "05", t: "Escritura", d: "A venda mais rápida do mercado. Recebe o valor que pediu; se não vendermos, saímos." },
+  { src: "/casas/sala.jpg", n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com 5 ou mais interessados, propostas com data limite." },
+  { src: "/opt/vender.jpg", n: "05", t: "Escritura", d: "A venda mais rápida do mercado. Recebe o valor que pediu; se não vendermos, saímos." },
 ];
 const N = ROOMS.length;
 

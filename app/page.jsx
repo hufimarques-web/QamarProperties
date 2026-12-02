@@ -15,8 +15,6 @@ export default function Page() {
       <MonoMobileHome />
       {/* Formulário: só o modal (abre a partir dos botões, no telemóvel e no computador) */}
       <InvestmentForm sectionClassName="hidden" />
-      {/* Formulário de quem compra (abre a partir do simulador de crédito) */}
-      <InvestmentForm variant="comprador" sectionClassName="hidden" sectionId="formulario-comprador-modal" />
       {/* Computador */}
       <MonoHome />
     </div>

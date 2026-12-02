@@ -8,7 +8,7 @@ import { SANS } from "./MonoHero";
 //  • Taxa de esforço máxima 50 %, testada com subida do indexante (+0,5 p.p. até 5 anos,
 //    +1 p.p. até 10 anos, +1,5 p.p. acima de 10 anos) na taxa variável;
 //    financiamento até 100 % do menor valor entre preço e avaliação (80 % se não for
-//    habitação própria e permanente) — valores definidos pela Qamar; prazo até 40 anos até aos 35 anos de idade e
+//    habitação própria e permanente) — valores definidos pela Qamar; prazo até 40 anos até aos 30 anos de idade, 37 até aos 35 e
 //    35 anos acima disso; se o crédito acabar depois dos 70 anos, o rendimento é cortado.
 //  • IMT 2026 (continente) e IMT Jovem (isenção até 330 539 €, parcial até 660 982 €).
 //  • Imposto do Selo: 0,8 % na compra, 0,6 % sobre o montante do crédito, 4 % sobre os juros.
@@ -103,7 +103,8 @@ export function simularCredito(x) {
   const entradaMin = Math.max(0, preco - maxLtv);
 
   // prazo máximo pela idade (titular mais velho)
-  const prazoMax = idade <= 35 ? 40 : 35;
+  // recomendação do Banco de Portugal: 40 anos até aos 30, 37 até aos 35, 35 acima
+  const prazoMax = idade <= 30 ? 40 : idade <= 35 ? 37 : 35;
   const prazo = Math.max(5, Math.min(prazoMax, x.prazo || prazoMax));
   const n = prazo * 12;
 

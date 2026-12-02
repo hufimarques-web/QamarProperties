@@ -67,10 +67,14 @@ function useNavbar() {
 const navLinks = [
   { href: "/", label: "Início" },
   { href: "/oportunidades", label: "Comprar" },
+  { href: "/ferramentas", label: "Ferramentas" },
   { href: "/equipe", label: "Equipa" },
 ];
 
 const dropdownLinks = [
+  { href: "/vender-casa", label: "Vender por zona" },
+  { href: "/comprar-casa", label: "Comprar por zona" },
+  { href: "/guias", label: "Guias" },
   { href: "/depoimentos", label: "Transparência" },
   { href: "/perguntas-frequentes", label: "Perguntas" },
   { href: "/equipe#contacto", label: "Contacto" },
