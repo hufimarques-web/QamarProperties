@@ -21,11 +21,11 @@ const ZONAS = ["Aveiro (centro)", "Esgueira / Aradas / Glória e Vera Cruz", "Í
 // Antes do mercado: o caminho de uma casa que entra na Qamar
 const OFF_MARKET = [
   { meta: "1 · Entra na Qamar", title: "A casa fica pronta para vender.", text: "Estudo de mercado, fotografia, renders e dossier. Ainda não está em lado nenhum." },
-  { meta: "2 · Base de compradores", title: "Só quem está na base a vê.", text: "Recebe-a com preço, dossier e o crédito já simulado. Pode visitar e propor antes de toda a gente." },
+  { meta: "2 · Base de compradores", title: "Só quem está na base a vê.", text: "Recebe-a com preço, dossier e o crédito já simulado. Pode visitar e propor antes de a casa ser anunciada." },
   { meta: "3 · Portais", title: "Só vai para os portais se não vender.", text: "Aí passa a concorrer com todo o mercado. Muitas casas nunca chegam a esta fase." },
 ];
 const BASE_VS_PORTAL = [
-  { k: "Quem a vê", base: "Só os compradores da base", portal: "Toda a gente, no mesmo dia" },
+  { k: "Quem a vê", base: "Só os compradores da base", portal: "Todo o mercado, ao mesmo tempo" },
   { k: "Concorrência", base: "Poucos interessados", portal: "Dezenas de visitas e propostas" },
   { k: "Preço", base: "Melhor: sem disputa a fazer subir o preço", portal: "Propostas acima do pedido" },
   { k: "Custos da venda", base: "Sem portais, anúncios nem meses à espera", portal: "Anúncios, visitas e meses parada, pagos no preço" },
@@ -39,9 +39,9 @@ const VALUES = [
 ];
 
 const DEALS = [
-  { title: "Apartamentos", zone: "Aveiro centro", type: "T1 a T3", image: "/real/apt-quarto-janela.jpg" },
-  { title: "Moradias", zone: "Esgueira / Aradas / Glória e Vera Cruz", type: "T2 a T4", image: "/real/apt-cozinha-mesa.jpg" },
-  { title: "Apartamentos e moradias", zone: "Ílhavo / Gafanhas", type: "Até 400.000 €", image: "/real/apt-quarto-2.jpg" },
+  { title: "Apartamentos", zone: "Aveiro centro", type: "T1 a T3", image: "/real/apt-quarto-2.jpg" },
+  { title: "Moradias", zone: "Esgueira / Aradas / Glória e Vera Cruz", type: "T2 a T4", image: "/casas/fachada-moradias.webp" },
+  { title: "Apartamentos e moradias", zone: "Ílhavo / Gafanhas", type: "Até 400.000 €", image: "/real/costa-nova.jpg" },
 ];
 
 const STEPS = [
@@ -56,8 +56,8 @@ const STEPS = [
     label: "Base de compradores",
     title: "Recebe as casas compatíveis primeiro.",
     text: "Quando entra uma casa que encaixa no que procura e no que pode pagar, recebe-a antes de ir para os portais. Fotos reais primeiro, renders sempre ao lado e identificados como simulação.",
-    image: "/real/aveiro-moliceiro.jpg",
-    alt: "Moliceiro no canal de Aveiro",
+    image: "/pessoas/casal-sofa.jpg",
+    alt: "Casal a rir no sofá de casa",
   },
   {
     label: "Dossier da casa",
@@ -68,10 +68,10 @@ const STEPS = [
   },
   {
     label: "Proposta e CPCV",
-    title: "Propostas com data, sem concorrência inventada.",
-    text: "Com 5 ou mais interessados, abrimos uma janela de propostas com data limite. Cada proposta fica registada com data e validade. O CPCV leva sinal de 5 a 10% e condição de crédito aprovado: se o crédito falhar, o sinal é devolvido.",
-    image: "/real/costa-nova-ceu.jpg",
-    alt: "Casas às riscas da Costa Nova",
+    title: "Propostas com data e validade.",
+    text: "Com 5 ou mais interessados, abrimos uma janela de propostas com data limite. Cada proposta fica registada com data e validade. O CPCV leva condição de crédito aprovado: se o crédito falhar, o sinal é devolvido.",
+    image: "/opt/m-vender.jpg",
+    alt: "Assinatura de um contrato sobre a secretária",
   },
 ];
 
@@ -287,7 +287,7 @@ export function BuyPage() {
         <Eyebrow n="02">Porquê comprar connosco</Eyebrow>
         <WordReveal
           className="mt-8 max-w-5xl"
-          text="Três coisas que uma imobiliária comum não faz: mostrar-lhe a casa antes dos portais, simular o crédito antes da visita e escrever os motivos para não comprar."
+          text="Três compromissos com quem compra: mostrar-lhe a casa antes dos portais, simular o crédito antes da visita e pôr por escrito os motivos para não comprar."
         />
         <ValueCards items={VALUES} />
       </Section>
@@ -306,7 +306,7 @@ export function BuyPage() {
           </div>
         }
       >
-        {[...DEALS, { title: "A sua próxima casa", zone: "Diga-nos o que procura", type: "Entrar na base", image: "/real/costa-nova.jpg", open: true }].map((d) => (
+        {[...DEALS, { title: "A sua próxima casa", zone: "Diga-nos o que procura", type: "Entrar na base", image: "/pessoas/chave-porta.jpg", open: true }].map((d) => (
           <button key={d.title} type="button" onClick={openBuyer} className="group w-[70vw] shrink-0 text-left md:w-[24vw]">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-neutral-100">
               <img
@@ -339,7 +339,7 @@ export function BuyPage() {
 
       {/* 5. Custos em números */}
       <Section tone="dark">
-        <SectionHead light eyebrow="Custos e regras" title={<>Os números, antes de visitar.</>} text="Sem letra pequena: o que paga, quanto o banco empresta e até onde vai a taxa de esforço." />
+        <SectionHead light eyebrow="Custos e regras" title={<>Os números, antes de visitar.</>} text="Com clareza: o que paga, quanto o banco empresta e até onde vai a taxa de esforço." />
         <StatsRow light items={NUMBERS} />
       </Section>
 
@@ -359,7 +359,7 @@ export function BuyPage() {
             </div>
           </motion.div>
           <motion.div className="md:col-span-5 md:col-start-8" {...fadeUp(0.1)}>
-            <ArchImage src="/real/aveiro-azulejos.jpg" className="aspect-[4/5] w-full" />
+            <ArchImage src="/pessoas/mulher-sala.jpg" className="aspect-[4/5] w-full" />
           </motion.div>
         </div>
       </Section>
@@ -370,7 +370,7 @@ export function BuyPage() {
         eyebrow="Para quem compra"
         title="Entre na base de compradores."
         text="Diga-nos o que procura e quanto pode investir. Ajudamos com a simulação de crédito e enviamos-lhe as casas compatíveis antes de chegarem aos portais."
-        image="/real/aveiro-canal-dourado.jpg"
+        image="/pessoas/familia-mesa.jpg"
       >
         <Btn href="#simulador" variant="solid-light">Simular crédito</Btn>
         <Btn href="/oportunidade" variant="ghost-light">Ver um dossier</Btn>

@@ -35,7 +35,7 @@ export function FirstStep({ tone = "light", className = "", compact = false }) {
           <span>Quero vender</span>
           <span className="mt-0.5 text-[11px] opacity-60">Quanto recebo?</span>
         </button>
-        <a href="/ferramentas/simulador-credito-habitacao" className={optCls}>
+        <a href="/oportunidades#simulador" className={optCls}>
           <span>Quero comprar</span>
           <span className="mt-0.5 text-[11px] opacity-60">Quanto posso comprar?</span>
         </a>
@@ -47,7 +47,7 @@ export function FirstStep({ tone = "light", className = "", compact = false }) {
 // ── Faixa entre secções ──
 export function AskBand({ eyebrow, title, text, className = "" }) {
   return (
-    <section className={`bg-[#F4F3F0] px-5 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
+    <section className={`bg-[#F4F3F0] px-4 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12">
         <motion.div
           className="md:col-span-6"
@@ -96,7 +96,7 @@ export function CompactSim({ className = "", dark = false }) {
   return (
     <div className={className} style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
       <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${sub}`}>Faça as contas</p>
-      <p className={`mt-2 text-[22px] font-medium leading-tight tracking-[-0.02em] ${ink}`}>Numa imobiliária comum, quanto lhe sobrava?</p>
+      <p className={`mt-2 text-[22px] font-medium leading-tight tracking-[-0.02em] ${ink}`}>Com o modelo habitual de comissão, quanto lhe ficaria?</p>
 
       <label htmlFor={inputId} className={`mt-5 block text-[12px] ${sub}`}>
         Preço que pensa pedir
@@ -147,7 +147,7 @@ export function CompactSim({ className = "", dark = false }) {
         </AnimatePresence>
       </div>
       <p className="mt-2 text-right text-[13px] tabular-nums text-[#B0483B]">
-        Perdia {eur(Math.max(0, v.preco - r.liquido))} do preço que pediu.
+        Diferença face ao preço pedido: {eur(Math.max(0, v.preco - r.liquido))}.
       </p>
       <p className={`mt-4 border-t pt-4 text-[14px] leading-relaxed ${line} ${dark ? "text-white/80" : "text-neutral-700"}`}>
         <span className={`font-medium ${ink}`}>Com a Qamar</span> recebe o valor que nos disser, sem comissão a descontar,

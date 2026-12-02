@@ -57,8 +57,6 @@ export default function Page({ params }) {
         title={z.h1}
         lead={z.lead}
         answer={z.answer}
-        img={INTENT === "vender" ? "/ilustracoes/porta-vender.jpg" : "/ilustracoes/porta-comprar.jpg"}
-        imgAlt={z.h1}
         tool={INTENT === "vender" ? "simulador-venda-casa" : null}
         sections={z.sections}
         faqs={z.faqs}

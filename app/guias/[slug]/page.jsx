@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const g = getGuia(params.slug);
   if (!g) return {};
-  return { ...pageMeta({ title: g.title, description: g.description, path: `/guias/${g.slug}`, image: g.img, type: "article" }) };
+  return { ...pageMeta({ title: g.title, description: g.description, path: `/guias/${g.slug}`, type: "article" }) };
 }
 
 const fmt = (d) => new Date(d).toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" });
@@ -42,7 +42,7 @@ export default function Page({ params }) {
             "@type": "Article",
             headline: g.title,
             description: g.description,
-            image: abs(g.img),
+            image: abs("/og.jpg"),
             datePublished: g.data,
             dateModified: g.data,
             inLanguage: "pt-PT",
@@ -58,8 +58,6 @@ export default function Page({ params }) {
         title={g.h1}
         answer={g.resposta}
         updated={fmt(g.data)}
-        img={g.img}
-        imgAlt={g.h1}
         sections={g.sections}
         faqs={g.faqs}
         intent={g.intent}

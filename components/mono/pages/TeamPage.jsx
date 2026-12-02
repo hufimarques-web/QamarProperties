@@ -75,7 +75,7 @@ const PARTNERS = [
 const PRINCIPLES = [
   { meta: "01", title: "Tudo por escrito.", text: "Estudo de mercado, propostas, motivos para não comprar e o estado de cada informação." },
   { meta: "02", title: "Dizemos quem nos paga.", text: "O vendedor, e só na escritura. Ao comprador não cobramos nada, e dizemos-lhe isso desde o início." },
-  { meta: "03", title: "Sem pressão.", text: "Propostas com data e validade, sem concorrência inventada. Se não for a casa certa, dizemo-lo." },
+  { meta: "03", title: "Sem pressão.", text: "Propostas com data e validade, registadas por escrito. Se não for a casa certa, dizemo-lo." },
 ];
 
 const CONTACTS = [
@@ -89,7 +89,7 @@ const EXPLORE = [
   { title: "Vender", text: "Diga quanto quer receber.", onClick: openSeller },
   { title: "Comprar", text: "Casas antes dos portais.", href: "/oportunidades" },
   { title: "Transparência", text: "Os motivos para não comprar.", href: "/depoimentos" },
-  { title: "Perguntas", text: "Respostas sem letra pequena.", href: "/perguntas-frequentes" },
+  { title: "Perguntas", text: "Respostas claras.", href: "/perguntas-frequentes" },
 ];
 
 export function TeamPage() {
@@ -97,7 +97,7 @@ export function TeamPage() {
     <MonoPage buyer>
       {/* 1. Missão: título desencontrado (Lenval) */}
       <header className="bg-white" style={{ fontFamily: SANS }}>
-        <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-32 md:px-[5vw] md:pb-24 md:pt-44">
+        <div className="mx-auto max-w-[1400px] px-4 pb-16 pt-32 md:px-[5vw] md:pb-24 md:pt-44">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <Eyebrow>Equipa</Eyebrow>
           </motion.div>
@@ -125,8 +125,8 @@ export function TeamPage() {
 
       {/* Imagem que cresce até ao ecrã inteiro (Stillform) */}
       <ExpandImage
-        src="/real/costa-nova.jpg"
-        alt="Casas às riscas da Costa Nova"
+        src="/opt/c-escritura.jpg"
+        alt="Assinatura de documentos junto a uma janela com vista para o canal"
         title={<>Uma<br />equipa</>}
         caption={
           <p className="max-w-3xl font-medium leading-[1.08] tracking-[-0.025em]" style={{ fontSize: "clamp(38px, 5vw, 88px)" }}>

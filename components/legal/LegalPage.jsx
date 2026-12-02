@@ -19,7 +19,7 @@ export const LEGAL_LINKS = [
 export function LegalPage({ eyebrow = "Informação legal", title, updated, intro, sections, showCookieButton = false }) {
   return (
     <MonoPage>
-      <article className="bg-white px-5 pb-20 pt-32 md:px-[5vw] md:pb-32 md:pt-44" style={{ fontFamily: SANS }}>
+      <article className="bg-white px-4 pb-20 pt-32 md:px-[5vw] md:pb-32 md:pt-44" style={{ fontFamily: SANS }}>
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12">
           <motion.header
             className="md:col-span-4"

@@ -109,7 +109,7 @@ export function MobileTabBar() {
             {items.map((item) => {
               const content = (
                 <span
-                  className={`flex h-[60px] flex-col items-center justify-center gap-1 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors ${
+                  className={`flex h-[60px] min-w-0 flex-col items-center justify-center gap-1 text-[9px] font-medium uppercase tracking-[0.06em] min-[380px]:text-[10px] min-[380px]:tracking-[0.12em] transition-colors ${
                     item.active ? "text-[#0A0A0A]" : "text-neutral-400 active:text-[#0A0A0A]"
                   }`}
                 >

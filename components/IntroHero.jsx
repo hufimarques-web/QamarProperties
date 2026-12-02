@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { MonoHero } from "./mono/MonoHero";
-import { FirstStep } from "./mono/Conversion";
 
 // Imagens do loader (rodam no centro enquanto o contador sobe)
 const LOADER_IMAGES = [
@@ -13,7 +12,6 @@ const LOADER_IMAGES = [
   "/intro/l4.jpg",
   "/intro/l5.jpg",
 ];
-const HERO_IMAGE = "/intro/hero.jpg";
 const HERO_IMAGE_MOBILE = "/intro/hero-mobile.jpg";
 
 // Tempos da entrada (ms)
@@ -321,37 +319,6 @@ export function IntroHero() {
     setShowIntro(false);
   }, []);
 
-  // ── Scroll: a câmara avança para a janela e os textos trocam ──
-  const sectionRef = useRef(null);
-  const { scrollYProgress: p } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-  const camScale = useTransform(p, [0, 1], [1, 2.1]);
-  const camY = useTransform(p, [0, 1], ["0%", "4%"]);
-  const shade = useTransform(p, [0, 0.45, 0.6, 1], [0.35, 0.25, 0.45, 0.55]);
-
-  const t1Opacity = useTransform(p, [0, 0.22, 0.32], [1, 1, 0]);
-  const t1Y = useTransform(p, [0, 0.32], ["0px", "-60px"]);
-  const t1Blur = useTransform(p, [0.2, 0.32], ["blur(0px)", "blur(12px)"]);
-
-  const t2Opacity = useTransform(p, [0.4, 0.5, 0.72, 0.82], [0, 1, 1, 0]);
-  const t2Y = useTransform(p, [0.4, 0.5, 0.82], ["50px", "0px", "-50px"]);
-  const t2Blur = useTransform(p, [0.4, 0.5, 0.72, 0.82], ["blur(12px)", "blur(0px)", "blur(0px)", "blur(12px)"]);
-
-  const cueOpacity = useTransform(p, [0, 0.12], [1, 0]);
-  // telemóvel: o topo escurece enquanto a secção seguinte sobe por cima (cascata)
-  const heroShade = useTransform(p, [0.5, 1], [0, 0.6]);
-
-  const ready = showIntro === false;
-  const fade = (delay) => ({
-    initial: { opacity: 0, y: 18, filter: "blur(8px)" },
-    animate: ready
-      ? { opacity: 1, y: 0, filter: "blur(0px)" }
-      : { opacity: 0, y: 18, filter: "blur(8px)" },
-    transition: { duration: 1, ease: [0.16, 1, 0.3, 1], delay },
-  });
-
   return (
     <>
       {/* Cobre a página até sabermos se a entrada corre (evita ver o hero por um instante) */}
@@ -368,103 +335,6 @@ export function IntroHero() {
       {/* Topo ao estilo MONO (computador e telemóvel) */}
       <MonoHero ready={revealed} />
 
-      {/* Topo escuro antigo do telemóvel: desligado (o telemóvel usa agora o MonoHero) */}
-      <section ref={sectionRef} id="hero" className="relative hidden h-[300vh] w-full bg-black">
-        <div className="sticky top-0 h-[100svh] min-h-[560px] w-full overflow-hidden" style={{ perspective: 900, perspectiveOrigin: "50% 25%" }}>
-          {/* Câmara: entra devagar quando o logo se dissolve e avança com o scroll */}
-          <motion.div
-            className="absolute inset-0"
-            style={{ scale: camScale, y: camY, transformOrigin: "52% 42%" }}
-          >
-            <motion.div
-              className="absolute inset-0"
-              initial={{ scale: 1.45, rotateX: 18, y: "8%" }}
-              animate={revealed ? { scale: 1, rotateX: 0, y: "0%" } : { scale: 1.45, rotateX: 18, y: "8%" }}
-              transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1] }}
-              style={{ transformOrigin: "52% 100%" }}
-            >
-              <picture>
-                <source media="(max-width: 767px)" srcSet={HERO_IMAGE_MOBILE} />
-                <img
-                  src={HERO_IMAGE}
-                  alt="Sala com vista para os canais de Aveiro ao pôr do sol"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </picture>
-            </motion.div>
-          </motion.div>
-
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
-          <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
-
-          {/* Texto 1 */}
-          <motion.div
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pb-[34svh] text-center text-white"
-            style={{ opacity: t1Opacity, y: t1Y, filter: t1Blur }}
-          >
-            <motion.p
-              className="mb-5 font-body text-[10px] uppercase tracking-[0.25em] text-white/75 md:text-[11px] md:tracking-[0.4em]"
-              {...fade(0)}
-            >
-              Vender casa em Aveiro · Valor líquido
-            </motion.p>
-            <motion.p
-              className="font-light leading-[0.98] tracking-tight"
-              style={{ fontFamily: SERIF, fontSize: "clamp(44px, 7.4vw, 124px)" }}
-              {...fade(0.1)}
-            >
-              <span className="block">Diga quanto quer</span>
-              <em className="block italic">receber.</em>
-            </motion.p>
-            <motion.a
-              href="/oportunidades"
-              className="mt-8 font-body text-[11px] uppercase tracking-[0.28em] text-white/80 transition-colors hover:text-white"
-              {...fade(0.4)}
-            >
-              Procura casa? Entre na base →
-            </motion.a>
-          </motion.div>
-
-          {/* Texto 2: aparece enquanto a câmara entra na sala */}
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center text-white"
-            style={{ opacity: t2Opacity, y: t2Y, filter: t2Blur }}
-          >
-            <p className="mb-5 font-body text-[10px] uppercase tracking-[0.3em] text-white/70 md:text-[11px] md:tracking-[0.4em]">
-              O modelo
-            </p>
-            <h2
-              className="font-light leading-[1] tracking-tight"
-              style={{ fontFamily: SERIF, fontSize: "clamp(40px, 6.4vw, 108px)" }}
-            >
-              Vendemos em <em className="italic">60 dias.</em>
-            </h2>
-            <p className="mt-6 max-w-xl font-body text-base font-light text-white/85 md:text-lg">
-              Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima
-              é a nossa remuneração. Sem comissão a somar.
-            </p>
-          </motion.div>
-
-          <motion.div className="pointer-events-none absolute inset-0 z-[15] bg-black md:hidden" style={{ opacity: heroShade }} />
-
-          {/* Barra ao estilo da Emaar (computador: segmentada; telemóvel: uma só) */}
-          <motion.div
-            className="absolute inset-x-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-10 sm:inset-x-[4vw] sm:bottom-[6vh]"
-            style={{ opacity: cueOpacity }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 1.4 }}
-            >
-              {/* Primeiro passo do formulário, já no topo */}
-              <div className="border border-white/15 bg-[#2a221d]/60 p-4 backdrop-blur-md">
-                <FirstStep tone="dark" compact />
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
     </>
   );
 }

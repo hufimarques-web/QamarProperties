@@ -12,15 +12,15 @@ import {
 // topo → comparação lado a lado → como ganhamos (exemplo com números) → vermelho e amarelo →
 // as dúvidas dos compradores → estado de cada informação → chamada final.
 
-const COMPARE_HEAD = ["Imobiliária comum", "Qamar"];
+const COMPARE_HEAD = ["Modelo habitual", "Qamar"];
 const COMPARE_ROWS = [
   ["Comissão", "Percentagem sobre o preço, descontada ao que recebe.", "0 € a somar. Recebe o valor que nos disse."],
-  ["Como ganhamos", "Ganha sempre, venda por quanto vender.", "Só com o que vendermos acima do seu valor."],
-  ["Prazo", "Contrato de meses, sem prazo de venda.", "60 dias. Se não vendermos, saímos."],
-  ["Materiais da venda", "Fotografias do anúncio.", "Estudo de mercado, fotografia, renders, plantas e dossier por nossa conta. Ficam consigo."],
-  ["Para quem compra", "Mostra-se o lado positivo.", "Motivos para não comprar, por escrito, em cada casa."],
+  ["Remuneração", "Percentagem do preço de venda.", "Só o que vendermos acima do seu valor."],
+  ["Prazo", "Definido em cada contrato.", "60 dias. Se não vendermos, saímos."],
+  ["Materiais da venda", "Fotografia e anúncio.", "Estudo de mercado, relatório da casa, orçamentos de obra, fotografia, plantas e dossier. Ficam consigo."],
+  ["Para quem compra", "Informação do anúncio.", "Relatório da casa e motivos para não comprar, por escrito."],
   ["Propostas", "Negociação caso a caso.", "Janela de propostas com data limite, cada uma registada."],
-  ["Depois da escritura", "O processo acaba.", "3 meses de acompanhamento."],
+  ["Depois da escritura", "Varia de caso para caso.", "3 meses de acompanhamento a partir da escritura."],
 ];
 
 const EXAMPLE = [
@@ -45,7 +45,7 @@ const OBJECTIONS = [
   { q: "“As fotos enganam.”", a: "Fotos reais primeiro. Os renders aparecem sempre ao lado e identificados como simulação." },
   { q: "“Não me imagino lá. Os meus móveis não cabem.”", a: "Modelo 3D à escala, com 2 ou 3 usos do espaço e os seus próprios móveis." },
   { q: "“Quanto custam as obras?”", a: "Orçamento com âmbito, exclusões e prazo, ligado ao render. Pode adjudicar ou usar só como referência." },
-  { q: "“Estão a pressionar-me.”", a: "Propostas registadas com data e validade, sem concorrência inventada. Dizemos-lhe que somos pagos pelo vendedor. E depois da escritura, acompanhamos 3 meses." },
+  { q: "“Estão a pressionar-me.”", a: "Propostas registadas com data e validade. Dizemos-lhe que somos pagos pelo vendedor. E depois da escritura, acompanhamos 3 meses." },
 ];
 
 const STATES = [
@@ -72,22 +72,22 @@ export function TransparencyPage() {
         label="Transparência"
         lines={["Tudo por escrito.", "Até os motivos", "para não comprar."]}
         text="Para quem vende e para quem compra: o que custa, quem nos paga e o que pode correr mal, antes de assinar."
-        image="/real/aveiro-azulejos.jpg"
-        imageAlt="Fachada de azulejos em Aveiro"
+        image="/pessoas/amigos-jantar.jpg"
+        imageAlt="Amigos a rir à mesa de jantar"
       />
 
       {/* Frase que se acende */}
       <Section className="md:!py-44">
         <Statement
           label="O nosso princípio"
-          text="Uma imobiliária comum mostra só o lado positivo. Nós escrevemos, em cada casa, as razões para não avançar."
+          text="Em cada casa escrevemos também as razões para não avançar. Uma boa decisão precisa de toda a informação."
           note="E dizemos sempre quem nos paga: o vendedor, e só na escritura."
         />
       </Section>
 
       {/* 2. Comparação lado a lado */}
       <Section tone="grey">
-        <SectionHead eyebrow="Lado a lado" title={<>O que muda face a uma imobiliária comum.</>} text="Para quem vende e para quem compra." />
+        <SectionHead eyebrow="Lado a lado" title={<>O que muda face ao modelo habitual.</>} text="Para quem vende e para quem compra." />
         <CompareTable head={COMPARE_HEAD} rows={COMPARE_ROWS} note="Comparação geral com o modelo de comissão sobre o preço. Cada imobiliária tem as suas condições." />
       </Section>
 
@@ -179,7 +179,7 @@ export function TransparencyPage() {
         eyebrow="Tudo por escrito"
         title="Comprar ou vender com tudo por escrito."
         text="Quem vende sabe quanto recebe antes de assinar. Quem compra sabe quanto paga, e porque não deve comprar, antes do CPCV."
-        image="/real/apt-quarto-2.jpg"
+        image="/pessoas/casal-sala.jpg"
       >
         <Btn onClick={openSeller} variant="solid-light">Vender a minha casa</Btn>
         <Btn onClick={openBuyer} variant="ghost-light">Quero comprar</Btn>

@@ -110,12 +110,13 @@ export function Navbar14() {
       {nav.showLoading && <div className="loading-line" aria-hidden="true" />}
 
       <motion.header
-        className={`fixed inset-x-0 top-0 z-[1000] transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-[1000] transition-[background-color,box-shadow] duration-300 ${
+          // a altura do menu nunca muda (só a cor): o logótipo fica parado e nada treme
           nav.isMobileMenuOpen
             ? (isMono ? "bg-white py-2" : "bg-[#2A2129] py-2")
             : nav.isScrolled
-              ? (isMono ? "bg-white/[0.97] py-1.5 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-1.5 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
-              : "bg-transparent py-3 md:py-4"
+              ? (isMono ? "bg-white/[0.97] py-2 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-2 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
+              : "bg-transparent py-2"
         } ${
           nav.isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
         } ${
@@ -140,7 +141,7 @@ export function Navbar14() {
               alt="Qamar Properties"
               width={912}
               height={144}
-              className={`h-7 md:h-11 w-auto transition-all duration-300 ${isMono ? "lg:h-8" : ""}`}
+              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-8" : ""}`}
             />
           </Link>
 

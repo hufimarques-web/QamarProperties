@@ -28,7 +28,7 @@ export default function Page() {
       <ContentPage
         crumbs={crumbs}
         eyebrow="Guias"
-        title="Respostas sem letra pequena."
+        title="Respostas claras."
         lead={DESC}
         related={[
           { title: "Ferramentas para vender", links: toolsFor("vender") },

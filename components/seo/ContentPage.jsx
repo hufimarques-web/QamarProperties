@@ -165,7 +165,7 @@ function Cta({ intent }) {
 export function ContentPage({ crumbs, eyebrow, title, lead, answer, img, imgAlt = "", tool, sections = [], faqs = [], related = [], intent = "vender", updated, children }) {
   return (
     <MonoPage buyer={intent === "comprar"}>
-      <article className="bg-white px-5 pb-16 pt-28 md:px-[5vw] md:pb-24 md:pt-36" style={{ fontFamily: SANS }}>
+      <article className="bg-white px-4 pb-16 pt-28 md:px-[5vw] md:pb-24 md:pt-36" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px]">
           <Crumbs items={crumbs} />
           <div className="mt-8 grid grid-cols-1 items-end gap-10 md:mt-12 md:grid-cols-12">

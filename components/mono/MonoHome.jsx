@@ -117,7 +117,7 @@ const DELIVERABLES = [
 
 export function MonoGallery() {
   return (
-    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32">
+    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10">
           <motion.div className="md:col-span-6" {...fadeUp()}>
@@ -130,17 +130,22 @@ export function MonoGallery() {
           </motion.div>
           <motion.div className="md:col-span-5 md:col-start-8" {...fadeUp(0.1)}>
             <p className="text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
-              Fotografias e plantas toda a gente tem. Nós juntamos o que ninguém dá: o relatório do estado da casa e os orçamentos de
-              obra. O comprador decide com tudo à frente, e a casa vende-se mais depressa. Tudo por nossa conta.
+              Para além da fotografia e das plantas, cada casa leva o relatório do seu estado e os orçamentos de obra. O comprador
+              decide com toda a informação, e a venda avança com mais segurança e rapidez. Tudo por nossa conta.
             </p>
           </motion.div>
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 border-t border-neutral-200 sm:grid-cols-2 md:mt-16 md:grid-cols-3">
+        {/* telemóvel: cartões que deslizam na horizontal (a página desce depressa); computador: grelha */}
+        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:border-t md:border-neutral-200 md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
           {DELIVERABLES.map((d, i) => (
-            <motion.li key={d.t} className="flex gap-4 border-b border-neutral-200 py-6 md:pr-8" {...fadeUp((i % 3) * 0.08)}>
-              <span aria-hidden="true" className="mt-[9px] block h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A0A0A]" />
-              <div>
+            <motion.li
+              key={d.t}
+              className="flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-200 p-5 md:w-auto md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
+              {...fadeUp((i % 3) * 0.08)}
+            >
+              <span className="text-[12px] font-medium tabular-nums text-neutral-400 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
+              <div className="mt-3 md:mt-0">
                 <p className="text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{d.t}</p>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-neutral-500">{d.d}</p>
               </div>
@@ -185,10 +190,9 @@ function Stage({ p, i, s }) {
   const last = i === STAGES.length - 1;
   const range = last ? [a, a + 0.06, 0.6, 0.66] : [a, a + 0.06, b - 0.04, b];
   const opacity = useTransform(p, range, [0, 1, 1, 0]);
-  const blur = useTransform(p, range, ["blur(16px)", "blur(0px)", "blur(0px)", "blur(16px)"]);
   const y = useTransform(p, range, [40, 0, 0, -40]);
   return (
-    <motion.div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white" style={{ opacity, filter: blur, y }}>
+    <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white" style={{ opacity, y }}>
       <p className="mb-6 text-[12px] font-medium uppercase tracking-[0.24em] text-white/60">
         0{i + 1} / 03
       </p>
@@ -211,13 +215,13 @@ export function MonoStages() {
   const leftX = useTransform(p, [0.68, 0.98], ["-110%", "0%"]);
   const rightX = useTransform(p, [0.68, 0.98], ["110%", "0%"]);
   return (
-    <section ref={ref} data-scene data-scene-duration="5" data-scene-stops="0.145,0.335,0.54,0.98" className="relative h-[460vh] bg-[#0A0A0A]" style={{ fontFamily: SANS }}>
+    <section ref={ref} data-scene data-scene-duration="5" data-scene-stops="0.145,0.335,0.54,0.98" className="relative h-[380vh] bg-[#0A0A0A]" style={{ fontFamily: SANS }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden md:h-screen">
-        <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
+        <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ clipPath: clip }}>
           <motion.img
             src="/real/aveiro-canal-tarde.jpg"
             alt="Canal de Aveiro ao fim da tarde"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
             style={{ scale }}
           />
           <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
@@ -226,7 +230,7 @@ export function MonoStages() {
           ))}
         </motion.div>
         <motion.div className="absolute left-[5vw] right-[5vw] top-[11%] h-[23%] overflow-hidden md:bottom-[9%] md:left-[2vw] md:right-auto md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: leftX }}>
-          <img src="/real/apt-cozinha-mesa.jpg" alt="Cozinha e sala de um apartamento no Porto" className="h-full w-full object-cover" loading="lazy" />
+          <img src="/pessoas/casal-cozinha.jpg" alt="Casal a rir na cozinha de casa" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
         <motion.div className="absolute bottom-[11%] left-[5vw] right-[5vw] h-[23%] overflow-hidden md:bottom-[9%] md:left-auto md:right-[2vw] md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: rightX }}>
           <img src="/real/lisboa-quarto.jpg" alt="Quarto de um apartamento em Lisboa" className="h-full w-full object-cover" loading="lazy" />
@@ -248,19 +252,19 @@ export function MonoGrow() {
   const textOpacity = useTransform(p, [0.62, 0.78], [0, 1]);
   const textY = useTransform(p, [0.62, 0.78], [40, 0]);
   return (
-    <section ref={ref} data-scene data-scene-duration="2.2" className="relative h-[320vh] bg-black" style={{ fontFamily: SANS }}>
+    <section ref={ref} data-scene data-scene-duration="2.2" className="relative h-[260vh] bg-black" style={{ fontFamily: SANS }}>
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
         <motion.div className="relative overflow-hidden" style={{ width: w, height: h, borderRadius: radius }}>
           <motion.img
             src="/real/defeito-infiltracao.jpg"
             alt="Teto e parede com infiltração e estuque a cair"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
             style={{ scale: imgScale }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
           {/* nota de relatório: o defeito escrito, como o comprador o recebe */}
           <motion.div
-            className="absolute right-[6vw] top-[16vh] hidden w-[300px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:block"
+            className="will-change-transform [backface-visibility:hidden] absolute right-[6vw] top-[16vh] hidden w-[300px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:block"
             style={{ opacity: textOpacity, y: textY }}
           >
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">Relatório da casa · Exemplo</p>
@@ -277,7 +281,7 @@ export function MonoGrow() {
               Damos o valor e apresentamos o orçamento, caso seja preciso agir de imediato. Escrito e enviado ao comprador antes da visita.
             </p>
           </motion.div>
-          <motion.div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-[12vh] md:px-[6vw]" style={{ opacity: textOpacity, y: textY }}>
+          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]" style={{ opacity: textOpacity, y: textY }}>
             {/* telemóvel: a nota do relatório entra no texto, para não tapar o título */}
             <div className="mb-6 w-full max-w-[320px] bg-white px-4 py-3 text-[#0A0A0A] shadow-[0_14px_40px_rgba(0,0,0,0.35)] md:hidden">
               <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">Relatório da casa · Exemplo</p>
@@ -292,7 +296,7 @@ export function MonoGrow() {
             </h2>
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[17px]">
               Infiltrações, fissuras, obras por legalizar: o que encontrarmos na casa vai por escrito, com a reparação estimada e o
-              orçamento de obra, para agir de imediato se for preciso. Ninguém descobre nada na escritura.
+              orçamento de obra, para agir de imediato se for preciso. Tudo é conhecido antes da escritura.
             </p>
             <Link href="/depoimentos" className="btn-lux btn-lux--solid-light mt-8">
               Ver como trabalhamos
@@ -308,12 +312,12 @@ export function MonoGrow() {
 const CARDS = [
   { title: "Vender", alt: "Ilustração 3D de notas e moedas com uma chave: vender a casa pelo valor que quer receber", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/ilustracoes/porta-vender.jpg", action: openSeller },
   { title: "Comprar", alt: "Ilustração 3D de uma casa nova com a chave à porta: comprar casa em Aveiro", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/ilustracoes/porta-comprar.jpg", href: "/oportunidades" },
-  { title: "Fazer as contas", alt: "Ilustração 3D de uma calculadora: simular quanto recebe na venda", text: "Quanto lhe sobra numa venda tradicional?", meta: "Simulador", img: "/ilustracoes/porta-contas.jpg", action: openSim },
+  { title: "Fazer as contas", alt: "Ilustração 3D de uma calculadora: simular quanto recebe na venda", text: "Quanto recebe pela sua casa, ao euro?", meta: "Simulador", img: "/ilustracoes/porta-contas.jpg", action: openSim },
 ];
 
 export function MonoCards() {
   return (
-    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10" {...fadeUp()}>
           <div>
@@ -368,15 +372,56 @@ export function MonoCards() {
   );
 }
 
+// ── 5b. Pessoas: fotografias reais, momentos simples (estilo editorial) ──
+const MOMENTS = [
+  { src: "/pessoas/mulher-rir.jpg", alt: "Mulher a rir à mesa, em casa", t: "Sabe o que vai receber.", d: "Antes de decidir, com os números à frente." },
+  { src: "/pessoas/chaves-mao.jpg", alt: "Chaves de casa na mão", t: "As chaves no dia combinado.", d: "Prazos escritos, do primeiro contacto à escritura." },
+  { src: "/pessoas/mae-filha-cozinha.jpg", alt: "Mãe e filha a cozinhar juntas", t: "Uma casa sem surpresas.", d: "O estado da casa e as obras, conhecidos à partida." },
+];
+
+export function MonoPeople() {
+  return (
+    <section className="bg-white py-20 md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
+        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-7">
+            <Eyebrow>Para quem vende e para quem compra</Eyebrow>
+            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 4.4vw, 72px)", color: INK }}>
+              Decisões tranquilas.
+            </h2>
+          </div>
+          <p className="max-w-md text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
+            Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
+          </p>
+        </motion.div>
+      </div>
+      {/* telemóvel: fila que desliza na horizontal; computador: três colunas */}
+      <div className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-auto md:mt-16 md:grid md:max-w-[1400px] md:grid-cols-3 md:gap-4 md:overflow-visible md:px-[5vw] [&::-webkit-scrollbar]:hidden">
+        {MOMENTS.map((m, i) => (
+          <motion.figure key={m.src} className="w-[78vw] shrink-0 snap-start md:w-auto" {...fadeUp(i * 0.08)}>
+            <div className="overflow-hidden rounded-[3px] bg-neutral-100">
+              <img src={m.src} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03]" />
+            </div>
+            <figcaption className="mt-4">
+              <p className="text-[18px] font-medium tracking-[-0.015em] text-[#0A0A0A]">{m.t}</p>
+              <p className="mt-1 text-[14px] leading-relaxed text-neutral-500">{m.d}</p>
+            </figcaption>
+          </motion.figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ── 6. Imagem + números (como "Surface area / Energy use…") ──
 // Cada número conta até ao valor quando entra no ecrã (um a seguir ao outro).
 // "parts": os números a animar (de "from" até "to"); "fmt" monta o texto.
-// A comissão faz o contrário: desce dos 12 300 € de uma imobiliária comum até 0 €
+// A comissão faz o contrário: desce dos 12 300 € do modelo habitual até 0 €
 // (5% de 200 000 € = 10 000 €, mais 23% de IVA = 12 300 €).
 const nfStat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
 const STATS = [
   { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias`, note: "A venda mais rápida do mercado" },
-  { k: "Comissão a somar", parts: [{ from: 12300, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 12\u00a0300\u00a0€ (5% + IVA a 23%, casa de 200\u00a0000\u00a0€)" },
+  { k: "Comissão a somar", parts: [{ from: 12300, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Modelo habitual de 5% + IVA a 23%, numa casa de 200\u00a0000\u00a0€: 12\u00a0300\u00a0€" },
   { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}`, note: "A partir da escritura" },
 ];
 
@@ -426,7 +471,7 @@ export function MonoStats() {
         <motion.img
           src="/real/lisboa-fachada-cor.jpg"
           alt="Prédios de habitação em Lisboa"
-          className="absolute inset-0 h-[124%] w-full object-cover"
+          className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-[124%] w-full object-cover"
           style={{ y, top: "-12%" }}
           loading="lazy"
         />
@@ -532,7 +577,7 @@ export function MonoQuote() {
       <motion.img
         src="/real/aveiro-canal-dourado.jpg"
         alt="Canal de Aveiro com luz dourada"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
         style={{ scale }}
         loading="lazy"
       />
@@ -581,7 +626,7 @@ export function MonoLinks() {
     { t: "Comprar casa em", base: "/comprar-casa", all: "Todas as zonas", items: CONCELHOS },
   ];
   return (
-    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-5">
@@ -638,14 +683,14 @@ export function MonoFaq() {
   const [open, setOpen] = useState(0);
   const list = faqs.slice(0, 6);
   return (
-    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-12">
         <motion.div className="md:col-span-4" {...fadeUp()}>
           <Eyebrow>Perguntas</Eyebrow>
           <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
             Respostas
             <br />
-            sem letra pequena.
+            claras.
           </h2>
           <Link href="/perguntas-frequentes" className="btn-lux btn-lux--link mt-8 text-[#0A0A0A]">
             Todas as perguntas
@@ -738,7 +783,7 @@ const FOOT = [
 
 export function MonoFooter() {
   return (
-    <footer data-hide-cta className="bg-white px-5 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
+    <footer data-hide-cta className="bg-white px-4 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
@@ -806,13 +851,14 @@ export function MonoMobileHome() {
       <MonoStatement />
       <MonoGallery />
       <RoomTunnel />
-      {/* o processo (túnel) e, logo a seguir, quanto sobrava numa imobiliária comum */}
+      {/* o processo (túnel) e, logo a seguir, quanto ficaria com o modelo habitual de comissão */}
       <section className="bg-white px-5 pb-20 pt-16">
         <CompactSim />
       </section>
       <MonoStages />
       <MonoGrow />
       <MonoCards />
+      <MonoPeople />
       <MonoStats />
       <MonoQuote />
       <MonoLinks />
@@ -832,6 +878,7 @@ export function MonoHome() {
       <MonoStages />
       <MonoGrow />
       <MonoCards />
+      <MonoPeople />
       <MonoStats />
       <MonoQuote />
       <MonoLinks />

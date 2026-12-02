@@ -48,8 +48,8 @@ export default function Page() {
         eyebrow="Projeto · Oliveirinha, Aveiro"
         title="Domaine XXV"
         lead="Três moradias T3 com jardim, a 8 minutos do centro de Aveiro. Venda em planta com a Qamar Properties; construção do Grupo Freitas Renovações."
-        img="/ilustracoes/porta-comprar.jpg"
-        imgAlt="Ilustração de uma moradia nova"
+        img="/ilustracoes/projeto-domaine.jpg"
+        imgAlt="Ilustração das três moradias T3 do Domaine XXV, com jardim e garagem"
         intent="comprar"
         sections={[
           {

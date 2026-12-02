@@ -55,8 +55,8 @@ const VARIANTS = {
       },
       {
         id: "valor",
-        question: "Quanto gostaria de receber, mais ou menos?",
-        subtext: "Não precisa de ter certeza. O estudo de mercado ajuda a decidir.",
+        question: "Em volta de que valor procura receber?",
+        subtext: "Um valor de referência chega. O estudo de mercado ajuda a confirmá-lo.",
         input: "money",
         placeholder: "Ex.: 200 000",
       },
@@ -529,7 +529,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
                 </div>
                 <NetSimulator
                   idPrefix={`${cfg.sectionId}-sim`}
-                  eyebrow="As contas numa imobiliária comum"
+                  eyebrow="As contas com o modelo habitual"
                   initial={data.simulacao ? { ...data.simulacao } : undefined}
                   onContinue={onSimContinue}
                 />

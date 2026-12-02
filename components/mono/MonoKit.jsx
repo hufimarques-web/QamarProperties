@@ -84,7 +84,7 @@ export const TONES = {
 export function Section({ children, id, className = "", dark, tone }) {
   const bg = TONES[tone || (dark ? "dark" : "white")];
   return (
-    <section id={id} className={`${bg} px-5 py-20 md:px-[5vw] md:py-32 ${className}`} style={{ fontFamily: SANS }}>
+    <section id={id} className={`${bg} px-4 py-20 md:px-[5vw] md:py-32 ${className}`} style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">{children}</div>
     </section>
   );
@@ -195,7 +195,7 @@ function CountUp({ value, delay = 0 }) {
 export function EditorialHero({ label, title, lines, text, image, imageAlt = "", children }) {
   return (
     <header className="bg-white" style={{ fontFamily: SANS }}>
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-5 pb-20 pt-32 md:grid-cols-12 md:px-[5vw] md:pb-28 md:pt-44">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-4 pb-20 pt-32 md:grid-cols-12 md:px-[5vw] md:pb-28 md:pt-44">
         <div className="md:col-span-8 md:self-end">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <Eyebrow>{label}</Eyebrow>
@@ -226,7 +226,7 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", children,
   const clip = useTransform(p, [0.05, 0.45], ["inset(8% 6% 0% 6%)", "inset(0% 0% 0% 0%)"]);
   return (
     <header className="bg-white" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px] px-5 pb-12 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
+      <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
         <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-8">
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -247,8 +247,8 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", children,
       </div>
       {image && (
         <div ref={ref} className="relative h-[56svh] overflow-hidden md:h-[82vh]">
-          <motion.div className="absolute inset-0 overflow-hidden" style={{ clipPath: clip }}>
-            <motion.img src={image} alt={imageAlt} className="h-full w-full object-cover" style={{ scale }} />
+          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0 overflow-hidden" style={{ clipPath: clip }}>
+            <motion.img src={image} alt={imageAlt} className="will-change-transform [backface-visibility:hidden] h-full w-full object-cover" style={{ scale }} />
           </motion.div>
         </div>
       )}
@@ -263,23 +263,23 @@ export function ExpandImage({ src, alt = "", caption, title }) {
   const clip = useTransform(p, [0, 0.6], ["inset(12% 10% 12% 10% round 3px)", "inset(0% 0% 0% 0% round 0px)"]);
   const scale = useTransform(p, [0, 0.6], [1.2, 1]);
   const titleOpacity = useTransform(p, [0.25, 0.5], [1, 0]);
-  const titleBlur = useTransform(p, [0.25, 0.5], ["blur(0px)", "blur(14px)"]);
+  const titleY = useTransform(p, [0.25, 0.5], [0, -40]);
   const capOpacity = useTransform(p, [0.6, 0.8], [0, 1]);
   const capY = useTransform(p, [0.6, 0.8], [30, 0]);
   return (
     <section ref={ref} data-scene data-scene-duration="1.8" className="relative h-[240vh] bg-white" style={{ fontFamily: SANS }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <motion.div className="absolute inset-0" style={{ clipPath: clip }}>
-          <motion.img src={src} alt={alt} className="h-full w-full object-cover" style={{ scale }} />
+        <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ clipPath: clip }}>
+          <motion.img src={src} alt={alt} className="will-change-transform [backface-visibility:hidden] h-full w-full object-cover" style={{ scale }} />
           <div className="absolute inset-0 bg-black/35" />
         </motion.div>
         {title && (
-          <motion.div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-white" style={{ opacity: titleOpacity, filter: titleBlur }}>
+          <motion.div className="will-change-transform [backface-visibility:hidden] pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-white" style={{ opacity: titleOpacity, y: titleY }}>
             <p className="font-medium tracking-[-0.035em]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)", lineHeight: 1 }}>{title}</p>
           </motion.div>
         )}
         {caption && (
-          <motion.div className="absolute inset-x-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] text-white md:inset-x-[5vw] md:bottom-14" style={{ opacity: capOpacity, y: capY }}>
+          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-x-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] text-white md:inset-x-[5vw] md:bottom-14" style={{ opacity: capOpacity, y: capY }}>
             {caption}
           </motion.div>
         )}
@@ -360,8 +360,8 @@ export function HorizontalScroll({ head, children }) {
   return (
     <section ref={ref} data-scene data-scene-duration="2.8" className="relative bg-[#F7F7F5]" style={{ height: `calc(100vh + ${dist}px)`, fontFamily: SANS }}>
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-24">
-        <div className="mx-auto w-full max-w-[1400px] px-5 md:px-[5vw]">{head}</div>
-        <motion.div ref={trackRef} className="mt-10 flex w-max gap-4 px-5 md:mt-14 md:gap-6 md:px-[5vw]" style={{ x }}>
+        <div className="mx-auto w-full max-w-[1400px] px-4 md:px-[5vw]">{head}</div>
+        <motion.div ref={trackRef} className="mt-10 flex w-max gap-4 px-4 md:mt-14 md:gap-6 md:px-[5vw]" style={{ x }}>
           {children}
         </motion.div>
       </div>
@@ -593,7 +593,7 @@ export function DarkCta({ id, eyebrow, title, text, image, children }) {
   const scale = useTransform(p, [0, 1], [1.15, 1]);
   return (
     <section ref={ref} id={id} className="relative flex min-h-[86svh] items-center justify-center overflow-hidden bg-black px-6 py-24 md:min-h-[92vh]" style={{ fontFamily: SANS }}>
-      {image && <motion.img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale }} loading="lazy" />}
+      {image && <motion.img src={image} alt="" className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover" style={{ scale }} loading="lazy" />}
       <div className="absolute inset-0 bg-black/50" />
       <div className="relative z-10 flex max-w-4xl flex-col items-center text-center text-white">
         {eyebrow && <motion.div {...fadeUp()}><Eyebrow light>{eyebrow}</Eyebrow></motion.div>}

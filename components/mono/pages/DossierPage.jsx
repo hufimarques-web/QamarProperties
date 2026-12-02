@@ -24,19 +24,14 @@ const FACTS = [
 
 const GALLERY = {
   Interior: [
-    { src: "/real/apt-sala.jpg", alt: "Sala de um apartamento renovado" },
-    { src: "/real/apt-cozinha-mesa.jpg", alt: "Cozinha com mesa de refeições" },
-    { src: "/real/apt-quarto-janela.jpg", alt: "Quarto com janela grande" },
+    { src: "/dossier/sala.jpg", alt: "Sala de um apartamento renovado, com soalho e janela alta" },
+    { src: "/dossier/cozinha.jpg", alt: "Cozinha renovada com mesa redonda e azulejo" },
+    { src: "/dossier/quarto.jpg", alt: "Quarto luminoso com cortina de linho" },
   ],
   Exterior: [
-    { src: "/real/aveiro-azulejos.jpg", alt: "Fachada de azulejos em Aveiro" },
-    { src: "/real/costa-nova.jpg", alt: "Casas às riscas da Costa Nova" },
-    { src: "/real/aveiro-canal-fachadas.jpg", alt: "Fachadas junto ao canal de Aveiro" },
-  ],
-  Zona: [
-    { src: "/real/aveiro-canal-tarde.jpg", alt: "Canal de Aveiro ao fim da tarde" },
-    { src: "/real/aveiro-moliceiros.jpg", alt: "Moliceiros no canal central" },
-    { src: "/real/aveiro-canal-azul.jpg", alt: "Canal de Aveiro e casas coloridas" },
+    { src: "/real/lisboa-varanda.jpg", alt: "Fachada com varandas de ferro" },
+    { src: "/real/lisboa-estrela.jpg", alt: "Prédio de habitação com fachada de azulejo" },
+    { src: "/real/lisboa-predios-janela.jpg", alt: "Prédios de habitação vistos da janela" },
   ],
 };
 
@@ -57,10 +52,10 @@ const SCENARIOS = [100, 95, 90, 85].map((pct) => {
 });
 
 const STATES = [
-  { h: "Comprovada", d: "Confirmada com documento: caderneta, certidão, licença, atas do condomínio.", ex: "Área da caderneta", img: "/real/aveiro-azulejos.jpg" },
-  { h: "Declarada", d: "Dita pelo dono, ainda sem documento que a confirme.", ex: "Ano das últimas obras", img: "/real/apt-quarto-janela.jpg" },
-  { h: "Estimada", d: "Calculada por nós ou pelos parceiros, como o orçamento de obra ou os cenários de crédito.", ex: "Orçamento da cozinha", img: "/real/apt-cozinha-mesa.jpg" },
-  { h: "Desconhecida", d: "Ainda não sabemos. Fica escrito, para não ser surpresa.", ex: "Estado da canalização interior", img: "/real/apt-quarto-2.jpg" },
+  { h: "Comprovada", d: "Confirmada com documento: caderneta, certidão, licença, atas do condomínio.", ex: "Área da caderneta", img: "/opt/valorizar.jpg" },
+  { h: "Declarada", d: "Dita pelo dono, ainda sem documento que a confirme.", ex: "Ano das últimas obras", img: "/opt/obra-janela.jpg" },
+  { h: "Estimada", d: "Calculada por nós ou pelos parceiros, como o orçamento de obra ou os cenários de crédito.", ex: "Orçamento da cozinha", img: "/opt/closeup.jpg" },
+  { h: "Desconhecida", d: "Ainda não sabemos. Fica escrito, para não ser surpresa.", ex: "Estado da canalização interior", img: "/dossier/canalizacao.jpg" },
 ];
 
 const PROTECTION = [
@@ -178,7 +173,7 @@ export function DossierPage() {
     <MonoPage buyer>
       {/* 1. Título + barra de factos (como numa página de imóvel) */}
       <header className="bg-white" style={{ fontFamily: SANS }}>
-        <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-32 md:px-[5vw] md:pb-14 md:pt-44">
+        <div className="mx-auto max-w-[1400px] px-4 pb-10 pt-32 md:px-[5vw] md:pb-14 md:pt-44">
           <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-8">
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
@@ -212,7 +207,7 @@ export function DossierPage() {
       </header>
 
       {/* 2. Galeria com separadores */}
-      <section className="bg-white px-5 md:px-[5vw]" style={{ fontFamily: SANS }}>
+      <section className="bg-white px-4 md:px-[5vw]" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px]">
           <Gallery />
         </div>
@@ -315,7 +310,7 @@ export function DossierPage() {
         eyebrow="Para quem compra"
         title="Quer receber o próximo dossier?"
         text="Simule o crédito e entre na base. As casas compatíveis chegam-lhe antes de irem para os portais."
-        image="/real/aveiro-canal-dourado.jpg"
+        image="/pessoas/amigos-cozinha.jpg"
       >
         <Btn onClick={openBuyer} variant="solid-light">Simular crédito</Btn>
         <Btn href="/oportunidades" variant="ghost-light">Como compra connosco</Btn>

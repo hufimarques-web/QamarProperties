@@ -49,7 +49,7 @@ function SideColumn({ p, img, layout, mobile }) {
     box = { left, width: `${layout.col}vw`, top: `${layout.top}%`, bottom: `${layout.bottom}%` };
   }
   return (
-    <motion.div className="absolute overflow-hidden bg-neutral-100" style={{ ...box, y, opacity }}>
+    <motion.div className="will-change-transform [backface-visibility:hidden] absolute overflow-hidden bg-neutral-100" style={{ ...box, y, opacity }}>
       <img src={img.src} alt={img.alt} className="h-full w-full object-cover" loading="lazy" />
     </motion.div>
   );
@@ -90,44 +90,24 @@ function FlyingWord({ p, ready }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const update = () => {
+  // geometria (medida só quando a página muda de tamanho, nunca durante o scroll)
+  const geo = useRef(null);
+  const measure = () => {
     const layer = layerRef.current;
     const fly = flyRef.current;
     const span = spanRef.current;
     const logo = document.querySelector("[data-nav-logo]");
-    if (!layer || !fly || !span) return;
-    const v = p.get();
-    const t = easeInOut(Math.min(1, Math.max(0, v / FLY_END)));
-    // com o menu do telemóvel aberto, o logótipo volta e a palavra esconde-se
-    const menuOpen = document.querySelector("[data-nav-header]")?.dataset.menuOpen === "true";
-    layer.style.visibility = menuOpen ? "hidden" : "";
-    if (menuOpen) {
-      if (logo) logo.style.opacity = "1";
-      return;
-    }
-
-    // a palavra só existe no topo; no fim entrega o lugar ao logótipo
-    // em repouso mostra-se a cópia de dentro da cena (atrás da casa); ao fazer scroll, esta voa
-    fly.style.opacity = v <= REST ? "0" : String(t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.1));
-    if (logo) {
-      logo.style.transition = "none";
-      logo.style.opacity = String(t < 0.85 ? 0 : (t - 0.85) / 0.15);
-    }
-    if (!logo || t === 0) {
-      fly.style.transform = "none";
-      return;
-    }
-
-    // medidas da letra só quando mudam (redimensionar), não a cada frame do scroll
+    if (!layer || !fly || !span || !logo) return (geo.current = null);
+    const prev = fly.style.transform;
+    fly.style.transform = "none";
     if (!metrics.current) {
       const size = parseFloat(getComputedStyle(span).fontSize);
       metrics.current = { size, ...fontMetrics(size) };
     }
-    const size = metrics.current.size;
     const m = metrics.current;
+    const size = m.size;
     const lr = layer.getBoundingClientRect();
     const nat = { left: lr.left + fly.offsetLeft, top: lr.top + fly.offsetTop, width: fly.offsetWidth };
-    // tinta da palavra grande, sem transformação
     const pad = SPACING * size;
     const ink = {
       left: nat.left + pad - m.qLeft,
@@ -135,48 +115,84 @@ function FlyingWord({ p, ready }) {
       base: nat.top + (0.8 * size - (m.asc + m.desc)) / 2 + m.asc,
     };
     ink.cap = ink.base - m.cap;
-    // tinta do QAMAR no logótipo da barra
     const L = logo.getBoundingClientRect();
+    // a barra entra com uma animação vertical: usa a posição final (sem o translate)
+    const header = document.querySelector("[data-nav-header]");
+    const hy = header ? new DOMMatrixReadOnly(getComputedStyle(header).transform).m42 || 0 : 0;
     const dst = {
       left: L.left + L.width * LOGO_INK.left,
       right: L.left + L.width * LOGO_INK.right,
-      cap: L.top + L.height * LOGO_INK.cap,
-      base: L.top + L.height * LOGO_INK.base,
+      cap: L.top - hy + L.height * LOGO_INK.cap,
+      base: L.top - hy + L.height * LOGO_INK.base,
     };
-    // escala pela altura das maiúsculas; alinha pelo centro e pela linha de base
-    const sEnd = (dst.base - dst.cap) / (ink.base - ink.cap);
-    const s = lerp(1, sEnd, t);
-    const cx = lerp((ink.left + ink.right) / 2, (dst.left + dst.right) / 2, t);
-    const by = lerp(ink.base, dst.base, t);
-    const ax = (ink.left + ink.right) / 2 - nat.left;
-    const ay = ink.base - nat.top;
-    fly.style.transform = `translate(${cx - nat.left - s * ax}px, ${by - nat.top - s * ay}px) scale(${s})`;
+    fly.style.transform = prev;
+    geo.current = {
+      sEnd: (dst.base - dst.cap) / (ink.base - ink.cap),
+      cx0: (ink.left + ink.right) / 2,
+      cx1: (dst.left + dst.right) / 2,
+      by0: ink.base,
+      by1: dst.base,
+      ax: (ink.left + ink.right) / 2 - nat.left,
+      ay: ink.base - nat.top,
+      nl: nat.left,
+      nt: nat.top,
+    };
+  };
+
+  // a cada frame do scroll: só opacidade e transform (sem medir nada)
+  const update = () => {
+    const layer = layerRef.current;
+    const fly = flyRef.current;
+    const logo = document.querySelector("[data-nav-logo]");
+    if (!layer || !fly) return;
+    const v = p.get();
+    const t = easeInOut(Math.min(1, Math.max(0, v / FLY_END)));
+    const menuOpen = document.querySelector("[data-nav-header]")?.dataset.menuOpen === "true";
+    layer.style.visibility = menuOpen ? "hidden" : "";
+    if (menuOpen) {
+      if (logo) logo.style.opacity = "1";
+      return;
+    }
+    fly.style.opacity = v <= REST ? "0" : String(t < 0.9 ? 1 : Math.max(0, 1 - (t - 0.9) / 0.1));
+    if (logo) {
+      logo.style.transition = "none";
+      logo.style.opacity = String(t < 0.85 ? 0 : (t - 0.85) / 0.15);
+    }
+    if (!geo.current) measure();
+    const g = geo.current;
+    if (!g || t === 0) {
+      fly.style.transform = "translate3d(0,0,0)";
+      return;
+    }
+    const sc = lerp(1, g.sEnd, t);
+    const cx = lerp(g.cx0, g.cx1, t);
+    const by = lerp(g.by0, g.by1, t);
+    fly.style.transform = `translate3d(${cx - g.nl - sc * g.ax}px, ${by - g.nt - sc * g.ay}px, 0) scale(${sc})`;
   };
 
   useMotionValueEvent(p, "change", update);
   useEffect(() => {
     if (!mounted) return;
-    update();
-    document.fonts?.ready.then(() => {
-      metrics.current = null; // a letra chegou: medir de novo
-      update();
-    });
-    const onResize = () => {
+    const remeasure = () => {
       metrics.current = null;
+      measure();
       update();
     };
+    remeasure();
+    document.fonts?.ready.then(remeasure); // a letra chegou: medir de novo
+    const onResize = remeasure;
     window.addEventListener("resize", onResize);
     const header = document.querySelector("[data-nav-header]");
     const mo = new MutationObserver(update);
     if (header) mo.observe(header, { attributes: true, attributeFilter: ["data-menu-open"] });
     // a barra entra e muda de altura com transições: acompanha-as só nesses momentos
-    const timers = [300, 800, 1600, 2600].map((ms) => setTimeout(update, ms));
-    header?.addEventListener("transitionend", update);
+    const timers = [300, 800, 1600, 2600].map((ms) => setTimeout(remeasure, ms));
+    header?.addEventListener("transitionend", remeasure);
     return () => {
       window.removeEventListener("resize", onResize);
       mo.disconnect();
       timers.forEach(clearTimeout);
-      header?.removeEventListener("transitionend", update);
+      header?.removeEventListener("transitionend", remeasure);
       const logo = document.querySelector("[data-nav-logo]");
       if (logo) {
         logo.style.opacity = "";
@@ -241,9 +257,9 @@ export function MonoHero({ ready = true }) {
       {/* QAMAR gigante: com o scroll encolhe e voa até ao logótipo da barra */}
       <FlyingWord p={p} ready={ready} />
       <div className="sticky top-0 h-[100svh] overflow-hidden md:h-screen">
-        <motion.div className="absolute inset-0" style={{ y: stripY }}>
+        <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ y: stripY }}>
           {/* Coluna do meio: a cena inteira, recortada pelo scroll */}
-          <motion.div className="absolute inset-0 bg-white" style={{ clipPath: clip }}>
+          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0 bg-white" style={{ clipPath: clip }}>
             <div className="absolute inset-0" style={{ perspective: 1100, perspectiveOrigin: "50% 30%" }}>
             {/* Transição 3D depois da entrada: a câmara vem rasante sobre o canal até à casa */}
             <motion.div
@@ -253,7 +269,7 @@ export function MonoHero({ ready = true }) {
               animate={ready ? { rotateX: 0, scale: 1, y: "0%" } : { rotateX: 24, scale: 1.55, y: "14%" }}
               transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1] }}
             >
-            <motion.div className="absolute inset-0" style={{ scale: zoom, transformOrigin: "50% 44%" }}>
+            <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ scale: zoom, transformOrigin: "50% 44%" }}>
               {/* QAMAR em repouso, atrás da casa: no mesmo sítio da palavra que voa */}
               <motion.div
                 aria-hidden="true"
@@ -324,7 +340,7 @@ export function MonoHero({ ready = true }) {
                 >
                   Vai vender? Faça as contas →
                 </button>
-                <a href="/ferramentas/simulador-credito-habitacao" className="underline-offset-4 transition-colors hover:text-white hover:underline">
+                <a href="/oportunidades#simulador" className="underline-offset-4 transition-colors hover:text-white hover:underline">
                   Vai comprar? Simule o crédito →
                 </a>
               </motion.div>
