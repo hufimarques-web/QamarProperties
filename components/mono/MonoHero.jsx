@@ -11,6 +11,9 @@ import { HeroMosaic } from "./heroes/HeroMosaic";
 import { HeroMarquee } from "./heroes/HeroMarquee";
 import { HeroRing } from "./heroes/HeroRing";
 import { HeroPanels } from "./heroes/HeroPanels";
+import { HeroBlinds } from "./heroes/HeroBlinds";
+import { HeroLens } from "./heroes/HeroLens";
+import { HeroTiles } from "./heroes/HeroTiles";
 import { SANS } from "./heroes/sans";
 
 export { SANS };
@@ -29,8 +32,11 @@ const HEROES = [
   { n: 8, name: "Texto a correr", C: HeroMarquee },
   { n: 9, name: "Carrossel 3D", C: HeroRing },
   { n: 10, name: "Painéis", C: HeroPanels },
+  { n: 11, name: "Persianas", C: HeroBlinds },
+  { n: 12, name: "Janela", C: HeroLens },
+  { n: 13, name: "Azulejos", C: HeroTiles },
 ];
-const DEFAULT = 8;
+const DEFAULT = 12;
 
 export function MonoHero({ ready = true }) {
   const [n, setN] = useState(DEFAULT);

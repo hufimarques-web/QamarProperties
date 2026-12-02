@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
   useAnimationFrame,
@@ -13,25 +12,17 @@ import {
 } from "framer-motion";
 import { SANS } from "./sans";
 
-// Topo "texto a correr": fotografias reais em ecrã inteiro, a trocar devagar, e a
-// atravessá-las uma frase gigante que corre sem parar, com pequenas fotografias
-// entre as frases. O scroll acelera-a, inclina-a e inverte o sentido ao subir.
-// À direita, um cartão branco com a ação e o nome do sítio da fotografia.
+// Topo "texto a correr": uma fotografia real em ecrã inteiro e, a atravessá-la,
+// uma frase gigante que corre sem parar. O scroll acelera-a, inclina-a e inverte
+// o sentido ao subir. À direita, um cartão branco retangular com a ação.
 
 const EASE = [0.16, 1, 0.3, 1];
 const CUT = [0.76, 0, 0.24, 1];
 const openSeller = (detail = {}) => window.dispatchEvent(new CustomEvent("open-investment-form", { detail }));
 
-const SLIDES = [
-  { img: "/real/sala-janelas.jpg", place: "Sala com vista, Aveiro" },
-  { img: "/real/aveiro-canal-tarde.jpg", place: "Canal Central, Aveiro" },
-  { img: "/real/apt-sala.jpg", place: "Apartamento T2, Glória" },
-  { img: "/real/costa-nova.jpg", place: "Costa Nova, Ílhavo" },
-];
-const SLIDE_MS = 6500;
+const PHOTO = "/real/sala-janelas.jpg";
 
 const WORDS = ["Diga quanto quer receber", "Vendemos em 60 dias", "Sem comissão a somar"];
-const THUMBS = ["/hero-field/f3.jpg", "/hero-field/f7.jpg", "/hero-field/f11.jpg"];
 
 function Sequence() {
   return (
@@ -39,9 +30,7 @@ function Sequence() {
       {WORDS.map((w, k) => (
         <span key={w} className="inline-flex items-center">
           <span>{w}</span>
-          <span className="mx-[0.28em] inline-block h-[0.62em] w-[1.05em] overflow-hidden align-middle">
-            <img src={THUMBS[k]} alt="" className="h-full w-full object-cover" draggable={false} />
-          </span>
+          <span className="mx-[0.35em] inline-block h-[0.07em] w-[0.6em] bg-current align-middle" />
         </span>
       ))}
     </span>
@@ -79,12 +68,6 @@ function Runner({ p, dir = 1, base = 55, className = "", style, children }) {
 
 export function HeroMarquee({ ready = true }) {
   const ref = useRef(null);
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (!ready) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % SLIDES.length), SLIDE_MS);
-    return () => clearTimeout(t);
-  }, [i, ready]);
 
   const { scrollYProgress: p, scrollY } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(p, [0, 1], ["0%", "22%"]);
@@ -103,25 +86,14 @@ export function HeroMarquee({ ready = true }) {
         animate={{ clipPath: ready ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
         transition={{ duration: 1.5, ease: CUT, delay: 0.1 }}
       >
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={i}
-            className="absolute inset-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.6, ease: "easeInOut" }}
-          >
-            <motion.img
-              src={SLIDES[i].img}
-              alt={SLIDES[i].place}
-              className="h-full w-full object-cover"
-              initial={{ scale: 1.16 }}
-              animate={{ scale: 1.02 }}
-              transition={{ duration: SLIDE_MS / 1000 + 1.6, ease: "linear" }}
-            />
-          </motion.div>
-        </AnimatePresence>
+        <motion.img
+          src={PHOTO}
+          alt="Sala luminosa com janelas grandes"
+          className="h-full w-full object-cover"
+          initial={{ scale: 1.2 }}
+          animate={{ scale: ready ? 1.03 : 1.2 }}
+          transition={{ duration: 2.6, ease: EASE, delay: 0.1 }}
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/60" />
       </motion.div>
 
@@ -163,9 +135,7 @@ export function HeroMarquee({ ready = true }) {
         transition={{ delay: 1.3, duration: 1 }}
       >
         <span>Imobiliária · Aveiro</span>
-        <span className="tabular-nums">
-          {String(i + 1).padStart(2, "0")} <span className="text-white/45">/ {String(SLIDES.length).padStart(2, "0")}</span>
-        </span>
+        <span>Valor líquido</span>
       </motion.div>
       </motion.div>
 
@@ -196,34 +166,8 @@ export function HeroMarquee({ ready = true }) {
         animate={{ clipPath: ready ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }}
         transition={{ duration: 1.1, ease: CUT, delay: 1.1 }}
       >
-        {/* tempo da fotografia */}
-        <div className="h-[2px] w-full bg-neutral-200">
-          <motion.div
-            key={`bar-${i}`}
-            className="h-full bg-[#0A0A0A]"
-            initial={{ width: "0%" }}
-            animate={{ width: ready ? "100%" : "0%" }}
-            transition={{ duration: SLIDE_MS / 1000, ease: "linear" }}
-          />
-        </div>
         <div className="p-5 md:p-7">
-          <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
-            <span className="whitespace-nowrap">Valor líquido</span>
-            <span className="relative hidden h-[1.2em] overflow-hidden whitespace-nowrap sm:block text-right normal-case tracking-normal">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={i}
-                  className="block"
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  exit={{ y: "-100%" }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                >
-                  {SLIDES[i].place}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Imobiliária em Aveiro</p>
           <p className="mt-3 text-[19px] font-medium leading-[1.2] tracking-[-0.02em] sm:mt-4 sm:text-[22px] md:text-[24px]">
             Recebe o valor que nos disser. Só ganhamos acima dele.
           </p>
