@@ -1,12 +1,10 @@
 import "./globals.css";
 import { sans, serif } from "./fonts";
-import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { SITE, SITE_URL } from "@/lib/site";
 import { LOCAIS } from "@/lib/locais";
 import { MobileTabBar } from "@/components/shared/MobileTabBar";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { CookiePreferences } from "@/components/legal/CookiePreferences";
-import { ScrollHint } from "@/components/shared/ScrollHint";
 
 export const viewport = {
   width: "device-width",
@@ -113,14 +111,12 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <SmoothScroll />
         {children}
         {/* Espaço para a barra inferior do telemóvel não tapar o rodapé */}
         <div className="h-[calc(60px+env(safe-area-inset-bottom))] bg-[#141011] md:hidden" aria-hidden="true" />
         <MobileTabBar />
         <WhatsAppButton />
         <CookiePreferences />
-        <ScrollHint />
       </body>
     </html>
   );

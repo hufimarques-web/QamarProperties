@@ -117,8 +117,8 @@ export function TeamPage() {
             transition={{ duration: 1, ease: EASE, delay: 0.5 }}
           >
             <Lead className="md:col-span-4 md:col-start-9">
-              Quem vende e quem compra têm sempre um responsável direto. Por trás, equipas de vendas, obras, imagem 3D, jurídica e
-              de crédito trabalham na mesma casa ao mesmo tempo.
+              Somos gestores de propriedades: quem vende e quem compra tem sempre um responsável direto. Por trás, equipas de vendas,
+              obras, imagem 3D, jurídica e de crédito trabalham na mesma casa ao mesmo tempo.
             </Lead>
           </motion.div>
         </div>

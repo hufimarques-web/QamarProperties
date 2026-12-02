@@ -122,7 +122,7 @@ export function Navbar14() {
           nav.isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
         } ${
           isMono
-            ? "lg:top-4 lg:mx-auto lg:w-[92%] lg:max-w-[1080px] lg:rounded-[4px] lg:border lg:border-black/[0.06] lg:!bg-white/[0.97] lg:!py-0 lg:shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
+            ? "lg:border-b lg:border-black/[0.07] lg:!bg-white/[0.96] lg:!py-0 lg:backdrop-blur-md"
             : ""
         }`}
         style={isMono ? { fontFamily: "var(--font-sans), system-ui, sans-serif" } : undefined}
@@ -132,7 +132,7 @@ export function Navbar14() {
         animate={{ y: 0, opacity: nav.isPastHero ? 0 : 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className={`relative mx-auto flex h-[56px] md:h-[64px] max-w-7xl items-center justify-between px-5 md:px-6 lg:px-8 ${isMono ? "lg:h-[60px] lg:!px-6" : ""}`}>
+        <div className={`relative mx-auto flex h-[56px] max-w-[1400px] items-center justify-between px-4 md:h-[64px] md:px-[5vw] ${isMono ? "lg:h-[72px]" : ""}`}>
 
           {/* Inline SVG Logo with dynamic fill to match page background */}
           <Link href="/" className="flex items-center overflow-visible">
@@ -155,7 +155,7 @@ export function Navbar14() {
                   key={href}
                   href={href}
                   data-text={label}
-                  className={`nav-slide ${isMono ? "text-[14px] font-normal" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${
+                  className={`nav-slide ${isMono ? "text-[11px] font-medium uppercase tracking-[0.18em]" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${
                     isActive ? activeColorClass : textColorClass
                   }`}
                 >
@@ -172,7 +172,7 @@ export function Navbar14() {
             >
               <button
                 data-text="Recursos"
-                className={`nav-slide flex items-center gap-1.5 ${isMono ? "text-[14px] font-normal" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${textColorClass}`}
+                className={`nav-slide flex items-center gap-1.5 ${isMono ? "text-[11px] font-medium uppercase tracking-[0.18em]" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${textColorClass}`}
               >
                 <span>Recursos</span>
                 <motion.span
@@ -190,7 +190,7 @@ export function Navbar14() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute left-0 top-full mt-2 min-w-[180px] border border-white/10 bg-[#4C3D4A]/95 backdrop-blur-md p-2 shadow-xl rounded-xl"
+                    className="absolute left-0 top-full mt-3 min-w-[220px] border border-black/[0.07] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
                   >
                     {dropdownLinks.map(({ href, label }) => {
                       const isActive = pathname === href;
@@ -198,10 +198,8 @@ export function Navbar14() {
                         <Link
                           key={href}
                           href={href}
-                          className={`block px-4 py-2.5 rounded-lg font-body text-sm transition-colors ${
-                            isActive
-                              ? "bg-white/10 text-gold"
-                              : "text-cream/80 hover:bg-white/10 hover:text-cream"
+                          className={`block px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
+                            isActive ? "bg-neutral-100 text-[#0A0A0A]" : "text-neutral-600 hover:bg-neutral-50 hover:text-[#0A0A0A]"
                           }`}
                         >
                           {label}
@@ -215,17 +213,20 @@ export function Navbar14() {
           </nav>
 
           {/* CTA — rounded pill */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-6 lg:flex">
+            <a href="tel:+351967708397" className={`text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}>
+              +351 967 708 397
+            </a>
             <Link
               href="/oportunidades#formulario-comprador"
-              className={`font-body text-sm font-medium transition-colors duration-300 ${textColorClass}`}
+              className={`text-[11px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}
             >
               Sou comprador
             </Link>
             <Link
               href="/#formulario"
               onClick={openSeller}
-              className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] ${isHomepage ? "btn-lux--ghost-light" : "btn-lux--solid-dark"}`}
+              className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] ${isHomepage ? "btn-lux--ghost-light" : "btn-lux--ghost-dark"}`}
             >
               Vender a minha casa
             </Link>

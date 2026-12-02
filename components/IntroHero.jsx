@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { MonoHero } from "./mono/MonoHero";
+import { HomeHero } from "./home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Imagens do loader (rodam no centro enquanto o contador sobe)
@@ -16,10 +16,10 @@ const LOADER_IMAGES = [
 const HERO_IMAGE_MOBILE = "/intro/hero-mobile.jpg";
 
 // Tempos da entrada (ms)
-const T_LOGO = 1900; // contador chega a 100: a imagem sai e o logo aparece em grande
-const T_FLY = 3300; // o logo sobe e encolhe até ao menu (como na Emaar)
-const T_REVEAL = 3500; // o fundo creme dissolve-se e mostra o topo do site
-const T_DONE = 4600; // fim (o logo do menu toma o lugar do logo da entrada)
+const T_LOGO = 1300; // contador chega a 100: a imagem sai e o logo aparece em grande
+const T_FLY = 2200; // o logo sobe e encolhe até ao menu (como na Emaar)
+const T_REVEAL = 2350; // o fundo creme dissolve-se e mostra o topo do site
+const T_DONE = 3300; // fim (o logo do menu toma o lugar do logo da entrada)
 
 const EASE = [0.76, 0, 0.24, 1];
 const SERIF = "var(--font-serif), Georgia, serif";
@@ -44,7 +44,7 @@ function Intro({ onReveal, onDone }) {
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    const cycle = setInterval(() => setImgIndex((i) => (i + 1) % LOADER_IMAGES.length), 300);
+    const cycle = setInterval(() => setImgIndex((i) => (i + 1) % LOADER_IMAGES.length), 240);
 
     const t1 = setTimeout(() => {
       clearInterval(cycle);
@@ -170,9 +170,9 @@ function Intro({ onReveal, onDone }) {
 // Fundo escuro com a foto ao fundo, o logo aparece no centro, desenha-se uma linha
 // dourada e surge a frase. Depois o logo encolhe e voa até ao lugar do logo no menu
 // (canto superior esquerdo) enquanto o fundo se dissolve no topo do site.
-const M_MOVE = 2600; // o logo começa a voar para o menu
-const M_REVEAL = 2850; // o fundo começa a dissolver-se
-const M_DONE = 3900; // fim: o logo do menu toma o lugar do logo da entrada
+const M_MOVE = 1800; // o logo começa a voar para o menu
+const M_REVEAL = 2000; // o fundo começa a dissolver-se
+const M_DONE = 3000; // fim: o logo do menu toma o lugar do logo da entrada
 
 function IntroMobile({ onReveal, onDone }) {
   const [phase, setPhase] = useState("logo"); // logo → move → reveal
@@ -334,7 +334,7 @@ export function IntroHero() {
         ))}
 
       {/* Topo ao estilo MONO (computador e telemóvel) */}
-      <MonoHero ready={revealed} />
+      <HomeHero ready={revealed} />
 
     </>
   );

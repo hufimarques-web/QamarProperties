@@ -14,6 +14,7 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -283,20 +284,6 @@ body.qamar-intro [data-nav-logo] {
   50% { opacity: 0; }
 }
 
-/* Cenas no telemóvel: pontos de paragem nativos (um deslizar = um passo) */
-html.scene-snapping {
-  scroll-snap-type: y proximity;
-}
-.scene-snap {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
 /* Tipografia: títulos equilibrados e parágrafos sem palavras soltas (sem "blocos" de texto) */
 h1,
 h2,
@@ -309,16 +296,17 @@ figcaption {
   text-wrap: pretty;
 }
 
-/* Indicador de scroll */
-@keyframes hintWheel {
-  0% { transform: translate(-50%, 0); opacity: 0; }
-  20% { opacity: 1; }
-  70% { transform: translate(-50%, 9px); opacity: 0; }
-  100% { transform: translate(-50%, 9px); opacity: 0; }
+/* "Scroll para explorar": a linha desce (como na Emaar) */
+@keyframes cueLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
-@keyframes hintDown {
-  0%, 100% { transform: translateY(0); opacity: 0.55; }
-  50% { transform: translateY(5px); opacity: 1; }
+
+/* Títulos institucionais (estilo Emaar): peso normal e espaçamento natural */
+.mono-root h1,
+.mono-root h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 /* Entrada do topo das páginas de conteúdo: CSS puro (corre antes do JavaScript, bom para o LCP) */

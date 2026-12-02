@@ -265,34 +265,42 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", children,
   );
 }
 
-// Moldura branca que se abre até ao ecrã inteiro, com uma frase grande por cima (ERA Residence)
+// Painel de ecrã inteiro com foto, título ao centro e frase em baixo (estilo Emaar).
+// Scroll nativo: só uma revelação suave quando entra no ecrã, nada preso ao scroll.
 export function ExpandImage({ src, alt = "", caption, title }) {
   const ref = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const clip = useTransform(p, [0, 0.6], ["inset(12% 10% 12% 10% round 3px)", "inset(0% 0% 0% 0% round 0px)"]);
-  const scale = useTransform(p, [0, 0.6], [1.2, 1]);
-  const titleOpacity = useTransform(p, [0.25, 0.5], [1, 0]);
-  const titleY = useTransform(p, [0.25, 0.5], [0, -40]);
-  const capOpacity = useTransform(p, [0.6, 0.8], [0, 1]);
-  const capY = useTransform(p, [0.6, 0.8], [30, 0]);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
   return (
-    <section ref={ref} data-scene data-scene-duration="1.8" className="relative h-[240vh] bg-white" style={{ fontFamily: SANS }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ clipPath: clip }}>
-          <motion.img {...rimg(src)} alt={alt} className="will-change-transform [backface-visibility:hidden] h-full w-full object-cover" style={{ scale }} />
-          <div className="absolute inset-0 bg-black/35" />
+    <section ref={ref} className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black" style={{ fontFamily: SANS }}>
+      <motion.img
+        {...rimg(src)}
+        alt={alt}
+        className="absolute inset-0 h-full w-full object-cover"
+        initial={{ scale: 1.08 }}
+        animate={inView ? { scale: 1 } : {}}
+        transition={{ duration: 2.4, ease: EASE }}
+      />
+      <div className="absolute inset-0 bg-black/40" />
+      {title && (
+        <motion.div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-white"
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
+        >
+          <p className="font-normal tracking-[-0.02em]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)", lineHeight: 1 }}>{title}</p>
         </motion.div>
-        {title && (
-          <motion.div className="will-change-transform [backface-visibility:hidden] pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-white" style={{ opacity: titleOpacity, y: titleY }}>
-            <p className="font-medium tracking-[-0.035em]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)", lineHeight: 1 }}>{title}</p>
-          </motion.div>
-        )}
-        {caption && (
-          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-x-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] text-white md:inset-x-[5vw] md:bottom-14" style={{ opacity: capOpacity, y: capY }}>
-            {caption}
-          </motion.div>
-        )}
-      </div>
+      )}
+      {caption && (
+        <motion.div
+          className="absolute inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] text-white md:inset-x-[5vw] md:bottom-14"
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1.2, ease: EASE, delay: 0.45 }}
+        >
+          {caption}
+        </motion.div>
+      )}
     </section>
   );
 }
@@ -346,33 +354,13 @@ export function Statement({ label, text, note, light }) {
   );
 }
 
-// Galeria horizontal presa: o scroll vertical move os cartões para o lado
+// Galeria horizontal: fila que desliza com o dedo ou o trackpad (scroll nativo, com paragens)
 export function HorizontalScroll({ head, children }) {
-  const ref = useRef(null);
-  const trackRef = useRef(null);
-  const [dist, setDist] = useState(0);
-  useEffect(() => {
-    const measure = () => {
-      const t = trackRef.current;
-      if (t) setDist(Math.max(0, t.scrollWidth - window.innerWidth));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const id = setTimeout(measure, 800);
-    return () => {
-      window.removeEventListener("resize", measure);
-      clearTimeout(id);
-    };
-  }, []);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const x = useTransform(p, [0, 1], [0, -dist]);
   return (
-    <section ref={ref} data-scene data-scene-duration="2.8" className="relative bg-[#F7F7F5]" style={{ height: `calc(100vh + ${dist}px)`, fontFamily: SANS }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-24">
-        <div className="mx-auto w-full max-w-[1400px] px-4 md:px-[5vw]">{head}</div>
-        <motion.div ref={trackRef} className="mt-10 flex w-max gap-4 px-4 md:mt-14 md:gap-6 md:px-[5vw]" style={{ x }}>
-          {children}
-        </motion.div>
+    <section className="relative bg-[#F3F1EC] py-20 md:py-28" style={{ fontFamily: SANS }}>
+      <div className="mx-auto w-full max-w-[1400px] px-4 md:px-[5vw]">{head}</div>
+      <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] md:mt-14 md:gap-6 md:px-[5vw] [&>*]:snap-start">
+        {children}
       </div>
     </section>
   );

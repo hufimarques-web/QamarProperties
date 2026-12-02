@@ -8,9 +8,7 @@ import { SITE } from "@/lib/site";
 import { CONCELHOS } from "@/lib/locais";
 import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
-import { CompactSim, StickyCta } from "./Conversion";
-import { RoomTunnel } from "./RoomTunnel";
-import { useIsMobile } from "@/components/shared/MobileCascade";
+import { Chapter, StackPanels, SimSection, ReportSection } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -31,67 +29,9 @@ const fadeUp = (delay = 0) => ({
 
 function Eyebrow({ children, light }) {
   return (
-    <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-500"}`}>
+    <p className={`text-[11px] font-medium uppercase tracking-[0.28em] ${light ? "text-white/70" : "text-neutral-600"}`}>
       {children}
     </p>
-  );
-}
-
-// ── 1. Frases que sobem com o scroll (como "Sustainable Architecture.") ──
-// Seguem o scroll: cada frase sobe de baixo, pára ao centro para se ler e continua a subir
-// enquanto a seguinte já vem a entrar. Nunca há ecrã vazio: a primeira já está ao centro.
-function Phrase({ p, i, n, children }) {
-  const s = i / n;
-  const e = (i + 1) / n;
-  const first = i === 0;
-  const last = i === n - 1;
-  const at = [];
-  const op = [];
-  const ys = [];
-  if (!first) {
-    at.push(s - 0.09, s + 0.05);
-    op.push(0, 1);
-    ys.push("38vh", "0vh");
-  } else {
-    at.push(0);
-    op.push(1);
-    ys.push("0vh");
-  }
-  if (!last) {
-    at.push(e - 0.05, e + 0.09);
-    op.push(1, 0);
-    ys.push("0vh", "-38vh");
-  } else {
-    at.push(1);
-    op.push(1);
-    ys.push("0vh");
-  }
-  const opacity = useTransform(p, at, op);
-  const y = useTransform(p, at, ys);
-  return (
-    <motion.h2
-      className="absolute inset-x-0 px-6 text-center font-medium tracking-[-0.035em] text-[#0A0A0A] will-change-transform"
-      style={{ opacity, y, fontSize: "clamp(42px, 5.6vw, 96px)", lineHeight: 1 }}
-    >
-      {children}
-    </motion.h2>
-  );
-}
-
-export function MonoStatement() {
-  const ref = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const lines = ["Diga quanto quer receber.", "A venda mais rápida do mercado.", "Sem comissão a somar."];
-  return (
-    <section ref={ref} data-scene data-scene-duration="2.4" data-scene-stops="0,0.5,1" className="relative h-[240vh] bg-white">
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
-        {lines.map((l, i) => (
-          <Phrase key={l} p={p} i={i} n={lines.length}>
-            {l}
-          </Phrase>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -118,7 +58,7 @@ const DELIVERABLES = [
 
 export function MonoGallery() {
   return (
-    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32">
+    <section className="relative z-10 bg-[#F3F1EC] px-4 py-20 md:px-[5vw] md:py-32">
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10">
           <motion.div className="md:col-span-6" {...fadeUp()}>
@@ -134,6 +74,10 @@ export function MonoGallery() {
               Para além da fotografia e das plantas, cada casa leva o relatório do seu estado e os orçamentos de obra. O comprador
               decide com toda a informação, e a venda avança com mais segurança e rapidez. Tudo por nossa conta.
             </p>
+            <Link href="/oportunidade" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#0A0A0A]">
+              <span className="block h-px w-10 bg-[#0A0A0A]" />
+              Ver o dossier da casa
+            </Link>
           </motion.div>
         </div>
 
@@ -142,7 +86,7 @@ export function MonoGallery() {
           {DELIVERABLES.map((d, i) => (
             <motion.li
               key={d.t}
-              className="flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-200 p-5 md:w-auto md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
+              className="flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-300/70 bg-white/60 p-5 md:w-auto md:bg-transparent md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
               {...fadeUp((i % 3) * 0.08)}
             >
               <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
@@ -158,7 +102,7 @@ export function MonoGallery() {
           {TILES.map((t, i) => (
             <motion.figure
               key={t.src}
-              className={`group relative overflow-hidden rounded-[3px] border border-neutral-200 bg-[#F7F7F5] ${t.cls}`}
+              className={`group relative overflow-hidden rounded-[2px] bg-[#E9E6DF] ${t.cls}`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -178,137 +122,6 @@ export function MonoGallery() {
   );
 }
 
-// ── 3. Secção escura: três etapas sobre a mesma imagem ──
-const STAGES = [
-  { t: "Estudo de mercado.", d: "Vendas reais, não anúncios. Recebe-o antes de nos dizer o seu valor." },
-  { t: "Valorização.", d: "Relatório da casa, orçamentos de obra, dossier e fotografia. Por nossa conta." },
-  { t: "Escritura em 60 dias.", d: "Nunca abaixo do seu valor líquido. Se não vendermos, saímos." },
-];
-
-function Stage({ p, i, s }) {
-  const a = 0.04 + i * 0.19;
-  const b = a + 0.19;
-  const last = i === STAGES.length - 1;
-  const range = last ? [a, a + 0.06, 0.6, 0.66] : [a, a + 0.06, b - 0.04, b];
-  const opacity = useTransform(p, range, [0, 1, 1, 0]);
-  const y = useTransform(p, range, [40, 0, 0, -40]);
-  return (
-    <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white" style={{ opacity, y }}>
-      <p className="mb-6 text-[12px] font-medium uppercase tracking-[0.24em] text-white/60">
-        0{i + 1} / 03
-      </p>
-      <h2 className="font-medium tracking-[-0.035em]" style={{ fontSize: "clamp(44px, 6.4vw, 112px)", lineHeight: 1 }}>
-        {s.t}
-      </h2>
-      <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[18px]">{s.d}</p>
-    </motion.div>
-  );
-}
-
-export function MonoStages() {
-  const ref = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const mobile = useIsMobile();
-  const scale = useTransform(p, [0, 0.62], [1.18, 1]);
-  // a imagem fecha-se num cartão e as outras duas fotos entram: ao lado (computador) ou em cima e em baixo (telemóvel)
-  const clip = useTransform(p, [0.64, 0.95], ["inset(0% 0% 0% 0%)", mobile ? "inset(36% 5% 36% 5%)" : "inset(9% 23% 9% 23%)"]);
-  const shade = useTransform(p, [0, 0.62, 0.8], [0.45, 0.4, 0.1]);
-  const leftX = useTransform(p, [0.68, 0.98], ["-110%", "0%"]);
-  const rightX = useTransform(p, [0.68, 0.98], ["110%", "0%"]);
-  return (
-    <section ref={ref} data-scene data-scene-duration="5" data-scene-stops="0.145,0.335,0.54,0.98" className="relative h-[380vh] bg-[#0A0A0A]" style={{ fontFamily: SANS }}>
-      <div className="sticky top-0 h-[100svh] overflow-hidden md:h-screen">
-        <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ clipPath: clip }}>
-          <motion.img
-            {...rimg("/real/aveiro-canal-tarde.jpg")}
-            alt="Canal de Aveiro ao fim da tarde"
-            className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
-            style={{ scale }}
-          />
-          <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
-          {STAGES.map((s, i) => (
-            <Stage key={s.t} p={p} i={i} s={s} />
-          ))}
-        </motion.div>
-        <motion.div className="absolute left-[5vw] right-[5vw] top-[11%] h-[23%] overflow-hidden md:bottom-[9%] md:left-[2vw] md:right-auto md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: leftX }}>
-          <img {...rimg("/pessoas/casal-cozinha.jpg")} alt="Casal a rir na cozinha de casa" className="h-full w-full object-cover" loading="lazy" />
-        </motion.div>
-        <motion.div className="absolute bottom-[11%] left-[5vw] right-[5vw] h-[23%] overflow-hidden md:bottom-[9%] md:left-auto md:right-[2vw] md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: rightX }}>
-          <img {...rimg("/real/lisboa-quarto.jpg")} alt="Quarto de um apartamento em Lisboa" className="h-full w-full object-cover" loading="lazy" />
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-// ── 4. Imagem que cresce no preto ──
-export function MonoGrow() {
-  const ref = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const mobile = useIsMobile();
-  const w = useTransform(p, [0, 0.6], [mobile ? "72vw" : "44vw", "100vw"]);
-  const h = useTransform(p, [0, 0.6], [mobile ? "48svh" : "52vh", mobile ? "100svh" : "100vh"]);
-  const radius = useTransform(p, [0, 0.6], [6, 0]);
-  const imgScale = useTransform(p, [0, 1], [1.25, 1]);
-  const textOpacity = useTransform(p, [0.62, 0.78], [0, 1]);
-  const textY = useTransform(p, [0.62, 0.78], [40, 0]);
-  return (
-    <section ref={ref} data-scene data-scene-duration="2.2" className="relative h-[260vh] bg-black" style={{ fontFamily: SANS }}>
-      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
-        <motion.div className="relative overflow-hidden" style={{ width: w, height: h, borderRadius: radius }}>
-          <motion.img
-            {...rimg("/real/defeito-infiltracao.jpg")}
-            alt="Teto e parede com infiltração e estuque a cair"
-            className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
-            style={{ scale: imgScale }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/10" />
-          {/* nota de relatório: o defeito escrito, como o comprador o recebe */}
-          <motion.div
-            className="will-change-transform [backface-visibility:hidden] absolute right-[6vw] top-[16vh] hidden w-[300px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:block"
-            style={{ opacity: textOpacity, y: textY }}
-          >
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
-            <p className="mt-2 text-[15px] font-medium leading-snug">Infiltração no teto da sala</p>
-            <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">
-              <span className="text-neutral-500">Reparação estimada</span>
-              <span className="font-medium tabular-nums">2 800 €</span>
-            </div>
-            <div className="mt-2 flex items-baseline justify-between text-[13px]">
-              <span className="text-neutral-500">Orçamento de obra</span>
-              <span className="font-medium">Incluído</span>
-            </div>
-            <p className="mt-2 text-[12px] leading-snug text-neutral-600">
-              Damos o valor e apresentamos o orçamento, caso seja preciso agir de imediato. Escrito e enviado ao comprador antes da visita.
-            </p>
-          </motion.div>
-          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]" style={{ opacity: textOpacity, y: textY }}>
-            {/* telemóvel: a nota do relatório entra no texto, para não tapar o título */}
-            <div className="mb-6 w-full max-w-[320px] bg-white px-4 py-3 text-[#0A0A0A] shadow-[0_14px_40px_rgba(0,0,0,0.35)] md:hidden">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
-              <div className="mt-1.5 flex items-baseline justify-between gap-3">
-                <p className="text-[14px] font-medium leading-snug">Infiltração no teto da sala</p>
-                <p className="shrink-0 text-[13px] font-medium tabular-nums">2 800 €</p>
-              </div>
-            </div>
-            <Eyebrow light>Transparência</Eyebrow>
-            <h2 className="mt-4 max-w-3xl font-medium tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.6vw, 80px)", lineHeight: 1.02 }}>
-              Mostramos os defeitos antes da visita.
-            </h2>
-            <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[17px]">
-              Infiltrações, fissuras, obras por legalizar: o que encontrarmos na casa vai por escrito, com a reparação estimada e o
-              orçamento de obra, para agir de imediato se for preciso. Tudo é conhecido antes da escritura.
-            </p>
-            <Link href="/depoimentos" className="btn-lux btn-lux--solid-light mt-8">
-              Ver como trabalhamos
-            </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 // ── 5. Três cartões (como "Compact / Standard / Premium") ──
 const CARDS = [
   { title: "Vender", alt: "Ilustração 3D de notas e moedas com uma chave: vender a casa pelo valor que quer receber", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/ilustracoes/porta-vender.jpg", action: openSeller },
@@ -318,21 +131,23 @@ const CARDS = [
 
 export function MonoCards() {
   return (
-    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px]">
+    <section className="bg-[#0B0B0B] py-20 text-white md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
         <motion.div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10" {...fadeUp()}>
           <div>
-            <Eyebrow>Por onde começar</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
+            <Eyebrow light>Por onde começar</Eyebrow>
+            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)" }}>
               Três portas de entrada.
             </h2>
           </div>
-          <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600">
+          <p className="max-w-sm text-[16px] leading-relaxed text-white/70">
             Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
           </p>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 gap-12 md:mt-16 md:grid-cols-3 md:gap-6">
+      </div>
+      {/* telemóvel: cartões que deslizam na horizontal; computador: três colunas */}
+      <div className="mx-auto mt-10 flex max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mt-16 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-[5vw] [&::-webkit-scrollbar]:hidden">
           {CARDS.map((c, i) => {
             const inner = (
               <>
@@ -346,15 +161,15 @@ export function MonoCards() {
                 </div>
                 <div className="mt-4 flex flex-col gap-1 text-left md:mt-5 md:flex-row md:items-start md:justify-between md:gap-6">
                   <div className="md:order-1">
-                    <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{c.title}</h3>
-                    <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-neutral-500">{c.text}</p>
+                    <h3 className="text-[20px] font-medium tracking-[-0.01em] text-white">{c.title}</h3>
+                    <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-white/60">{c.text}</p>
                   </div>
-                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600 md:order-2 md:shrink-0 md:text-[15px] md:normal-case md:tracking-normal md:text-[#0A0A0A]">{c.meta}</p>
+                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.2em] text-white/60 md:order-2 md:shrink-0">{c.meta}</p>
                 </div>
               </>
             );
             return (
-              <motion.div key={c.title} {...fadeUp(i * 0.1)}>
+              <motion.div key={c.title} className="w-[78vw] shrink-0 snap-start md:w-auto" {...fadeUp(i * 0.1)}>
                 {c.href ? (
                   <Link href={c.href} className="group block">
                     {inner}
@@ -367,7 +182,6 @@ export function MonoCards() {
               </motion.div>
             );
           })}
-        </div>
       </div>
     </section>
   );
@@ -464,25 +278,22 @@ export function MonoStats() {
   const ref = useRef(null);
   const rowRef = useRef(null);
   const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
-  const imgIn = useInView(ref, { once: true, amount: 0.15 });
   return (
-    <section ref={ref} className="bg-white" style={{ fontFamily: SANS }}>
-      <div className="relative h-[62svh] overflow-hidden md:h-[78vh]">
-        <motion.img
-          {...rimg("/real/lisboa-fachada-cor.jpg")}
-          alt="Prédios de habitação em Lisboa"
-          className="absolute inset-0 h-full w-full object-cover"
-          initial={{ scale: 1.08 }}
-          animate={imgIn ? { scale: 1 } : {}}
-          transition={{ duration: 2.2, ease: EASE }}
-          loading="lazy"
-        />
-      </div>
-      <div ref={rowRef} className="grid grid-cols-1 border-b border-neutral-200 md:grid-cols-3">
+    <section ref={ref} className="bg-[#F3F1EC] px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+      <motion.div className="mx-auto max-w-2xl text-center" {...fadeUp()}>
+        <Eyebrow>Gestores patrimoniais</Eyebrow>
+        <h2 className="mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
+          Uma forma diferente de vender.
+        </h2>
+        <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600">
+          Prazo, remuneração e acompanhamento definidos à partida. Sem surpresas para quem vende nem para quem compra.
+        </p>
+      </motion.div>
+      <div ref={rowRef} className="mx-auto mt-12 grid max-w-[1200px] grid-cols-1 md:mt-16 md:grid-cols-3">
         {STATS.map((s, i) => (
           <motion.div
             key={s.k}
-            className={`relative px-4 py-10 text-center md:px-[3vw] md:py-12 ${i > 0 ? "border-t border-neutral-200 md:border-l md:border-t-0" : ""}`}
+            className={`relative px-4 py-8 text-center md:px-[3vw] md:py-6 ${i > 0 ? "border-t border-neutral-300/70 md:border-l md:border-t-0" : ""}`}
             {...fadeUp(i * 0.12)}
           >
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{s.k}</p>
@@ -793,8 +604,8 @@ export function MonoFooter() {
           <div className="col-span-2 md:col-span-4">
             <img src="/logo/qamar-logo-dark.webp" alt="Qamar Properties" width={912} height={144} loading="lazy" className="h-10 w-auto md:h-11" />
             <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-neutral-500">
-              A venda mais proativa do mercado, na Região de Aveiro. Diga quanto quer receber: estudo de mercado, relatório da casa e
-              orçamentos de obra incluídos, sem comissão a somar.
+              Gestores patrimoniais e parceiros imobiliários na Região de Aveiro. Diga quanto quer receber: estudo de mercado,
+              relatório da casa e orçamentos de obra incluídos, sem comissão a somar.
             </p>
           </div>
           {FOOT.map((c) => (
@@ -846,41 +657,20 @@ export function MonoFooter() {
   );
 }
 
-// ── Página completa no telemóvel: o mesmo design e as mesmas cenas do computador ──
-// As secções seguem-se umas às outras (sem cascata). As cenas presas ao scroll
-// (frases, túnel, etapas, imagem que cresce) tocam como no computador.
-export function MonoMobileHome() {
-  return (
-    <div className="mono-root md:hidden" style={{ fontFamily: SANS }}>
-      <MonoStatement />
-      <MonoGallery />
-      <RoomTunnel />
-      {/* o processo (túnel) e, logo a seguir, quanto ficaria com o modelo habitual de comissão */}
-      <section className="bg-white px-5 pb-20 pt-16">
-        <CompactSim />
-      </section>
-      <MonoStages />
-      <MonoGrow />
-      <MonoCards />
-      <MonoPeople />
-      <MonoStats />
-      <MonoQuote />
-      <MonoLinks />
-      <MonoFaq />
-      <MonoFooter />
-    </div>
-  );
-}
-
-// ── Página completa (só computador) ──
+// ── Página inicial (computador e telemóvel): estrutura ao estilo Emaar, scroll sempre nativo ──
 export function MonoHome() {
   return (
-    <div className="mono-root hidden md:block" style={{ fontFamily: SANS }}>
-      <MonoStatement />
+    <div className="mono-root" style={{ fontFamily: SANS }}>
+      <Chapter
+        id="modelo"
+        kicker="Gestores de propriedades"
+        title="Diga quanto quer receber."
+        text="Mostramos-lhe o estudo de mercado, preparamos a casa com relatório e orçamentos de obra, e vendemos em 60 dias. Se vendermos pelo seu valor, não paga comissão."
+      />
+      <StackPanels />
+      <SimSection />
       <MonoGallery />
-      <RoomTunnel />
-      <MonoStages />
-      <MonoGrow />
+      <ReportSection />
       <MonoCards />
       <MonoPeople />
       <MonoStats />
@@ -888,7 +678,6 @@ export function MonoHome() {
       <MonoLinks />
       <MonoFaq />
       <MonoFooter />
-      <StickyCta />
     </div>
   );
 }
