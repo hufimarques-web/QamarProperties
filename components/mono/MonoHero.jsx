@@ -9,6 +9,8 @@ import { HeroField } from "./heroes/HeroField";
 import { HeroMask } from "./heroes/HeroMask";
 import { HeroMosaic } from "./heroes/HeroMosaic";
 import { HeroMarquee } from "./heroes/HeroMarquee";
+import { HeroRing } from "./heroes/HeroRing";
+import { HeroPanels } from "./heroes/HeroPanels";
 import { SANS } from "./heroes/sans";
 
 export { SANS };
@@ -25,8 +27,10 @@ const HEROES = [
   { n: 6, name: "Foto nas letras", C: HeroMask },
   { n: 7, name: "Mosaico", C: HeroMosaic },
   { n: 8, name: "Texto a correr", C: HeroMarquee },
+  { n: 9, name: "Carrossel 3D", C: HeroRing },
+  { n: 10, name: "Painéis", C: HeroPanels },
 ];
-const DEFAULT = 6;
+const DEFAULT = 9;
 
 export function MonoHero({ ready = true }) {
   const [n, setN] = useState(DEFAULT);
