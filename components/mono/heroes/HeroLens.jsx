@@ -17,7 +17,7 @@ function Content({ dark, ready }) {
   const c = dark ? "text-white" : "text-[#0A0A0A]";
   const sub = dark ? "text-white/80" : "text-neutral-500";
   return (
-    <div className={`absolute inset-0 flex flex-col justify-between px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(2.5rem+env(safe-area-inset-top))] md:px-[5vw] md:pb-[8vh] md:pt-[6vh] ${c}`}>
+    <div className={`absolute inset-0 flex flex-col justify-between px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-[5vw] md:pb-[8vh] md:pt-7 ${c}`}>
       <div className={`flex justify-between text-[11px] font-medium uppercase tracking-[0.22em] ${sub}`}>
         <span>Imobiliária · Aveiro</span>
         <span className="hidden md:inline">Valor líquido · 60 dias</span>
