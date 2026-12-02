@@ -11,7 +11,7 @@ function useNavbar() {
   const buttonRef = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  // a barra esconde-se enquanto se vê um topo marcado com data-hide-nav
+  // a barra fica sem fundo enquanto se vê um topo marcado com data-hide-nav
   const [isPastHero, setHideNav] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLoading, setShowLoading] = useState(true);
@@ -29,7 +29,7 @@ function useNavbar() {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 24);
       const h = document.querySelector("[data-hide-nav]");
-      setHideNav(!!h && h.getBoundingClientRect().bottom > 72);
+      setHideNav(!!h && window.scrollY <= 24 && h.getBoundingClientRect().bottom > 72);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -121,21 +121,23 @@ export function Navbar14() {
         className={`fixed inset-x-0 top-0 z-[1000] transition-all duration-300 ${
           nav.isMobileMenuOpen
             ? (isMono ? "bg-white py-2" : "bg-[#2A2129] py-2")
-            : nav.isScrolled
-              ? (isMono ? "bg-white/[0.97] py-1.5 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-1.5 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
-              : "bg-transparent py-3 md:py-4"
-        } ${
-          nav.isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
+            : nav.isPastHero
+              ? "bg-transparent py-3 md:py-4"
+              : nav.isScrolled
+                ? (isMono ? "bg-white/[0.97] py-1.5 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-1.5 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
+                : "bg-transparent py-3 md:py-4"
         } ${
           isMono
-            ? "lg:top-4 lg:mx-auto lg:w-[92%] lg:max-w-[1080px] lg:rounded-[4px] lg:border lg:border-black/[0.06] lg:!bg-white/[0.97] lg:!py-0 lg:shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
+            ? nav.isPastHero && !nav.isMobileMenuOpen
+              ? "lg:top-4 lg:mx-auto lg:w-[92%] lg:max-w-[1080px] lg:border lg:border-transparent lg:!py-0"
+              : "lg:top-4 lg:mx-auto lg:w-[92%] lg:max-w-[1080px] lg:rounded-[4px] lg:border lg:border-black/[0.06] lg:!bg-white/[0.97] lg:!py-0 lg:shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
             : ""
         }`}
         style={isMono ? { fontFamily: "Inter, system-ui, sans-serif" } : undefined}
         data-nav-header
         data-menu-open={nav.isMobileMenuOpen ? "true" : "false"}
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: nav.isPastHero ? -110 : 0, opacity: nav.isPastHero ? 0 : 1 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className={`relative mx-auto flex h-[56px] md:h-[64px] max-w-7xl items-center justify-between px-5 md:px-6 lg:px-8 ${isMono ? "lg:h-[60px] lg:!px-6" : ""}`}>

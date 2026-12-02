@@ -18,10 +18,7 @@ function Content({ dark, ready }) {
   const sub = dark ? "text-white/80" : "text-neutral-500";
   return (
     <div className={`absolute inset-0 flex flex-col justify-between px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] md:px-[5vw] md:pb-[8vh] md:pt-7 ${c}`}>
-      <div className={`flex justify-between text-[11px] font-medium uppercase tracking-[0.22em] ${sub}`}>
-        <span>Imobiliária · Aveiro</span>
-        <span className="hidden md:inline">Valor líquido · 60 dias</span>
-      </div>
+      <div />
       {!dark && <h1 className="sr-only">Qamar Properties. Diga quanto quer receber: vendemos a sua casa em Aveiro em 60 dias.</h1>}
       <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
         <span className="block overflow-hidden">
