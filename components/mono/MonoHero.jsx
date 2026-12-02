@@ -30,7 +30,7 @@ const HEROES = [
   { n: 9, name: "Carrossel 3D", C: HeroRing },
   { n: 10, name: "Painéis", C: HeroPanels },
 ];
-const DEFAULT = 9;
+const DEFAULT = 8;
 
 export function MonoHero({ ready = true }) {
   const [n, setN] = useState(DEFAULT);
