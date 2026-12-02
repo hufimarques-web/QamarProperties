@@ -336,3 +336,26 @@ export function GrowScene() {
     </section>
   );
 }
+
+// ── Fila horizontal ligada ao scroll vertical ──
+// Ao fazer scroll para baixo, a secção fica presa ao ecrã e os cartões passam para o lado,
+// um a um, sempre centrados (com uma pequena pausa em cada um). Feito pelo browser (CSS).
+// Sem suporte: fila que desliza com o dedo, com o cartão centrado.
+// mobileOnly: no computador fica uma grelha normal.
+export function HRow({ name, n, head, children, mobileOnly = false, className = "", style }) {
+  return (
+    <section
+      className={`q-hrow ${mobileOnly ? "q-hrow--m" : ""} relative ${className}`}
+      style={{ viewTimelineName: name, "--n": n, ...style }}
+    >
+      <div className="q-hrow-stick">
+        {head}
+        <div className="q-hrow-view">
+          <div className={`q-hrow-track q-hrow-track--${n}`} style={{ animationTimeline: name }}>
+            {children}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { CONCELHOS } from "@/lib/locais";
 import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
-import { Chapter, StackPanels, SimSection, PhrasesScene, GrowScene } from "@/components/home/HomeSections";
+import { Chapter, StackPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -58,46 +58,53 @@ const DELIVERABLES = [
 
 export function MonoGallery() {
   return (
-    <section className="relative z-10 bg-[#F3F1EC] px-4 py-20 md:px-[5vw] md:py-32">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10">
-          <motion.div className="md:col-span-6" {...fadeUp()}>
-            <Eyebrow>Valorizar</Eyebrow>
-            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
-              Mais do que
-              <br />
-              fotografias.
-            </h2>
-          </motion.div>
-          <motion.div className="md:col-span-5 md:col-start-8" {...fadeUp(0.1)}>
-            <p className="text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
-              Para além da fotografia e das plantas, cada casa leva o relatório do seu estado e os orçamentos de obra. O comprador
-              decide com toda a informação, e a venda avança com mais segurança e rapidez. Tudo por nossa conta.
-            </p>
-            <Link href="/oportunidade" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#0A0A0A]">
-              <span className="block h-px w-10 bg-[#0A0A0A]" />
-              Ver o dossier da casa
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* telemóvel: cartões que deslizam na horizontal (a página desce depressa); computador: grelha */}
-        <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:mt-16 md:grid md:grid-cols-3 md:gap-0 md:overflow-visible md:border-t md:border-neutral-200 md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-          {DELIVERABLES.map((d, i) => (
-            <motion.li
-              key={d.t}
-              className="q3d-rise-soft flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-300/70 bg-white/60 p-5 md:w-auto md:bg-transparent md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
-              {...fadeUp((i % 3) * 0.08)}
-            >
-              <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
-              <div className="mt-3 md:mt-0">
-                <p className="text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{d.t}</p>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-neutral-500">{d.d}</p>
+    <section className="relative z-10 bg-[#F3F1EC] pb-20 md:pb-32">
+      {/* telemóvel: o título fica e os pontos passam para o lado com o scroll; computador: grelha */}
+      <HRow
+        name="--deliv"
+        n={DELIVERABLES.length}
+        mobileOnly
+        style={{ "--k": "38svh" }}
+        head={
+          <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-0 md:pt-32">
+            <div className="grid grid-cols-1 items-end gap-5 md:grid-cols-12 md:gap-10">
+              <div className="md:col-span-6">
+                <Eyebrow>Valorizar</Eyebrow>
+                <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
+                  Mais do que
+                  <br />
+                  fotografias.
+                </h2>
               </div>
-            </motion.li>
-          ))}
-        </ul>
+              <div className="md:col-span-5 md:col-start-8">
+                <p className="q-hrow-lead text-[15px] leading-relaxed text-neutral-600 md:text-[17px]">
+                  Para além da fotografia e das plantas, cada casa leva o relatório do seu estado e os orçamentos de obra. O comprador
+                  decide com toda a informação, e a venda avança com mais segurança e rapidez. Tudo por nossa conta.
+                </p>
+                <Link href="/oportunidade" className="mt-6 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#0A0A0A] md:mt-8">
+                  <span className="block h-px w-10 bg-[#0A0A0A]" />
+                  Ver o dossier da casa
+                </Link>
+              </div>
+            </div>
+          </div>
+        }
+      >
+        {DELIVERABLES.map((d, i) => (
+          <div
+            key={d.t}
+            className="q-hrow-item flex min-h-[180px] flex-col border border-neutral-300/70 bg-white p-6 md:min-h-0 md:flex-row md:gap-4 md:border-0 md:border-b md:border-neutral-200 md:bg-transparent md:px-0 md:py-6 md:pr-8"
+          >
+            <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
+            <div className="mt-4 md:mt-0">
+              <p className="text-[19px] font-medium tracking-[-0.01em] text-[#0A0A0A] md:text-[17px]">{d.t}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-neutral-600 md:mt-1.5 md:text-[14px]">{d.d}</p>
+            </div>
+          </div>
+        ))}
+      </HRow>
 
+      <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
         <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:mt-16 md:auto-rows-[clamp(200px,19vw,290px)] md:grid-cols-4 md:gap-4">
           {TILES.map((t, i) => (
             <figure key={t.src} className={`q3d-rise group relative overflow-hidden rounded-[2px] bg-[#E9E6DF] ${t.cls}`}>
@@ -147,59 +154,65 @@ const CARDS = [
 
 export function MonoCards() {
   return (
-    <section className="bg-[#0B0B0B] py-20 text-white md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
-        <motion.div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10" {...fadeUp()}>
-          <div>
-            <Eyebrow light>Por onde começar</Eyebrow>
-            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)" }}>
-              Três portas de entrada.
-            </h2>
+    <HRow
+      name="--doors"
+      n={CARDS.length}
+      className="bg-[#0B0B0B] text-white"
+      style={{ fontFamily: SANS }}
+      head={
+        <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-12 md:pt-28">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div>
+              <Eyebrow light>Por onde começar</Eyebrow>
+              <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
+                Três portas de entrada.
+              </h2>
+            </div>
+            <p className="q-hrow-lead max-w-sm text-[15px] leading-relaxed text-white/70 md:text-[16px]">
+              Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
+            </p>
           </div>
-          <p className="max-w-sm text-[16px] leading-relaxed text-white/70">
-            Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
-          </p>
-        </motion.div>
-
-      </div>
-      {/* telemóvel: cartões que deslizam na horizontal; computador: três colunas */}
-      <div className="mx-auto mt-10 flex max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mt-16 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-[5vw] [&::-webkit-scrollbar]:hidden">
-          {CARDS.map((c, i) => {
-            const inner = (
-              <>
-                <div className="relative aspect-square overflow-hidden rounded-[3px] bg-[#F4F3F0] md:aspect-[4/5]">
-                  <img
-                    {...rimg(c.img)}
-                    alt={c.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
-                  />
-                </div>
-                <div className="mt-4 flex flex-col gap-1 text-left md:mt-5 md:flex-row md:items-start md:justify-between md:gap-6">
-                  <div className="md:order-1">
-                    <h3 className="text-[20px] font-medium tracking-[-0.01em] text-white">{c.title}</h3>
-                    <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-white/60">{c.text}</p>
-                  </div>
-                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.2em] text-white/60 md:order-2 md:shrink-0">{c.meta}</p>
-                </div>
-              </>
-            );
-            return (
-              <TiltCard key={c.title} className="q3d-rise w-[78vw] shrink-0 snap-start md:w-auto">
-                {c.href ? (
-                  <Link href={c.href} className="group block">
-                    {inner}
-                  </Link>
-                ) : (
-                  <button type="button" onClick={c.action} className="group block w-full">
-                    {inner}
-                  </button>
-                )}
-              </TiltCard>
-            );
-          })}
-      </div>
-    </section>
+        </div>
+      }
+    >
+      {CARDS.map((c) => {
+        const inner = (
+          <>
+            <div className="relative overflow-hidden rounded-[3px] bg-[#F4F3F0]">
+              <img
+                {...rimg(c.img, "(min-width: 768px) 34vw, 80vw")}
+                alt={c.alt}
+                loading="lazy"
+                className="aspect-square max-h-[34svh] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05] md:aspect-[5/4] md:max-h-[52vh]"
+              />
+            </div>
+            <div className="mt-4 flex items-start justify-between gap-6 text-left md:mt-5">
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/60">{c.meta}</p>
+                <h3 className="mt-2 text-[22px] font-medium tracking-[-0.01em] text-white md:text-[24px]">{c.title}</h3>
+                <p className="mt-1.5 max-w-[32ch] text-[14px] leading-relaxed text-white/65">{c.text}</p>
+              </div>
+              <span aria-hidden="true" className="mt-7 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:bg-white group-hover:text-[#0A0A0A]">
+                →
+              </span>
+            </div>
+          </>
+        );
+        return (
+          <TiltCard key={c.title} className="q-hrow-item">
+            {c.href ? (
+              <Link href={c.href} className="group block">
+                {inner}
+              </Link>
+            ) : (
+              <button type="button" onClick={c.action} className="group block w-full">
+                {inner}
+              </button>
+            )}
+          </TiltCard>
+        );
+      })}
+    </HRow>
   );
 }
 
@@ -212,35 +225,44 @@ const MOMENTS = [
 
 export function MonoPeople() {
   return (
-    <section className="bg-white py-20 md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
-        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
-          <div className="md:col-span-7">
-            <Eyebrow>Para quem vende e para quem compra</Eyebrow>
-            <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 4.4vw, 72px)", color: INK }}>
-              Decisões tranquilas.
-            </h2>
-          </div>
-          <p className="max-w-md text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
-            Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
-          </p>
-        </motion.div>
-      </div>
-      {/* telemóvel: fila que desliza na horizontal; computador: três colunas */}
-      <div className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-auto md:mt-16 md:grid md:max-w-[1400px] md:grid-cols-3 md:gap-4 md:overflow-visible md:px-[5vw] [&::-webkit-scrollbar]:hidden">
-        {MOMENTS.map((m, i) => (
-          <figure key={m.src} className="q3d-rise w-[78vw] shrink-0 snap-start md:w-auto">
-            <div className="overflow-hidden rounded-[3px] bg-neutral-100">
-              <img {...rimg(m.src)} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03]" />
+    <HRow
+      name="--people"
+      n={MOMENTS.length}
+      className="bg-white"
+      style={{ fontFamily: SANS }}
+      head={
+        <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-12 md:pt-28">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+            <div>
+              <Eyebrow>Para quem vende e para quem compra</Eyebrow>
+              <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
+                Decisões tranquilas.
+              </h2>
             </div>
-            <figcaption className="mt-4">
-              <p className="text-[18px] font-medium tracking-[-0.015em] text-[#0A0A0A]">{m.t}</p>
-              <p className="mt-1 text-[14px] leading-relaxed text-neutral-500">{m.d}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+            <p className="q-hrow-lead max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
+              Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
+            </p>
+          </div>
+        </div>
+      }
+    >
+      {MOMENTS.map((m) => (
+        <figure key={m.src} className="q-hrow-item">
+          <div className="overflow-hidden rounded-[3px] bg-neutral-100">
+            <img
+              {...rimg(m.src, "(min-width: 768px) 34vw, 80vw")}
+              alt={m.alt}
+              loading="lazy"
+              className="aspect-[4/5] max-h-[36svh] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03] md:aspect-[5/4] md:max-h-[52vh]"
+            />
+          </div>
+          <figcaption className="mt-4">
+            <p className="text-[18px] font-medium tracking-[-0.015em] text-[#0A0A0A] md:text-[20px]">{m.t}</p>
+            <p className="mt-1 text-[14px] leading-relaxed text-neutral-500">{m.d}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </HRow>
   );
 }
 
@@ -664,7 +686,7 @@ export function MonoFooter() {
         </nav>
         <p
           aria-hidden="true"
-          className="q3d-rise-soft pointer-events-none mt-14 select-none text-center font-light leading-[0.8] text-[#0A0A0A]/[0.06]"
+          className="q3d-rise-soft pointer-events-none mt-14 select-none text-center font-light leading-[0.8] text-[#0A0A0A]"
           style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "24vw", letterSpacing: "0.01em" }}
         >
           QAMAR

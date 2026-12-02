@@ -571,3 +571,70 @@ figcaption {
   to { transform: scaleX(1); }
 }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+
+/* ── Filas horizontais ligadas ao scroll vertical (portas, pessoas, entregáveis) ── */
+.q-hrow { --w: 80vw; --gap: 16px; }
+@media (min-width: 768px) { .q-hrow { --w: 34vw; --gap: 28px; } }
+.q-hrow-view { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.q-hrow-view::-webkit-scrollbar { display: none; }
+.q-hrow-track { display: flex; gap: var(--gap); width: max-content; padding-inline: calc((100vw - var(--w)) / 2); }
+.q-hrow-item { width: var(--w); flex-shrink: 0; scroll-snap-align: center; }
+@supports (animation-timeline: view()) {
+  .q-hrow { height: calc(100svh + (var(--n) - 1) * 70svh); }
+  .q-hrow-stick { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .q-hrow-view { overflow: visible; scroll-snap-type: none; }
+  .q-hrow-track { animation-range: contain 0% contain 100%; animation-fill-mode: both; animation-timing-function: linear; will-change: transform; }
+  .q-hrow-track--3 { animation-name: qHrow3; }
+  .q-hrow-track--6 { animation-name: qHrow6; }
+}
+@keyframes qHrow3 {
+  0%, 14% { transform: translate3d(0, 0, 0); }
+  40%, 60% { transform: translate3d(calc((var(--w) + var(--gap)) * -1), 0, 0); }
+  86%, 100% { transform: translate3d(calc((var(--w) + var(--gap)) * -2), 0, 0); }
+}
+@keyframes qHrow6 {
+  0%, 6% { transform: translate3d(0, 0, 0); }
+  14%, 26% { transform: translate3d(calc((var(--w) + var(--gap)) * -1), 0, 0); }
+  34%, 46% { transform: translate3d(calc((var(--w) + var(--gap)) * -2), 0, 0); }
+  54%, 66% { transform: translate3d(calc((var(--w) + var(--gap)) * -3), 0, 0); }
+  74%, 86% { transform: translate3d(calc((var(--w) + var(--gap)) * -4), 0, 0); }
+  94%, 100% { transform: translate3d(calc((var(--w) + var(--gap)) * -5), 0, 0); }
+}
+/* só no telemóvel: no computador volta a ser uma grelha normal */
+@media (min-width: 768px) {
+  .q-hrow--m { height: auto !important; }
+  .q-hrow--m .q-hrow-stick { position: static; height: auto; display: block; overflow: visible; }
+  .q-hrow--m .q-hrow-view { overflow: visible; }
+  .q-hrow--m .q-hrow-track { animation: none !important; transform: none !important; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: auto; padding-inline: 0; gap: 0; }
+  .q-hrow--m .q-hrow-item { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-hrow { height: auto !important; }
+  .q-hrow-stick { position: static !important; height: auto !important; }
+  .q-hrow-track { animation: none !important; }
+  .q-hrow-view { overflow-x: auto !important; scroll-snap-type: x mandatory !important; }
+}
+/* altura por cartão ajustável (--k) e, no computador, a grelha das filas "só telemóvel" dentro do contentor */
+@supports (animation-timeline: view()) {
+  .q-hrow { height: calc(100svh + (var(--n) - 1) * var(--k, 70svh)); }
+}
+@media (min-width: 768px) {
+  .q-hrow--m .q-hrow-view { max-width: 1400px; margin: 3.5rem auto 0; padding-inline: 5vw; }
+  .q-hrow--m .q-hrow-track { border-top: 1px solid #e5e5e5; }
+}
+/* telemóvel: o cartão inteiro (imagem + texto) cabe entre o menu e a barra de baixo */
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) {
+    .q-hrow-stick { padding-top: 56px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  }
+}
+/* ecrãs baixos (telemóvel): sem o parágrafo de introdução, para o cartão caber inteiro */
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) and (max-height: 720px) {
+    .q-hrow-stick .q-hrow-lead { display: none; }
+  }
+  @media (max-width: 767px) and (max-height: 600px) {
+    .q-hrow-stick img { max-height: 26svh; }
+    .q-hrow-stick h2 { font-size: 30px !important; }
+  }
+}
