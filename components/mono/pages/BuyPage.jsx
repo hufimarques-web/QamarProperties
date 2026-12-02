@@ -348,10 +348,10 @@ export function BuyPage() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
           <motion.div className="md:col-span-6" {...fadeUp()}>
             <Eyebrow>Quem o acompanha</Eyebrow>
-            <Title className="mt-5">Uma pessoa, do primeiro contacto à escritura.</Title>
+            <Title className="mt-5">Um responsável, do primeiro contacto à escritura.</Title>
             <Lead className="mt-6 max-w-lg">
-              O Hugo trabalha só com quem compra: base de compradores, visitas, propostas, CPCV e escritura. Pode falar com ele
-              diretamente.
+              O Hugo Marques, gestor de compradores e visitas, acompanha-o com a equipa: base de compradores, visitas, propostas,
+              crédito, CPCV e escritura. Pode falar com ele diretamente.
             </Lead>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Btn href="https://wa.me/351967708397">Falar por WhatsApp</Btn>

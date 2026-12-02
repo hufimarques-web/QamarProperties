@@ -9,6 +9,10 @@ export default function sitemap() {
     { path: "/depoimentos", priority: 0.6, changeFrequency: "monthly" },
     { path: "/oportunidade", priority: 0.5, changeFrequency: "monthly" },
     { path: "/equipe", priority: 0.5, changeFrequency: "monthly" },
+    { path: "/informacao-legal", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/politica-de-privacidade", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/politica-de-cookies", priority: 0.2, changeFrequency: "yearly" },
+    { path: "/resolucao-de-litigios", priority: 0.2, changeFrequency: "yearly" },
   ].map(({ path, priority, changeFrequency }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,

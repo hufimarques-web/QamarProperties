@@ -10,19 +10,53 @@ import { SANS } from "../MonoHero";
 
 // /equipe — equipa e contacto.
 // Estrutura inspirada na página "About" da Compass:
-// missão → números → as pessoas → parceiros → como trabalhamos → contacto → continuar a explorar.
+// missão → números → as equipas → parceiros → como trabalhamos → contacto → continuar a explorar.
 
 const NUMBERS = [
-  { v: "2", k: "Pessoas, uma para cada lado da venda." },
-  { v: "60 dias", k: "Prazo para vender. Se não vendermos, saímos." },
-  { v: "4", k: "Parceiros em cada venda: obras, crédito, advogado e engenheiro." },
-  { v: "3 meses", k: "De acompanhamento depois da escritura." },
+  { v: "6", k: "Equipas em cada venda, do estudo de mercado à escritura." },
+  { v: "60 dias", k: "A venda mais rápida do mercado. Se não vendermos, saímos." },
+  { v: "4+", k: "Parceiros em cada processo: obras, crédito, advogado e engenheiro." },
+  { v: "3 meses", k: "De acompanhamento, a partir da escritura." },
 ];
 
+// equipas e responsáveis (sem fotografias por agora)
 const PEOPLE = [
-  { initial: "A", name: "André", role: "Quem vende", text: "Estudo de mercado, contrato com o dono e parceiros." },
-  { initial: "H", name: "Hugo", role: "Quem compra", text: "Base de compradores, visitas, propostas, CPCV e escritura." },
-  { initial: "3D", name: "Equipa 3D", role: "Renders", text: "Renders à escala e personalizados, em Blender e D5." },
+  {
+    initial: "AQ",
+    name: "André Barbosa Queiroz",
+    role: "Gestor financeiro e de processos",
+    text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
+  },
+  {
+    initial: "HM",
+    name: "Hugo Marques",
+    role: "Gestor de compradores e visitas",
+    text: "Base de compradores, visitas acompanhadas, propostas e negociação até ao CPCV.",
+  },
+  {
+    initial: "Vendas",
+    name: "Equipa de vendas",
+    role: "Estudo de mercado e estratégia",
+    text: "Estudo de mercado com vendas reais, preço, plano de venda e relação com quem vende.",
+  },
+  {
+    initial: "Obras",
+    name: "Equipa de obras",
+    role: "Fiscalização e orçamentos",
+    text: "Relatório do estado da casa, orçamentos de obra e execução quando é preciso agir de imediato.",
+  },
+  {
+    initial: "3D",
+    name: "Equipa 3D e imagem",
+    role: "Fotografia, plantas e 3D",
+    text: "Fotografia profissional, plantas à escala e visualizações 3D do potencial da casa.",
+  },
+  {
+    initial: "Jurídico",
+    name: "Equipa jurídica e de crédito",
+    role: "Advogado, solicitador e crédito",
+    text: "Certidões, licenças, contratos e intermediação de crédito, em cada processo.",
+  },
 ];
 
 const PARTNERS = [
@@ -41,7 +75,8 @@ const PRINCIPLES = [
 const CONTACTS = [
   { k: "WhatsApp", v: "Enviar mensagem", href: "https://wa.me/351967708397", external: true },
   { k: "Telefone", v: "+351 967 708 397", href: "tel:+351967708397" },
-  { k: "Zona de trabalho", v: "Região de Aveiro, Portugal" },
+  { k: "Email", v: "geral@qamar.pt", href: "mailto:geral@qamar.pt" },
+  { k: "Morada", v: "Aveiro, Portugal" },
 ];
 
 const EXPLORE = [
@@ -63,9 +98,9 @@ export function TeamPage() {
           <StaggerTitle
             className="mt-6"
             lines={[
-              { text: "Uma imobiliária" },
-              { text: "com dois", indent: "14vw" },
-              { text: "lados.", indent: "34vw" },
+              { text: "Uma equipa" },
+              { text: "para cada", indent: "14vw" },
+              { text: "etapa.", indent: "34vw" },
             ]}
           />
           <motion.div
@@ -75,8 +110,8 @@ export function TeamPage() {
             transition={{ duration: 1, ease: EASE, delay: 0.5 }}
           >
             <Lead className="md:col-span-4 md:col-start-9">
-              O André trabalha com quem vende, o Hugo com quem compra. Cada lado sabe sempre com quem fala, e por trás estão
-              parceiros que já trabalham connosco.
+              Quem vende e quem compra têm sempre um responsável direto. Por trás, equipas de vendas, obras, imagem 3D, jurídica e
+              de crédito trabalham na mesma casa ao mesmo tempo.
             </Lead>
           </motion.div>
         </div>
@@ -86,7 +121,7 @@ export function TeamPage() {
       <ExpandImage
         src="/real/costa-nova.jpg"
         alt="Casas às riscas da Costa Nova"
-        title={<>Dois<br />lados</>}
+        title={<>Uma<br />equipa</>}
         caption={
           <p className="max-w-3xl font-medium leading-[1.08] tracking-[-0.025em]" style={{ fontSize: "clamp(38px, 5vw, 88px)" }}>
             Do primeiro contacto à escritura.
@@ -96,24 +131,24 @@ export function TeamPage() {
 
       {/* 2. Números */}
       <Section>
-        <SectionHead eyebrow="Em números" title={<>Pequenos de propósito.</>} text="Poucas pessoas, cada uma responsável por um lado da venda, do primeiro contacto à escritura." />
+        <SectionHead eyebrow="Em números" title={<>Estrutura para vender depressa.</>} text="Cada etapa tem a sua equipa, e cada cliente tem um responsável que acompanha o processo do primeiro contacto à escritura." />
         <StatsRow items={NUMBERS} />
       </Section>
 
       {/* 3. As pessoas */}
       <Section tone="grey">
-        <SectionHead eyebrow="As pessoas" title={<>Quem está do outro lado.</>} />
+        <SectionHead eyebrow="As equipas" title={<>Quem trabalha na sua casa.</>} />
         <div className="mt-12 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-3 md:gap-4">
           {PEOPLE.map((p, i) => (
             <motion.div key={p.name} className="flex flex-col" {...fadeUp(i * 0.08)}>
               <div className="flex aspect-[4/3] items-center justify-center rounded-[3px] bg-white">
-                <span className="font-medium tracking-[-0.05em] text-[#0A0A0A]/80" style={{ fontSize: "clamp(64px, 7vw, 120px)" }} aria-hidden="true">
+                <span className="font-medium tracking-[-0.05em] text-[#0A0A0A]/80" style={{ fontSize: p.initial.length > 3 ? "clamp(36px, 3.6vw, 56px)" : "clamp(64px, 7vw, 120px)" }} aria-hidden="true">
                   {p.initial}
                 </span>
               </div>
               <div className="border-t border-neutral-200 pt-6 mt-6">
                 <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">{p.role}</p>
-                <h3 className="mt-3 text-[40px] font-medium leading-none tracking-[-0.03em] text-[#0A0A0A] md:text-[48px]">{p.name}</h3>
+                <h3 className="mt-3 text-[30px] font-medium leading-[1.05] tracking-[-0.03em] text-[#0A0A0A] md:text-[34px]">{p.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{p.text}</p>
               </div>
             </motion.div>

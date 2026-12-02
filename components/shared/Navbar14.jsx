@@ -134,7 +134,7 @@ export function Navbar14() {
               data-nav-logo
               src={isHomepage ? "/logo/qamar-logo-light.png" : "/logo/qamar-logo-dark.png"}
               alt="Qamar Properties"
-              width={836}
+              width={912}
               height={144}
               className={`h-7 md:h-11 w-auto transition-all duration-300 ${isMono ? "lg:h-8" : ""}`}
             />

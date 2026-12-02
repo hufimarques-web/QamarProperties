@@ -3,6 +3,7 @@ import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { SITE, SITE_URL } from "@/lib/site";
 import { MobileTabBar } from "@/components/shared/MobileTabBar";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
+import { CookiePreferences } from "@/components/legal/CookiePreferences";
 
 export const viewport = {
   width: "device-width",
@@ -91,7 +92,6 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preload" as="image" href="/intro/hero.jpg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationLd, websiteLd]) }}
@@ -104,6 +104,7 @@ export default function RootLayout({ children }) {
         <div className="h-[calc(60px+env(safe-area-inset-bottom))] bg-[#141011] md:hidden" aria-hidden="true" />
         <MobileTabBar />
         <WhatsAppButton />
+        <CookiePreferences />
       </body>
     </html>
   );

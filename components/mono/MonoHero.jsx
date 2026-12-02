@@ -14,11 +14,12 @@ import { useIsMobile } from "@/components/shared/MobileCascade";
 export const SANS = "Inter, system-ui, -apple-system, sans-serif";
 const EASE = [0.16, 1, 0.3, 1];
 
+// fotos reais de casas em Portugal (cozinhas e salas primeiro)
 const SIDES = [
-  { src: "/real/aveiro-azulejos.jpg", alt: "Fachada com azulejos em Aveiro", x: -2, from: 0.3 },
-  { src: "/real/sala-arvores.jpg", alt: "Sala luminosa com janelas do chão ao teto", x: -1, from: 0.24 },
-  { src: "/opt/p-sala.jpg", alt: "Sala de um apartamento clássico recuperado, com janelas altas", x: 1, from: 0.24 },
-  { src: "/real/aveiro-canal-tarde.jpg", alt: "Canal de Aveiro ao fim da tarde", x: 2, from: 0.3 },
+  { src: "/real/lisboa-azulejo.jpg", alt: "Prédio de habitação com fachada de azulejo em Lisboa", x: -2, from: 0.3 },
+  { src: "/real/apt-cozinha.jpg", alt: "Cozinha de um apartamento no Porto, com azulejo verde", x: -1, from: 0.24 },
+  { src: "/real/apt-sala-mesa.jpg", alt: "Sala e cozinha de um apartamento no Porto", x: 1, from: 0.24 },
+  { src: "/real/aveiro-canal-fachadas.jpg", alt: "Fachadas junto ao canal central de Aveiro", x: 2, from: 0.3 },
 ];
 
 // largura da coluna e espaço entre colunas (vw): computador / telemóvel
@@ -54,9 +55,9 @@ function SideColumn({ p, img, layout, mobile }) {
   );
 }
 
-// Onde está o "QAMAR" dentro de /logo/qamar-logo-*.png (836×144):
+// Onde está o "QAMAR" dentro de /logo/qamar-logo-*.png (912×144):
 // tinta da esquerda do Q à direita do R, topo das maiúsculas e linha de base.
-const LOGO_INK = { left: 6 / 836, right: 511 / 836, cap: 16 / 144, base: 103 / 144 };
+const LOGO_INK = { left: 6 / 912, right: 511 / 912, cap: 16 / 144, base: 103 / 144 };
 const SERIF = "'Cormorant Garamond', Georgia, serif";
 const SPACING = 0.012; // em (igual ao logótipo)
 const FLY_END = 0.2; // parte do scroll do topo em que a palavra viaja até à barra
@@ -304,22 +305,29 @@ export function MonoHero({ ready = true }) {
                 animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
                 transition={{ duration: 1, ease: EASE, delay: 1.4 }}
               >
-                Diga quanto quer receber.
+                Vender ou comprar casa,
                 <br />
-                Vendemos a sua casa em 60 dias.
+                com tudo por escrito.
               </motion.h1>
-              <motion.button
-                type="button"
-                onClick={() =>
-                  window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }))
-                }
-                className="mt-5 text-[13px] text-white/85 underline-offset-4 transition-colors hover:text-white hover:underline"
+<motion.div
+                className="mt-5 flex flex-col gap-2 text-[13px] text-white/85 md:flex-row md:gap-6"
                 initial={{ opacity: 0 }}
                 animate={ready ? { opacity: 1 } : { opacity: 0 }}
                 transition={{ duration: 1, delay: 1.7 }}
               >
-                Quanto lhe sobra numa venda tradicional? Fazer as contas →
-              </motion.button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }))
+                  }
+                  className="text-left underline-offset-4 transition-colors hover:text-white hover:underline"
+                >
+                  Vai vender? Faça as contas →
+                </button>
+                <a href="/oportunidades#simulador" className="underline-offset-4 transition-colors hover:text-white hover:underline">
+                  Vai comprar? Simule o crédito →
+                </a>
+              </motion.div>
             </motion.div>
 
             {/* Primeiro passo do formulário, já no topo */}

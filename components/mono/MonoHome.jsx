@@ -4,9 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useInView, animate, AnimatePresence } from "framer-motion";
 import { faqs } from "@/lib/faqs";
+import { SITE } from "@/lib/site";
 import { SANS } from "./MonoHero";
 import { CompactSim, StickyCta } from "./Conversion";
 import { RoomTunnel } from "./RoomTunnel";
+import { CreditSimulator } from "./CreditSimulator";
 import { useIsMobile } from "@/components/shared/MobileCascade";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -77,7 +79,7 @@ function Phrase({ p, i, n, children }) {
 export function MonoStatement() {
   const ref = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const lines = ["Diga quanto quer receber.", "Vendemos em 60 dias.", "Sem comissão a somar."];
+  const lines = ["Diga quanto quer receber.", "A venda mais rápida do mercado.", "Sem comissão a somar."];
   return (
     <section ref={ref} className="relative h-[300vh] bg-white">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
@@ -91,15 +93,26 @@ export function MonoStatement() {
   );
 }
 
-// ── 2. Texto + grelha de desenhos (bento) ──
+// ── 2. O que entregamos + grelha de fotos reais (bento) ──
+// Fotografias reais de casas em Portugal: cozinhas e salas primeiro.
 const TILES = [
-  { src: "/casas/fachada.jpg", label: "Fachada", cls: "col-span-2 row-span-2" },
-  { src: "/casas/pormenor.jpg", label: "Pormenor", cls: "" },
-  { src: "/casas/cozinha.jpg", label: "Cozinha", cls: "row-span-2" },
-  { src: "/casas/quarto.jpg", label: "Quarto", cls: "" },
-  { src: "/casas/sala.jpg", label: "Sala", cls: "col-span-2" },
-  { src: "/casas/casa-de-banho.jpg", label: "Casa de banho", cls: "" },
-  { src: "/casas/acabamentos.jpg", label: "Acabamentos", cls: "" },
+  { src: "/real/apt-cozinha.jpg", label: "Cozinha · Porto", cls: "col-span-2 row-span-2" },
+  { src: "/real/lisboa-azulejo.jpg", label: "Fachada · Lisboa", cls: "" },
+  { src: "/real/apt-sala-mesa.jpg", label: "Sala · Porto", cls: "row-span-2" },
+  { src: "/real/lisboa-quarto.jpg", label: "Quarto · Lisboa", cls: "" },
+  { src: "/real/apt-cozinha-mesa.jpg", label: "Cozinha e sala · Porto", cls: "col-span-2" },
+  { src: "/real/lisboa-varanda.jpg", label: "Prédio · Lisboa", cls: "" },
+  { src: "/real/aveiro-azulejos.jpg", label: "Azulejo · Aveiro", cls: "" },
+];
+
+// o que cada casa leva, além de fotografias
+const DELIVERABLES = [
+  { t: "Relatório da casa", d: "Fiscalização feita por nós: o que a casa tem, o que não tem e os problemas que pode vir a ter." },
+  { t: "Orçamentos de obra", d: "Custo real de cada reparação, pronto a apresentar se for preciso agir de imediato." },
+  { t: "Dossier completo", d: "Documentos, certidões, licenças, condomínio e pagamentos, organizados num só sítio." },
+  { t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Antes de nos dizer o seu valor." },
+  { t: "Fotografia e plantas", d: "A casa apresentada como deve ser, com as medidas certas." },
+  { t: "Compradores já qualificados", d: "Base de compradores com crédito simulado e visitas acompanhadas." },
 ];
 
 export function MonoGallery() {
@@ -110,18 +123,30 @@ export function MonoGallery() {
           <motion.div className="md:col-span-6" {...fadeUp()}>
             <Eyebrow>Valorizar</Eyebrow>
             <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
-              Mostramos a casa
+              Mais do que
               <br />
-              como pode ficar.
+              fotografias.
             </h2>
           </motion.div>
           <motion.div className="md:col-span-5 md:col-start-8" {...fadeUp(0.1)}>
             <p className="text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
-              Fotografia profissional, renders à escala, plantas e orçamento de obra. O comprador vê o potencial da casa antes da
-              visita. Tudo por nossa conta. Se não vendermos, fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
+              Fotografias e plantas toda a gente tem. Nós juntamos o que ninguém dá: o relatório do estado da casa e os orçamentos de
+              obra. O comprador decide com tudo à frente, e a casa vende-se mais depressa. Tudo por nossa conta.
             </p>
           </motion.div>
         </div>
+
+        <ul className="mt-12 grid grid-cols-1 border-t border-neutral-200 sm:grid-cols-2 md:mt-16 md:grid-cols-3">
+          {DELIVERABLES.map((d, i) => (
+            <motion.li key={d.t} className="flex gap-4 border-b border-neutral-200 py-6 md:pr-8" {...fadeUp((i % 3) * 0.08)}>
+              <span aria-hidden="true" className="mt-[9px] block h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A0A0A]" />
+              <div>
+                <p className="text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{d.t}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-neutral-500">{d.d}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ul>
 
         <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:mt-16 md:auto-rows-[clamp(200px,19vw,290px)] md:grid-cols-4 md:gap-4">
           {TILES.map((t, i) => (
@@ -145,7 +170,7 @@ export function MonoGallery() {
             </motion.figure>
           ))}
         </div>
-        <p className="mt-4 text-[12px] text-neutral-400">Fotografia profissional de casas reais.</p>
+        <p className="mt-4 text-[12px] text-neutral-400">Fotografias reais de casas em Portugal.</p>
       </div>
     </section>
   );
@@ -154,7 +179,7 @@ export function MonoGallery() {
 // ── 3. Secção escura: três etapas sobre a mesma imagem ──
 const STAGES = [
   { t: "Estudo de mercado.", d: "Vendas reais, não anúncios. Recebe-o antes de nos dizer o seu valor." },
-  { t: "Valorização.", d: "Fotografia, renders e janela de propostas. Por nossa conta." },
+  { t: "Valorização.", d: "Relatório da casa, orçamentos de obra, dossier e fotografia. Por nossa conta." },
   { t: "Escritura em 60 dias.", d: "Nunca abaixo do seu valor líquido. Se não vendermos, saímos." },
 ];
 
@@ -205,10 +230,10 @@ export function MonoStages() {
           ))}
         </motion.div>
         <motion.div className="absolute left-[5vw] right-[5vw] top-[11%] h-[23%] overflow-hidden md:bottom-[9%] md:left-[2vw] md:right-auto md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: leftX }}>
-          <img src="/opt/p-sala2.jpg" alt="Sala com tetos trabalhados e janelas altas" className="h-full w-full object-cover" loading="lazy" />
+          <img src="/real/apt-cozinha-mesa.jpg" alt="Cozinha e sala de um apartamento no Porto" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
         <motion.div className="absolute bottom-[11%] left-[5vw] right-[5vw] h-[23%] overflow-hidden md:bottom-[9%] md:left-auto md:right-[2vw] md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: rightX }}>
-          <img src="/opt/p-cozinha.jpg" alt="Cozinha com ilha em mármore e madeira escura" className="h-full w-full object-cover" loading="lazy" />
+          <img src="/real/lisboa-quarto.jpg" alt="Quarto de um apartamento em Lisboa" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
       </div>
     </section>
@@ -248,7 +273,13 @@ export function MonoGrow() {
               <span className="text-neutral-500">Reparação estimada</span>
               <span className="font-medium tabular-nums">2 800 €</span>
             </div>
-            <p className="mt-2 text-[12px] leading-snug text-neutral-500">Escrito e enviado ao comprador antes da visita.</p>
+            <div className="mt-2 flex items-baseline justify-between text-[13px]">
+              <span className="text-neutral-500">Orçamento de obra</span>
+              <span className="font-medium">Incluído</span>
+            </div>
+            <p className="mt-2 text-[12px] leading-snug text-neutral-500">
+              Damos o valor e apresentamos o orçamento, caso seja preciso agir de imediato. Escrito e enviado ao comprador antes da visita.
+            </p>
           </motion.div>
           <motion.div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-[12vh] md:px-[6vw]" style={{ opacity: textOpacity, y: textY }}>
             {/* telemóvel: a nota do relatório entra no texto, para não tapar o título */}
@@ -264,8 +295,8 @@ export function MonoGrow() {
               Mostramos os defeitos antes da visita.
             </h2>
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[17px]">
-              Infiltrações, fissuras, obras por legalizar: o que encontrarmos na casa vai por escrito, com o custo de reparação. Ninguém
-              descobre nada na escritura.
+              Infiltrações, fissuras, obras por legalizar: o que encontrarmos na casa vai por escrito, com a reparação estimada e o
+              orçamento de obra, para agir de imediato se for preciso. Ninguém descobre nada na escritura.
             </p>
             <Link href="/depoimentos" className="btn-lux btn-lux--solid-light mt-8">
               Ver como trabalhamos
@@ -279,8 +310,8 @@ export function MonoGrow() {
 
 // ── 5. Três cartões (como "Compact / Standard / Premium") ──
 const CARDS = [
-  { title: "Vender", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/real/aveiro-azulejos.jpg", action: openSeller },
-  { title: "Comprar", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/real/sala-arvores.jpg", href: "/oportunidades" },
+  { title: "Vender", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/mono/sk-fachada.jpg", action: openSeller },
+  { title: "Comprar", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/mono/sk-cozinha.jpg", href: "/oportunidades" },
   { title: "Fazer as contas", text: "Quanto lhe sobra numa venda tradicional?", meta: "Simulador", img: "/mono/sk-planta.jpg", action: openSim },
 ];
 
@@ -344,13 +375,13 @@ export function MonoCards() {
 // ── 6. Imagem + números (como "Surface area / Energy use…") ──
 // Cada número conta até ao valor quando entra no ecrã (um a seguir ao outro).
 // "parts": os números a animar (de "from" até "to"); "fmt" monta o texto.
-// A comissão faz o contrário: desce dos 11 070 € de uma imobiliária comum até 0 €.
+// A comissão faz o contrário: desce dos 12 300 € de uma imobiliária comum até 0 €
+// (5% de 200 000 € = 10 000 €, mais 23% de IVA = 12 300 €).
 const nfStat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
 const STATS = [
-  { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias` },
-  { k: "Comissão a somar", parts: [{ from: 11070, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 11\u00a0070\u00a0€" },
-  { k: "Sinal no CPCV", parts: [{ from: 0, to: 5 }, { from: 0, to: 10 }], fmt: ([a, b]) => `${a}–${b} %` },
-  { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}` },
+  { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias`, note: "A venda mais rápida do mercado" },
+  { k: "Comissão a somar", parts: [{ from: 12300, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 12\u00a0300\u00a0€ (5% + IVA a 23%, casa de 200\u00a0000\u00a0€)" },
+  { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}`, note: "A partir da escritura" },
 ];
 
 function StatValue({ stat, delay }) {
@@ -397,18 +428,18 @@ export function MonoStats() {
     <section ref={ref} className="bg-white" style={{ fontFamily: SANS }}>
       <div className="relative h-[62svh] overflow-hidden md:h-[78vh]">
         <motion.img
-          src="/real/sala-outono.jpg"
-          alt="Sala com grandes janelas e luz de fim de tarde"
+          src="/real/lisboa-fachada-cor.jpg"
+          alt="Prédios de habitação em Lisboa"
           className="absolute inset-0 h-[124%] w-full object-cover"
           style={{ y, top: "-12%" }}
           loading="lazy"
         />
       </div>
-      <div ref={rowRef} className="grid grid-cols-2 border-b border-neutral-200 md:grid-cols-4">
+      <div ref={rowRef} className="grid grid-cols-1 border-b border-neutral-200 md:grid-cols-3">
         {STATS.map((s, i) => (
           <motion.div
             key={s.k}
-            className={`relative px-4 py-10 text-center md:px-[3vw] md:py-12 ${i % 2 ? "border-l border-neutral-200" : ""} ${i > 1 ? "border-t border-neutral-200 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
+            className={`relative px-4 py-10 text-center md:px-[3vw] md:py-12 ${i > 0 ? "border-t border-neutral-200 md:border-l md:border-t-0" : ""}`}
             {...fadeUp(i * 0.12)}
           >
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{s.k}</p>
@@ -425,7 +456,7 @@ export function MonoStats() {
             />
             {s.note && (
               <motion.p
-                className="mt-3 text-[12px] text-neutral-400"
+                className="mx-auto mt-3 max-w-[30ch] text-[13px] leading-snug text-neutral-500"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: rowInView ? 1 : 0 }}
                 transition={{ duration: 0.6, delay: 1.6 + i * 0.18 }}
@@ -483,7 +514,17 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
 }
 
 const QUOTE =
-  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos em 60 dias, saímos — e fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.";
+  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos em 60 dias, saímos — e fica com tudo o que produzimos para a sua casa.";
+
+// o que fica com o vendedor se não vendermos: aparece depois da frase
+const KEEP = [
+  "Estudo de mercado",
+  "Relatório do estado da casa",
+  "Orçamentos de obra",
+  "Dossier com documentos e certidões",
+  "Fotografias profissionais e plantas",
+  "Relatório de visitas e propostas",
+];
 
 export function MonoQuote() {
   const ref = useRef(null);
@@ -491,7 +532,7 @@ export function MonoQuote() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const scale = useTransform(p, [0, 1], [1.15, 1]);
   return (
-    <section ref={ref} data-hide-cta className="relative flex h-[100svh] items-center justify-center overflow-hidden bg-black pb-[calc(4rem+env(safe-area-inset-bottom))] md:h-[100vh] md:pb-0" style={{ fontFamily: SANS }}>
+    <section ref={ref} data-hide-cta className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
       <motion.img
         src="/real/aveiro-canal-dourado.jpg"
         alt="Canal de Aveiro com luz dourada"
@@ -507,8 +548,20 @@ export function MonoQuote() {
           className="font-normal tracking-[-0.02em]"
           style={{ fontSize: "clamp(24px, 2.9vw, 50px)", lineHeight: 1.25 }}
         />
+        <motion.ul
+          className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2 md:mt-10"
+          initial={{ opacity: 0, y: 16 }}
+          animate={typed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+          transition={{ duration: 0.8, ease: EASE }}
+        >
+          {KEEP.map((k) => (
+            <li key={k} className="border border-white/30 bg-white/10 px-3 py-1.5 text-[13px] text-white/90 backdrop-blur-sm">
+              {k}
+            </li>
+          ))}
+        </motion.ul>
         <motion.div
-          className={`mt-10 flex flex-col items-center justify-center gap-3 md:mt-12 md:flex-row md:gap-4 ${typed ? "" : "pointer-events-none"}`}
+          className={`mt-8 flex flex-col items-center justify-center gap-3 md:mt-10 md:flex-row md:gap-4 ${typed ? "" : "pointer-events-none"}`}
           initial={{ opacity: 0, y: 20 }}
           animate={typed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8, ease: EASE }}
@@ -519,6 +572,47 @@ export function MonoQuote() {
           <button type="button" onClick={openSim} className="btn-lux btn-lux--ghost-light">
             Fazer as contas
           </button>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// ── 7b. Para quem compra: o simulador de crédito completo ──
+function enterBuyerWithSim(v, r) {
+  const preco = v.preco || 0;
+  const share = preco ? r.entradaReal / preco : 0;
+  const capital = share < 0.1 ? "Menos de 10% do preço" : share <= 0.2 ? "10% a 20% do preço" : "Mais de 20% do preço";
+  window.dispatchEvent(
+    new CustomEvent("open-buyer-form", { detail: { orcamento: String(Math.round(preco)), capital, credito: "Fiz uma simulação" } })
+  );
+}
+
+export function MonoCredit() {
+  return (
+    <section id="simulador-credito" className="bg-[#F4F3F0] px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px]">
+        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-7">
+            <Eyebrow>Para quem compra</Eyebrow>
+            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
+              Quanto pode comprar,
+              <br />
+              ao euro.
+            </h2>
+          </div>
+          <div className="md:col-span-4 md:col-start-9">
+            <p className="text-[16px] leading-relaxed text-neutral-600">
+              Prestação, TAEG, IMT, Imposto do Selo, seguros e o dinheiro de que precisa até à escritura. Com as regras que o banco
+              vai usar, antes de visitar qualquer casa.
+            </p>
+            <Link href="/oportunidades" className="btn-lux btn-lux--link mt-6 text-[#0A0A0A]">
+              Ver casas antes dos portais
+            </Link>
+          </div>
+        </motion.div>
+        <motion.div className="mt-12 md:mt-16" {...fadeUp(0.1)}>
+          <CreditSimulator onContinue={enterBuyerWithSim} />
         </motion.div>
       </div>
     </section>
@@ -579,7 +673,8 @@ export function MonoFaq() {
   );
 }
 
-// ── 9. Rodapé branco ──
+// ── 9. Rodapé branco (com toda a informação legal obrigatória em Portugal) ──
+const openCookies = () => window.dispatchEvent(new Event("open-cookie-preferences"));
 const FOOT = [
   {
     t: "Explorar",
@@ -587,6 +682,7 @@ const FOOT = [
       { label: "Vender a minha casa", onClick: openSeller },
       { label: "Fazer as contas", onClick: openSim },
       { label: "Comprar casa", href: "/oportunidades" },
+      { label: "Simulador de crédito", href: "/oportunidades#simulador" },
       { label: "Perguntas frequentes", href: "/perguntas-frequentes" },
     ],
   },
@@ -595,15 +691,27 @@ const FOOT = [
     l: [
       { label: "Equipa", href: "/equipe" },
       { label: "Transparência", href: "/depoimentos" },
-      { label: "Livro de Reclamações", href: "https://www.livroreclamacoes.pt", external: true },
+      { label: "O dossier da casa", href: "/oportunidade" },
     ],
   },
   {
-    t: "Contacto",
+    t: "Contactos",
     l: [
-      { label: "+351 967 708 397", href: "tel:+351967708397" },
-      { label: "WhatsApp", href: "https://wa.me/351967708397", external: true },
-      { label: "Região de Aveiro, Portugal" },
+      { label: SITE.email, href: `mailto:${SITE.email}` },
+      { label: SITE.phoneDisplay, href: `tel:${SITE.phone}` },
+      { label: "WhatsApp", href: `https://wa.me/${SITE.phone.replace(/\D/g, "")}`, external: true },
+      { label: SITE.addressDisplay },
+    ],
+  },
+  {
+    t: "Legal",
+    l: [
+      { label: "Informação legal", href: "/informacao-legal" },
+      { label: "Política de privacidade", href: "/politica-de-privacidade" },
+      { label: "Política de cookies", href: "/politica-de-cookies" },
+      { label: "Preferências de cookies", onClick: openCookies },
+      { label: "Resolução de litígios", href: "/resolucao-de-litigios" },
+      { label: "Livro de Reclamações", href: "https://www.livroreclamacoes.pt", external: true },
     ],
   },
 ];
@@ -613,18 +721,19 @@ export function MonoFooter() {
     <footer data-hide-cta className="bg-white px-5 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
-          <div className="col-span-2 md:col-span-5">
-            <img src="/logo/qamar-logo-dark.png" alt="Qamar Properties" className="h-9 w-auto" />
+          <div className="col-span-2 md:col-span-4">
+            <img src="/logo/qamar-logo-dark.png" alt="Qamar Properties" className="h-10 w-auto md:h-11" />
             <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-neutral-500">
-              Venda com valor líquido na Região de Aveiro. Diga quanto quer receber; vendemos em 60 dias, sem comissão a somar.
+              A venda mais proativa do mercado, na Região de Aveiro. Diga quanto quer receber: estudo de mercado, relatório da casa e
+              orçamentos de obra incluídos, sem comissão a somar.
             </p>
           </div>
           {FOOT.map((c) => (
-            <div key={c.t} className={c.t === "Contacto" ? "col-span-2 md:col-span-2" : "col-span-1 md:col-span-2"}>
+            <div key={c.t} className="col-span-1 md:col-span-2">
               <p className="text-[13px] font-medium text-[#0A0A0A]">{c.t}</p>
               <ul className="mt-5 space-y-3">
                 {c.l.map((l) => (
-                  <li key={l.label} className="text-[14px] text-neutral-500">
+                  <li key={l.label} className="break-words text-[14px] text-neutral-500">
                     {l.onClick ? (
                       <button type="button" onClick={l.onClick} className="text-left transition-colors hover:text-[#0A0A0A]">
                         {l.label}
@@ -647,7 +756,7 @@ export function MonoFooter() {
           ))}
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-400 md:mt-20 md:flex-row md:items-center md:justify-between">
-          <p>© 2026 Qamar Properties · Mediação imobiliária · AMI n.º [a preencher]</p>
+          <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
           <a href="#top" className="transition-colors hover:text-[#0A0A0A]">
             Voltar ao topo ↑
           </a>
@@ -673,6 +782,7 @@ export function MonoMobileHome() {
       <MonoStages />
       <MonoGrow />
       <MonoCards />
+      <MonoCredit />
       <MonoStats />
       <MonoQuote />
       <MonoFaq />
@@ -691,6 +801,7 @@ export function MonoHome() {
       <MonoStages />
       <MonoGrow />
       <MonoCards />
+      <MonoCredit />
       <MonoStats />
       <MonoQuote />
       <MonoFaq />

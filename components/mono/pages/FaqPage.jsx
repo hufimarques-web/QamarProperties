@@ -18,9 +18,19 @@ const BUYER = [
   { q: "Quem faz o relatório técnico?", a: "A Freitas Renovações, empresa do nosso grupo, e dizemo-lo claramente. Para estrutura e humidades, chamamos um engenheiro externo." },
 ];
 
+const PROCESS = [
+  { q: "Que documentos preciso para vender?", a: "Caderneta predial, certidão do registo predial, licença de utilização, certificado energético e, se for o caso, ficha técnica da habitação e declaração do condomínio. Se faltar algum, tratamos dele consigo e juntamos tudo ao dossier." },
+  { q: "Quem trata da burocracia?", a: "A nossa equipa financeira e de processos, com o advogado e o solicitador parceiros: certidões, licenças, distrate do crédito, CPCV e marcação da escritura." },
+  { q: "O que acontece depois da escritura?", a: "Acompanhamos vendedor e comprador durante 3 meses a partir da escritura: mudanças de contratos de água, luz e gás, condomínio, IMI e qualquer questão que surja com a casa." },
+  { q: "Quanto custa uma imobiliária comum, ao certo?", a: "Normalmente 5% sobre o preço, mais IVA a 23%. Numa casa de 200.000 €, são 10.000 € de comissão mais 2.300 € de IVA: 12.300 €. Connosco, se vendermos pelo seu valor, não paga comissão." },
+  { q: "Como tratam os meus dados?", a: "Só os usamos para o seu processo e nunca os vendemos. Veja a Política de privacidade para todos os detalhes e os seus direitos." },
+  { q: "Como posso reclamar?", a: "Fale primeiro connosco (geral@qamar.pt). Pode sempre usar o Livro de Reclamações eletrónico em www.livroreclamacoes.pt ou recorrer a uma entidade de resolução alternativa de litígios (veja Resolução de litígios)." },
+];
+
 const GROUPS = [
   { id: "vender", title: "Vender com valor líquido", items: faqs },
   { id: "comprar", title: "Comprar e o dossier", items: BUYER },
+  { id: "processo", title: "Documentos, acompanhamento e contactos", items: PROCESS },
 ];
 
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -136,7 +146,7 @@ export function FaqPage() {
             <h2 className="mt-5 font-medium leading-[1.08] tracking-[-0.025em]" style={{ fontSize: "clamp(44px, 5vw, 80px)" }}>
               Fale com uma pessoa.
             </h2>
-            <Lead light className="mt-5 max-w-md">O André responde a quem vende, o Hugo a quem compra.</Lead>
+            <Lead light className="mt-5 max-w-md">Quem vende e quem compra têm sempre um responsável direto na equipa. Escreva para geral@qamar.pt ou ligue-nos.</Lead>
           </div>
           <div className="flex flex-col justify-end gap-3 md:col-span-4 md:col-start-9">
             <a href="https://wa.me/351967708397" target="_blank" rel="noopener noreferrer" className="btn-lux btn-lux--solid-light w-full">WhatsApp</a>

@@ -66,7 +66,7 @@ export function Footer3() {
               <img
                 src="/logo/qamar-logo-light.png"
                 alt="Qamar Properties"
-                width={836}
+                width={912}
                 height={144}
                 className="h-9 w-auto md:h-11"
               />
@@ -127,7 +127,7 @@ export function Footer3() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 md:flex-row md:items-center md:justify-between md:px-[6vw]">
           <p className="font-body text-[11px] leading-relaxed tracking-[0.04em] text-white/40">
-            © 2026 Qamar Properties · Mediação imobiliária · AMI n.º [a preencher]
+            © 2026 Qamar Properties · Aveiro, Portugal
           </p>
           <a
             href="#top"

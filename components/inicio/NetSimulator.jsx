@@ -15,7 +15,7 @@ export const SIM_DEFAULTS = {
   preco: 200000,
   desconto: 10,
   comissao: 5,
-  base: "sale",
+  base: "asking", // a comissão é sempre sobre o preço pedido
   iva: 23,
   meses: 14,
   despesas: 4000,
@@ -26,10 +26,12 @@ const nf = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
 export const eur = (n) => `${nf.format(Math.round(n || 0))} €`;
 const digits = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
 
+// Comissão: sempre sobre o preço pedido, com IVA a 23%.
+// Ex.: 200.000 € × 5% = 10.000 € → × 1,23 = 12.300 €.
 export function calcNet(v) {
   const venda = v.preco * (1 - v.desconto / 100);
-  const baseComissao = v.base === "asking" ? v.preco : venda;
-  const comissao = baseComissao * (v.comissao / 100) * (1 + v.iva / 100);
+  const baseComissao = v.preco;
+  const comissao = baseComissao * (v.comissao / 100) * 1.23;
   const liquido = venda - comissao - v.despesas - v.preparacao;
   return { venda, baseComissao, comissao, liquido };
 }
@@ -122,7 +124,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
   const [adjust, setAdjust] = useState(false);
   const set = (k) => (val) => setV((s) => ({ ...s, [k]: val }));
   const r = useMemo(() => calcNet(v), [v]);
-  const ivaTxt = v.iva > 0 ? ` + ${v.iva}% IVA` : "";
+  const ivaTxt = " + 23% IVA";
 
   return (
     <div>
@@ -202,32 +204,6 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
                 <div className="grid grid-cols-2 gap-4 pt-4">
                   <NumField id={`${idPrefix}-desc`} label="Negociação" suffix="%" step={0.5} value={v.desconto} onChange={set("desconto")} />
                   <NumField id={`${idPrefix}-com`} label="Comissão" suffix="%" step={0.5} value={v.comissao} onChange={set("comissao")} />
-                  <div className="col-span-2 sm:col-span-1">
-                    <SelField
-                      id={`${idPrefix}-base`}
-                      label="Comissão sobre"
-                      value={v.base}
-                      onChange={set("base")}
-                      options={[
-                        ["sale", "Preço depois da negociação"],
-                        ["asking", "Preço pedido no anúncio"],
-                      ]}
-                    />
-                  </div>
-                  <div className="col-span-2 sm:col-span-1">
-                    <SelField
-                      id={`${idPrefix}-iva`}
-                      label="IVA da comissão"
-                      value={String(v.iva)}
-                      onChange={(x) => set("iva")(Number(x))}
-                      options={[
-                        ["23", "23% · Continente"],
-                        ["22", "22% · Madeira"],
-                        ["16", "16% · Açores"],
-                        ["0", "Já incluído / sem IVA"],
-                      ]}
-                    />
-                  </div>
                   <NumField id={`${idPrefix}-meses`} label="Meses à venda" suffix="m" value={v.meses} onChange={set("meses")} />
                   <NumField id={`${idPrefix}-desp`} label="Despesas na espera" suffix="€" step={100} value={v.despesas} onChange={set("despesas")} />
                   <div className="col-span-2">
