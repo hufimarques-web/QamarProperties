@@ -9,6 +9,7 @@ import { SANS } from "./sans";
 // fotografia e o mesmo título a branco. Ao descer, a janela abre até encher o ecrã.
 
 const EASE = [0.16, 1, 0.3, 1];
+const SERIF = "'Cormorant Garamond', Georgia, serif";
 const PHOTO = "/real/sala-janelas.jpg";
 const openSeller = (detail = {}) => window.dispatchEvent(new CustomEvent("open-investment-form", { detail }));
 
@@ -21,16 +22,21 @@ function Content({ dark, ready }) {
         <span>Imobiliária · Aveiro</span>
         <span className="hidden md:inline">Valor líquido · 60 dias</span>
       </div>
-      <h1 className="font-medium leading-[0.9] tracking-[-0.055em]" style={{ fontSize: "clamp(56px, 11.5vw, 220px)" }} aria-hidden={dark}>
-        {["Diga quanto", "quer receber."].map((l, k) => (
-          <span key={l} className="block overflow-hidden pb-[0.05em]">
-            <motion.span className="block" initial={{ y: "110%" }} animate={{ y: ready ? "0%" : "110%" }} transition={{ duration: 1.3, ease: EASE, delay: 0.3 + k * 0.12 }}>
-              {l}
-            </motion.span>
-          </span>
-        ))}
-      </h1>
-      <p className={`max-w-[34ch] text-[15px] md:text-[17px] ${sub}`}>Vendemos a sua casa em 60 dias. Sem comissão a somar.</p>
+      {!dark && <h1 className="sr-only">Qamar Properties. Diga quanto quer receber: vendemos a sua casa em Aveiro em 60 dias.</h1>}
+      <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+        <span className="block overflow-hidden px-[0.06em] pb-[0.12em]">
+          <motion.span
+            className="block uppercase leading-[0.9] tracking-[0.02em]"
+            style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(92px, 25vw, 460px)" }}
+            initial={{ y: "105%" }}
+            animate={{ y: ready ? "0%" : "105%" }}
+            transition={{ duration: 1.5, ease: EASE, delay: 0.3 }}
+          >
+            Qamar
+          </motion.span>
+        </span>
+      </div>
+      <p className={`max-w-[34ch] text-[15px] md:text-[17px] ${sub}`}>Diga quanto quer receber. Vendemos a sua casa em 60 dias, sem comissão a somar.</p>
     </div>
   );
 }
@@ -38,8 +44,8 @@ function Content({ dark, ready }) {
 export function HeroLens({ ready = true }) {
   const ref = useRef(null);
   const size = useRef({ w: 1440, h: 900, bw: 420, bh: 300 });
-  const mx = useMotionValue(0.62);
-  const my = useMotionValue(0.42);
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
   const sx = useSpring(mx, { stiffness: 90, damping: 18 });
   const sy = useSpring(my, { stiffness: 90, damping: 18 });
   const intro = useMotionValue(0);
@@ -74,8 +80,8 @@ export function HeroLens({ ready = true }) {
     const tick = (now) => {
       const t = (now - t0) / 1000;
       if (!user) {
-        mx.set(0.5 + Math.sin(t * 0.35) * 0.26);
-        my.set(0.5 + Math.sin(t * 0.5 + 1) * 0.16);
+        mx.set(0.5 + Math.sin(t * 0.35) * 0.22);
+        my.set(0.5 + Math.sin(t * 0.5) * 0.08);
       }
       raf = requestAnimationFrame(tick);
     };
