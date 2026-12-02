@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import { RxChevronDown } from "react-icons/rx";
+import { img as rimg } from "@/lib/img";
 
 function useNavbar() {
   const menuRef = useRef(null);
@@ -124,7 +125,7 @@ export function Navbar14() {
             ? "lg:top-4 lg:mx-auto lg:w-[92%] lg:max-w-[1080px] lg:rounded-[4px] lg:border lg:border-black/[0.06] lg:!bg-white/[0.97] lg:!py-0 lg:shadow-[0_10px_40px_rgba(0,0,0,0.06)]"
             : ""
         }`}
-        style={isMono ? { fontFamily: "Inter, system-ui, sans-serif" } : undefined}
+        style={isMono ? { fontFamily: "var(--font-sans), system-ui, sans-serif" } : undefined}
         data-nav-header
         data-menu-open={nav.isMobileMenuOpen ? "true" : "false"}
         initial={{ y: -80, opacity: 0 }}
@@ -137,7 +138,7 @@ export function Navbar14() {
           <Link href="/" className="flex items-center overflow-visible">
             <img
               data-nav-logo
-              src={isHomepage ? "/logo/qamar-logo-light.png" : "/logo/qamar-logo-dark.png"}
+              {...rimg(isHomepage ? "/logo/qamar-logo-light.webp" : "/logo/qamar-logo-dark.webp")}
               alt="Qamar Properties"
               width={912}
               height={144}

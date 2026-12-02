@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { MonoHero } from "./mono/MonoHero";
+import { img as rimg } from "@/lib/img";
 
 // Imagens do loader (rodam no centro enquanto o contador sobe)
 const LOADER_IMAGES = [
@@ -21,7 +22,7 @@ const T_REVEAL = 3500; // o fundo creme dissolve-se e mostra o topo do site
 const T_DONE = 4600; // fim (o logo do menu toma o lugar do logo da entrada)
 
 const EASE = [0.76, 0, 0.24, 1];
-const SERIF = "'Cormorant Garamond', Georgia, serif";
+const SERIF = "var(--font-serif), Georgia, serif";
 
 // ── Entrada no computador ──
 // Loader da Spinta (imagens a rodar + contador) → logo em grande no centro
@@ -94,7 +95,7 @@ function Intro({ onReveal, onDone }) {
           {LOADER_IMAGES.map((src, i) => (
             <img
               key={src}
-              src={src}
+              {...rimg(src)}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
               style={{ opacity: i === imgIndex ? 1 : 0 }}
@@ -143,7 +144,7 @@ function Intro({ onReveal, onDone }) {
             transition={flying ? { duration: 1.25, ease: [0.76, 0, 0.24, 1] } : { duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
             {/* escuro: o topo no computador é branco (estilo MONO), por isso o logo do menu também é escuro */}
-            <img src="/logo/qamar-logo-dark.png" alt="" className="block h-auto w-full" />
+            <img src="/logo/qamar-logo-dark.webp" alt="" width={912} height={144} className="block h-auto w-full" />
           </motion.div>
           <motion.span
             className="mt-8 block h-px w-20 origin-center bg-[#1A1A1A]/60"
@@ -223,7 +224,7 @@ function IntroMobile({ onReveal, onDone }) {
         aria-hidden="true"
       >
         <motion.img
-          src={HERO_IMAGE_MOBILE}
+          {...rimg(HERO_IMAGE_MOBILE)}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           initial={{ opacity: 0, scale: 1.08 }}
@@ -241,7 +242,7 @@ function IntroMobile({ onReveal, onDone }) {
         <div className="flex flex-col items-center text-center">
           <motion.img
             ref={logoRef}
-            src="/logo/qamar-logo-light.png"
+            src="/logo/qamar-logo-light.webp"
             alt=""
             className="h-auto w-[72vw] max-w-[320px] will-change-transform"
             style={{ transformOrigin: "0 0" }}

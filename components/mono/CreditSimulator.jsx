@@ -209,8 +209,8 @@ const num = (v, d = 2) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, 
 
 // ── campos ──
 const fieldCls =
-  "h-12 w-full border border-neutral-300 bg-white px-4 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0A0A0A]";
-const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500";
+  "h-12 w-full border border-neutral-300 bg-white px-4 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#0A0A0A]";
+const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600";
 
 function Money({ id, label, value, onChange, hint, suffix = "€" }) {
   const shown = value ? grp(Math.round(value)) : "";
@@ -229,7 +229,7 @@ function Money({ id, label, value, onChange, hint, suffix = "€" }) {
         />
         <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">{suffix}</span>
       </div>
-      {hint ? <p className="mt-1.5 text-[12px] leading-snug text-neutral-500">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[12px] leading-snug text-neutral-600">{hint}</p> : null}
     </div>
   );
 }
@@ -251,7 +251,7 @@ function Rate({ id, label, value, onChange, step = 0.01, hint }) {
         />
         <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">%</span>
       </div>
-      {hint ? <p className="mt-1.5 text-[12px] leading-snug text-neutral-500">{hint}</p> : null}
+      {hint ? <p className="mt-1.5 text-[12px] leading-snug text-neutral-600">{hint}</p> : null}
     </div>
   );
 }
@@ -288,7 +288,7 @@ function Row({ k, v, sub, strong, neg }) {
     <div className="flex items-baseline justify-between gap-4 py-2.5">
       <div>
         <p className={`text-[14px] ${strong ? "font-medium text-[#0A0A0A]" : "text-neutral-700"}`}>{k}</p>
-        {sub ? <p className="mt-0.5 text-[12px] text-neutral-500">{sub}</p> : null}
+        {sub ? <p className="mt-0.5 text-[12px] text-neutral-600">{sub}</p> : null}
       </div>
       <p className={`shrink-0 tabular-nums text-[14px] ${strong ? "font-medium text-[#0A0A0A]" : neg ? "text-neutral-700" : "text-neutral-700"}`}>{v}</p>
     </div>
@@ -298,7 +298,7 @@ function Row({ k, v, sub, strong, neg }) {
 function Block({ title, children }) {
   return (
     <div className="border-t border-neutral-200 pt-5">
-      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500">{title}</p>
+      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600">{title}</p>
       <div className="mt-2 divide-y divide-neutral-100">{children}</div>
     </div>
   );
@@ -392,7 +392,7 @@ export function CreditSimulator({ onContinue }) {
             onChange={(e) => set("prazo")(parseInt(e.target.value, 10))}
             className="w-full accent-[#0A0A0A]"
           />
-          <p className="mt-1 text-[12px] text-neutral-500">
+          <p className="mt-1 text-[12px] text-neutral-600">
             Máximo {r.prazoMax} anos para {v.idade <= 35 ? "quem tem até 35 anos" : "quem tem mais de 35 anos"}.
           </p>
         </div>
@@ -419,7 +419,7 @@ export function CreditSimulator({ onContinue }) {
               <input type="checkbox" checked={v.reformado} onChange={(e) => set("reformado")(e.target.checked)} className="mt-1 size-4 accent-[#0A0A0A]" />
               <span>
                 <span className="block text-[14px] font-medium text-[#0A0A0A]">Já estou reformado</span>
-                <span className="mt-1 block text-[12px] leading-snug text-neutral-500">
+                <span className="mt-1 block text-[12px] leading-snug text-neutral-600">
                   O crédito acaba depois dos 70 anos: o banco corta o rendimento na conta da taxa de esforço, a não ser que já esteja reformado.
                 </span>
               </span>
@@ -442,7 +442,7 @@ export function CreditSimulator({ onContinue }) {
             </span>
           </div>
 
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500">Prestação mensal</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600">Prestação mensal</p>
           <p className="mt-2 font-medium tabular-nums tracking-[-0.03em] text-[#0A0A0A]" style={{ fontSize: "clamp(44px, 5vw, 64px)", lineHeight: 1 }}>
             {eur0(r.mensalTotal)}
           </p>
@@ -452,15 +452,15 @@ export function CreditSimulator({ onContinue }) {
 
           <div className="mt-6 grid grid-cols-3 gap-4 border-y border-neutral-200 py-5">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">TAN</p>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-600">TAN</p>
               <p className="mt-1 text-[18px] font-medium tabular-nums">{num(r.tan)} %</p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">TAEG</p>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-600">TAEG</p>
               <p className="mt-1 text-[18px] font-medium tabular-nums">{num(r.taxaAnual * 100)} %</p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">Financiamento</p>
+              <p className="text-[11px] uppercase tracking-[0.14em] text-neutral-600">Financiamento</p>
               <p className="mt-1 text-[18px] font-medium tabular-nums">{pct(r.ltv, 0)}</p>
             </div>
           </div>
@@ -507,7 +507,7 @@ export function CreditSimulator({ onContinue }) {
                 <div className="grid grid-cols-4 gap-2 py-3 text-center">
                   {r.cenarios.map((c) => (
                     <div key={c.d} className={`border px-2 py-3 ${c.d === 0 ? "border-[#0A0A0A]" : "border-neutral-200"}`}>
-                      <p className="text-[11px] text-neutral-500">{c.d === 0 ? "Hoje" : `${c.d > 0 ? "+" : "−"}${num(Math.abs(c.d), 1)} p.p.`}</p>
+                      <p className="text-[11px] text-neutral-600">{c.d === 0 ? "Hoje" : `${c.d > 0 ? "+" : "−"}${num(Math.abs(c.d), 1)} p.p.`}</p>
                       <p className="mt-1 text-[15px] font-medium tabular-nums">{eur0(c.prest)}</p>
                     </div>
                   ))}
@@ -524,7 +524,7 @@ export function CreditSimulator({ onContinue }) {
               {plano ? (
                 <div className="mt-3 max-h-[320px] overflow-y-auto">
                   <table className="w-full text-right text-[13px] tabular-nums">
-                    <thead className="sticky top-0 bg-white text-[11px] uppercase tracking-[0.12em] text-neutral-500">
+                    <thead className="sticky top-0 bg-white text-[11px] uppercase tracking-[0.12em] text-neutral-600">
                       <tr>
                         <th className="py-2 text-left font-medium">Ano</th>
                         <th className="py-2 font-medium">Capital</th>
@@ -554,7 +554,7 @@ export function CreditSimulator({ onContinue }) {
             </button>
           ) : null}
         </div>
-        <p className="mt-4 text-[12px] leading-relaxed text-neutral-500">
+        <p className="mt-4 text-[12px] leading-relaxed text-neutral-600">
           Simulação indicativa, não é uma proposta de crédito. Usa taxa de esforço máxima de 50 % com teste de subida de juros, financiamento até 100 %, as
           tabelas de IMT de 2026 (continente) e médias de mercado para comissões, registos e seguros. A taxa variável é revista a cada 6
           meses; o plano assume a taxa de hoje até ao fim. A aprovação e as condições finais são sempre do banco.

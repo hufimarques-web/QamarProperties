@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CompactSim } from "./Conversion";
+import { img as rimg } from "@/lib/img";
 
 // Por dentro da venda: as cinco etapas, uma foto por etapa.
 // Animação "cortina e pilha" (como nos Sites of the Day): cada foto sobe por cima
@@ -34,7 +35,7 @@ function Photo({ s, i }) {
   return (
     <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0 origin-top overflow-hidden" style={{ clipPath: first ? undefined : clip, scale: back, zIndex: i }}>
       <motion.img
-        src={ROOMS[i].src}
+        {...rimg(ROOMS[i].src)}
         alt={ROOMS[i].t}
         className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
         style={{ scale: zoom, y: first ? 0 : y }}
@@ -98,7 +99,7 @@ export function RoomTunnel({ className = "", ...rest }) {
       data-scene-duration="4.6"
       data-scene-stops="0.04,0.27,0.5,0.73,0.96"
       className={`relative h-[440vh] bg-[#0A0A0A] ${className}`}
-      style={{ fontFamily: "Inter, system-ui, sans-serif" }}
+      style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
       {...rest}
     >
       <div className="sticky top-0 h-[100svh] md:grid md:grid-cols-[1.4fr_1fr]">

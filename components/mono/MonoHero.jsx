@@ -5,13 +5,14 @@ import { createPortal } from "react-dom";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { FirstStep } from "./Conversion";
 import { useIsMobile } from "@/components/shared/MobileCascade";
+import { img as rimg } from "@/lib/img";
 
 // Topo ao estilo MONO (v0), no computador e no telemóvel:
 // a palavra QAMAR gigante atrás da casa recortada; com o scroll a casa
 // aproxima-se, fecha-se numa coluna e entram mais imagens dos lados.
 // No telemóvel a coluna é mais larga e só entram as duas imagens vizinhas.
 
-export const SANS = "Inter, system-ui, -apple-system, sans-serif";
+export const SANS = "var(--font-sans), system-ui, -apple-system, sans-serif";
 const EASE = [0.16, 1, 0.3, 1];
 
 // fotos reais de casas em Portugal (cozinhas e salas primeiro)
@@ -50,7 +51,7 @@ function SideColumn({ p, img, layout, mobile }) {
   }
   return (
     <motion.div className="will-change-transform [backface-visibility:hidden] absolute overflow-hidden bg-neutral-100" style={{ ...box, y, opacity }}>
-      <img src={img.src} alt={img.alt} className="h-full w-full object-cover" loading="lazy" />
+      <img {...rimg(img.src)} alt={img.alt} className="h-full w-full object-cover" loading="lazy" />
     </motion.div>
   );
 }
@@ -58,15 +59,16 @@ function SideColumn({ p, img, layout, mobile }) {
 // Onde está o "QAMAR" dentro de /logo/qamar-logo-*.png (912×144):
 // tinta da esquerda do Q à direita do R, topo das maiúsculas e linha de base.
 const LOGO_INK = { left: 6 / 912, right: 511 / 912, cap: 16 / 144, base: 103 / 144 };
-const SERIF = "'Cormorant Garamond', Georgia, serif";
+const SERIF = "var(--font-serif), Georgia, serif";
 const SPACING = 0.012; // em (igual ao logótipo)
 const FLY_END = 0.2; // parte do scroll do topo em que a palavra viaja até à barra
 const REST = 0.002; // em repouso a palavra está dentro da cena, atrás da casa
 
 // medidas da letra (canvas): lados do Q e do R, altura das maiúsculas, ascendente/descendente
-function fontMetrics(size) {
+function fontMetrics(size, family) {
   const ctx = document.createElement("canvas").getContext("2d");
-  ctx.font = `300 ${size}px ${SERIF}`;
+  // o canvas não entende var(): usa a família já resolvida pelo browser
+  ctx.font = `300 ${size}px ${family}`;
   const q = ctx.measureText("Q");
   const r = ctx.measureText("R");
   const m = ctx.measureText("M");
@@ -101,8 +103,9 @@ function FlyingWord({ p, ready }) {
     const prev = fly.style.transform;
     fly.style.transform = "none";
     if (!metrics.current) {
-      const size = parseFloat(getComputedStyle(span).fontSize);
-      metrics.current = { size, ...fontMetrics(size) };
+      const cs = getComputedStyle(span);
+      const size = parseFloat(cs.fontSize);
+      metrics.current = { size, ...fontMetrics(size, cs.fontFamily) };
     }
     const m = metrics.current;
     const size = m.size;
@@ -296,11 +299,13 @@ export function MonoHero({ ready = true }) {
                   No telemóvel fica mais alta e centrada (corta os lados). */}
               <div className="absolute bottom-0 left-1/2 aspect-video h-[66svh] -translate-x-1/2 md:left-0 md:h-auto md:w-full md:translate-x-0">
                 <motion.img
-                  src="/mono/hero-cut.webp"
+                  {...rimg("/mono/hero-cut.webp", "(max-width: 767px) 120svh, 100vw", 80)}
+                  fetchPriority="high"
+                  loading="eager"
                   alt="Casa tradicional com azulejos junto a um canal de Aveiro"
                   className="h-full w-full object-cover"
-                  initial={{ scale: 1.08, opacity: 0 }}
-                  animate={ready ? { scale: 1, opacity: 1 } : { scale: 1.08, opacity: 0 }}
+                  initial={{ scale: 1.08 }}
+                  animate={ready ? { scale: 1 } : { scale: 1.08 }}
                   transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
                 />
               </div>

@@ -14,7 +14,7 @@ const eur2 = (n) => `${nf2.format(n || 0)} €`;
 const digits = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
 const dec = (s) => Number(String(s).replace(/\s/g, "").replace(",", ".")) || 0;
 
-const label = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500";
+const label = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600";
 const field =
   "h-12 w-full border border-neutral-300 bg-white px-4 text-[17px] tabular-nums text-[#0A0A0A] outline-none transition-colors focus:border-[#0A0A0A]";
 
@@ -24,9 +24,9 @@ function Money({ id, label: l, value, onChange, hint }) {
       <label htmlFor={id} className={label}>{l}</label>
       <div className="relative">
         <input id={id} inputMode="numeric" className={`${field} pr-10`} value={nf.format(value)} onChange={(e) => onChange(Math.min(digits(e.target.value), 20000000))} />
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400">€</span>
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">€</span>
       </div>
-      {hint && <p className="mt-1.5 text-[12px] text-neutral-500">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[12px] text-neutral-600">{hint}</p>}
     </div>
   );
 }
@@ -37,9 +37,9 @@ function Num({ id, label: l, value, onChange, suffix, hint, step = "0.01" }) {
       <label htmlFor={id} className={label}>{l}</label>
       <div className="relative">
         <input id={id} type="number" step={step} className={`${field} pr-12`} value={value} onChange={(e) => onChange(dec(e.target.value))} />
-        {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400">{suffix}</span>}
+        {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">{suffix}</span>}
       </div>
-      {hint && <p className="mt-1.5 text-[12px] text-neutral-500">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[12px] text-neutral-600">{hint}</p>}
     </div>
   );
 }
@@ -70,7 +70,7 @@ function Row({ k, v, strong, neg, sub }) {
     <div className={`flex items-baseline justify-between gap-6 border-b border-neutral-200 py-3 ${strong ? "text-[#0A0A0A]" : ""}`}>
       <span className={strong ? "text-[15px] font-medium" : "text-[14px] text-neutral-600"}>
         {k}
-        {sub && <span className="block text-[12px] text-neutral-400">{sub}</span>}
+        {sub && <span className="block text-[12px] text-neutral-600">{sub}</span>}
       </span>
       <span className={`shrink-0 tabular-nums ${strong ? "text-[22px] font-medium" : "text-[15px]"} ${neg ? "text-[#B0483B]" : ""}`}>{v}</span>
     </div>
@@ -83,7 +83,7 @@ function Panel({ inputs, results, note }) {
       <div className="space-y-5">{inputs}</div>
       <div>
         {results}
-        {note && <p className="mt-4 text-[12px] leading-relaxed text-neutral-500">{note}</p>}
+        {note && <p className="mt-4 text-[12px] leading-relaxed text-neutral-600">{note}</p>}
       </div>
     </div>
   );

@@ -1,16 +1,18 @@
 import "./globals.css";
+import { sans, serif } from "./fonts";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { SITE, SITE_URL } from "@/lib/site";
 import { LOCAIS } from "@/lib/locais";
 import { MobileTabBar } from "@/components/shared/MobileTabBar";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { CookiePreferences } from "@/components/legal/CookiePreferences";
+import { ScrollHint } from "@/components/shared/ScrollHint";
 
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#1C1719",
+  themeColor: "#FFFFFF",
 };
 
 export const metadata = {
@@ -103,10 +105,8 @@ const websiteLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-PT">
+    <html lang="pt-PT" className={`${sans.variable} ${serif.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationLd, websiteLd]) }}
@@ -120,6 +120,7 @@ export default function RootLayout({ children }) {
         <MobileTabBar />
         <WhatsAppButton />
         <CookiePreferences />
+        <ScrollHint />
       </body>
     </html>
   );

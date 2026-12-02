@@ -96,13 +96,13 @@ export function CookiePreferences() {
           aria-modal={panel ? "true" : undefined}
           aria-label="Preferências de cookies"
           className="fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom))] z-[1500] mx-auto max-w-[440px] border border-black/[0.08] bg-white p-4 shadow-[0_20px_60px_rgba(0,0,0,0.18)] md:bottom-6 md:left-6 md:right-auto md:mx-0 md:p-5"
-          style={{ fontFamily: "Inter, system-ui, sans-serif" }}
+          style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.5, ease: EASE }}
         >
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Cookies</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Cookies</p>
           <p className="mt-2 text-[14px] leading-relaxed text-neutral-700">
             Usamos apenas o essencial para o site funcionar. Estatística e marketing só com a sua autorização.{" "}
             <a href="/politica-de-cookies" className="underline underline-offset-4 hover:text-black">

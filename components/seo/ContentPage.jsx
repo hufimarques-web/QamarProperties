@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { MonoPage, Eyebrow, EASE, fadeUp, openSeller, openBuyer } from "@/components/mono/MonoKit";
 import { SANS } from "@/components/mono/MonoHero";
 import { ToolRenderer } from "@/components/tools/Tools";
+import { img as rimg } from "@/lib/img";
 
 // Página de conteúdo para SEO (ferramentas, zonas, guias, projetos), no estilo MONO.
 // Ordem pensada para o Google e para os assistentes de IA:
@@ -13,7 +14,7 @@ import { ToolRenderer } from "@/components/tools/Tools";
 
 function Crumbs({ items }) {
   return (
-    <nav aria-label="Caminho" className="text-[12px] text-neutral-500">
+    <nav aria-label="Caminho" className="text-[12px] text-neutral-600">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((it, i) => (
           <li key={it.href} className="flex items-center gap-2">
@@ -105,7 +106,7 @@ function Related({ groups }) {
       <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
         {groups.map((g) => (
           <div key={g.title}>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{g.title}</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{g.title}</p>
             <ul className="mt-4 border-t border-neutral-200">
               {g.links.map((l) => (
                 <li key={l.href} className="border-b border-neutral-200">
@@ -169,26 +170,26 @@ export function ContentPage({ crumbs, eyebrow, title, lead, answer, img, imgAlt 
         <div className="mx-auto max-w-[1400px]">
           <Crumbs items={crumbs} />
           <div className="mt-8 grid grid-cols-1 items-end gap-10 md:mt-12 md:grid-cols-12">
-            <motion.header className={img ? "md:col-span-7" : "md:col-span-9"} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
+            <header className={`q-rise ${img ? "md:col-span-7" : "md:col-span-9"}`}>
               {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
               <h1 className="mt-5 font-medium leading-[1] tracking-[-0.04em] text-[#0A0A0A]" style={{ fontSize: "clamp(40px, 5.2vw, 88px)" }}>
                 {title}
               </h1>
               {lead && <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-neutral-600 md:text-[20px]">{lead}</p>}
-              {updated && <p className="mt-4 text-[12px] text-neutral-400">Atualizado em {updated}</p>}
-            </motion.header>
+              {updated && <p className="mt-4 text-[12px] text-neutral-600">Atualizado em {updated}</p>}
+            </header>
             {img && (
-              <motion.div className="md:col-span-4 md:col-start-9" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, ease: EASE, delay: 0.1 }}>
-                <img src={img} alt={imgAlt} className="aspect-square w-full rounded-[3px] bg-[#F4F3F0] object-cover" />
-              </motion.div>
+              <div className="q-rise q-rise--late md:col-span-4 md:col-start-9">
+                <img {...rimg(img)} alt={imgAlt} className="aspect-square w-full rounded-[3px] bg-[#F4F3F0] object-cover" />
+              </div>
             )}
           </div>
 
           {answer && (
-            <motion.div className="mt-12 border-l-2 border-[#0A0A0A] bg-[#F4F3F0] px-6 py-5 md:mt-16 md:px-8 md:py-7" {...fadeUp(0.1)}>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Resposta rápida</p>
+            <div className="q-rise q-rise--late mt-12 border-l-2 border-[#0A0A0A] bg-[#F4F3F0] px-6 py-5 md:mt-16 md:px-8 md:py-7">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Resposta rápida</p>
               <p className="mt-3 text-[18px] leading-relaxed text-[#0A0A0A] md:text-[20px]">{answer}</p>
-            </motion.div>
+            </div>
           )}
 
           {tool && (

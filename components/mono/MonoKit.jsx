@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, useInView, AnimatePresence, animate } 
 import { SANS } from "./MonoHero";
 import { MonoFooter } from "./MonoHome";
 import { InvestmentForm } from "@/components/inicio/InvestmentForm";
+import { img as rimg } from "@/lib/img";
 
 // Peças das páginas secundárias.
 // Visual = o da página inicial (MONO): branco, Inter, preto, cinzento claro, fotos retangulares.
@@ -42,7 +43,7 @@ export function Serif({ children }) {
 export function Eyebrow({ children, light, n }) {
   return (
     <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-500"}`}>
-      {n && <span className={`mr-3 tabular-nums ${light ? "text-white/40" : "text-neutral-400"}`}>{n} /</span>}
+      {n && <span className={`mr-3 tabular-nums ${light ? "text-white/40" : "text-neutral-500"}`}>{n} /</span>}
       {children}
     </p>
   );
@@ -134,8 +135,6 @@ export function StaggerTitle({ lines, as: Tag = "h1", className = "", size = "xl
 export function RevealImage({ src, alt = "", className = "", parallax = true, delay = 0 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.25 });
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(p, [0, 1], ["-7%", "7%"]);
   // o observador fica na caixa de fora (sem recorte), senão nunca "entra" no ecrã
   return (
     <div ref={ref} className={`relative ${className}`}>
@@ -146,10 +145,10 @@ export function RevealImage({ src, alt = "", className = "", parallax = true, de
         transition={{ duration: 1.3, ease: EASE, delay }}
       >
         <motion.img
-          src={src}
+          {...rimg(src)}
           alt={alt}
           className="absolute left-0 w-full object-cover"
-          style={parallax ? { y, top: "-7%", height: "114%" } : { top: 0, height: "100%" }}
+          style={{ top: 0, height: "100%" }}
           initial={{ scale: 1.15 }}
           animate={inView ? { scale: 1 } : {}}
           transition={{ duration: 1.6, ease: EASE, delay }}
@@ -221,9 +220,7 @@ export function EditorialHero({ label, title, lines, text, image, imageAlt = "",
 // Topo simples (foto grande por baixo que se abre)
 export function PageHero({ eyebrow, title, text, image, imageAlt = "", children, tags }) {
   const ref = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(p, [0, 1], [1.12, 1]);
-  const clip = useTransform(p, [0.05, 0.45], ["inset(8% 6% 0% 6%)", "inset(0% 0% 0% 0%)"]);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
   return (
     <header className="bg-white" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
@@ -247,8 +244,20 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", children,
       </div>
       {image && (
         <div ref={ref} className="relative h-[56svh] overflow-hidden md:h-[82vh]">
-          <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0 overflow-hidden" style={{ clipPath: clip }}>
-            <motion.img src={image} alt={imageAlt} className="will-change-transform [backface-visibility:hidden] h-full w-full object-cover" style={{ scale }} />
+          <motion.div
+            className="absolute inset-0 overflow-hidden"
+            initial={{ clipPath: "inset(8% 6% 0% 6%)" }}
+            animate={inView ? { clipPath: "inset(0% 0% 0% 0%)" } : {}}
+            transition={{ duration: 1.4, ease: EASE }}
+          >
+            <motion.img
+              {...rimg(image)}
+              alt={imageAlt}
+              className="h-full w-full object-cover"
+              initial={{ scale: 1.1 }}
+              animate={inView ? { scale: 1 } : {}}
+              transition={{ duration: 1.8, ease: EASE }}
+            />
           </motion.div>
         </div>
       )}
@@ -270,7 +279,7 @@ export function ExpandImage({ src, alt = "", caption, title }) {
     <section ref={ref} data-scene data-scene-duration="1.8" className="relative h-[240vh] bg-white" style={{ fontFamily: SANS }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ clipPath: clip }}>
-          <motion.img src={src} alt={alt} className="will-change-transform [backface-visibility:hidden] h-full w-full object-cover" style={{ scale }} />
+          <motion.img {...rimg(src)} alt={alt} className="will-change-transform [backface-visibility:hidden] h-full w-full object-cover" style={{ scale }} />
           <div className="absolute inset-0 bg-black/35" />
         </motion.div>
         {title && (
@@ -375,7 +384,7 @@ export function ValueCards({ items }) {
     <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-3 md:gap-8">
       {items.map((it, i) => (
         <motion.div key={it.title} className="border-t border-neutral-300 pt-6" {...fadeUp(i * 0.1)}>
-          <p className="text-[12px] font-medium tabular-nums text-neutral-400">{String(i + 1).padStart(2, "0")}</p>
+          <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
           <h3 className="mt-10 text-[24px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:mt-16 md:text-[30px]">{it.title}</h3>
           <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-neutral-600">{it.text}</p>
         </motion.div>
@@ -418,14 +427,14 @@ function StepItem({ it, i, onActive }) {
   }, [inView, i, onActive]);
   return (
     <div ref={ref} className="border-t border-neutral-200 py-10 md:flex md:min-h-[62vh] md:flex-col md:justify-center md:py-16">
-      <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+      <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">
         {String(i + 1).padStart(2, "0")} · {it.label}
       </p>
       <h3 className="mt-5 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] md:text-[40px]">{it.title}</h3>
       <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-neutral-600">{it.text}</p>
       {it.image && (
         <div className="mt-8 aspect-[16/10] overflow-hidden rounded-[3px] bg-neutral-100 md:hidden">
-          <img src={it.image} alt={it.alt || ""} loading="lazy" className="h-full w-full object-cover" />
+          <img {...rimg(it.image)} alt={it.alt || ""} loading="lazy" className="h-full w-full object-cover" />
         </div>
       )}
     </div>
@@ -441,7 +450,7 @@ export function StepsWithImage({ items, cta }) {
           <AnimatePresence initial={false} mode="popLayout">
             <motion.img
               key={active}
-              src={items[active].image}
+              {...rimg(items[active].image)}
               alt={items[active].alt || ""}
               className="absolute inset-0 h-full w-full object-cover"
               initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }}
@@ -471,7 +480,7 @@ export function NumberedRows({ items, cta }) {
       {items.map((it, i) => (
         <motion.div key={it.title} className="grid grid-cols-1 gap-8 border-t border-neutral-200 py-12 md:grid-cols-12 md:gap-10 md:py-16" {...fadeUp()}>
           <div className="md:col-span-5">
-            <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+            <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">
               {String(i + 1).padStart(2, "0")} · {it.label}
             </p>
             <h3 className="mt-5 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] md:text-[40px]">{it.title}</h3>
@@ -558,7 +567,7 @@ export function CompareTable({ head, rows, note }) {
           </tbody>
         </table>
       </div>
-      {note && <p className="mt-4 text-[12px] text-neutral-400">{note}</p>}
+      {note && <p className="mt-4 text-[12px] text-neutral-600">{note}</p>}
     </motion.div>
   );
 }
@@ -569,7 +578,7 @@ export function ExploreLinks({ items }) {
       {items.map((it, i) => {
         const inner = (
           <>
-            <p className="text-[12px] font-medium tabular-nums text-neutral-400">{String(i + 1).padStart(2, "0")}</p>
+            <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
             <p className="mt-8 text-[22px] font-medium tracking-[-0.02em] text-[#0A0A0A] md:mt-14 md:text-[26px]">{it.title}</p>
             <p className="mt-2 text-[14px] leading-relaxed text-neutral-500">{it.text}</p>
             <span className="mt-6 inline-block text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -589,11 +598,10 @@ export function ExploreLinks({ items }) {
 // Faixa escura com foto por trás e chamada à ação (como a frase final da página inicial)
 export function DarkCta({ id, eyebrow, title, text, image, children }) {
   const ref = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(p, [0, 1], [1.15, 1]);
+  const inView = useInView(ref, { once: true, amount: 0.2 });
   return (
     <section ref={ref} id={id} className="relative flex min-h-[86svh] items-center justify-center overflow-hidden bg-black px-6 py-24 md:min-h-[92vh]" style={{ fontFamily: SANS }}>
-      {image && <motion.img src={image} alt="" className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover" style={{ scale }} loading="lazy" />}
+      {image && <motion.img {...rimg(image)} alt="" className="absolute inset-0 h-full w-full object-cover" initial={{ scale: 1.08 }} animate={inView ? { scale: 1 } : {}} transition={{ duration: 2.2, ease: EASE }} loading="lazy" />}
       <div className="absolute inset-0 bg-black/50" />
       <div className="relative z-10 flex max-w-4xl flex-col items-center text-center text-white">
         {eyebrow && <motion.div {...fadeUp()}><Eyebrow light>{eyebrow}</Eyebrow></motion.div>}

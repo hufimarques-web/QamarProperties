@@ -7,6 +7,7 @@ import {
   MonoPage, Section, SectionHead, Columns, DarkCta, FaqList, Btn, Eyebrow, Title, Lead, Serif, WordReveal, Statement, StaggerTitle, fadeUp, openBuyer, EASE,
 } from "../MonoKit";
 import { SANS } from "../MonoHero";
+import { img as rimg } from "@/lib/img";
 
 // /oportunidade — o dossier da casa.
 // Estrutura de uma página de imóvel premium (Sotheby's, Compass):
@@ -65,7 +66,7 @@ const PROTECTION = [
 ];
 
 const FAQS = [
-  { q: "Pago alguma coisa pelo dossier?", a: "Não. Somos pagos pelo vendedor, e dizemos-lho desde o início. Os renders personalizados e os cenários de crédito não têm custo para si." },
+  { q: "Pago alguma coisa pelo dossier?", a: "Não. Somos pagos pelo vendedor, e dizemos-lho desde o início. O relatório da casa e os cenários de crédito não têm custo para si." },
   { q: "O orçamento de obra obriga-me a fazer a obra convosco?", a: "Não. Pode adjudicá-lo ou usá-lo só como referência para decidir." },
   { q: "Os renders mostram a casa real?", a: "Mostram uma simulação à escala, sempre identificada como tal e sempre ao lado das fotos reais. Servem para ver se a casa funciona para si." },
   { q: "E se o banco avaliar a casa abaixo do preço?", a: "Os cenários de crédito mostram, antes do CPCV, quanto capital extra precisaria com a avaliação a 100, 95, 90 e 85%. E o CPCV leva condição de crédito aprovado até uma data: se o crédito falhar, o sinal é devolvido." },
@@ -103,12 +104,12 @@ function Gallery() {
         >
           {imgs.map((im, i) => (
             <figure key={im.src} className={`relative overflow-hidden rounded-[3px] bg-neutral-100 ${i === 0 ? "col-span-2 row-span-1 md:row-span-2" : ""}`}>
-              <img src={im.src} alt={im.alt} className="h-full w-full object-cover" />
+              <img {...rimg(im.src)} alt={im.alt} className="h-full w-full object-cover" />
             </figure>
           ))}
         </motion.div>
       </AnimatePresence>
-      <p className="mt-3 text-[12px] text-neutral-400">Exemplo de dossier. Imagens ilustrativas.</p>
+      <p className="mt-3 text-[12px] text-neutral-600">Exemplo de dossier. Imagens ilustrativas.</p>
     </div>
   );
 }
@@ -122,7 +123,7 @@ function States() {
           <AnimatePresence initial={false} mode="popLayout">
             <motion.img
               key={active}
-              src={STATES[active].img}
+              {...rimg(STATES[active].img)}
               alt=""
               className="absolute inset-0 h-full w-full object-cover"
               initial={{ opacity: 0, scale: 1.04 }}
@@ -198,7 +199,7 @@ export function DossierPage() {
           >
             {FACTS.map(([k, v], i) => (
               <div key={k} className={`py-5 md:px-5 md:first:pl-0 ${i > 0 ? "md:border-l md:border-neutral-200" : ""} ${i % 2 === 1 ? "pl-4 border-l border-neutral-200 md:pl-5" : ""}`}>
-                <dt className="text-[12px] text-neutral-500">{k}</dt>
+                <dt className="text-[12px] text-neutral-600">{k}</dt>
                 <dd className="mt-1 text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{v}</dd>
               </div>
             ))}
@@ -224,7 +225,7 @@ export function DossierPage() {
             <div className="mt-10 border-t border-neutral-200">
               {RECEIVE.map((r, i) => (
                 <motion.div key={r.b} className="grid grid-cols-1 gap-2 border-b border-neutral-200 py-7 md:grid-cols-[48px_1fr]" {...fadeUp(i * 0.05)}>
-                  <p className="text-[12px] font-medium tabular-nums text-neutral-400">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
                   <div>
                     <p className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A]">{r.b}</p>
                     <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-neutral-600">{r.t}</p>
@@ -245,7 +246,7 @@ export function DossierPage() {
               <div className="mt-8 overflow-x-auto [scrollbar-width:none]">
                 <table className="w-full min-w-[480px] border-collapse text-left text-[15px]">
                   <thead>
-                    <tr className="border-b border-neutral-300 text-[12px] uppercase tracking-[0.16em] text-neutral-500">
+                    <tr className="border-b border-neutral-300 text-[12px] uppercase tracking-[0.16em] text-neutral-600">
                       <th className="py-3 pr-4 font-medium">Avaliação</th>
                       <th className="py-3 pr-4 font-medium">Valor avaliado</th>
                       <th className="py-3 pr-4 font-medium">Crédito máximo</th>
@@ -264,7 +265,7 @@ export function DossierPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-[12px] text-neutral-400">Exemplo ilustrativo, sem impostos nem custos de escritura. No dossier, os números são os da casa e os seus.</p>
+              <p className="mt-3 text-[12px] text-neutral-600">Exemplo ilustrativo, sem impostos nem custos de escritura. No dossier, os números são os da casa e os seus.</p>
             </motion.div>
           </div>
 

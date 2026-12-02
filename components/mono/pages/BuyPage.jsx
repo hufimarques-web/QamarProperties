@@ -8,6 +8,7 @@ import {
 } from "../MonoKit";
 import { SANS } from "../MonoHero";
 import { CreditSimulator } from "../CreditSimulator";
+import { img as rimg } from "@/lib/img";
 
 // /oportunidades — para quem compra.
 // Estrutura inspirada na Compass (Private Exclusives) e na Opendoor:
@@ -20,7 +21,7 @@ const ZONAS = ["Aveiro (centro)", "Esgueira / Aradas / Glória e Vera Cruz", "Í
 
 // Antes do mercado: o caminho de uma casa que entra na Qamar
 const OFF_MARKET = [
-  { meta: "1 · Entra na Qamar", title: "A casa fica pronta para vender.", text: "Estudo de mercado, fotografia, renders e dossier. Ainda não está em lado nenhum." },
+  { meta: "1 · Entra na Qamar", title: "A casa fica pronta para vender.", text: "Estudo de mercado, relatório da casa, orçamentos de obra e dossier. Ainda não está em lado nenhum." },
   { meta: "2 · Base de compradores", title: "Só quem está na base a vê.", text: "Recebe-a com preço, dossier e o crédito já simulado. Pode visitar e propor antes de a casa ser anunciada." },
   { meta: "3 · Portais", title: "Só vai para os portais se não vender.", text: "Aí passa a concorrer com todo o mercado. Muitas casas nunca chegam a esta fase." },
 ];
@@ -55,14 +56,14 @@ const STEPS = [
   {
     label: "Base de compradores",
     title: "Recebe as casas compatíveis primeiro.",
-    text: "Quando entra uma casa que encaixa no que procura e no que pode pagar, recebe-a antes de ir para os portais. Fotos reais primeiro, renders sempre ao lado e identificados como simulação.",
+    text: "Quando entra uma casa que encaixa no que procura e no que pode pagar, recebe-a antes de ir para os portais. Fotos reais, relatório da casa e documentos, antes de mais ninguém.",
     image: "/pessoas/casal-sofa.jpg",
     alt: "Casal a rir no sofá de casa",
   },
   {
     label: "Dossier da casa",
     title: "A casa como a quer, com números reais.",
-    text: "Depois da visita, e com interesse claro, preparamos o dossier: renders com 2 ou 3 usos do espaço e os seus móveis, orçamento de obra com âmbito e prazo, cenários de crédito, relatório técnico e documentos do condomínio.",
+    text: "Depois da visita, e com interesse claro, preparamos o dossier: relatório da casa, orçamento de obra com âmbito e prazo, cenários de crédito, relatório técnico e documentos do condomínio.",
     image: "/real/apt-quarto.jpg",
     alt: "Quarto de um apartamento renovado",
   },
@@ -83,7 +84,7 @@ const NUMBERS = [
 ];
 
 const FAQS = [
-  { q: "Pago alguma coisa à Qamar?", a: "Não. Somos pagos pelo vendedor, e dizemos-lho desde o início. A simulação de crédito, os renders personalizados e o dossier não têm custo para si." },
+  { q: "Pago alguma coisa à Qamar?", a: "Não. Somos pagos pelo vendedor, e dizemos-lho desde o início. A simulação de crédito, o relatório da casa e o dossier não têm custo para si." },
   { q: "Porque pedem a simulação de crédito antes da visita?", a: "Porque o banco não financia pelo preço anunciado. Avalia pelo valor de transação e empresta, no máximo, 100% do menor valor entre o preço e a avaliação. Assim sabe, antes de se apaixonar por uma casa, quanto dinheiro precisa até à escritura e qual será a prestação." },
   { q: "Como entro na base de compradores?", a: "Diga-nos o que procura, em que zona e com que orçamento. Ajudamos com a simulação de crédito e, quando entra uma casa compatível, enviamos-lha antes de ir para os portais." },
   { q: "E se o banco avaliar a casa abaixo do preço?", a: "Os cenários de crédito mostram, antes do CPCV, quanto capital extra precisaria com a avaliação a 100, 95, 90 e 85%. E o CPCV leva condição de crédito aprovado até uma data: se o crédito falhar, o sinal é devolvido." },
@@ -126,24 +127,24 @@ function BuyerStart() {
   };
   return (
     <div className="bg-white p-6 md:p-9">
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Passo 1 de 2 · Sem compromisso</p>
+      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Passo 1 de 2 · Sem compromisso</p>
       <p className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0A0A0A]">O que procura?</p>
       <div className="mt-5 grid grid-cols-3 gap-2">
         {TIPOS.map((t) => (
           <OptionChip key={t} active={tipo === t} onClick={() => setTipo(tipo === t ? "" : t)}>{t}</OptionChip>
         ))}
       </div>
-      <label htmlFor="buyer-zona" className="mt-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Zona</label>
+      <label htmlFor="buyer-zona" className="mt-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Zona</label>
       <select
         id="buyer-zona"
         value={zona}
         onChange={(e) => setZona(e.target.value)}
-        className={`mt-2 h-11 w-full border border-neutral-300 bg-white px-3 text-[14px] outline-none focus:border-[#0A0A0A] ${zona ? "text-[#0A0A0A]" : "text-neutral-400"}`}
+        className={`mt-2 h-11 w-full border border-neutral-300 bg-white px-3 text-[14px] outline-none focus:border-[#0A0A0A] ${zona ? "text-[#0A0A0A]" : "text-neutral-500"}`}
       >
         <option value="">Escolher</option>
         {ZONAS.map((z) => <option key={z} value={z} className="text-[#0A0A0A]">{z}</option>)}
       </select>
-      <label htmlFor="buyer-orcamento" className="mt-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Orçamento</label>
+      <label htmlFor="buyer-orcamento" className="mt-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Orçamento</label>
       <div className="relative mt-2">
         <input
           id="buyer-orcamento"
@@ -151,14 +152,14 @@ function BuyerStart() {
           inputMode="numeric"
           autoComplete="off"
           placeholder="Ex.: 250 000"
-          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#0A0A0A] outline-none placeholder:text-neutral-400 focus:border-[#0A0A0A]"
+          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#0A0A0A] outline-none placeholder:text-neutral-500 focus:border-[#0A0A0A]"
           value={orcamento ? orcamento.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""}
           onChange={(e) => setOrcamento(e.target.value.replace(/\D/g, "").slice(0, 9))}
         />
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[14px] text-neutral-500">€</span>
       </div>
       <button type="button" onClick={go} className="btn-lux btn-lux--solid-dark mt-6 w-full">Continuar</button>
-      <p className="mt-3 text-center text-[12px] text-neutral-400">A si não cobramos nada.</p>
+      <p className="mt-3 text-center text-[12px] text-neutral-600">A si não cobramos nada.</p>
     </div>
   );
 }
@@ -179,7 +180,7 @@ export function BuyPage() {
       <EditorialHero
         label="Para quem compra"
         lines={["A casa antes", "dos portais."]}
-        text="Muitas das casas que vendemos na Região de Aveiro nunca chegam aos portais: ficam com quem está na base de compradores, antes do mercado e a um preço melhor, porque a venda não gasta tempo nem dinheiro. Cada uma com renders, orçamento de obra, cenários de crédito e os motivos para não comprar, por escrito."
+        text="Muitas das casas que vendemos na Região de Aveiro nunca chegam aos portais: ficam com quem está na base de compradores, antes do mercado e a um preço melhor, porque a venda não gasta tempo nem dinheiro. Cada uma com relatório da casa, orçamento de obra, cenários de crédito e os motivos para não comprar, por escrito."
         image="/real/apt-quarto-janela.jpg"
         imageAlt="Quarto com janela grande"
       >
@@ -222,7 +223,7 @@ export function BuyPage() {
         <motion.div className="mt-14 divide-y divide-neutral-200 border-y border-neutral-200 md:hidden" {...fadeUp()}>
           {BASE_VS_PORTAL.map((r) => (
             <div key={r.k} className="py-5">
-              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-500">{r.k}</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">{r.k}</p>
               <p className="mt-2 text-[15px] font-medium text-[#0A0A0A]">Na base: {r.base}</p>
               <p className="mt-1 text-[14px] text-neutral-500">Nos portais: {r.portal}</p>
             </div>
@@ -232,7 +233,7 @@ export function BuyPage() {
         <motion.div className="mt-24 hidden md:block" {...fadeUp()}>
           <table className="w-full text-left text-[15px]">
             <thead>
-              <tr className="border-b border-neutral-300 text-[12px] uppercase tracking-[0.18em] text-neutral-500">
+              <tr className="border-b border-neutral-300 text-[12px] uppercase tracking-[0.18em] text-neutral-600">
                 <th className="w-[28%] py-4 font-medium"></th>
                 <th className="w-[36%] py-4 font-medium text-[#0A0A0A]">Na base de compradores</th>
                 <th className="w-[36%] py-4 font-medium">Nos portais</th>
@@ -301,7 +302,7 @@ export function BuyPage() {
               <Title className="mt-5">O que está na base agora.</Title>
             </div>
             <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600">
-              Preço e morada só depois da simulação de crédito. Cada casa vem com renders, orçamento de obra e relatório técnico.
+              Preço e morada só depois da simulação de crédito. Cada casa vem com relatório técnico, orçamento de obra e documentos.
             </p>
           </div>
         }
@@ -310,7 +311,7 @@ export function BuyPage() {
           <button key={d.title} type="button" onClick={openBuyer} className="group w-[70vw] shrink-0 text-left md:w-[24vw]">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[3px] bg-neutral-100">
               <img
-                src={d.image}
+                {...rimg(d.image)}
                 alt=""
                 loading="lazy"
                 className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${d.open ? "" : "scale-110 blur-[10px]"}`}
@@ -322,7 +323,7 @@ export function BuyPage() {
             </div>
             <div className="mt-5 flex items-start justify-between gap-6">
               <div>
-                <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-500">{d.zone}</p>
+                <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">{d.zone}</p>
                 <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A]">{d.title}</h3>
               </div>
               <p className="shrink-0 pt-6 text-[15px] font-medium text-[#0A0A0A]">{d.type}</p>

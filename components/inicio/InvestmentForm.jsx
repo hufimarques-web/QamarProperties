@@ -10,7 +10,7 @@ import { NetSimulator, eur } from "./NetSimulator";
 // Quem vende passa primeiro pelas contas da venda tradicional (passo 1).
 // Telemóvel: ocupa o ecrã todo, com área segura do iPhone.
 
-const SERIF = "'Cormorant Garamond', Georgia, serif";
+const SERIF = "var(--font-serif), Georgia, serif";
 const INK = "#1C1719";
 
 const VARIANTS = {
@@ -130,10 +130,10 @@ const VARIANTS = {
 };
 
 
-const SANS = "Inter, system-ui, sans-serif";
+const SANS = "var(--font-sans), system-ui, sans-serif";
 const fieldCls =
-  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0A0A0A]";
-const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500";
+  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#0A0A0A]";
+const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600";
 
 // valor em euros, escrito à mão (só algarismos, com espaços a separar os milhares)
 function MoneyInput({ id, value, onChange, placeholder, onEnter }) {
@@ -162,7 +162,7 @@ function MoneyInput({ id, value, onChange, placeholder, onEnter }) {
 function Progress({ n, total }) {
   return (
     <div style={{ fontFamily: SANS }}>
-      <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-500">
+      <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">
         <span>
           Passo <span className="text-[#0A0A0A]">{n}</span> de {total}
         </span>

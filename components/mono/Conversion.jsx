@@ -47,7 +47,7 @@ export function FirstStep({ tone = "light", className = "", compact = false }) {
 // ── Faixa entre secções ──
 export function AskBand({ eyebrow, title, text, className = "" }) {
   return (
-    <section className={`bg-[#F4F3F0] px-4 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
+    <section className={`bg-[#F4F3F0] px-4 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12">
         <motion.div
           className="md:col-span-6"
@@ -56,7 +56,7 @@ export function AskBand({ eyebrow, title, text, className = "" }) {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{eyebrow}</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{eyebrow}</p>
           <h2 className="mt-4 text-[34px] font-medium leading-[1.02] tracking-[-0.035em] text-[#0A0A0A] md:text-[clamp(40px,4vw,64px)]">{title}</h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-neutral-600">{text}</p>
         </motion.div>
@@ -94,7 +94,7 @@ export function CompactSim({ className = "", dark = false }) {
     ["Obras, limpeza e certificados", v.preparacao],
   ];
   return (
-    <div className={className} style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className={className} style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
       <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${sub}`}>Faça as contas</p>
       <p className={`mt-2 text-[22px] font-medium leading-tight tracking-[-0.02em] ${ink}`}>Com o modelo habitual de comissão, quanto lhe ficaria?</p>
 
@@ -167,7 +167,7 @@ export function CompactSim({ className = "", dark = false }) {
       >
         Ajustar custos e prazo
       </button>
-      <p className={`mt-3 text-[11px] leading-relaxed ${dark ? "text-white/40" : "text-neutral-400"}`}>
+      <p className={`mt-3 text-[11px] leading-relaxed ${dark ? "text-white/40" : "text-neutral-500"}`}>
         Exemplo com 10% de negociação, comissão de 5% sobre o preço pedido + IVA a 23%, 4.000 € de despesas e 1.500 € de preparação. Estimativa, não uma proposta.
       </p>
     </div>
@@ -205,7 +205,7 @@ export function StickyCta() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 30 }}
           transition={{ duration: 0.5, ease: EASE }}
-          style={{ fontFamily: "Inter, system-ui, sans-serif" }}
+          style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
         >
           <div className="flex items-center gap-6 border border-black/[0.06] bg-white/90 py-2 pl-6 pr-2 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-md">
             <p className="text-[14px] text-[#0A0A0A]">Quanto recebe pela sua casa?</p>

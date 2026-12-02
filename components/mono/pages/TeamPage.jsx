@@ -7,6 +7,7 @@ import {
   fadeUp, EASE, openSeller, openBuyer,
 } from "../MonoKit";
 import { SANS } from "../MonoHero";
+import { img as rimg } from "@/lib/img";
 
 // /equipe — equipa e contacto.
 // Estrutura inspirada na página "About" da Compass:
@@ -149,14 +150,14 @@ export function TeamPage() {
             <motion.div key={p.name} className="flex flex-col" {...fadeUp(i * 0.08)}>
               <div className="overflow-hidden rounded-[3px] bg-[#F4F3F0]">
                 <img
-                  src={p.img}
+                  {...rimg(p.img)}
                   alt={`${p.role}: ${p.name}`}
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
                 />
               </div>
               <div className="border-t border-neutral-200 pt-6 mt-6">
-                <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">{p.role}</p>
+                <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">{p.role}</p>
                 <h3 className="mt-3 text-[30px] font-medium leading-[1.05] tracking-[-0.03em] text-[#0A0A0A] md:text-[34px]">{p.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{p.text}</p>
               </div>
@@ -194,7 +195,7 @@ export function TeamPage() {
           <div className="border-t border-neutral-200 md:col-span-5 md:col-start-8">
             {CONTACTS.map((c, i) => (
               <motion.div key={c.k} className="flex items-baseline justify-between gap-6 border-b border-neutral-200 py-6" {...fadeUp(i * 0.06)}>
-                <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">{c.k}</p>
+                <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">{c.k}</p>
                 {c.href ? (
                   <a
                     href={c.href}

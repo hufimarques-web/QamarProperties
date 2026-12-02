@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // e como isso compara com o modelo de valor líquido da Qamar.
 // Telemóvel primeiro: uma coluna, resultado logo a seguir ao preço.
 
-const SERIF = "'Cormorant Garamond', Georgia, serif";
+const SERIF = "var(--font-serif), Georgia, serif";
 const MINUS = "#8A3B32";
 
 export const SIM_DEFAULTS = {
@@ -106,7 +106,7 @@ function Row({ label, sub, value, minus, strong }) {
     <div className="flex items-start justify-between gap-4 border-b border-[#E4DED6] py-4">
       <div>
         <p className={`font-body text-[15px] ${strong ? "text-[#1C1719]" : "text-[#2E2724]"}`}>{label}</p>
-        {sub && <p className="mt-1 font-body text-[13px] text-[#8A8078]">{sub}</p>}
+        {sub && <p className="mt-1 font-body text-[13px] text-[#6F665E]">{sub}</p>}
       </div>
       <p
         className="shrink-0 font-body text-[16px] tabular-nums"
@@ -128,18 +128,18 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
 
   return (
     <div>
-      <p className="font-body text-[11px] font-medium uppercase tracking-[0.3em] text-[#6B6157]">{eyebrow}</p>
+      <p className="font-body text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{eyebrow}</p>
       <h2
         id={`${idPrefix}-title`}
-        className="mt-3 font-light leading-[1.02] text-[#1C1719]"
-        style={{ fontFamily: SERIF, fontSize: "clamp(2.4rem, 5vw, 3.4rem)" }}
+        className="mt-3 font-body font-medium leading-[1.05] tracking-[-0.03em] text-[#0A0A0A]"
+        style={{ fontSize: "clamp(2rem, 3.6vw, 2.8rem)" }}
       >
-        Dinheiro <em className="italic">no bolso.</em>
+        Quanto recebe, ao euro.
       </h2>
       <p className="mt-4 max-w-2xl font-body text-[15px] leading-relaxed text-[#4A423C]">
-        O preço do anúncio não é o que sobra no fim. Faça as contas de uma venda tradicional com os seus valores.
+        O preço do anúncio não é o valor que recebe. Faça as contas com os seus números, com o modelo habitual de comissão.
       </p>
-      <p className="mt-3 max-w-2xl font-body text-[13px] leading-relaxed text-[#8A8078]">
+      <p className="mt-3 max-w-2xl font-body text-[13px] leading-relaxed text-[#6F665E]">
         Começamos com um exemplo: 10% de negociação, 5% de comissão + IVA, 4.000 € de despesas em 14 meses e 1.500 € de
         preparação. Não são médias de mercado nem uma previsão.
       </p>
@@ -174,7 +174,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
             onChange={(e) => set("preco")(Number(e.target.value))}
             className="mt-6 w-full accent-[#1C1719]"
           />
-          <div className="mt-1 flex justify-between font-body text-[12px] text-[#8A8078]">
+          <div className="mt-1 flex justify-between font-body text-[12px] text-[#6F665E]">
             <span>0 €</span>
             <span>1 000 000 €</span>
           </div>
@@ -200,7 +200,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="overflow-hidden"
               >
-                <p className="pt-5 font-body text-[13px] text-[#8A8078]">Use apenas custos que se apliquem à sua venda. Pode pôr 0.</p>
+                <p className="pt-5 font-body text-[13px] text-[#6F665E]">Use apenas custos que se apliquem à sua venda. Pode pôr 0.</p>
                 <div className="grid grid-cols-2 gap-4 pt-4">
                   <NumField id={`${idPrefix}-desc`} label="Negociação" suffix="%" step={0.5} value={v.desconto} onChange={set("desconto")} />
                   <NumField id={`${idPrefix}-com`} label="Comissão" suffix="%" step={0.5} value={v.comissao} onChange={set("comissao")} />
@@ -210,7 +210,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
                     <NumField id={`${idPrefix}-prep`} label="Obras, limpeza e certificados" suffix="€" step={100} value={v.preparacao} onChange={set("preparacao")} />
                   </div>
                 </div>
-                <p className="pt-3 font-body text-[12px] leading-relaxed text-[#8A8078]">
+                <p className="pt-3 font-body text-[12px] leading-relaxed text-[#6F665E]">
                   Despesas na espera: IMI, condomínio, prestação, luz e água no período escolhido. Se mudar o prazo, reveja este total.
                 </p>
               </motion.div>
@@ -274,7 +274,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
             </ul>
           </div>
 
-          <p className="mt-5 font-body text-[12px] leading-relaxed text-[#8A8078]">
+          <p className="mt-5 font-body text-[12px] leading-relaxed text-[#6F665E]">
             Estimativa, não um valor garantido. Não inclui possíveis impostos sobre mais-valias, crédito por pagar ou outros
             custos. O prazo também é uma hipótese. Esta simulação não é uma proposta nem um estudo de mercado.
           </p>
@@ -288,7 +288,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
               Preencher sem simular
             </button>
           ) : (
-            <span className="order-2 font-body text-[13px] text-[#8A8078] sm:order-1">A seguir: pedir o estudo de mercado</span>
+            <span className="order-2 font-body text-[13px] text-[#6F665E] sm:order-1">A seguir: pedir o estudo de mercado</span>
           )}
           <button
             type="button"

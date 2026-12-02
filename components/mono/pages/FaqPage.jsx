@@ -10,7 +10,7 @@ import { SANS } from "../MonoHero";
 // "Como podemos ajudar?" com pesquisa → temas → perguntas agrupadas → cartão de ajuda no fim.
 
 const BUYER = [
-  { q: "Pago alguma coisa à Qamar quando compro?", a: "Não. Somos pagos pelo vendedor, e dizemos-lho desde o início. A simulação de crédito, os renders personalizados e o dossier não têm custo para si." },
+  { q: "Pago alguma coisa à Qamar quando compro?", a: "Não. Somos pagos pelo vendedor, e dizemos-lho desde o início. A simulação de crédito, o relatório da casa e o dossier não têm custo para si." },
   { q: "Porque pedem a simulação de crédito antes da visita?", a: "Porque o banco não financia pelo preço anunciado. Avalia pelo valor de transação e empresta, no máximo, 100% do menor valor entre o preço e a avaliação. Assim sabe, antes de se apaixonar por uma casa, quanto dinheiro precisa até à escritura." },
   { q: "E se o banco avaliar a casa abaixo do preço?", a: "Os cenários de crédito mostram, antes do CPCV, quanto capital extra precisaria com a avaliação a 100, 95, 90 e 85%. E o CPCV leva condição de crédito aprovado até uma data: se o crédito falhar, o sinal é devolvido." },
   { q: "O orçamento de obra obriga-me a fazer a obra convosco?", a: "Não. Pode adjudicá-lo ou usá-lo só como referência para decidir." },
@@ -79,7 +79,7 @@ export function FaqPage() {
       <header className="bg-[#F7F7F5]" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px] px-4 pb-14 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
-            <h1 className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Perguntas frequentes</h1>
+            <h1 className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Perguntas frequentes</h1>
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease: EASE, delay: 0.1 }}>
             <StaggerTitle as="p" className="mt-6" lines={[{ text: "Como podemos" }, { text: "ajudar?" }]} />
@@ -97,7 +97,7 @@ export function FaqPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Pesquisar: comissão, prazo, crédito, renders…"
-                className="w-full bg-transparent text-[20px] text-[#0A0A0A] outline-none placeholder:text-neutral-400 md:text-[26px]"
+                className="w-full bg-transparent text-[20px] text-[#0A0A0A] outline-none placeholder:text-neutral-500 md:text-[26px]"
               />
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -124,7 +124,7 @@ export function FaqPage() {
               g.items.length > 0 && (
                 <div key={g.id} id={g.id} className="grid scroll-mt-28 grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
                   <motion.div className="md:col-span-4" {...fadeUp()}>
-                    <p className="text-[12px] font-medium tabular-nums text-neutral-400">{g.items.length} {g.items.length === 1 ? "pergunta" : "perguntas"}</p>
+                    <p className="text-[12px] font-medium tabular-nums text-neutral-600">{g.items.length} {g.items.length === 1 ? "pergunta" : "perguntas"}</p>
                     <h2 className="mt-3 text-[40px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[56px]">{g.title}</h2>
                   </motion.div>
                   <div className="border-t border-neutral-200 md:col-span-7 md:col-start-6">

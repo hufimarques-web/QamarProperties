@@ -11,6 +11,7 @@ import { SANS } from "./MonoHero";
 import { CompactSim, StickyCta } from "./Conversion";
 import { RoomTunnel } from "./RoomTunnel";
 import { useIsMobile } from "@/components/shared/MobileCascade";
+import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
 // branco, Inter, muito espaço, imagens grandes e transições presas ao scroll.
@@ -82,7 +83,7 @@ export function MonoStatement() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const lines = ["Diga quanto quer receber.", "A venda mais rápida do mercado.", "Sem comissão a somar."];
   return (
-    <section ref={ref} className="relative h-[300vh] bg-white">
+    <section ref={ref} data-scene data-scene-duration="2.4" data-scene-stops="0,0.5,1" className="relative h-[240vh] bg-white">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
         {lines.map((l, i) => (
           <Phrase key={l} p={p} i={i} n={lines.length}>
@@ -144,7 +145,7 @@ export function MonoGallery() {
               className="flex w-[72vw] shrink-0 snap-start flex-col border border-neutral-200 p-5 md:w-auto md:flex-row md:gap-4 md:border-0 md:border-b md:px-0 md:py-6 md:pr-8"
               {...fadeUp((i % 3) * 0.08)}
             >
-              <span className="text-[12px] font-medium tabular-nums text-neutral-400 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
               <div className="mt-3 md:mt-0">
                 <p className="text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{d.t}</p>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-neutral-500">{d.d}</p>
@@ -164,7 +165,7 @@ export function MonoGallery() {
               transition={{ duration: 0.9, ease: EASE, delay: (i % 4) * 0.08 }}
             >
               <img
-                src={t.src}
+                {...rimg(t.src)}
                 alt={t.alt}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
@@ -219,7 +220,7 @@ export function MonoStages() {
       <div className="sticky top-0 h-[100svh] overflow-hidden md:h-screen">
         <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-0" style={{ clipPath: clip }}>
           <motion.img
-            src="/real/aveiro-canal-tarde.jpg"
+            {...rimg("/real/aveiro-canal-tarde.jpg")}
             alt="Canal de Aveiro ao fim da tarde"
             className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
             style={{ scale }}
@@ -230,10 +231,10 @@ export function MonoStages() {
           ))}
         </motion.div>
         <motion.div className="absolute left-[5vw] right-[5vw] top-[11%] h-[23%] overflow-hidden md:bottom-[9%] md:left-[2vw] md:right-auto md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: leftX }}>
-          <img src="/pessoas/casal-cozinha.jpg" alt="Casal a rir na cozinha de casa" className="h-full w-full object-cover" loading="lazy" />
+          <img {...rimg("/pessoas/casal-cozinha.jpg")} alt="Casal a rir na cozinha de casa" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
         <motion.div className="absolute bottom-[11%] left-[5vw] right-[5vw] h-[23%] overflow-hidden md:bottom-[9%] md:left-auto md:right-[2vw] md:top-[9%] md:h-auto md:w-[19vw]" style={{ x: rightX }}>
-          <img src="/real/lisboa-quarto.jpg" alt="Quarto de um apartamento em Lisboa" className="h-full w-full object-cover" loading="lazy" />
+          <img {...rimg("/real/lisboa-quarto.jpg")} alt="Quarto de um apartamento em Lisboa" className="h-full w-full object-cover" loading="lazy" />
         </motion.div>
       </div>
     </section>
@@ -256,7 +257,7 @@ export function MonoGrow() {
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden md:h-screen">
         <motion.div className="relative overflow-hidden" style={{ width: w, height: h, borderRadius: radius }}>
           <motion.img
-            src="/real/defeito-infiltracao.jpg"
+            {...rimg("/real/defeito-infiltracao.jpg")}
             alt="Teto e parede com infiltração e estuque a cair"
             className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
             style={{ scale: imgScale }}
@@ -267,7 +268,7 @@ export function MonoGrow() {
             className="will-change-transform [backface-visibility:hidden] absolute right-[6vw] top-[16vh] hidden w-[300px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:block"
             style={{ opacity: textOpacity, y: textY }}
           >
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">Relatório da casa · Exemplo</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
             <p className="mt-2 text-[15px] font-medium leading-snug">Infiltração no teto da sala</p>
             <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">
               <span className="text-neutral-500">Reparação estimada</span>
@@ -277,14 +278,14 @@ export function MonoGrow() {
               <span className="text-neutral-500">Orçamento de obra</span>
               <span className="font-medium">Incluído</span>
             </div>
-            <p className="mt-2 text-[12px] leading-snug text-neutral-500">
+            <p className="mt-2 text-[12px] leading-snug text-neutral-600">
               Damos o valor e apresentamos o orçamento, caso seja preciso agir de imediato. Escrito e enviado ao comprador antes da visita.
             </p>
           </motion.div>
           <motion.div className="will-change-transform [backface-visibility:hidden] absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]" style={{ opacity: textOpacity, y: textY }}>
             {/* telemóvel: a nota do relatório entra no texto, para não tapar o título */}
             <div className="mb-6 w-full max-w-[320px] bg-white px-4 py-3 text-[#0A0A0A] shadow-[0_14px_40px_rgba(0,0,0,0.35)] md:hidden">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-500">Relatório da casa · Exemplo</p>
+              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
               <div className="mt-1.5 flex items-baseline justify-between gap-3">
                 <p className="text-[14px] font-medium leading-snug">Infiltração no teto da sala</p>
                 <p className="shrink-0 text-[13px] font-medium tabular-nums">2 800 €</p>
@@ -337,7 +338,7 @@ export function MonoCards() {
               <>
                 <div className="relative aspect-square overflow-hidden rounded-[3px] bg-[#F4F3F0] md:aspect-[4/5]">
                   <img
-                    src={c.img}
+                    {...rimg(c.img)}
                     alt={c.alt}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
@@ -348,7 +349,7 @@ export function MonoCards() {
                     <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{c.title}</h3>
                     <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-neutral-500">{c.text}</p>
                   </div>
-                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500 md:order-2 md:shrink-0 md:text-[15px] md:normal-case md:tracking-normal md:text-[#0A0A0A]">{c.meta}</p>
+                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600 md:order-2 md:shrink-0 md:text-[15px] md:normal-case md:tracking-normal md:text-[#0A0A0A]">{c.meta}</p>
                 </div>
               </>
             );
@@ -400,7 +401,7 @@ export function MonoPeople() {
         {MOMENTS.map((m, i) => (
           <motion.figure key={m.src} className="w-[78vw] shrink-0 snap-start md:w-auto" {...fadeUp(i * 0.08)}>
             <div className="overflow-hidden rounded-[3px] bg-neutral-100">
-              <img src={m.src} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03]" />
+              <img {...rimg(m.src)} alt={m.alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03]" />
             </div>
             <figcaption className="mt-4">
               <p className="text-[18px] font-medium tracking-[-0.015em] text-[#0A0A0A]">{m.t}</p>
@@ -463,16 +464,17 @@ export function MonoStats() {
   const ref = useRef(null);
   const rowRef = useRef(null);
   const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(p, [0, 1], ["-12%", "12%"]);
+  const imgIn = useInView(ref, { once: true, amount: 0.15 });
   return (
     <section ref={ref} className="bg-white" style={{ fontFamily: SANS }}>
       <div className="relative h-[62svh] overflow-hidden md:h-[78vh]">
         <motion.img
-          src="/real/lisboa-fachada-cor.jpg"
+          {...rimg("/real/lisboa-fachada-cor.jpg")}
           alt="Prédios de habitação em Lisboa"
-          className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-[124%] w-full object-cover"
-          style={{ y, top: "-12%" }}
+          className="absolute inset-0 h-full w-full object-cover"
+          initial={{ scale: 1.08 }}
+          animate={imgIn ? { scale: 1 } : {}}
+          transition={{ duration: 2.2, ease: EASE }}
           loading="lazy"
         />
       </div>
@@ -483,7 +485,7 @@ export function MonoStats() {
             className={`relative px-4 py-10 text-center md:px-[3vw] md:py-12 ${i > 0 ? "border-t border-neutral-200 md:border-l md:border-t-0" : ""}`}
             {...fadeUp(i * 0.12)}
           >
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{s.k}</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{s.k}</p>
             <p className="mt-4 font-normal tracking-[-0.03em] text-[#0A0A0A]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
               <StatValue stat={s} delay={0.15 + i * 0.18} />
             </p>
@@ -540,7 +542,8 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
     if (done && onDone) onDone();
   }, [done, onDone]);
   return (
-    <p ref={ref} className={className} style={style} aria-label={text}>
+    <p ref={ref} className={className} style={style}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{text.slice(0, n)}</span>
       <span
         aria-hidden="true"
@@ -570,15 +573,16 @@ const KEEP = [
 export function MonoQuote() {
   const ref = useRef(null);
   const [typed, setTyped] = useState(false);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(p, [0, 1], [1.15, 1]);
+  const imgIn = useInView(ref, { once: true, amount: 0.15 });
   return (
     <section ref={ref} data-hide-cta className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
       <motion.img
-        src="/real/aveiro-canal-dourado.jpg"
+        {...rimg("/real/aveiro-canal-dourado.jpg")}
         alt="Canal de Aveiro com luz dourada"
         className="will-change-transform [backface-visibility:hidden] absolute inset-0 h-full w-full object-cover"
-        style={{ scale }}
+        initial={{ scale: 1.08 }}
+        animate={imgIn ? { scale: 1 } : {}}
+        transition={{ duration: 2.4, ease: EASE }}
         loading="lazy"
       />
       <div className="absolute inset-0 bg-black/45" />
@@ -787,7 +791,7 @@ export function MonoFooter() {
       <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
-            <img src="/logo/qamar-logo-dark.png" alt="Qamar Properties" className="h-10 w-auto md:h-11" />
+            <img src="/logo/qamar-logo-dark.webp" alt="Qamar Properties" width={912} height={144} loading="lazy" className="h-10 w-auto md:h-11" />
             <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-neutral-500">
               A venda mais proativa do mercado, na Região de Aveiro. Diga quanto quer receber: estudo de mercado, relatório da casa e
               orçamentos de obra incluídos, sem comissão a somar.
@@ -820,7 +824,7 @@ export function MonoFooter() {
             </div>
           ))}
         </div>
-        <nav aria-label="Zonas" className="mt-14 border-t border-neutral-200 pt-6 text-[12px] leading-relaxed text-neutral-500 md:mt-20">
+        <nav aria-label="Zonas" className="mt-14 border-t border-neutral-200 pt-6 text-[12px] leading-relaxed text-neutral-600 md:mt-20">
           <span className="font-medium text-[#0A0A0A]">Vender e comprar casa em: </span>
           {CONCELHOS.map((l, i) => (
             <React.Fragment key={l.slug}>
@@ -831,7 +835,7 @@ export function MonoFooter() {
             </React.Fragment>
           ))}
         </nav>
-        <div className="mt-6 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-400 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-600 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
           <a href="#top" className="transition-colors hover:text-[#0A0A0A]">
             Voltar ao topo ↑

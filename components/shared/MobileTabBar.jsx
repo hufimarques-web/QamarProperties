@@ -99,7 +99,7 @@ export function MobileTabBar() {
         <motion.nav
           aria-label="Navegação rápida"
           className="fixed inset-x-0 bottom-0 z-[990] border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
-          style={{ fontFamily: "Inter, system-ui, sans-serif" }}
+          style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
           initial={{ y: "100%" }}
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
@@ -110,7 +110,7 @@ export function MobileTabBar() {
               const content = (
                 <span
                   className={`flex h-[60px] min-w-0 flex-col items-center justify-center gap-1 text-[9px] font-medium uppercase tracking-[0.06em] min-[380px]:text-[10px] min-[380px]:tracking-[0.12em] transition-colors ${
-                    item.active ? "text-[#0A0A0A]" : "text-neutral-400 active:text-[#0A0A0A]"
+                    item.active ? "text-[#0A0A0A]" : "text-neutral-500 active:text-[#0A0A0A]"
                   }`}
                 >
                   <Icon name={item.icon} />

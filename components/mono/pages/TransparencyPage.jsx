@@ -57,7 +57,7 @@ const STATES = [
 
 function Dot({ color, label }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500">
+    <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600">
       <span className={`size-2 rounded-full ${color}`} aria-hidden="true" />
       {label}
     </span>
@@ -159,7 +159,7 @@ export function TransparencyPage() {
       >
         {OBJECTIONS.map((o, i) => (
           <div key={o.q} className="flex h-[46vh] w-[78vw] shrink-0 flex-col justify-between border-t border-neutral-300 pt-6 md:h-[50vh] md:w-[26vw] md:pr-6">
-            <p className="text-[12px] font-medium tabular-nums text-neutral-400">{String(i + 1).padStart(2, "0")} / {String(OBJECTIONS.length).padStart(2, "0")}</p>
+            <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")} / {String(OBJECTIONS.length).padStart(2, "0")}</p>
             <div>
               <p className="text-[30px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[36px]">{o.q}</p>
               <p className="mt-4 text-[15px] leading-relaxed text-neutral-600">{o.a}</p>
