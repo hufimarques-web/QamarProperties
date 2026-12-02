@@ -6,12 +6,15 @@ import { HeroStrip } from "./heroes/HeroStrip";
 import { HeroDusk } from "./heroes/HeroDusk";
 import { HeroEra } from "./heroes/HeroEra";
 import { HeroField } from "./heroes/HeroField";
+import { HeroMask } from "./heroes/HeroMask";
+import { HeroMosaic } from "./heroes/HeroMosaic";
+import { HeroMarquee } from "./heroes/HeroMarquee";
 import { SANS } from "./heroes/sans";
 
 export { SANS };
 
-// Topo da página inicial. Há quatro propostas para comparar.
-// Para escolher: abrir o site com ?hero=1 (ou 2, 3, 4, 5). Com ?hero no endereço
+// Topo da página inicial. Há várias propostas para comparar.
+// Para escolher: abrir o site com ?hero=1 (até 8). Com ?hero no endereço
 // aparece uma barra pequena em baixo à esquerda para trocar entre elas.
 const HEROES = [
   { n: 5, name: "Campo de fotos", C: HeroField },
@@ -19,8 +22,11 @@ const HEROES = [
   { n: 2, name: "Faixa de fotos", C: HeroStrip },
   { n: 3, name: "Fim do dia", C: HeroDusk },
   { n: 4, name: "Palavra gigante", C: HeroEra },
+  { n: 6, name: "Foto nas letras", C: HeroMask },
+  { n: 7, name: "Mosaico", C: HeroMosaic },
+  { n: 8, name: "Texto a correr", C: HeroMarquee },
 ];
-const DEFAULT = 5;
+const DEFAULT = 6;
 
 export function MonoHero({ ready = true }) {
   const [n, setN] = useState(DEFAULT);
@@ -60,7 +66,7 @@ export function MonoHero({ ready = true }) {
               className={`min-w-[36px] px-2.5 py-2 font-medium transition-colors ${n === h.n ? "bg-[#0A0A0A] text-white" : "text-[#0A0A0A] hover:bg-neutral-100"}`}
             >
               {h.n}
-              <span className="ml-1.5 hidden font-normal md:inline">{h.name}</span>
+              <span className="ml-1.5 hidden font-normal 2xl:inline">{h.name}</span>
             </button>
           ))}
         </div>
