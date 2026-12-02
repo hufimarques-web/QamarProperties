@@ -24,7 +24,7 @@ export function FirstStep({ tone = "light", className = "", title = "O que quer 
     <div className={className}>
       {!compact && (
         <p className={`mb-2 text-[11px] font-medium uppercase tracking-[0.2em] ${dark ? "text-white/60" : "text-neutral-500"}`}>
-          Passo 1 de 2 · Sem compromisso
+          Sem compromisso · Leva 2 minutos
         </p>
       )}
       <p className={`${compact ? "text-[17px]" : "text-[20px]"} font-medium tracking-[-0.01em] ${dark ? "text-white" : "text-[#0A0A0A]"}`}>{title}</p>
