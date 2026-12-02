@@ -11,7 +11,8 @@ function useNavbar() {
   const buttonRef = useRef(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const isPastHero = false;
+  // a barra esconde-se enquanto se vê um topo marcado com data-hide-nav
+  const [isPastHero, setHideNav] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLoading, setShowLoading] = useState(true);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -25,10 +26,21 @@ function useNavbar() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+      const h = document.querySelector("[data-hide-nav]");
+      setHideNav(!!h && h.getBoundingClientRect().bottom > 72);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    // o topo pode mudar sem scroll (escolha de topo)
+    const t = setInterval(onScroll, 600);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      clearInterval(t);
+    };
   }, []);
 
   useEffect(() => {
@@ -123,7 +135,7 @@ export function Navbar14() {
         data-nav-header
         data-menu-open={nav.isMobileMenuOpen ? "true" : "false"}
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: nav.isPastHero ? 0 : 1 }}
+        animate={{ y: nav.isPastHero ? -110 : 0, opacity: nav.isPastHero ? 0 : 1 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className={`relative mx-auto flex h-[56px] md:h-[64px] max-w-7xl items-center justify-between px-5 md:px-6 lg:px-8 ${isMono ? "lg:h-[60px] lg:!px-6" : ""}`}>

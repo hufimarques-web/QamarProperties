@@ -9,7 +9,7 @@ import { SANS } from "./sans";
 // fotografia e o mesmo título a branco. Ao descer, a janela abre até encher o ecrã.
 
 const EASE = [0.16, 1, 0.3, 1];
-const SERIF = "'Cormorant Garamond', Georgia, serif";
+const WORD = "/logo/qamar-word.png"; // "QAMAR" recortado do logótipo
 const PHOTO = "/real/sala-janelas.jpg";
 const openSeller = (detail = {}) => window.dispatchEvent(new CustomEvent("open-investment-form", { detail }));
 
@@ -17,23 +17,30 @@ function Content({ dark, ready }) {
   const c = dark ? "text-white" : "text-[#0A0A0A]";
   const sub = dark ? "text-white/80" : "text-neutral-500";
   return (
-    <div className={`absolute inset-0 flex flex-col justify-between px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(6.5rem+env(safe-area-inset-top))] md:px-[5vw] md:pb-[8vh] md:pt-[16vh] ${c}`}>
+    <div className={`absolute inset-0 flex flex-col justify-between px-5 pb-[calc(10.5rem+env(safe-area-inset-bottom))] pt-[calc(2.5rem+env(safe-area-inset-top))] md:px-[5vw] md:pb-[8vh] md:pt-[6vh] ${c}`}>
       <div className={`flex justify-between text-[11px] font-medium uppercase tracking-[0.22em] ${sub}`}>
         <span>Imobiliária · Aveiro</span>
         <span className="hidden md:inline">Valor líquido · 60 dias</span>
       </div>
       {!dark && <h1 className="sr-only">Qamar Properties. Diga quanto quer receber: vendemos a sua casa em Aveiro em 60 dias.</h1>}
       <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-        <span className="block overflow-hidden px-[0.06em] pb-[0.12em]">
+        <span className="block overflow-hidden">
           <motion.span
-            className="block uppercase leading-[0.9] tracking-[0.02em]"
-            style={{ fontFamily: SERIF, fontWeight: 400, fontSize: "clamp(92px, 25vw, 460px)" }}
+            className="block bg-current"
+            style={{
+              width: "clamp(280px, 62vw, 1040px)",
+              aspectRatio: "522 / 144",
+              WebkitMaskImage: `url(${WORD})`,
+              maskImage: `url(${WORD})`,
+              WebkitMaskSize: "100% 100%",
+              maskSize: "100% 100%",
+            }}
+            role="img"
+            aria-label="Qamar"
             initial={{ y: "105%" }}
             animate={{ y: ready ? "0%" : "105%" }}
             transition={{ duration: 1.5, ease: EASE, delay: 0.3 }}
-          >
-            Qamar
-          </motion.span>
+          />
         </span>
       </div>
       <p className={`max-w-[34ch] text-[15px] md:text-[17px] ${sub}`}>Diga quanto quer receber. Vendemos a sua casa em 60 dias, sem comissão a somar.</p>
@@ -124,7 +131,7 @@ export function HeroLens({ ready = true }) {
   const ctaOpacity = useTransform(p, [0, 0.15], [1, 0]);
 
   return (
-    <section ref={ref} id="hero-desktop" data-hide-cta className="mono-root relative h-[100svh] min-h-[640px] overflow-hidden bg-white" style={{ fontFamily: SANS }}>
+    <section ref={ref} id="hero-desktop" data-hide-cta data-hide-nav className="mono-root relative h-[100svh] min-h-[640px] overflow-hidden bg-white" style={{ fontFamily: SANS }}>
       <Content dark={false} ready={ready} />
 
       {/* dentro da janela: fotografia e o mesmo texto a branco */}
