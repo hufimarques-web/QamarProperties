@@ -91,61 +91,109 @@ export function MonoStatement() {
   );
 }
 
-// ── 2. Texto + grelha de desenhos (bento) ──
-const TILES = [
-  { src: "/casas/fachada.jpg", label: "Fachada", cls: "col-span-2 row-span-2" },
-  { src: "/casas/pormenor.jpg", label: "Pormenor", cls: "" },
-  { src: "/casas/cozinha.jpg", label: "Cozinha", cls: "row-span-2" },
-  { src: "/casas/quarto.jpg", label: "Quarto", cls: "" },
-  { src: "/casas/sala.jpg", label: "Sala", cls: "col-span-2" },
-  { src: "/casas/casa-de-banho.jpg", label: "Casa de banho", cls: "" },
-  { src: "/casas/acabamentos.jpg", label: "Acabamentos", cls: "" },
+// ── 2. O que produzimos: lista numerada com imagem presa ao lado ──
+// (como os índices de projetos de estúdios premiados: a linha ativa fica a preto
+// e a imagem ao lado revela-se de baixo para cima)
+const MADE = [
+  { t: "Fotografia profissional", d: "Luz natural e cada divisão no melhor ângulo. É a primeira coisa que o comprador vê.", src: "/casas/fachada.jpg", alt: "Fachada de moradia com piscina" },
+  { t: "Renders à escala", d: "A casa como pode ficar, desenhada com as medidas reais de cada divisão.", src: "/casas/sala.jpg", alt: "Sala decorada com luz natural" },
+  { t: "Plantas", d: "Áreas certas e alternativas de layout, para o comprador imaginar a vida lá dentro.", src: "/casas/cozinha.jpg", alt: "Cozinha comprida em madeira clara" },
+  { t: "Orçamento de obra", d: "Quanto custa cada melhoria, com valores de empreiteiro. Sem surpresas depois da escritura.", src: "/casas/acabamentos.jpg", alt: "Pormenor de acabamentos" },
+  { t: "Dossier da casa", d: "Documentos, certificados e relatório técnico num só sítio, prontos para o banco.", src: "/casas/quarto.jpg", alt: "Quarto claro com janela" },
 ];
 
-export function MonoGallery() {
+function MadeRow({ m, i, active, onActive }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  useEffect(() => {
+    if (inView) onActive(i);
+  }, [inView, i, onActive]);
+  const on = active === i;
   return (
-    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32">
+    <li ref={ref} className="border-t border-neutral-200 py-8 md:py-12">
+      {/* telemóvel: cada linha com a sua imagem */}
+      <div className="mb-6 aspect-[4/3] overflow-hidden md:hidden">
+        <img src={m.src} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
+      </div>
+      <div className="flex items-baseline gap-6 md:gap-10">
+        <span className={`w-10 shrink-0 text-[13px] tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#0A0A0A]" : "text-neutral-400"}`}>
+          {String(i + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <h3
+            className={`font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-500 ${on ? "text-[#0A0A0A]" : "text-[#0A0A0A] md:text-neutral-300"}`}
+            style={{ fontSize: "clamp(30px, 3.6vw, 58px)" }}
+          >
+            {m.t}
+          </h3>
+          <p
+            className={`mt-4 max-w-[46ch] text-[15px] leading-relaxed text-neutral-600 transition-opacity duration-500 md:text-[16px] ${on ? "md:opacity-100" : "md:opacity-0"}`}
+          >
+            {m.d}
+          </p>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export function MonoGallery() {
+  const [active, setActive] = useState(0);
+  const onActive = React.useCallback((i) => setActive(i), []);
+  return (
+    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10">
-          <motion.div className="md:col-span-6" {...fadeUp()}>
-            <Eyebrow>Valorizar</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
+        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-7">
+            <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
+            <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(44px, 6vw, 104px)", color: INK }}>
               Mostramos a casa
               <br />
-              como pode ficar.
+              <span className="text-neutral-400">como pode ficar.</span>
             </h2>
-          </motion.div>
-          <motion.div className="md:col-span-5 md:col-start-8" {...fadeUp(0.1)}>
-            <p className="text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
-              Fotografia profissional, renders à escala, plantas e orçamento de obra. O comprador vê o potencial da casa antes da
-              visita. Tudo por nossa conta. Se não vendermos, fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
-            </p>
-          </motion.div>
-        </div>
+          </div>
+          <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
+            O comprador vê o potencial da casa antes da visita. Cinco peças que produzimos para cada casa.
+          </p>
+        </motion.div>
 
-        <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:mt-16 md:auto-rows-[clamp(200px,19vw,290px)] md:grid-cols-4 md:gap-4">
-          {TILES.map((t, i) => (
-            <motion.figure
-              key={t.src}
-              className={`group relative overflow-hidden rounded-[3px] border border-neutral-200 bg-[#F7F7F5] ${t.cls}`}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.9, ease: EASE, delay: (i % 4) * 0.08 }}
-            >
-              <img
-                src={t.src}
-                alt={t.label}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
-              />
-              <figcaption className="absolute bottom-3 left-3 bg-white/85 px-2.5 py-1 text-[11px] font-medium text-neutral-700 backdrop-blur">
-                {t.label}
-              </figcaption>
-            </motion.figure>
-          ))}
+        <div className="mt-14 grid grid-cols-1 md:mt-24 md:grid-cols-12 md:gap-10">
+          {/* imagem presa: revela-se de baixo para cima a cada linha */}
+          <div className="hidden md:col-span-6 md:block">
+            <div className="sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F2F1EE]">
+              {MADE.map((m, i) => (
+                <motion.img
+                  key={m.src}
+                  src={m.src}
+                  alt={m.alt}
+                  loading={i ? "lazy" : "eager"}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  initial={false}
+                  animate={{
+                    clipPath: i <= active ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)",
+                    scale: i === active ? 1 : 1.08,
+                  }}
+                  transition={{ duration: 0.9, ease: EASE }}
+                  style={{ zIndex: i }}
+                />
+              ))}
+              <div className="absolute bottom-0 left-0 z-10 flex items-center gap-3 bg-white px-4 py-3 text-[12px] font-medium tabular-nums text-[#0A0A0A]">
+                <span>{String(active + 1).padStart(2, "0")}</span>
+                <span className="h-px w-8 bg-neutral-300" />
+                <span className="text-neutral-400">{String(MADE.length).padStart(2, "0")}</span>
+              </div>
+            </div>
+          </div>
+
+          <ol className="md:col-span-6 md:pb-[20vh]">
+            {MADE.map((m, i) => (
+              <MadeRow key={m.t} m={m} i={i} active={active} onActive={onActive} />
+            ))}
+            <li className="border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
+              Se não vendermos, fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
+            </li>
+          </ol>
         </div>
-        <p className="mt-4 text-[12px] text-neutral-400">Fotografia profissional de casas reais.</p>
       </div>
     </section>
   );
@@ -279,20 +327,24 @@ export function MonoGrow() {
 
 // ── 5. Três cartões (como "Compact / Standard / Premium") ──
 const CARDS = [
-  { title: "Vender", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/real/aveiro-azulejos.jpg", action: openSeller },
-  { title: "Comprar", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/real/sala-arvores.jpg", href: "/oportunidades" },
-  { title: "Fazer as contas", text: "Quanto lhe sobra numa venda tradicional?", meta: "Simulador", img: "/mono/sk-planta.jpg", action: openSim },
+  { title: "Vender", text: "Diga quanto quer receber. Valor líquido, sem comissão a somar.", meta: "0 € comissão", cta: "Pedir estudo de mercado", img: "/real/aveiro-azulejos.jpg", action: openSeller },
+  { title: "Comprar", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", cta: "Ver como funciona", img: "/real/sala-arvores.jpg", href: "/oportunidades" },
+  { title: "Fazer as contas", text: "Quanto lhe sobra, de facto, numa venda tradicional?", meta: "Simulador", cta: "Abrir o simulador", img: "/real/apt-sala-mesa.jpg", action: openSim },
 ];
 
+// ── 5. Três portas: painéis que se abrem (o que está ativo cresce e mostra o texto) ──
 export function MonoCards() {
+  const [open, setOpen] = useState(0);
   return (
     <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10" {...fadeUp()}>
           <div>
             <Eyebrow>Por onde começar</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
-              Três portas de entrada.
+            <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(44px, 6vw, 104px)", color: INK }}>
+              Três portas
+              <br />
+              <span className="text-neutral-400">de entrada.</span>
             </h2>
           </div>
           <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600">
@@ -300,42 +352,64 @@ export function MonoCards() {
           </p>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 gap-12 md:mt-16 md:grid-cols-3 md:gap-6">
+        <motion.div className="mt-12 flex flex-col gap-3 md:mt-20 md:h-[78vh] md:max-h-[760px] md:flex-row" {...fadeUp(0.1)}>
           {CARDS.map((c, i) => {
-            const inner = (
+            const on = open === i;
+            const body = (
               <>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-neutral-100 md:aspect-[4/5]">
-                  <img
-                    src={c.img}
-                    alt=""
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
-                  />
-                </div>
-                <div className="mt-4 flex flex-col gap-1 text-left md:mt-5 md:flex-row md:items-start md:justify-between md:gap-6">
-                  <div className="md:order-1">
-                    <h3 className="text-[19px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{c.title}</h3>
-                    <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-neutral-500">{c.text}</p>
+                <img
+                  src={c.img}
+                  alt=""
+                  loading="lazy"
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${on ? "md:scale-100" : "md:scale-[1.12]"}`}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10" />
+                <div className={`absolute inset-0 bg-black/30 transition-opacity duration-700 ${on ? "opacity-0" : "md:opacity-100 opacity-0"}`} />
+
+                <div className="relative flex h-full flex-col justify-between p-6 text-left text-white md:p-9">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="text-[13px] font-medium tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <span className={`bg-white/90 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#0A0A0A] backdrop-blur transition-opacity duration-500 ${on ? "opacity-100" : "md:opacity-0"}`}>
+                      {c.meta}
+                    </span>
                   </div>
-                  <p className="order-first text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500 md:order-2 md:shrink-0 md:text-[15px] md:normal-case md:tracking-normal md:text-[#0A0A0A]">{c.meta}</p>
+                  <div>
+                    <h3
+                      className={`font-medium leading-[0.95] tracking-[-0.035em] transition-[font-size] duration-700 ${on ? "md:whitespace-nowrap" : "md:max-w-[8ch]"}`}
+                      style={{ fontSize: on ? "clamp(36px, 3.8vw, 64px)" : "clamp(28px, 2.2vw, 36px)" }}
+                    >
+                      {c.title}
+                    </h3>
+                    <div className={`grid transition-[grid-template-rows,opacity] duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[1fr] opacity-100 md:grid-rows-[0fr] md:opacity-0"}`}>
+                      <div className="overflow-hidden">
+                        <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-white/85 md:text-[17px]">{c.text}</p>
+                        <span className="mt-6 inline-flex items-center gap-3 border-b border-white pb-1 text-[13px] font-medium uppercase tracking-[0.16em]">
+                          {c.cta}
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </>
             );
-            return (
-              <motion.div key={c.title} {...fadeUp(i * 0.1)}>
-                {c.href ? (
-                  <Link href={c.href} className="group block">
-                    {inner}
-                  </Link>
-                ) : (
-                  <button type="button" onClick={c.action} className="group block w-full">
-                    {inner}
-                  </button>
-                )}
-              </motion.div>
+            const cls = `group relative block aspect-[4/5] w-full overflow-hidden bg-neutral-200 transition-[flex-grow] duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] md:aspect-auto md:h-full md:min-w-0 ${
+              on ? "md:flex-[2.6]" : "md:flex-[1]"
+            }`;
+            const hover = { onMouseEnter: () => setOpen(i), onFocus: () => setOpen(i) };
+            return c.href ? (
+              <Link key={c.title} href={c.href} className={cls} {...hover}>
+                {body}
+              </Link>
+            ) : (
+              <button key={c.title} type="button" onClick={c.action} className={cls} {...hover}>
+                {body}
+              </button>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -347,10 +421,10 @@ export function MonoCards() {
 // A comissão faz o contrário: desce dos 11 070 € de uma imobiliária comum até 0 €.
 const nfStat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
 const STATS = [
-  { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias` },
-  { k: "Comissão a somar", parts: [{ from: 11070, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 11\u00a0070\u00a0€" },
-  { k: "Sinal no CPCV", parts: [{ from: 0, to: 5 }, { from: 0, to: 10 }], fmt: ([a, b]) => `${a}–${b} %` },
-  { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}` },
+  { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias`, d: "Do estudo de mercado à escritura. Se não vendermos, saímos." },
+  { k: "Comissão a somar", parts: [{ from: 11070, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Numa imobiliária comum: 11\u00a0070\u00a0€", d: "Só ganhamos com o que vendermos acima do valor que nos disser." },
+  { k: "Sinal no CPCV", parts: [{ from: 0, to: 5 }, { from: 0, to: 10 }], fmt: ([a, b]) => `${a}–${b} %`, d: "O sinal que o comprador deixa no contrato-promessa." },
+  { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}`, d: "Depois da escritura, continuamos consigo nas mudanças e papéis." },
 ];
 
 function StatValue({ stat, delay }) {
@@ -389,52 +463,60 @@ function StatValue({ stat, delay }) {
 
 export function MonoStats() {
   const ref = useRef(null);
-  const rowRef = useRef(null);
-  const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(p, [0, 1], ["-12%", "12%"]);
+  const y = useTransform(p, [0, 1], ["-8%", "8%"]);
   return (
-    <section ref={ref} className="bg-white" style={{ fontFamily: SANS }}>
-      <div className="relative h-[62svh] overflow-hidden md:h-[78vh]">
-        <motion.img
-          src="/real/sala-outono.jpg"
-          alt="Sala com grandes janelas e luz de fim de tarde"
-          className="absolute inset-0 h-[124%] w-full object-cover"
-          style={{ y, top: "-12%" }}
-          loading="lazy"
-        />
-      </div>
-      <div ref={rowRef} className="grid grid-cols-2 border-b border-neutral-200 md:grid-cols-4">
-        {STATS.map((s, i) => (
-          <motion.div
-            key={s.k}
-            className={`relative px-4 py-10 text-center md:px-[3vw] md:py-12 ${i % 2 ? "border-l border-neutral-200" : ""} ${i > 1 ? "border-t border-neutral-200 md:border-t-0" : ""} ${i === 2 ? "md:border-l" : ""}`}
-            {...fadeUp(i * 0.12)}
-          >
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{s.k}</p>
-            <p className="mt-4 font-normal tracking-[-0.03em] text-[#0A0A0A]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
-              <StatValue stat={s} delay={0.15 + i * 0.18} />
-            </p>
-            {/* linha que se desenha por baixo do número */}
-            <motion.span
-              aria-hidden="true"
-              className="mx-auto mt-5 block h-px w-12 origin-left bg-[#0A0A0A]"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: rowInView ? 1 : 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.18 }}
-            />
-            {s.note && (
-              <motion.p
-                className="mt-3 text-[12px] text-neutral-400"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: rowInView ? 1 : 0 }}
-                transition={{ duration: 0.6, delay: 1.6 + i * 0.18 }}
-              >
-                {s.note}
-              </motion.p>
-            )}
-          </motion.div>
-        ))}
+    <section ref={ref} className="bg-white px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
+        {/* imagem presa enquanto os números passam */}
+        <div className="md:col-span-5">
+          <div className="md:sticky md:top-[12vh]">
+            <motion.div {...fadeUp()}>
+              <Eyebrow>Em números</Eyebrow>
+              <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(40px, 4.6vw, 80px)", color: INK }}>
+                O que lhe
+                <br />
+                <span className="text-neutral-400">prometemos.</span>
+              </h2>
+            </motion.div>
+            <div className="relative mt-10 aspect-[4/3] overflow-hidden md:aspect-[4/5] md:max-h-[52vh] md:w-full">
+              <motion.img
+                src="/real/sala-outono.jpg"
+                alt="Sala com grandes janelas e luz de fim de tarde"
+                className="absolute inset-x-0 top-[-8%] h-[116%] w-full object-cover"
+                style={{ y }}
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* números grandes, um por linha */}
+        <ol className="md:col-span-6 md:col-start-7">
+          {STATS.map((s, i) => (
+            <motion.li key={s.k} className="relative py-9 md:py-14" {...fadeUp(0.05)}>
+              <motion.span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 block h-px origin-left bg-[#0A0A0A]"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 1.2, ease: EASE }}
+              />
+              <div className="flex items-baseline justify-between gap-6">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+                  <span className="mr-3 tabular-nums text-[#0A0A0A]">{String(i + 1).padStart(2, "0")}</span>
+                  {s.k}
+                </p>
+              </div>
+              <p className="mt-5 font-medium tracking-[-0.055em] text-[#0A0A0A]" style={{ fontSize: "clamp(64px, 9vw, 150px)", lineHeight: 0.9 }}>
+                <StatValue stat={s} delay={0.1} />
+              </p>
+              {s.note && <p className="mt-4 text-[14px] text-neutral-500">{s.note}</p>}
+              {s.d && <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-neutral-600">{s.d}</p>}
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </section>
   );
