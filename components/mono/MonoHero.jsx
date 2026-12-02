@@ -5,20 +5,22 @@ import { HeroSplit } from "./heroes/HeroSplit";
 import { HeroStrip } from "./heroes/HeroStrip";
 import { HeroDusk } from "./heroes/HeroDusk";
 import { HeroEra } from "./heroes/HeroEra";
+import { HeroField } from "./heroes/HeroField";
 import { SANS } from "./heroes/sans";
 
 export { SANS };
 
 // Topo da página inicial. Há quatro propostas para comparar.
-// Para escolher: abrir o site com ?hero=1 (ou 2, 3, 4). Com ?hero no endereço
+// Para escolher: abrir o site com ?hero=1 (ou 2, 3, 4, 5). Com ?hero no endereço
 // aparece uma barra pequena em baixo à esquerda para trocar entre elas.
 const HEROES = [
+  { n: 5, name: "Campo de fotos", C: HeroField },
   { n: 1, name: "Dividido", C: HeroSplit },
   { n: 2, name: "Faixa de fotos", C: HeroStrip },
   { n: 3, name: "Fim do dia", C: HeroDusk },
   { n: 4, name: "Palavra gigante", C: HeroEra },
 ];
-const DEFAULT = 1;
+const DEFAULT = 5;
 
 export function MonoHero({ ready = true }) {
   const [n, setN] = useState(DEFAULT);
