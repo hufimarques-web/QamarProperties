@@ -209,7 +209,7 @@ function MadeRow({ m, i, active, onActive }) {
   }, [inView, i, onActive]);
   const on = active === i;
   return (
-    <li ref={ref} className="border-t border-neutral-200 py-8 md:py-12">
+    <li ref={ref} className="border-t border-neutral-200 py-8 md:flex md:min-h-[68vh] md:flex-col md:justify-center md:py-12">
       {/* telemóvel: cada linha com a sua imagem */}
       <div className="mb-6 aspect-[4/3] overflow-hidden md:hidden">
         <img src={m.src} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
