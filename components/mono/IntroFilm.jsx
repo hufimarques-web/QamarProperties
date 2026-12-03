@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1];
 const CUT = [0.76, 0, 0.24, 1];
-const SANS = "Inter, system-ui, sans-serif";
+const SANS = "var(--font-sans, Inter), system-ui, sans-serif";
 const WORD_RATIO = 522 / 144; // largura/altura do "QAMAR" recortado do logótipo
 
 export function IntroFilm({ onReveal, onDone }) {

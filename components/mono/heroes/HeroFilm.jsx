@@ -12,7 +12,7 @@ import { SANS } from "./sans";
 // fotografia pequena à direita (como na referência). Depois o scroll volta ao normal.
 
 const EASE = [0.16, 1, 0.3, 1];
-const SERIF = "'Cormorant Garamond', Georgia, serif";
+const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
 const RATE = 1.8; // velocidade a que o vídeo passa
@@ -186,7 +186,7 @@ export function HeroFilm({ ready = true }) {
       ref={sref}
       id="hero-desktop"
       data-hide-cta
-      data-hide-nav={closed ? "dark" : "light"}
+      data-hide-nav={phase === "done" ? "dark" : "light"}
       className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
       style={{ fontFamily: SANS, backgroundColor: closed ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
     >
