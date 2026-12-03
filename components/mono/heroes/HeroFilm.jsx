@@ -7,8 +7,9 @@ import { SANS } from "./sans";
 // Topo "filme": vídeo em ecrã inteiro, parado no primeiro plano, com o título.
 // Basta um gesto de scroll (roda, trackpad, dedo ou tecla) e o vídeo corre até ao
 // fim, com os capítulos a mudar em baixo; a página fica presa enquanto passa.
-// Outro scroll durante o vídeo salta para o fim. No fim aparece a ação e o scroll
-// volta ao normal.
+// Outro scroll durante o vídeo salta para o fim. No fim o vídeo encolhe para um
+// retângulo e sai por cima, fica o fundo creme e entra o texto em serifa com uma
+// fotografia pequena à direita (como na referência). Depois o scroll volta ao normal.
 
 const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "'Cormorant Garamond', Georgia, serif";
@@ -17,13 +18,33 @@ const POSTER = "/video/hero-poster.jpg";
 const RATE = 1.8; // velocidade a que o vídeo passa
 const END_AT = 13.5; // segundos do vídeo que passam (a parte de fora da casa)
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
+const CREAM = "#F5F3EE";
+const CUT = [0.76, 0, 0.24, 1];
+// texto do fecho: linhas alternadas, as recuadas com recuo; *itálico*
+const CLOSE_LINES = [
+  ["Vender bem uma casa", false],
+  ["não é baixar o preço.", true],
+  ["É saber o *valor*,", false],
+  ["mostrá-la como merece", true],
+  ["e escolher *quem a compra.*", false],
+];
+const ital = (t) =>
+  t.split(/(\*[^*]+\*)/).map((part, k) =>
+    part.startsWith("*") ? (
+      <em key={k} className="italic">
+        {part.slice(1, -1)}
+      </em>
+    ) : (
+      <React.Fragment key={k}>{part}</React.Fragment>
+    )
+  );
 
 export function HeroFilm({ ready = true }) {
   const vref = useRef(null);
   const sref = useRef(null);
   const phaseRef = useRef("idle");
   const startedAt = useRef(0);
-  const [phase, setPhase] = useState("idle"); // idle | playing | done
+  const [phase, setPhase] = useState("idle"); // idle | playing | closing | done
   const [prog, setProg] = useState(0);
 
   const set = (p) => {
@@ -36,13 +57,23 @@ export function HeroFilm({ ready = true }) {
     if (!v) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let closeTimer = 0;
     const finish = () => {
-      if (phaseRef.current === "done") return;
+      if (phaseRef.current === "done" || phaseRef.current === "closing") return;
       v.pause();
       if (v.duration) v.currentTime = Math.min(END_AT, v.duration - 0.05);
       setProg(1);
-      set("done");
-      document.documentElement.style.overflow = "";
+      if (reduced) {
+        set("done");
+        document.documentElement.style.overflow = "";
+        return;
+      }
+      // o vídeo encolhe e sai por cima; o scroll só volta quando o texto já entrou
+      set("closing");
+      closeTimer = setTimeout(() => {
+        set("done");
+        document.documentElement.style.overflow = "";
+      }, 1500);
     };
     const start = () => {
       if (phaseRef.current !== "idle") return;
@@ -63,6 +94,11 @@ export function HeroFilm({ ready = true }) {
 
     const onWheel = (e) => {
       const p = phaseRef.current;
+      if (p === "closing") {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
       if (p === "playing") {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -81,6 +117,10 @@ export function HeroFilm({ ready = true }) {
     const onTouchMove = (e) => {
       const p = phaseRef.current;
       const dy = ty - e.touches[0].clientY;
+      if (p === "closing") {
+        e.preventDefault();
+        return;
+      }
       if (p === "playing") {
         e.preventDefault();
         if (dy > 40 && performance.now() - startedAt.current > 1200) finish();
@@ -123,28 +163,43 @@ export function HeroFilm({ ready = true }) {
       v.removeEventListener("timeupdate", onTime);
       v.removeEventListener("ended", finish);
       document.documentElement.style.overflow = "";
+      clearTimeout(closeTimer);
     };
   }, []);
 
   const chapter = Math.min(CHAPTERS.length - 1, Math.floor(prog * CHAPTERS.length));
+  const closed = phase === "closing" || phase === "done";
 
   return (
     <section
       ref={sref}
       id="hero-desktop"
       data-hide-cta
-      data-hide-nav="light"
-      className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden bg-[#0A0A0A] text-white"
-      style={{ fontFamily: SANS }}
+      data-hide-nav={closed ? "dark" : "light"}
+      className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
+      style={{ fontFamily: SANS, backgroundColor: closed ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
     >
+      {/* vídeo: no fecho encolhe para um retângulo e depois para uma faixa no topo */}
       <motion.div
         className="absolute inset-0"
-        initial={{ scale: 1.08, opacity: 0 }}
-        animate={ready ? { scale: 1, opacity: 1 } : { scale: 1.08, opacity: 0 }}
-        transition={{ duration: 2, ease: EASE }}
+        initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        animate={{
+          clipPath: closed
+            ? ["inset(0% 0% 0% 0%)", "inset(9% 9% 26% 9%)", "inset(9% 9% 90% 9%)"]
+            : "inset(0% 0% 0% 0%)",
+          opacity: phase === "done" ? 0 : 1,
+        }}
+        transition={{ clipPath: { duration: 1.1, ease: CUT, times: [0, 0.45, 1] }, opacity: { duration: 0.3 } }}
       >
-        <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" />
+        <motion.div
+          className="absolute inset-0"
+          initial={{ scale: 1.12 }}
+          animate={{ scale: ready ? 1 : 1.12 }}
+          transition={{ duration: 2.2, ease: EASE }}
+        >
+          <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" />
+        </motion.div>
       </motion.div>
 
       <h1 className="sr-only">A sua casa, vendida em 60 dias. A Qamar vende a sua casa em Aveiro pelo valor líquido que nos disser, sem comissão a somar.</h1>
@@ -161,7 +216,7 @@ export function HeroFilm({ ready = true }) {
               className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-white/75 md:text-[11px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: ready ? 1 : 0 }}
-              transition={{ delay: 0.5, duration: 1 }}
+              transition={{ delay: 0.25, duration: 1 }}
             >
               <span className="h-px w-8 bg-white/60" />
               Capítulo 01 — A casa
@@ -176,7 +231,7 @@ export function HeroFilm({ ready = true }) {
                     className={`block ${cls}`}
                     initial={{ y: "110%" }}
                     animate={{ y: ready ? "0%" : "110%" }}
-                    transition={{ duration: 1.5, ease: EASE, delay: 0.6 + k * 0.16 }}
+                    transition={{ duration: 1.4, ease: EASE, delay: 0.15 + k * 0.12 }}
                   >
                     {l}
                   </motion.span>
@@ -187,7 +242,7 @@ export function HeroFilm({ ready = true }) {
               className="mt-6 max-w-[46ch] text-[14px] leading-relaxed text-white/80 md:text-[15px]"
               initial={{ opacity: 0, y: 10 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-              transition={{ delay: 1.2, duration: 1, ease: EASE }}
+              transition={{ delay: 0.55, duration: 1, ease: EASE }}
             >
               A Qamar vende a sua casa pelo valor líquido que nos disser. Estudo de mercado, fotografia e compradores
               prontos, sem comissão a somar.
@@ -196,30 +251,58 @@ export function HeroFilm({ ready = true }) {
         )}
       </AnimatePresence>
 
-      {/* fim: frase ao centro, em cima, com o capítulo por cima */}
-      <AnimatePresence>
-        {phase === "done" && (
+      {/* fecho: fundo creme, texto em serifa com linhas alternadas e fotografia à direita */}
+      {closed && (
+        <div className="absolute inset-0 z-10 flex items-center px-5 text-[#1A1714] md:px-[6vw]">
+          <div className="w-full md:w-[64%]">
+            <motion.p
+              className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-[#6B645C] md:text-[11px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7, duration: 0.8 }}
+            >
+              <span className="h-px w-8 bg-[#6B645C]/60" />
+              02 — A forma Qamar
+            </motion.p>
+            <div className="leading-[1.08]" style={{ fontFamily: SERIF, fontSize: "clamp(34px, 4.3vw, 78px)" }}>
+              {CLOSE_LINES.map(([t, indent], k) => (
+                <motion.span
+                  key={t}
+                  className={`block ${indent ? "pl-[1.1em]" : ""}`}
+                  initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 1.1, ease: EASE, delay: 0.55 + k * 0.09 }}
+                >
+                  {ital(t)}
+                </motion.span>
+              ))}
+            </div>
+            <motion.p
+              className="mt-10 max-w-[48ch] text-[14px] leading-relaxed text-[#6B645C] md:text-[15px]"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.2, duration: 0.9, ease: EASE }}
+            >
+              A Qamar estuda o mercado, fotografa e mostra a casa por nossa conta, e só ganha acima do valor que nos disser.
+            </motion.p>
+          </div>
           <motion.div
-            key="end"
-            className="absolute inset-x-0 top-[18vh] z-10 px-5 text-center md:top-[16vh]"
-            initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 1.2, ease: EASE }}
+            className="absolute right-[6vw] top-1/2 hidden aspect-[3/4] w-[min(20vw,300px)] -translate-y-1/2 overflow-hidden md:block"
+            initial={{ opacity: 0, y: 60, clipPath: "inset(100% 0% 0% 0%)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
+            transition={{ duration: 1.2, ease: CUT, delay: 0.8 }}
           >
-            <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-white/75 md:text-[11px]">03 — A sua casa</p>
-            <p className="mt-4 leading-[1]" style={{ fontFamily: SERIF, fontSize: "clamp(40px, 5.2vw, 96px)" }}>
-              Recebe o valor <span className="italic">que nos disser.</span>
-            </p>
+            <img src="/casas/sala.jpg" alt="Sala com luz natural" className="h-full w-full object-cover" />
           </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
       {/* "scroll" ao centro, com a linha a correr */}
       <motion.div
         className="absolute inset-x-0 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-white/80 md:bottom-[9vh]"
         initial={{ opacity: 0 }}
-        animate={{ opacity: ready ? 1 : 0 }}
-        transition={{ delay: 1.6, duration: 1 }}
+        animate={{ opacity: ready && !closed ? 1 : 0 }}
+        transition={{ delay: closed ? 0 : 0.9, duration: closed ? 0.3 : 1 }}
       >
         <span>{phase === "playing" ? "A ver a casa" : "Scroll"}</span>
         <span className="relative h-10 w-px overflow-hidden bg-white/25">
@@ -231,8 +314,8 @@ export function HeroFilm({ ready = true }) {
       <motion.div
         className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-5 z-10 md:bottom-8 md:left-[5vw]"
         initial={{ opacity: 0 }}
-        animate={{ opacity: ready ? 1 : 0 }}
-        transition={{ delay: 1.6, duration: 1 }}
+        animate={{ opacity: ready && !closed ? 1 : 0 }}
+        transition={{ delay: closed ? 0 : 0.9, duration: closed ? 0.3 : 1 }}
       >
         <AnimatePresence mode="wait">
           <motion.p
