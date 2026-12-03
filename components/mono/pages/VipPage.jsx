@@ -1,11 +1,14 @@
 "use client";
 
 import React from "react";
-import { MonoPage, Section, SectionHead, PageHero, NumberedRows, Columns, DarkCta, Btn, openBuyer } from "../MonoKit";
-import { VipMap, MAP_BG } from "../VipMap";
+import { MonoPage, Section, SectionHead, PageHero, NumberedRows, Columns, DarkCta, Btn, Eyebrow, Title, Lead } from "../MonoKit";
+import { VipSignup } from "../VipSignup";
 
 // /lista-vip — lista de compradores que veem as casas antes dos portais.
-// Página oculta por agora: não está no menu nem no sitemap e pede aos motores para não indexar.
+// Por agora a página serve para recolher os contactos (inscrição); o mapa das casas
+// (components/mono/VipMap.jsx) fica guardado para quando a lista abrir aos inscritos.
+
+const toForm = () => document.getElementById("inscricao")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 const STEPS = [
   {
@@ -47,22 +50,27 @@ export function VipPage() {
         image="/real/aveiro-canal-tarde.jpg"
         imageAlt="Canal Central de Aveiro ao fim do dia"
       >
-        <Btn onClick={openBuyer}>Entrar na lista VIP</Btn>
+        <Btn onClick={toForm}>Entrar na lista VIP</Btn>
       </PageHero>
 
-      {/* secção do mapa com o fundo da cor do mapa: o cartão funde-se e acaba em ecrã inteiro */}
-      <div style={{ backgroundColor: MAP_BG }}>
-        <Section className="!bg-transparent !pb-10 md:!pb-14">
-          <SectionHead eyebrow="No mapa" title="As casas da lista, na Região de Aveiro." text="Filtre por zona, tipologia e orçamento. Clique numa casa para ver o essencial." />
-        </Section>
-        <div className="overflow-x-clip pb-16 md:pb-24">
-          <VipMap />
+      <Section id="inscricao" className="scroll-mt-20">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-16">
+          <div className="md:col-span-5">
+            <Eyebrow>Inscrição</Eyebrow>
+            <Title className="mt-5">Entre na lista.</Title>
+            <div className="mt-6 max-w-[40ch]">
+              <Lead>Deixe-nos o seu contacto e o que procura. Quando entrar uma casa assim, é o primeiro a saber.</Lead>
+            </div>
+          </div>
+          <div className="md:col-span-7">
+            <VipSignup />
+          </div>
         </div>
-      </div>
+      </Section>
 
       <Section>
         <SectionHead eyebrow="Como funciona" title="Três passos." text="Sem custos para quem compra." />
-        <NumberedRows items={STEPS} cta={{ label: "Entrar na lista VIP", onClick: openBuyer }} />
+        <NumberedRows items={STEPS} cta={{ label: "Entrar na lista VIP", onClick: toForm }} />
       </Section>
 
       <Section tone="grey">
@@ -76,7 +84,7 @@ export function VipPage() {
         text="Inscreva-se e receba as casas na Região de Aveiro antes de toda a gente."
         image="/real/costa-nova.jpg"
       >
-        <Btn variant="solid-light" onClick={openBuyer}>Entrar na lista VIP</Btn>
+        <Btn variant="solid-light" onClick={toForm}>Entrar na lista VIP</Btn>
       </DarkCta>
     </MonoPage>
   );

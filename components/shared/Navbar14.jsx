@@ -237,19 +237,19 @@ export function Navbar14() {
                         </Link>
                       );
                     })}
-                    {/* páginas reservadas: abrem o ecrã da palavra-passe */}
-                    {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label }) => (
+                    {/* Lista VIP (inscrição) e páginas reservadas (palavra-passe) */}
+                    {LOCKED_LINKS.map(({ href, label, locked }) => (
                       <Link
                         key={href}
                         href={href}
-                        title="Acesso reservado: pede palavra-passe"
+                        title={locked ? "Acesso reservado: pede palavra-passe" : undefined}
                         className="flex items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#0A0A0A]"
                       >
                         <span className="flex items-center gap-2">
-                          <Lock />
+                          {locked && <Lock />}
                           {label}
                         </span>
-                        <span className="text-[9px] tracking-[0.2em] text-neutral-400">Reservado</span>
+                        <span className="text-[9px] tracking-[0.2em] text-neutral-400">{locked ? "Reservado" : "Inscrição"}</span>
                       </Link>
                     ))}
                   </motion.nav>
@@ -346,7 +346,7 @@ export function Navbar14() {
                     </Link>
                   );
                 })}
-                {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label }) => (
+                {LOCKED_LINKS.map(({ href, label, locked }) => (
                   <Link
                     key={href}
                     href={href}
@@ -354,10 +354,10 @@ export function Navbar14() {
                     className="flex items-center justify-between border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] text-neutral-500 last:border-0"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Lock />
+                      {locked && <Lock />}
                       {label}
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">Reservado</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">{locked ? "Reservado" : "Inscrição"}</span>
                   </Link>
                 ))}
                 <div className="mt-5 flex flex-col gap-3">

@@ -14,4 +14,4 @@ export async function middleware(req) {
   return NextResponse.rewrite(url);
 }
 
-export const config = { matcher: ["/lista-vip/:path*", "/ultimos-vendidos/:path*"] };
+export const config = { matcher: ["/ultimos-vendidos/:path*"] };

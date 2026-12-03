@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default function Page({ searchParams }) {
-  const pagina = LOCKED[searchParams?.pagina] ? searchParams.pagina : "/lista-vip";
+  const pagina = LOCKED[searchParams?.pagina]?.locked ? searchParams.pagina : "/ultimos-vendidos";
   return (
     <div>
       <Navbar14 />
