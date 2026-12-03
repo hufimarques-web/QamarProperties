@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { LOCKED_LINKS } from "@/lib/locked";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
@@ -89,6 +90,14 @@ const navLinks = [
   { href: "/ferramentas", label: "Ferramentas" },
   { href: "/equipe", label: "Equipa" },
 ];
+
+// cadeado pequeno para as páginas bloqueadas
+const Lock = ({ className = "" }) => (
+  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
+    <rect x="5" y="11" width="14" height="9" stroke="currentColor" strokeWidth="1.8" />
+    <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="1.8" />
+  </svg>
+);
 
 const dropdownLinks = [
   { href: "/vender-casa", label: "Vender por zona" },
@@ -212,7 +221,7 @@ export function Navbar14() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-1/2 top-full min-w-[240px] -translate-x-1/2 border border-black/[0.07] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.10)]"
+                    className="absolute left-1/2 top-full min-w-[300px] -translate-x-1/2 border border-black/[0.07] bg-white p-2 shadow-[0_24px_60px_rgba(0,0,0,0.10)]"
                   >
                     {dropdownLinks.map(({ href, label }) => {
                       const isActive = pathname === href;
@@ -228,6 +237,21 @@ export function Navbar14() {
                         </Link>
                       );
                     })}
+                    {/* páginas bloqueadas: visíveis, mas sem abrir */}
+                    {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label }) => (
+                      <span
+                        key={href}
+                        aria-disabled="true"
+                        title="Em breve"
+                        className="flex cursor-not-allowed items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400"
+                      >
+                        <span className="flex items-center gap-2">
+                          <Lock />
+                          {label}
+                        </span>
+                        <span className="text-[9px] tracking-[0.2em] text-neutral-400">Em breve</span>
+                      </span>
+                    ))}
                   </motion.nav>
                 )}
               </AnimatePresence>
@@ -322,6 +346,19 @@ export function Navbar14() {
                     </Link>
                   );
                 })}
+                {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label }) => (
+                  <span
+                    key={href}
+                    aria-disabled="true"
+                    className="flex items-center justify-between border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] text-neutral-300 last:border-0"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Lock />
+                      {label}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">Em breve</span>
+                  </span>
+                ))}
                 <div className="mt-5 flex flex-col gap-3">
                   <Link
                     href="/oportunidades#formulario-comprador"
