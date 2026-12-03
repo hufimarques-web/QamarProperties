@@ -261,7 +261,7 @@ export function HeroFilm({ ready = true }) {
       ref={sref}
       id="hero-desktop"
       data-hide-cta
-      data-hide-nav={phase === "done" ? "dark" : "light"}
+      data-hide-nav={phase === "done" || phase === "leaving" || phase === "left" ? "dark" : "light"}
       className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
       style={{ fontFamily: SANS, backgroundColor: closed ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
     >
@@ -284,7 +284,7 @@ export function HeroFilm({ ready = true }) {
           transition={{ duration: 2.2, ease: EASE }}
         >
           <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/80 md:via-black/10 md:to-black/70" />
         </motion.div>
       </motion.div>
 
@@ -307,10 +307,10 @@ export function HeroFilm({ ready = true }) {
               <span className="h-px w-8 bg-white/60" />
               Capítulo 01 — A casa
             </motion.p>
-            <div aria-hidden="true" className="leading-[0.95]" style={{ fontFamily: SERIF, fontSize: "clamp(50px, 7.4vw, 140px)", fontWeight: 400 }}>
+            <div aria-hidden="true" className="leading-[0.95]" style={{ fontFamily: SERIF, fontSize: "clamp(42px, 7.4vw, 140px)", fontWeight: 400 }}>
               {[
                 ["A sua casa,", ""],
-                ["vendida em 60 dias.", "italic pl-[0.55em]"],
+                ["vendida em 60 dias.", "italic md:pl-[0.55em]"],
               ].map(([l, cls], k) => (
                 <span key={l} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
@@ -339,7 +339,7 @@ export function HeroFilm({ ready = true }) {
 
       {/* fecho: fundo creme, texto em serifa com linhas alternadas e fotografia à direita */}
       {closed && (
-        <div className="absolute inset-0 z-10 flex items-center px-5 text-[#1A1714] md:px-[6vw]">
+        <div className="absolute inset-0 z-10 flex items-start px-5 pt-[calc(6.5rem+env(safe-area-inset-top))] text-[#1A1714] md:items-center md:px-[6vw] md:pt-0">
           <motion.div className="w-full md:w-[64%]" animate={{ opacity: out ? 0 : 1, y: out ? -30 : 0 }} transition={{ duration: 0.6, ease: EASE }}>
             <motion.p
               className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-[#6B645C] md:text-[11px]"
@@ -350,11 +350,11 @@ export function HeroFilm({ ready = true }) {
               <span className="h-px w-8 bg-[#6B645C]/60" />
               02 — A forma Qamar
             </motion.p>
-            <div className="leading-[1.08]" style={{ fontFamily: SERIF, fontSize: "clamp(34px, 4.3vw, 78px)" }}>
+            <div className="leading-[1.08]" style={{ fontFamily: SERIF, fontSize: "clamp(30px, 4.3vw, 78px)" }}>
               {CLOSE_LINES.map(([t, indent], k) => (
                 <motion.span
                   key={t}
-                  className={`block ${indent ? "pl-[1.1em]" : ""}`}
+                  className={`block ${indent ? "pl-[0.6em] md:pl-[1.1em]" : ""}`}
                   initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={{ duration: 1.1, ease: EASE, delay: 0.55 + k * 0.09 }}
@@ -364,7 +364,7 @@ export function HeroFilm({ ready = true }) {
               ))}
             </div>
             <motion.p
-              className="mt-10 max-w-[48ch] text-[14px] leading-relaxed text-[#6B645C] md:text-[15px]"
+              className="mt-6 max-w-[48ch] text-[14px] leading-relaxed text-[#6B645C] md:mt-10 md:text-[15px]"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.9, ease: EASE }}
@@ -374,7 +374,7 @@ export function HeroFilm({ ready = true }) {
           </motion.div>
           <motion.div
             ref={photoRef}
-            className="absolute right-[6vw] top-1/2 hidden aspect-[3/4] w-[min(20vw,300px)] -translate-y-1/2 overflow-hidden md:block"
+            className="absolute bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-5 aspect-[3/4] w-[36vw] overflow-hidden md:bottom-auto md:right-[6vw] md:top-1/2 md:w-[min(20vw,300px)] md:-translate-y-1/2"
             initial={{ opacity: 0, y: 60, clipPath: "inset(100% 0% 0% 0%)" }}
             animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
             transition={{ duration: 1.2, ease: CUT, delay: 0.8 }}
