@@ -20,6 +20,9 @@ const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const CREAM = "#F5F3EE";
 const IVORY = "#F4EFE6"; // branco quente, para assentar na luz do vídeo
+// textura de grão (ruído SVG), para o vídeo parecer película
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 const CUT = [0.76, 0, 0.24, 1];
 // texto do fecho: linhas alternadas, as recuadas com recuo; *itálico*
 const CLOSE_LINES = [
@@ -284,8 +287,24 @@ export function HeroFilm({ ready = true }) {
           animate={{ scale: ready ? 1 : 1.12 }}
           transition={{ duration: 2.2, ease: EASE }}
         >
-          <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
+          {/* parado, o plano aproxima-se muito devagar (dá vida sem distrair) */}
+          <motion.div
+            className="absolute inset-0"
+            animate={{ scale: phase === "idle" && ready ? 1.07 : 1 }}
+            transition={{ duration: phase === "idle" ? 22 : 1.2, ease: phase === "idle" ? "linear" : EASE }}
+          >
+            <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
+          </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/80 md:via-black/10 md:to-black/70" />
+          {/* computador: sombra suave à esquerda, onde está o texto */}
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-black/35 via-black/5 to-transparent md:block" />
+          {/* vinheta, como numa lente */}
+          <div className="absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(0,0,0,0.38) 100%)" }} />
+          {/* grão de película, muito leve */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay"
+            style={{ backgroundImage: GRAIN, backgroundSize: "180px 180px" }}
+          />
         </motion.div>
       </motion.div>
 
