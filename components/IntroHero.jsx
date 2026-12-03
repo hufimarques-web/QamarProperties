@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { HomeHero } from "./home/HomeSections";
+import { HeroFilm } from "./mono/heroes/HeroFilm";
+import { IntroFilm } from "./mono/IntroFilm";
 import { img as rimg } from "@/lib/img";
 
 // Imagens do loader (rodam no centro enquanto o contador sobe)
@@ -287,12 +288,8 @@ export function IntroHero() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("qamar-intro") === "1";
-    } catch (e) {}
-    // ?intro no endereço volta a mostrar a entrada (útil para testar)
-    if (new URLSearchParams(window.location.search).has("intro")) seen = false;
+    // a entrada com o logótipo corre sempre que se abre a página inicial
+    const seen = false;
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia &&
@@ -323,18 +320,12 @@ export function IntroHero() {
   return (
     <>
       {/* Cobre a página até sabermos se a entrada corre (evita ver o hero por um instante) */}
-      {showIntro === null && (
-        <div className="fixed inset-0 z-[2000] bg-[#120F0E] md:bg-[#EEECE7]" />
-      )}
-      {showIntro &&
-        (isMobile ? (
-          <IntroMobile onReveal={reveal} onDone={finish} />
-        ) : (
-          <Intro onReveal={reveal} onDone={finish} />
-        ))}
+      {showIntro === null && <div className="fixed inset-0 z-[2000] bg-[#0A0A0A]" />}
+      {/* entrada: preto, QAMAR grande e linha que abre o vídeo (computador e telemóvel) */}
+      {showIntro && <IntroFilm onReveal={reveal} onDone={finish} />}
 
-      {/* Topo ao estilo MONO (computador e telemóvel) */}
-      <HomeHero ready={revealed} />
+      {/* topo em vídeo: um scroll e o vídeo passa */}
+      <HeroFilm ready={revealed} />
 
     </>
   );

@@ -12,6 +12,10 @@ function useNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const isPastHero = false;
+  // topo em vídeo (data-hide-nav): enquanto se está nele, a barra fica sem fundo
+  const [overHero, setOverHero] = useState(false);
+  const [heroTone, setHeroTone] = useState("dark");
+  const [hasFilm, setHasFilm] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLoading, setShowLoading] = useState(true);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -25,10 +29,22 @@ function useNavbar() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+      const h = document.querySelector("[data-hide-nav]");
+      setHasFilm(!!h);
+      setOverHero(!!h && window.scrollY <= 24 && h.getBoundingClientRect().bottom > 72);
+      setHeroTone(h && h.dataset.hideNav === "light" ? "light" : "dark");
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    const t = setInterval(onScroll, 500);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      clearInterval(t);
+    };
   }, []);
 
   useEffect(() => {
@@ -58,6 +74,9 @@ function useNavbar() {
     isDropdownOpen,
     setIsDropdownOpen,
     isPastHero,
+    overHero,
+    heroTone,
+    hasFilm,
     isScrolled,
     showLoading,
     isDesktop,
@@ -87,7 +106,10 @@ export function Navbar14() {
   // O site é branco (estilo MONO) no computador e no telemóvel: logo escuro.
   // todas as páginas seguem o design MONO da página inicial
   const isMono = true;
-  const isHomepage = nav.isMobileMenuOpen;
+  // por cima do vídeo: logótipo e texto a branco, sem fundo
+  const lightOver = nav.overHero && nav.heroTone === "light" && !nav.isMobileMenuOpen;
+  const clearOver = nav.overHero && !nav.isMobileMenuOpen;
+  const isHomepage = nav.isMobileMenuOpen || lightOver;
 
   // Dynamic colors depending on whether we are on the homepage (light-on-dark/sky) or a subpage (dark-on-light)
   const textColorClass = isHomepage
@@ -95,7 +117,7 @@ export function Navbar14() {
     : isMono
       ? "text-neutral-500 hover:text-black"
       : "text-[#4C3D4A] hover:text-[#4C3D4A]/70";
-  const activeColorClass = isMono ? "text-black" : "text-gold";
+  const activeColorClass = lightOver ? "text-white" : isMono ? "text-black" : "text-gold";
   // todas as páginas têm o formulário (modal): abre-o sem sair da página
   const openSeller = (e) => {
     e.preventDefault();
@@ -113,14 +135,18 @@ export function Navbar14() {
           // a altura do menu nunca muda (só a cor): o logótipo fica parado e nada treme
           nav.isMobileMenuOpen
             ? (isMono ? "bg-white py-2" : "bg-[#2A2129] py-2")
-            : nav.isScrolled
+            : clearOver
+              ? "bg-transparent py-2"
+              : nav.isScrolled
               ? (isMono ? "bg-white/[0.97] py-2 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-2 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
               : "bg-transparent py-2"
         } ${
           nav.isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
         } ${
           isMono
-            ? "lg:border-b lg:border-black/[0.07] lg:!bg-white/[0.96] lg:!py-0 lg:backdrop-blur-md"
+            ? clearOver
+              ? "lg:!py-0"
+              : "lg:border-b lg:border-black/[0.07] lg:!bg-white/[0.96] lg:!py-0 lg:backdrop-blur-md"
             : ""
         }`}
         style={isMono ? { fontFamily: "var(--font-sans), system-ui, sans-serif" } : undefined}
@@ -142,7 +168,7 @@ export function Navbar14() {
               alt="Qamar Properties"
               width={912}
               height={144}
-              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-8" : ""} ${pathname === "/" && !nav.isMobileMenuOpen ? "q-navlogo" : ""}`}
+              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-8" : ""} ${pathname === "/" && !nav.isMobileMenuOpen && !nav.hasFilm ? "q-navlogo" : ""}`}
             />
           </Link>
 

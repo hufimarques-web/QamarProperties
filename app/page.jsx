@@ -4,19 +4,13 @@ import { InvestmentForm } from "@/components/inicio/InvestmentForm";
 import { MonoHome } from "@/components/mono/MonoHome";
 import ReactDOM from "react-dom";
 
-// imagem principal pedida logo no início do HTML (LCP), no tamanho certo para cada ecrã
-const HERO = "/mono/hero-cut.webp";
-const heroUrl = (w) => `/_next/image?url=${encodeURIComponent(HERO)}&w=${w}&q=80`;
+// primeiro plano do vídeo do topo, pedido logo no início do HTML (LCP)
+const POSTER = "/video/hero-poster.jpg";
 
 // Página inicial ao estilo Emaar (igual no computador e no telemóvel), com scroll sempre nativo:
 // topo num ecrã, capítulos escuros e as etapas em painéis empilhados (sticky do próprio browser).
 export default function Page() {
-  ReactDOM.preload(heroUrl(1920), {
-    as: "image",
-    fetchPriority: "high",
-    imageSrcSet: [640, 828, 1080, 1200, 1920].map((w) => `${heroUrl(w)} ${w}w`).join(", "),
-    imageSizes: "(max-width: 767px) 120svh, 100vw",
-  });
+  ReactDOM.preload(POSTER, { as: "image", fetchPriority: "high" });
   return (
     <div>
       <Navbar14 />
