@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SANS } from "./sans";
+import { FILM_INTROS } from "./FilmIntros";
 
 // Topo "filme": vídeo em ecrã inteiro, parado no primeiro plano, com o título.
 // Basta um gesto de scroll (roda, trackpad, dedo ou tecla) e o vídeo corre até ao
@@ -52,6 +53,24 @@ export function HeroFilm({ ready = true }) {
   const startedAt = useRef(0);
   const [phase, setPhase] = useState("idle"); // idle | playing | closing | done
   const [prog, setProg] = useState(0);
+  // estilo do texto de abertura: ?estilo=1…5 (com barra para trocar); sem isso, o 1
+  const [estilo, setEstilo] = useState(1);
+  const [picker, setPicker] = useState(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("estilo");
+    if (q) {
+      setPicker(true);
+      const k = Number(q);
+      if (FILM_INTROS.some((x) => x.n === k)) setEstilo(k);
+    }
+  }, []);
+  const chooseEstilo = (k) => {
+    setEstilo(k);
+    const u = new URL(window.location.href);
+    u.searchParams.set("estilo", String(k));
+    window.history.replaceState(null, "", u);
+  };
+  const Intro = (FILM_INTROS.find((x) => x.n === estilo) || FILM_INTROS[0]).C;
 
   const phaseAt = useRef(0); // quando mudou de fase (para ignorar a inércia do gesto anterior)
   const set = (p) => {
@@ -314,58 +333,11 @@ export function HeroFilm({ ready = true }) {
       <AnimatePresence>
         {phase === "idle" && (
           <motion.div
-            key="intro"
-            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[16vh]"
-            style={{ color: IVORY }}
+            key={`intro-${estilo}`}
+            className="absolute inset-0 z-10"
             exit={{ opacity: 0, y: -24, filter: "blur(6px)", transition: { duration: 0.8, ease: EASE } }}
           >
-            <motion.p
-              className="mb-5 flex items-center gap-4 text-[10px] font-normal uppercase tracking-[0.38em] opacity-80 md:mb-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: ready ? 0.8 : 0 }}
-              transition={{ delay: 0.25, duration: 1 }}
-            >
-              <span className="h-px w-10 bg-current opacity-60" />
-              Capítulo 01 — A casa
-            </motion.p>
-            <div
-              aria-hidden="true"
-              className="leading-[0.92] [text-shadow:0_2px_40px_rgba(0,0,0,0.28)]"
-              style={{ fontFamily: SERIF, fontSize: "clamp(52px, 7.2vw, 136px)", letterSpacing: "-0.012em" }}
-            >
-              {[
-                ["A sua casa,", "font-light"],
-                [
-                  <>
-                    vendida em<br className="md:hidden" /> 60 dias.
-                  </>,
-                  "font-normal italic opacity-95 md:pl-[0.6em]",
-                ],
-              ].map(([l, cls], k) => (
-                <span key={k} className="block overflow-hidden pb-[0.1em]">
-                  <motion.span
-                    className={`block ${cls}`}
-                    initial={{ y: "110%" }}
-                    animate={{ y: ready ? "0%" : "110%" }}
-                    transition={{ duration: 1.4, ease: EASE, delay: 0.15 + k * 0.12 }}
-                  >
-                    {l}
-                  </motion.span>
-                </span>
-              ))}
-            </div>
-            <motion.div
-              className="mt-7 flex max-w-[40ch] flex-col gap-5 md:mt-9"
-              initial={{ opacity: 0, y: 10 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-              transition={{ delay: 0.55, duration: 1, ease: EASE }}
-            >
-              <span className="h-px w-12 bg-current opacity-40" />
-              <p className="text-[13px] font-light leading-[1.75] tracking-[0.01em] opacity-80 md:text-[15px]">
-                A Qamar vende a sua casa pelo valor líquido que nos disser. Estudo de mercado, fotografia e compradores
-                prontos, sem comissão a somar.
-              </p>
-            </motion.div>
+            <Intro ready={ready} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -473,6 +445,22 @@ export function HeroFilm({ ready = true }) {
           </motion.p>
         </AnimatePresence>
       </motion.div>
+      {picker && (
+        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-1/2 z-[1200] flex -translate-x-1/2 items-center gap-1 border border-black/10 bg-white/95 p-1 text-[12px] text-[#0A0A0A] shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur md:bottom-6">
+          <span className="px-2 text-neutral-500">Estilo</span>
+          {FILM_INTROS.map((x) => (
+            <button
+              key={x.n}
+              type="button"
+              onClick={() => chooseEstilo(x.n)}
+              className={`px-3 py-2 font-medium ${estilo === x.n ? "bg-[#0A0A0A] text-white" : "hover:bg-neutral-100"}`}
+            >
+              {x.n}
+              <span className="ml-1.5 hidden font-normal md:inline">{x.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
