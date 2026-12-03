@@ -16,7 +16,7 @@ const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
-const RATE = 3.2; // velocidade a que o vídeo passa
+const RATE = 4.2; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const CREAM = "#F5F3EE";
@@ -85,7 +85,7 @@ export function HeroFilm({ ready = true }) {
         const from = window.scrollY;
         const to = from + sref.current.getBoundingClientRect().bottom;
         const t0 = performance.now();
-        const D = 1100;
+        const D = 850;
         const step = (now) => {
           const k = Math.min(1, (now - t0) / D);
           const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -100,7 +100,7 @@ export function HeroFilm({ ready = true }) {
         // trava os gestos pelos handlers (a fase atual ignora rodas e toques)
         document.documentElement.style.overflow = "";
         requestAnimationFrame(step);
-      }, 120);
+      }, 60);
     };
     const start = () => {
       if (phaseRef.current !== "idle") return;
@@ -291,7 +291,7 @@ export function HeroFilm({ ready = true }) {
       ref={sref}
       id="hero-desktop"
       data-hide-cta
-      data-hide-nav={phase === "done" || phase === "leaving" || phase === "left" ? "dark" : "light"}
+      data-hide-nav={phase === "done" || phase === "leaving" || phase === "left" || phase === "gliding" ? "dark" : "light"}
       className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
       style={{ fontFamily: SANS, backgroundColor: closed ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
     >
@@ -333,6 +333,16 @@ export function HeroFilm({ ready = true }) {
           />
         </motion.div>
       </motion.div>
+
+      {/* no fim, o vídeo desvanece para o creme da secção seguinte: a costura desaparece */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[15]"
+        style={{ backgroundColor: CREAM }}
+        initial={false}
+        animate={{ opacity: phase === "gliding" || phase === "left" ? 1 : 0 }}
+        transition={{ duration: phase === "gliding" ? 0.75 : 0.3, ease: "easeInOut" }}
+      />
 
       <h1 className="sr-only">A sua casa, vendida em 60 dias. A Qamar vende a sua casa em Aveiro pelo valor líquido que nos disser, sem comissão a somar.</h1>
 

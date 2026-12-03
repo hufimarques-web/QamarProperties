@@ -105,7 +105,7 @@ function PromiseLine({ p, i, n, item }) {
                 className={`inline-block pr-[0.22em] ${w.it ? "italic" : ""}`}
                 initial={{ opacity: 0.14, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.9, ease: EASE, delay: 0.15 + k * 0.12 }}
               >
                 {w.w}
