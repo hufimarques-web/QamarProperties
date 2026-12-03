@@ -13,6 +13,7 @@ function useNavbar() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   // a barra fica sem fundo enquanto se vê um topo marcado com data-hide-nav
   const [isPastHero, setHideNav] = useState(false);
+  const [heroTone, setHeroTone] = useState("dark");
   const [isScrolled, setIsScrolled] = useState(false);
   const [showLoading, setShowLoading] = useState(true);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -30,6 +31,7 @@ function useNavbar() {
       setIsScrolled(window.scrollY > 24);
       const h = document.querySelector("[data-hide-nav]");
       setHideNav(!!h && window.scrollY <= 24 && h.getBoundingClientRect().bottom > 72);
+      setHeroTone(h && h.dataset.hideNav === "light" ? "light" : "dark");
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -70,6 +72,7 @@ function useNavbar() {
     isDropdownOpen,
     setIsDropdownOpen,
     isPastHero,
+    heroTone,
     isScrolled,
     showLoading,
     isDesktop,
@@ -95,7 +98,9 @@ export function Navbar14() {
   // O site é branco (estilo MONO) no computador e no telemóvel: logo escuro.
   // todas as páginas seguem o design MONO da página inicial
   const isMono = true;
-  const isHomepage = nav.isMobileMenuOpen;
+  // por cima de um topo escuro (data-hide-nav="light"), a barra fica a branco
+  const lightOver = nav.isPastHero && nav.heroTone === "light" && !nav.isMobileMenuOpen;
+  const isHomepage = nav.isMobileMenuOpen || lightOver;
 
   // Dynamic colors depending on whether we are on the homepage (light-on-dark/sky) or a subpage (dark-on-light)
   const textColorClass = isHomepage
@@ -103,7 +108,7 @@ export function Navbar14() {
     : isMono
       ? "text-neutral-500 hover:text-black"
       : "text-[#4C3D4A] hover:text-[#4C3D4A]/70";
-  const activeColorClass = isMono ? "text-black" : "text-gold";
+  const activeColorClass = lightOver ? "text-white" : isMono ? "text-black" : "text-gold";
   // todas as páginas têm o formulário (modal): abre-o sem sair da página
   const openSeller = (e) => {
     e.preventDefault();
@@ -250,7 +255,7 @@ export function Navbar14() {
               <motion.span
                 key={i}
                 className={`h-px w-6 transition-colors duration-300 ${
-                  isMono ? "bg-[#0A0A0A]" : isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
+                  lightOver ? "bg-white" : isMono ? "bg-[#0A0A0A]" : isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
                 }`}
                 animate={
                   nav.isMobileMenuOpen
