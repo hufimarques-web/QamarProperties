@@ -14,8 +14,9 @@ const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "'Cormorant Garamond', Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
-const RATE = 2; // velocidade a que o vídeo passa
-const CHAPTERS = ["A Ria", "A cidade", "A sua casa"];
+const RATE = 1.8; // velocidade a que o vídeo passa
+const END_AT = 13.5; // segundos do vídeo que passam (a parte de fora da casa)
+const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const openSeller = (detail = {}) => window.dispatchEvent(new CustomEvent("open-investment-form", { detail }));
 
 export function HeroFilm({ ready = true }) {
@@ -39,7 +40,7 @@ export function HeroFilm({ ready = true }) {
     const finish = () => {
       if (phaseRef.current === "done") return;
       v.pause();
-      if (v.duration) v.currentTime = Math.max(0, v.duration - 0.05);
+      if (v.duration) v.currentTime = Math.min(END_AT, v.duration - 0.05);
       setProg(1);
       set("done");
       document.documentElement.style.overflow = "";
@@ -102,7 +103,12 @@ export function HeroFilm({ ready = true }) {
         start();
       }
     };
-    const onTime = () => v.duration && setProg(v.currentTime / v.duration);
+    const onTime = () => {
+      if (!v.duration) return;
+      const end = Math.min(END_AT, v.duration);
+      setProg(Math.min(1, v.currentTime / end));
+      if (phaseRef.current === "playing" && v.currentTime >= end) finish();
+    };
 
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -152,7 +158,7 @@ export function HeroFilm({ ready = true }) {
             className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(10rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[14vh]"
             exit={{ opacity: 0, y: -30, transition: { duration: 0.7, ease: EASE } }}
           >
-            <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.24em] text-white/75">Qamar · Aveiro</p>
+            <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.24em] text-white/75">Qamar · Imobiliária em Aveiro</p>
             <div aria-hidden="true" className="leading-[0.92] tracking-[-0.01em]" style={{ fontFamily: SERIF, fontSize: "clamp(52px, 8vw, 150px)" }}>
               {[
                 ["Diga quanto", ""],
@@ -237,7 +243,7 @@ export function HeroFilm({ ready = true }) {
             {String(chapter + 1).padStart(2, "0")} — {CHAPTERS[chapter]}
           </span>
           <span className="flex items-center gap-3">
-            {phase === "idle" ? "Faça scroll" : phase === "playing" ? "A ver Aveiro" : "Continue a descer"}
+            {phase === "idle" ? "Faça scroll" : phase === "playing" ? "A ver a casa" : "Continue a descer"}
             <span className="relative h-5 w-px overflow-hidden bg-white/30">
               <motion.span className="absolute inset-x-0 top-0 h-1/2 bg-white" animate={{ y: ["-100%", "200%"] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
             </span>
