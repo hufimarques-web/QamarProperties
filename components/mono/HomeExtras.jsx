@@ -34,7 +34,7 @@ function Eyebrow({ children, light }) {
 // passam de cinzento claro a preto à medida que se lê, com uma nota por baixo.
 // Em cima, a contagem; em baixo, três barras que enchem (valor, prazo, comissão).
 const PROMISE = [
-  { k: "Valor", img: "/real/sala-janelas.jpg", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
+  { k: "Valor", img: "/video/hero-end.jpg", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
   { k: "Prazo", img: "/casas/sala.jpg", t: "Vendemos em *60 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
   { k: "Comissão", img: "/real/apt-sala-mesa.jpg", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
 ];
@@ -263,6 +263,7 @@ export function MonoStatement() {
           {/* fotografia pequena à direita, troca com a frase */}
           <div
             ref={boxRef}
+            data-promise-box
             className="absolute bottom-0 right-0 w-[34vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(32vw,480px)] md:-translate-y-1/2"
             style={{ aspectRatio: box ? `${box.W} / ${box.H}` : "16 / 10" }}
           >

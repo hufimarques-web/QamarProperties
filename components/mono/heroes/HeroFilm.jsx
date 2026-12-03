@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
@@ -16,6 +17,8 @@ const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
+// último plano do vídeo (a sala): no fim encolhe até à fotografia de "A nossa promessa"
+const END_FRAME = "/video/hero-end.jpg";
 const RATE = 4.2; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 // o vídeo é a visita de um comprador: chega, entra e vê a casa
@@ -55,6 +58,9 @@ export function HeroFilm({ ready = true }) {
   const [phase, setPhase] = useState("idle"); // idle | playing | closing | done
   const [prog, setProg] = useState(0);
   const Intro = FILM_INTROS[0].C;
+  const landRef = useRef(null); // imagem fixa que faz a passagem do vídeo para a caixa
+  const shadeRef = useRef(null);
+  const [landing, setLanding] = useState(false);
 
   const phaseAt = useRef(0); // quando mudou de fase (para ignorar a inércia do gesto anterior)
   const set = (p) => {
@@ -67,6 +73,7 @@ export function HeroFilm({ ready = true }) {
     const v = vref.current;
     if (!v) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new Image().src = END_FRAME;
 
     let closeTimer = 0;
     const finish = () => {
@@ -81,19 +88,37 @@ export function HeroFilm({ ready = true }) {
       }
       // no fim, a página desce sozinha e suavemente para a secção seguinte
       // (sem paragem intermédia: o topo encaixa direto no resto do site)
+      // o último plano (a sala) encolhe até à fotografia da secção seguinte enquanto a
+      // página desce: a casa visitada passa a ser a primeira fotografia da promessa
+      const boxEl = document.querySelector("[data-promise-box]");
+      const dist = sref.current.getBoundingClientRect().bottom;
+      const b = boxEl?.getBoundingClientRect();
+      const target = b && b.width > 0 ? { x: b.left, y: b.top - dist, w: b.width, h: b.height } : null;
+      if (target) setLanding(true);
       set("gliding");
       closeTimer = setTimeout(() => {
         const from = window.scrollY;
         const to = from + sref.current.getBoundingClientRect().bottom;
         const t0 = performance.now();
-        const D = 850;
+        const D = target ? 1150 : 850;
+        const W = window.innerWidth;
+        const H = window.innerHeight;
         const step = (now) => {
           const k = Math.min(1, (now - t0) / D);
           const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
           window.scrollTo({ top: from + (to - from) * e, behavior: "instant" });
+          const el = landRef.current;
+          if (el && target) {
+            el.style.left = `${target.x * e}px`;
+            el.style.top = `${target.y * e}px`;
+            el.style.width = `${W + (target.w - W) * e}px`;
+            el.style.height = `${H + (target.h - H) * e}px`;
+            if (shadeRef.current) shadeRef.current.style.opacity = String(1 - e);
+          }
           if (k < 1) requestAnimationFrame(step);
           else {
             set("left");
+            setLanding(false);
             document.documentElement.style.overflow = "";
           }
         };
@@ -294,7 +319,7 @@ export function HeroFilm({ ready = true }) {
       data-hide-cta
       data-hide-nav={phase === "done" || phase === "leaving" || phase === "left" || phase === "gliding" ? "dark" : "light"}
       className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
-      style={{ fontFamily: SANS, backgroundColor: closed ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
+      style={{ fontFamily: SANS, backgroundColor: closed || phase === "gliding" || phase === "left" ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
     >
       {/* vídeo: no fecho encolhe para um retângulo e depois para uma faixa no topo */}
       <motion.div
@@ -304,9 +329,9 @@ export function HeroFilm({ ready = true }) {
           clipPath: closed
             ? ["inset(0% 0% 0% 0%)", "inset(9% 9% 26% 9%)", "inset(9% 9% 90% 9%)"]
             : "inset(0% 0% 0% 0%)",
-          opacity: phase === "done" || out ? 0 : 1,
+          opacity: phase === "done" || out ? 0 : landing || phase === "left" ? 0 : 1,
         }}
-        transition={{ clipPath: { duration: 1.1, ease: CUT, times: [0, 0.45, 1] }, opacity: { duration: 0.3 } }}
+        transition={{ clipPath: { duration: 1.1, ease: CUT, times: [0, 0.45, 1] }, opacity: { duration: landing ? 0 : 0.3 } }}
       >
         <motion.div
           className="absolute inset-0"
@@ -463,6 +488,20 @@ export function HeroFilm({ ready = true }) {
           </motion.p>
         </AnimatePresence>
       </motion.div>
+
+      {/* passagem: o último plano, fixo no ecrã, encolhe até à caixa da fotografia da promessa */}
+      {landing &&
+        createPortal(
+          <div ref={landRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-40 h-screen w-screen overflow-hidden">
+            <img src={END_FRAME} alt="" className="h-full w-full object-cover" />
+            <div ref={shadeRef} className="absolute inset-0">
+              <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/80 md:via-black/10 md:to-black/70" />
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-black/35 via-black/5 to-transparent md:block" />
+              <div className="absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(0,0,0,0.38) 100%)" }} />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
