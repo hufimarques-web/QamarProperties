@@ -42,6 +42,8 @@ const ital = (t) =>
 export function HeroFilm({ ready = true }) {
   const vref = useRef(null);
   const sref = useRef(null);
+  const photoRef = useRef(null);
+  const [grow, setGrow] = useState(null); // recorte inicial da fotografia que cresce
   const phaseRef = useRef("idle");
   const startedAt = useRef(0);
   const [phase, setPhase] = useState("idle"); // idle | playing | closing | done
@@ -98,12 +100,52 @@ export function HeroFilm({ ready = true }) {
       const r = sref.current?.getBoundingClientRect();
       return !!r && r.top > -120 && r.top < 40;
     };
+    // saída do fecho: a fotografia cresce até encher o ecrã e a página desce para a secção seguinte
+    const leave = () => {
+      if (phaseRef.current !== "done") return;
+      const sec = sref.current.getBoundingClientRect();
+      const ph = photoRef.current?.getBoundingClientRect();
+      const W = sec.width;
+      const H = sec.height;
+      const r =
+        ph && ph.width > 0
+          ? { t: ph.top - sec.top, r: sec.right - ph.right, b: sec.bottom - ph.bottom, l: ph.left - sec.left }
+          : { t: H * 0.3, r: W * 0.2, b: H * 0.3, l: W * 0.2 };
+      setGrow(`inset(${r.t}px ${r.r}px ${r.b}px ${r.l}px)`);
+      set("leaving");
+      document.documentElement.style.overflow = "hidden";
+      setTimeout(() => {
+        // desce suavemente até ao início da secção seguinte
+        const from = window.scrollY;
+        const to = from + sref.current.getBoundingClientRect().bottom;
+        const t0 = performance.now();
+        const D = 900;
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / D);
+          const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          window.scrollTo(0, from + (to - from) * e);
+          if (k < 1) requestAnimationFrame(step);
+          else {
+            set("left");
+            document.documentElement.style.overflow = "";
+          }
+        };
+        document.documentElement.style.overflow = "";
+        requestAnimationFrame(step);
+      }, 950);
+    };
 
     const onWheel = (e) => {
       const p = phaseRef.current;
-      if (p === "closing") {
+      if (p === "closing" || p === "leaving") {
         e.preventDefault();
         e.stopImmediatePropagation();
+        return;
+      }
+      if (p === "done" && atTop() && e.deltaY > 0) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        leave();
         return;
       }
       if (p === "playing") {
@@ -124,8 +166,13 @@ export function HeroFilm({ ready = true }) {
     const onTouchMove = (e) => {
       const p = phaseRef.current;
       const dy = ty - e.touches[0].clientY;
-      if (p === "closing") {
+      if (p === "closing" || p === "leaving") {
         e.preventDefault();
+        return;
+      }
+      if (p === "done" && atTop() && dy > 12) {
+        e.preventDefault();
+        leave();
         return;
       }
       if (p === "playing") {
@@ -144,6 +191,9 @@ export function HeroFilm({ ready = true }) {
       if (p === "playing") {
         e.preventDefault();
         finish();
+      } else if (p === "done" && atTop()) {
+        e.preventDefault();
+        leave();
       } else if (p === "idle" && atTop()) {
         e.preventDefault();
         start();
@@ -176,7 +226,8 @@ export function HeroFilm({ ready = true }) {
   }, []);
 
   const chapter = Math.min(CHAPTERS.length - 1, Math.floor(prog * CHAPTERS.length));
-  const closed = phase === "closing" || phase === "done";
+  const closed = phase === "closing" || phase === "done" || phase === "leaving" || phase === "left";
+  const out = phase === "leaving" || phase === "left";
 
   return (
     <section
@@ -195,7 +246,7 @@ export function HeroFilm({ ready = true }) {
           clipPath: closed
             ? ["inset(0% 0% 0% 0%)", "inset(9% 9% 26% 9%)", "inset(9% 9% 90% 9%)"]
             : "inset(0% 0% 0% 0%)",
-          opacity: phase === "done" ? 0 : 1,
+          opacity: phase === "done" || out ? 0 : 1,
         }}
         transition={{ clipPath: { duration: 1.1, ease: CUT, times: [0, 0.45, 1] }, opacity: { duration: 0.3 } }}
       >
@@ -262,7 +313,7 @@ export function HeroFilm({ ready = true }) {
       {/* fecho: fundo creme, texto em serifa com linhas alternadas e fotografia à direita */}
       {closed && (
         <div className="absolute inset-0 z-10 flex items-center px-5 text-[#1A1714] md:px-[6vw]">
-          <div className="w-full md:w-[64%]">
+          <motion.div className="w-full md:w-[64%]" animate={{ opacity: out ? 0 : 1, y: out ? -30 : 0 }} transition={{ duration: 0.6, ease: EASE }}>
             <motion.p
               className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-[#6B645C] md:text-[11px]"
               initial={{ opacity: 0 }}
@@ -293,8 +344,9 @@ export function HeroFilm({ ready = true }) {
             >
               A Qamar estuda o mercado, fotografa e mostra a casa por nossa conta, e só ganha acima do valor que nos disser.
             </motion.p>
-          </div>
+          </motion.div>
           <motion.div
+            ref={photoRef}
             className="absolute right-[6vw] top-1/2 hidden aspect-[3/4] w-[min(20vw,300px)] -translate-y-1/2 overflow-hidden md:block"
             initial={{ opacity: 0, y: 60, clipPath: "inset(100% 0% 0% 0%)" }}
             animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
@@ -303,6 +355,25 @@ export function HeroFilm({ ready = true }) {
             <img src="/casas/sala.jpg" alt="Sala com luz natural" className="h-full w-full object-cover" />
           </motion.div>
         </div>
+      )}
+
+      {/* a fotografia do fecho cresce até encher o ecrã (passagem para a secção seguinte) */}
+      {out && grow && (
+        <motion.div
+          className="absolute inset-0 z-20 overflow-hidden"
+          initial={{ clipPath: grow }}
+          animate={{ clipPath: "inset(0px 0px 0px 0px)" }}
+          transition={{ duration: 0.95, ease: CUT }}
+        >
+          <motion.img
+            src="/casas/sala.jpg"
+            alt=""
+            className="h-full w-full object-cover"
+            initial={{ scale: 1.25 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.4, ease: EASE }}
+          />
+        </motion.div>
       )}
 
       {/* "scroll" ao centro, com a linha a correr */}
