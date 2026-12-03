@@ -35,10 +35,10 @@ const fade = (ready, delay = 0, y = 10) => ({
 function Swiss({ ready }) {
   return (
     <div className="absolute inset-0 px-5 md:px-[4vw]" style={{ color: "#FFFFFF" }}>
-      {/* detalhe: o "+3" (propostas) em contorno, no canto de cima, meio cortado pela margem */}
-      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-[calc(5rem+env(safe-area-inset-top))] overflow-hidden md:top-[12vh]">
+      {/* detalhe: o "+3" (propostas) em contorno, inteiro, no canto de cima */}
+      <div aria-hidden="true" className="pointer-events-none absolute right-5 top-[calc(5rem+env(safe-area-inset-top))] md:right-[4vw] md:top-[12vh]">
         <motion.div
-          className="translate-x-[18%] select-none font-light leading-[0.8] text-transparent"
+          className="select-none py-[0.06em] font-light leading-none text-transparent"
           style={{ fontFamily: SERIF, fontSize: "clamp(150px, 22vw, 380px)", WebkitTextStroke: "1.2px rgba(244,239,230,0.7)" }}
           initial={{ opacity: 0, y: -30 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
