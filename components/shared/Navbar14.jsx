@@ -260,7 +260,7 @@ export function Navbar14() {
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-contact"))}
             aria-label="Contacto"
-            className="ml-auto mr-1 flex size-11 items-center justify-center text-[#0A0A0A] lg:hidden"
+            className={`ml-auto mr-1 flex size-11 items-center justify-center transition-colors duration-300 lg:hidden ${lightOver ? "text-white" : "text-[#0A0A0A]"}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
@@ -278,7 +278,7 @@ export function Navbar14() {
               <motion.span
                 key={i}
                 className={`h-px w-6 transition-colors duration-300 ${
-                  isMono ? "bg-[#0A0A0A]" : isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
+                  lightOver ? "bg-white" : isMono ? "bg-[#0A0A0A]" : isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
                 }`}
                 animate={
                   nav.isMobileMenuOpen
