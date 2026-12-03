@@ -692,8 +692,9 @@ export function MonoFooter() {
         >
           QAMAR
         </p>
-        <div className="mt-6 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-600 md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 flex flex-col items-center gap-3 border-t border-neutral-200 pt-6 text-center text-[12px] text-neutral-600 md:flex-row md:justify-center md:gap-6">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
+          <span aria-hidden="true" className="hidden text-neutral-300 md:inline">·</span>
           <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="transition-colors hover:text-[#0A0A0A]">
             Voltar ao topo ↑
           </a>
