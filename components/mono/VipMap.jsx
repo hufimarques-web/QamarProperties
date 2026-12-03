@@ -12,6 +12,7 @@ import { openBuyer } from "./MonoKit";
 // Para muito tráfego, trocar por um serviço com chave (ex.: MapTiler) em TILE_URL.
 
 const TILE = 256;
+export const MAP_BG = "#E9E8E5"; // cor de fundo igual ao mapa (a secção usa a mesma)
 const MIN_Z = 10;
 const MAX_Z = 16;
 const START = { lat: 40.628, lon: -8.69, z: 12 };
@@ -65,7 +66,8 @@ export function VipMap() {
   const { scrollYProgress: ep } = useScroll({ target: stage, offset: ["start end", "start start"] });
   const mapScale = useTransform(ep, [0, 1], [0.72, 1]);
   const mapY = useTransform(ep, [0, 1], [90, 0]);
-  const mapRadius = useTransform(ep, [0, 0.85, 1], [36, 18, 0]);
+  const mapRadius = useTransform(ep, [0, 0.85, 1], [36, 22, 0]);
+  const frame = useTransform(ep, [0, 0.85, 1], [7, 5, 0]); // moldura branca do cartão
   const bgOpacity = useTransform(ep, [0, 0.6, 1], [1, 0.7, 0]);
   const bgScale = useTransform(ep, [0, 1], [1.08, 1]);
   const pinsIn = useInView(wrap, { once: true, amount: 0.5 });
@@ -184,10 +186,12 @@ export function VipMap() {
       {/* fotografias das casas, desfocadas, por trás do mapa */}
       <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -inset-y-[8vh] -z-0" style={{ opacity: bgOpacity, scale: bgScale }}>
         {all.slice(0, 8).map((c, i) => (
-          <img
+          <motion.img
             key={c.id}
             src={c.foto}
             alt=""
+            animate={{ y: [0, i % 2 ? 14 : -14, 0] }}
+            transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
             className="absolute rounded-full object-cover blur-[14px]"
             style={{
               width: [120, 90, 150, 100, 130, 80, 110, 140][i],
@@ -198,10 +202,14 @@ export function VipMap() {
           />
         ))}
       </motion.div>
-      <motion.div className="relative overflow-hidden" style={{ scale: mapScale, y: mapY, borderRadius: mapRadius }}>
+      <motion.div
+        className="relative overflow-hidden border-solid border-white shadow-[0_30px_80px_rgba(0,0,0,0.10)]"
+        style={{ scale: mapScale, y: mapY, borderRadius: mapRadius, borderWidth: frame }}
+      >
       <div
         ref={wrap}
-        className="relative h-[100svh] min-h-[520px] w-full cursor-grab touch-none select-none overflow-hidden bg-[#F2F1EE] active:cursor-grabbing md:h-screen"
+        style={{ backgroundColor: MAP_BG }}
+        className="relative h-[100svh] min-h-[520px] w-full cursor-grab touch-none select-none overflow-hidden active:cursor-grabbing md:h-screen"
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
