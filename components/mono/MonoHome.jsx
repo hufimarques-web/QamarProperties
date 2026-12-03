@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { MonoStatement, MonoGallery as MadeGallery } from "./HomeExtras";
 import Link from "next/link";
 import { motion, useInView, useSpring, animate, AnimatePresence } from "framer-motion";
 import { faqs } from "@/lib/faqs";
@@ -706,8 +707,8 @@ export function MonoFooter() {
 export function MonoHome() {
   return (
     <div className="mono-root" style={{ fontFamily: SANS }}>
-      <PhrasesScene />
-      <MonoGallery />
+      <MonoStatement />
+      <MadeGallery />
       <Chapter
         id="processo"
         kicker="Por dentro da venda"
