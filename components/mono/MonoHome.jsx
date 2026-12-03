@@ -89,19 +89,33 @@ function PromiseLine({ p, i, n, item }) {
   // as palavras enchem na primeira metade do terço; a nota entra a seguir
   const span = (e - s) * 0.5;
   const w0 = first ? 0 : 0.03;
-  const noteOpacity = useTransform(p, [s + w0 + span * 0.8, s + w0 + span * 1.1], [0, 1]);
+  const noteOpacity = useTransform(p, first ? [0, 1] : [s + w0 + span * 0.8, s + w0 + span * 1.1], first ? [1, 1] : [0, 1]);
   return (
-    <motion.div className="absolute inset-x-0 top-1/2 -translate-y-1/2" style={{ opacity }} aria-hidden={i > 0}>
+    <motion.div className="absolute inset-x-0 top-[6%] md:top-1/2 md:-translate-y-1/2" style={{ opacity }} aria-hidden={i > 0}>
       <motion.div style={{ y }}>
         <h2
           className="max-w-[13ch] leading-[1.02] text-[#1A1714] md:max-w-[15ch]"
           style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(48px, 6.6vw, 124px)" }}
         >
-          {words.map((w, k) => (
-            <PromiseWord key={k} p={p} italic={w.it} a={s + w0 + (k / words.length) * span} b={s + w0 + ((k + 1) / words.length) * span}>
-              {w.w}
-            </PromiseWord>
-          ))}
+          {words.map((w, k) =>
+            first ? (
+              // a primeira frase acende sozinha ao chegar (a página chega aqui já parada)
+              <motion.span
+                key={k}
+                className={`inline-block pr-[0.22em] ${w.it ? "italic" : ""}`}
+                initial={{ opacity: 0.14, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.9, ease: EASE, delay: 0.15 + k * 0.12 }}
+              >
+                {w.w}
+              </motion.span>
+            ) : (
+              <PromiseWord key={k} p={p} italic={w.it} a={s + w0 + (k / words.length) * span} b={s + w0 + ((k + 1) / words.length) * span}>
+                {w.w}
+              </PromiseWord>
+            )
+          )}
         </h2>
         <motion.p className="mt-8 max-w-[44ch] text-[15px] leading-relaxed text-[#6B645C] md:mt-10 md:text-[17px]" style={{ opacity: noteOpacity }}>
           {item.d}
@@ -183,7 +197,7 @@ export function MonoStatement() {
             <PromiseLine key={item.k} p={p} i={i} n={n} item={item} />
           ))}
           {/* fotografia pequena à direita, troca com a frase */}
-          <div className="absolute right-0 top-1/2 hidden aspect-[3/4] w-[min(22vw,320px)] -translate-y-1/2 bg-neutral-200 md:block">
+          <div className="absolute bottom-0 right-0 aspect-[3/4] w-[38vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(22vw,320px)] md:-translate-y-1/2">
             {PROMISE.map((item, i) => (
               <PromiseImage key={item.k} p={p} i={i} n={n} item={item} />
             ))}
@@ -215,10 +229,30 @@ function MadeRow({ m, i, active, onActive }) {
   return (
     <li ref={ref} className="border-t border-neutral-200 py-8 md:flex md:min-h-[68vh] md:flex-col md:justify-center md:py-12">
       {/* telemóvel: cada linha com a sua imagem */}
-      <div className="mb-6 aspect-[4/3] overflow-hidden md:hidden">
-        <img src={m.src} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
-      </div>
-      <div className="flex items-baseline gap-6 md:gap-10">
+      {/* a caixa de fora (sem recorte) é que deteta a entrada no ecrã; a de dentro abre de baixo para cima */}
+      <motion.div className="mb-6 aspect-[4/3] md:hidden" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
+        <motion.div
+          className="h-full w-full overflow-hidden"
+          variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
+          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+        >
+          <motion.img
+            src={m.src}
+            alt={m.alt}
+            loading="lazy"
+            className="h-full w-full object-cover"
+            variants={{ hidden: { scale: 1.18 }, show: { scale: 1 } }}
+            transition={{ duration: 1.6, ease: EASE }}
+          />
+        </motion.div>
+      </motion.div>
+      <motion.div
+        className="flex items-baseline gap-6 md:gap-10"
+        initial={{ opacity: 0, y: 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
+      >
         <span className={`w-10 shrink-0 text-[13px] tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#0A0A0A]" : "text-neutral-400"}`}>
           {String(i + 1).padStart(2, "0")}
         </span>
@@ -235,7 +269,7 @@ function MadeRow({ m, i, active, onActive }) {
             {m.d}
           </p>
         </div>
-      </div>
+      </motion.div>
     </li>
   );
 }
