@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
 import { VIP_CASAS, VIP_EXEMPLOS } from "@/lib/vip";
 import { openBuyer } from "./MonoKit";
 
@@ -59,6 +59,16 @@ export function VipMap() {
   const demo = VIP_CASAS.length === 0;
   const all = demo ? VIP_EXEMPLOS : VIP_CASAS;
   const wrap = useRef(null);
+  const stage = useRef(null);
+  // entrada: o mapa sobe e cresce a partir de um cartão com cantos redondos,
+  // por cima das fotografias das casas desfocadas, que se apagam à medida que ele chega
+  const { scrollYProgress: ep } = useScroll({ target: stage, offset: ["start end", "start 0.15"] });
+  const mapScale = useTransform(ep, [0, 1], [0.8, 1]);
+  const mapY = useTransform(ep, [0, 1], [90, 0]);
+  const mapRadius = useTransform(ep, [0, 0.85, 1], [36, 18, 0]);
+  const bgOpacity = useTransform(ep, [0, 0.6, 1], [1, 0.7, 0]);
+  const bgScale = useTransform(ep, [0, 1], [1.08, 1]);
+  const pinsIn = useInView(wrap, { once: true, amount: 0.5 });
   const [size, setSize] = useState({ w: 1000, h: 600 });
   const [view, setView] = useState(() => {
     const c = project(START.lat, START.lon, START.z);
@@ -170,7 +180,25 @@ export function VipMap() {
   };
 
   return (
-    <div className="relative">
+    <div ref={stage} className="relative">
+      {/* fotografias das casas, desfocadas, por trás do mapa */}
+      <motion.div aria-hidden="true" className="pointer-events-none absolute -inset-x-[6vw] -inset-y-[10vh] -z-0" style={{ opacity: bgOpacity, scale: bgScale }}>
+        {all.slice(0, 8).map((c, i) => (
+          <img
+            key={c.id}
+            src={c.foto}
+            alt=""
+            className="absolute rounded-full object-cover blur-[14px]"
+            style={{
+              width: [120, 90, 150, 100, 130, 80, 110, 140][i],
+              height: [120, 90, 150, 100, 130, 80, 110, 140][i],
+              left: ["4%", "22%", "44%", "68%", "86%", "12%", "56%", "80%"][i],
+              top: ["2%", "84%", "90%", "82%", "6%", "40%", "-2%", "48%"][i],
+            }}
+          />
+        ))}
+      </motion.div>
+      <motion.div className="relative overflow-hidden" style={{ scale: mapScale, y: mapY, borderRadius: mapRadius }}>
       <div
         ref={wrap}
         className="relative h-[72svh] min-h-[460px] w-full cursor-grab touch-none select-none overflow-hidden border border-black/[0.06] bg-[#F2F1EE] active:cursor-grabbing md:h-[78vh]"
@@ -194,7 +222,7 @@ export function VipMap() {
             setApplied({ zona, tipo, budget });
             setOpen(null);
           }}
-          className="absolute left-1/2 top-4 z-20 flex w-[calc(100%-2rem)] max-w-[620px] -translate-x-1/2 items-center divide-x divide-neutral-200 bg-white py-1 pl-1 pr-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] md:top-6"
+          className={`absolute left-1/2 top-4 z-20 flex w-[calc(100%-2rem)] max-w-[620px] -translate-x-1/2 items-center divide-x divide-neutral-200 bg-white py-1 pl-1 pr-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-[opacity,margin] duration-700 md:top-6 ${pinsIn ? "mt-0 opacity-100" : "-mt-4 opacity-0"}`}
         >
           <Select label="Zona" value={zona} options={ZONAS} onChange={setZona} />
           <Select label="Tipologia" value={tipo} options={TIPOS} onChange={setTipo} />
@@ -218,7 +246,7 @@ export function VipMap() {
               type="button"
               onClick={() => zoomGroup(g)}
               className="absolute z-10 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#2A2826] text-[12px] font-medium text-white ring-4 ring-white/70 transition-transform hover:scale-110"
-              style={{ left: g.sx, top: g.sy }}
+              style={{ left: g.sx, top: g.sy, opacity: pinsIn ? 1 : 0, transitionDelay: pinsIn ? `${i * 70}ms` : "0ms" }}
               aria-label={`${g.items.length} casas: aproximar`}
             >
               {g.items.length}
@@ -229,10 +257,10 @@ export function VipMap() {
               data-map-ui
               type="button"
               onClick={() => setOpen(g.items[0].id)}
-              className={`absolute z-10 size-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-[3px] transition-transform hover:scale-110 ${
+              className={`absolute z-10 size-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-[3px] transition-[transform,opacity] duration-500 hover:scale-110 ${
                 open === g.items[0].id ? "scale-110 ring-[#0A0A0A]" : "ring-white"
               } shadow-[0_6px_18px_rgba(0,0,0,0.25)]`}
-              style={{ left: g.sx, top: g.sy }}
+              style={{ left: g.sx, top: g.sy, opacity: pinsIn ? 1 : 0, transitionDelay: pinsIn ? `${i * 70}ms` : "0ms" }}
               aria-label={g.items[0].titulo}
             >
               <img src={g.items[0].foto} alt="" className="h-full w-full object-cover" draggable={false} />
@@ -298,6 +326,7 @@ export function VipMap() {
 
         <p className="pointer-events-none absolute bottom-1.5 left-2 z-20 text-[10px] text-neutral-500">© Colaboradores do OpenStreetMap</p>
       </div>
+      </motion.div>
       {demo && <p className="mt-3 text-[12px] text-neutral-500">Exemplos ilustrativos. As casas da lista aparecem aqui para os membros.</p>}
     </div>
   );
