@@ -15,7 +15,7 @@ const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
-const RATE = 1.8; // velocidade a que o vídeo passa
+const RATE = 2.6; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const CREAM = "#F5F3EE";
@@ -73,7 +73,7 @@ export function HeroFilm({ ready = true }) {
       closeTimer = setTimeout(() => {
         set("done");
         document.documentElement.style.overflow = "";
-      }, 1500);
+      }, 1200);
     };
     const start = () => {
       if (phaseRef.current !== "idle") return;
@@ -85,7 +85,7 @@ export function HeroFilm({ ready = true }) {
       document.documentElement.style.overflow = "hidden";
       v.playbackRate = RATE;
       v.play().catch(finish);
-      // timeupdate só chega ~4 vezes por segundo: mede mais vezes para abrandar suave
+      // timeupdate só chega ~4 vezes por segundo: mede mais vezes para parar no sítio certo
       const watch = () => {
         if (phaseRef.current !== "playing") return;
         onTime();
@@ -154,10 +154,7 @@ export function HeroFilm({ ready = true }) {
       const end = Math.min(END_AT, v.duration);
       setProg(Math.min(1, v.currentTime / end));
       if (phaseRef.current !== "playing") return;
-      // no último segundo e meio abranda, para parar suave em vez de cortar a meio
-      const left = end - v.currentTime;
-      if (left < 1.5) v.playbackRate = Math.max(0.35, RATE * (left / 1.5));
-      if (left <= 0.02) finish();
+      if (end - v.currentTime <= 0.04) finish();
     };
 
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
