@@ -296,7 +296,7 @@ export function HeroFilm({ ready = true }) {
         {phase === "idle" && (
           <motion.div
             key="intro"
-            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(15rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[16vh]"
+            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[16vh]"
             style={{ color: IVORY }}
             exit={{ opacity: 0, y: -24, filter: "blur(6px)", transition: { duration: 0.8, ease: EASE } }}
           >
@@ -312,13 +312,18 @@ export function HeroFilm({ ready = true }) {
             <div
               aria-hidden="true"
               className="leading-[0.92] [text-shadow:0_2px_40px_rgba(0,0,0,0.28)]"
-              style={{ fontFamily: SERIF, fontSize: "clamp(44px, 7.2vw, 136px)", letterSpacing: "-0.012em" }}
+              style={{ fontFamily: SERIF, fontSize: "clamp(52px, 7.2vw, 136px)", letterSpacing: "-0.012em" }}
             >
               {[
                 ["A sua casa,", "font-light"],
-                ["vendida em 60 dias.", "font-normal italic opacity-95 md:pl-[0.6em]"],
+                [
+                  <>
+                    vendida em<br className="md:hidden" /> 60 dias.
+                  </>,
+                  "font-normal italic opacity-95 md:pl-[0.6em]",
+                ],
               ].map(([l, cls], k) => (
-                <span key={l} className="block overflow-hidden pb-[0.1em]">
+                <span key={k} className="block overflow-hidden pb-[0.1em]">
                   <motion.span
                     className={`block ${cls}`}
                     initial={{ y: "110%" }}
@@ -414,20 +419,20 @@ export function HeroFilm({ ready = true }) {
 
       {/* "scroll" ao centro, com a linha a correr */}
       <motion.div
-        className="absolute inset-x-0 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 text-[10px] font-medium uppercase tracking-[0.38em] text-[#F4EFE6]/80 md:bottom-[9vh]"
+        className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] right-5 z-10 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.38em] text-[#F4EFE6]/80 md:inset-x-0 md:bottom-[9vh] md:flex-col"
         initial={{ opacity: 0 }}
         animate={{ opacity: ready && !closed ? 1 : 0 }}
         transition={{ delay: closed ? 0 : 0.9, duration: closed ? 0.3 : 1 }}
       >
         <span>{phase === "playing" ? "A ver a casa" : "Scroll"}</span>
-        <span className="relative h-10 w-px overflow-hidden bg-white/25">
+        <span className="relative hidden h-10 w-px overflow-hidden bg-white/25 md:block">
           <motion.span className="absolute inset-x-0 top-0 h-1/2 bg-white" animate={{ y: ["-100%", "200%"] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }} />
         </span>
       </motion.div>
 
       {/* em baixo à esquerda: número e nome do capítulo; a linha enche com o vídeo */}
       <motion.div
-        className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-5 z-10 md:bottom-8 md:left-[5vw]"
+        className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] left-5 z-10 md:bottom-8 md:left-[5vw]"
         initial={{ opacity: 0 }}
         animate={{ opacity: ready && !closed ? 1 : 0 }}
         transition={{ delay: closed ? 0 : 0.9, duration: closed ? 0.3 : 1 }}
