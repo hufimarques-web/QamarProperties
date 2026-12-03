@@ -31,10 +31,22 @@ const fade = (ready, delay = 0, y = 10) => ({
   transition: { duration: 1, ease: EASE, delay },
 });
 
-// Suíço: letra sem serifa, maiúsculas grandes e coladas
+// Suíço: letra sem serifa, maiúsculas grandes e coladas; no canto, o "60" em contorno
 function Swiss({ ready }) {
   return (
     <div className="absolute inset-0 px-5 md:px-[4vw]" style={{ color: "#FFFFFF" }}>
+      {/* detalhe: o "60" em contorno, no canto de cima, meio cortado pela margem */}
+      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-[calc(5rem+env(safe-area-inset-top))] overflow-hidden md:top-[12vh]">
+        <motion.div
+          className="translate-x-[18%] select-none font-light leading-[0.8] text-transparent"
+          style={{ fontFamily: SERIF, fontSize: "clamp(150px, 22vw, 380px)", WebkitTextStroke: "1.2px rgba(244,239,230,0.7)" }}
+          initial={{ opacity: 0, y: -30 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
+          transition={{ duration: 1.8, ease: EASE, delay: 0.4 }}
+        >
+          60
+        </motion.div>
+      </div>
       <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.86] md:inset-x-[4vw] md:bottom-[14vh]" style={{ fontSize: "clamp(50px, 9.4vw, 184px)", letterSpacing: "-0.055em" }}>
         <Rise ready={ready} delay={0.12}>
           Diga quanto
