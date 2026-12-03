@@ -237,20 +237,20 @@ export function Navbar14() {
                         </Link>
                       );
                     })}
-                    {/* páginas bloqueadas: visíveis, mas sem abrir */}
+                    {/* páginas reservadas: abrem o ecrã da palavra-passe */}
                     {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label }) => (
-                      <span
+                      <Link
                         key={href}
-                        aria-disabled="true"
-                        title="Acesso reservado"
-                        className="flex cursor-not-allowed items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400"
+                        href={href}
+                        title="Acesso reservado: pede palavra-passe"
+                        className="flex items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#0A0A0A]"
                       >
                         <span className="flex items-center gap-2">
                           <Lock />
                           {label}
                         </span>
                         <span className="text-[9px] tracking-[0.2em] text-neutral-400">Reservado</span>
-                      </span>
+                      </Link>
                     ))}
                   </motion.nav>
                 )}
@@ -347,17 +347,18 @@ export function Navbar14() {
                   );
                 })}
                 {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label }) => (
-                  <span
+                  <Link
                     key={href}
-                    aria-disabled="true"
-                    className="flex items-center justify-between border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] text-neutral-300 last:border-0"
+                    href={href}
+                    onClick={() => nav.setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-between border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] text-neutral-500 last:border-0"
                   >
                     <span className="flex items-center gap-2.5">
                       <Lock />
                       {label}
                     </span>
                     <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">Reservado</span>
-                  </span>
+                  </Link>
                 ))}
                 <div className="mt-5 flex flex-col gap-3">
                   <Link
