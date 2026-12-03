@@ -53,24 +53,7 @@ export function HeroFilm({ ready = true }) {
   const startedAt = useRef(0);
   const [phase, setPhase] = useState("idle"); // idle | playing | closing | done
   const [prog, setProg] = useState(0);
-  // estilo do texto de abertura: ?estilo=1…5 (com barra para trocar); sem isso, o 1
-  const [estilo, setEstilo] = useState(1);
-  const [picker, setPicker] = useState(false);
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("estilo");
-    if (q) {
-      setPicker(true);
-      const k = Number(q);
-      if (FILM_INTROS.some((x) => x.n === k)) setEstilo(k);
-    }
-  }, []);
-  const chooseEstilo = (k) => {
-    setEstilo(k);
-    const u = new URL(window.location.href);
-    u.searchParams.set("estilo", String(k));
-    window.history.replaceState(null, "", u);
-  };
-  const Intro = (FILM_INTROS.find((x) => x.n === estilo) || FILM_INTROS[0]).C;
+  const Intro = FILM_INTROS[0].C;
 
   const phaseAt = useRef(0); // quando mudou de fase (para ignorar a inércia do gesto anterior)
   const set = (p) => {
@@ -333,7 +316,7 @@ export function HeroFilm({ ready = true }) {
       <AnimatePresence>
         {phase === "idle" && (
           <motion.div
-            key={`intro-${estilo}`}
+            key="intro"
             className="absolute inset-0 z-10"
             exit={{ opacity: 0, y: -24, filter: "blur(6px)", transition: { duration: 0.8, ease: EASE } }}
           >
@@ -445,22 +428,6 @@ export function HeroFilm({ ready = true }) {
           </motion.p>
         </AnimatePresence>
       </motion.div>
-      {picker && (
-        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-1/2 z-[1200] flex -translate-x-1/2 items-center gap-1 border border-black/10 bg-white/95 p-1 text-[12px] text-[#0A0A0A] shadow-[0_10px_30px_rgba(0,0,0,0.18)] backdrop-blur md:bottom-6">
-          <span className="px-2 text-neutral-500">Estilo</span>
-          {FILM_INTROS.map((x) => (
-            <button
-              key={x.n}
-              type="button"
-              onClick={() => chooseEstilo(x.n)}
-              className={`px-3 py-2 font-medium ${estilo === x.n ? "bg-[#0A0A0A] text-white" : "hover:bg-neutral-100"}`}
-            >
-              {x.n}
-              <span className="ml-1.5 hidden font-normal md:inline">{x.name}</span>
-            </button>
-          ))}
-        </div>
-      )}
     </section>
   );
 }
