@@ -50,12 +50,13 @@ export function VipPage() {
         <Btn onClick={openBuyer}>Entrar na lista VIP</Btn>
       </PageHero>
 
-      <Section>
+      <Section className="!pb-10 md:!pb-14">
         <SectionHead eyebrow="No mapa" title="As casas da lista, na Região de Aveiro." text="Filtre por zona, tipologia e orçamento. Clique numa casa para ver o essencial." />
-        <div className="mt-10 md:mt-14">
-          <VipMap />
-        </div>
       </Section>
+      {/* o mapa acaba em ecrã inteiro, de margem a margem */}
+      <div className="overflow-x-clip bg-white pb-16 md:pb-24">
+        <VipMap />
+      </div>
 
       <Section>
         <SectionHead eyebrow="Como funciona" title="Três passos." text="Sem custos para quem compra." />

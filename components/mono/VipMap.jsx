@@ -62,8 +62,8 @@ export function VipMap() {
   const stage = useRef(null);
   // entrada: o mapa sobe e cresce a partir de um cartão com cantos redondos,
   // por cima das fotografias das casas desfocadas, que se apagam à medida que ele chega
-  const { scrollYProgress: ep } = useScroll({ target: stage, offset: ["start end", "start 0.15"] });
-  const mapScale = useTransform(ep, [0, 1], [0.8, 1]);
+  const { scrollYProgress: ep } = useScroll({ target: stage, offset: ["start end", "start start"] });
+  const mapScale = useTransform(ep, [0, 1], [0.72, 1]);
   const mapY = useTransform(ep, [0, 1], [90, 0]);
   const mapRadius = useTransform(ep, [0, 0.85, 1], [36, 18, 0]);
   const bgOpacity = useTransform(ep, [0, 0.6, 1], [1, 0.7, 0]);
@@ -182,7 +182,7 @@ export function VipMap() {
   return (
     <div ref={stage} className="relative">
       {/* fotografias das casas, desfocadas, por trás do mapa */}
-      <motion.div aria-hidden="true" className="pointer-events-none absolute -inset-x-[6vw] -inset-y-[10vh] -z-0" style={{ opacity: bgOpacity, scale: bgScale }}>
+      <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -inset-y-[8vh] -z-0" style={{ opacity: bgOpacity, scale: bgScale }}>
         {all.slice(0, 8).map((c, i) => (
           <img
             key={c.id}
@@ -201,7 +201,7 @@ export function VipMap() {
       <motion.div className="relative overflow-hidden" style={{ scale: mapScale, y: mapY, borderRadius: mapRadius }}>
       <div
         ref={wrap}
-        className="relative h-[72svh] min-h-[460px] w-full cursor-grab touch-none select-none overflow-hidden border border-black/[0.06] bg-[#F2F1EE] active:cursor-grabbing md:h-[78vh]"
+        className="relative h-[100svh] min-h-[520px] w-full cursor-grab touch-none select-none overflow-hidden bg-[#F2F1EE] active:cursor-grabbing md:h-screen"
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -222,7 +222,7 @@ export function VipMap() {
             setApplied({ zona, tipo, budget });
             setOpen(null);
           }}
-          className={`absolute left-1/2 top-4 z-20 flex w-[calc(100%-2rem)] max-w-[620px] -translate-x-1/2 items-center divide-x divide-neutral-200 bg-white py-1 pl-1 pr-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-[opacity,margin] duration-700 md:top-6 ${pinsIn ? "mt-0 opacity-100" : "-mt-4 opacity-0"}`}
+          className={`absolute left-1/2 top-[4.5rem] z-20 flex w-[calc(100%-2rem)] max-w-[620px] -translate-x-1/2 items-center divide-x divide-neutral-200 bg-white py-1 pl-1 pr-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.12)] transition-[opacity,margin] duration-700 md:top-24 ${pinsIn ? "mt-0 opacity-100" : "-mt-4 opacity-0"}`}
         >
           <Select label="Zona" value={zona} options={ZONAS} onChange={setZona} />
           <Select label="Tipologia" value={tipo} options={TIPOS} onChange={setTipo} />
@@ -306,7 +306,7 @@ export function VipMap() {
         </AnimatePresence>
 
         {/* aproximar e afastar */}
-        <div data-map-ui className="absolute bottom-6 right-4 z-20 flex flex-col gap-2">
+        <div data-map-ui className="absolute bottom-24 right-4 z-20 flex flex-col gap-2 md:bottom-6">
           {[
             ["+", 1],
             ["−", -1],
@@ -327,7 +327,7 @@ export function VipMap() {
         <p className="pointer-events-none absolute bottom-1.5 left-2 z-20 text-[10px] text-neutral-500">© Colaboradores do OpenStreetMap</p>
       </div>
       </motion.div>
-      {demo && <p className="mt-3 text-[12px] text-neutral-500">Exemplos ilustrativos. As casas da lista aparecem aqui para os membros.</p>}
+      {demo && <p className="mt-3 px-5 text-[12px] text-neutral-500 md:px-[5vw]">Exemplos ilustrativos. As casas da lista aparecem aqui para os membros.</p>}
     </div>
   );
 }
