@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 // Estilos de texto para o topo em vídeo (só a abertura muda; o vídeo, a passagem e o
 // fecho são iguais). Cada um ocupa o ecrã todo (absolute inset-0) e recebe `ready`.
-// Para comparar: abrir o site com ?estilo=1 … ?estilo=5 (aparece uma barra para trocar).
+// Para comparar: abrir o site com ?estilo=1 … ?estilo=6 (aparece uma barra para trocar).
 
 const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
@@ -185,10 +185,45 @@ function Numeral({ ready }) {
   );
 }
 
+// 6 · Monumental + 60: o "60" gigante em contorno ao centro, por trás, e por cima
+// "A SUA CASA" em maiúsculas espaçadas com a frase em itálico (junta o 2 e o 5)
+function MonumentNumeral({ ready }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center" style={{ color: IVORY }}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center pb-[6vh]">
+      <motion.div
+        className="select-none font-light leading-[0.8] text-transparent"
+        style={{ fontFamily: SERIF, fontSize: "clamp(300px, 52vw, 860px)", WebkitTextStroke: "1.5px rgba(244,239,230,0.75)" }}
+        initial={{ opacity: 0, scale: 1.08 }}
+        animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 1.08 }}
+        transition={{ duration: 2, ease: EASE, delay: 0.1 }}
+      >
+        60
+      </motion.div>
+      </div>
+      <motion.p className="relative text-[10px] uppercase tracking-[0.5em] opacity-80" {...fade(ready, 0.3, 0)}>
+        Imobiliária · Aveiro
+      </motion.p>
+      <div aria-hidden="true" className="relative mt-6 font-light uppercase leading-[0.9] [text-shadow:0_2px_50px_rgba(0,0,0,0.35)]" style={{ fontFamily: SERIF, fontSize: "clamp(46px, 8.6vw, 168px)", letterSpacing: "0.08em" }}>
+        <Rise ready={ready} delay={0.2}>
+          A sua casa
+        </Rise>
+      </div>
+      <motion.span className="relative my-6 block h-px bg-current opacity-50" initial={{ width: 0 }} animate={{ width: ready ? 96 : 0 }} transition={{ duration: 1.2, ease: EASE, delay: 0.7 }} />
+      <div aria-hidden="true" className="relative italic leading-tight [text-shadow:0_2px_30px_rgba(0,0,0,0.35)]" style={{ fontFamily: SERIF, fontSize: "clamp(26px, 2.8vw, 48px)" }}>
+        <Rise ready={ready} delay={0.5}>
+          vendida em 60 dias, pelo valor que nos disser.
+        </Rise>
+      </div>
+    </div>
+  );
+}
+
 export const FILM_INTROS = [
   { n: 1, name: "Editorial", C: Editorial },
   { n: 2, name: "Monumental", C: Monument },
   { n: 3, name: "Suíço", C: Swiss },
   { n: 4, name: "Painel", C: Panel },
   { n: 5, name: "Número", C: Numeral },
+  { n: 6, name: "Monumental + 60", C: MonumentNumeral },
 ];
