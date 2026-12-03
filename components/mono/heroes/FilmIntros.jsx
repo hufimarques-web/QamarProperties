@@ -47,11 +47,18 @@ function Swiss({ ready }) {
           60
         </motion.div>
       </div>
-      <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.86] md:inset-x-[4vw] md:bottom-[14vh]" style={{ fontSize: "clamp(44px, 9vw, 176px)", letterSpacing: "-0.055em" }}>
+      <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.8] md:inset-x-[4vw] md:bottom-[14vh] text-[min(56px,calc((100vw-40px)/7.7))] md:text-[clamp(44px,9vw,176px)]" style={{ letterSpacing: "-0.055em" }}>
         <Rise ready={ready} delay={0.12} className="pt-[0.14em]">
           O comprador
         </Rise>
-        <Rise ready={ready} delay={0.22} className="pt-[0.14em]">
+        {/* telemóvel: três linhas certas (sem a frase partir sozinha a meio) */}
+        <Rise ready={ready} delay={0.22} className="pt-[0.14em] md:hidden">
+          já vem a
+        </Rise>
+        <Rise ready={ready} delay={0.32} className="pt-[0.14em] md:hidden">
+          caminho.
+        </Rise>
+        <Rise ready={ready} delay={0.22} className="hidden pt-[0.14em] md:block">
           já vem a caminho.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>
