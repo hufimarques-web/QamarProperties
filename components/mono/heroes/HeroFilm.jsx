@@ -207,6 +207,19 @@ export function HeroFilm({ ready = true }) {
       if (end - v.currentTime <= 0.04) finish();
     };
 
+    // ao voltar a subir até ao topo depois da passagem, o topo volta ao início (vídeo no primeiro plano)
+    const onScrollBack = () => {
+      if (phaseRef.current !== "left") return;
+      const r = sref.current?.getBoundingClientRect();
+      if (r && r.top >= -2) {
+        v.pause();
+        v.currentTime = 0;
+        setProg(0);
+        setGrow(null);
+        set("idle");
+      }
+    };
+    window.addEventListener("scroll", onScrollBack, { passive: true });
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -215,6 +228,7 @@ export function HeroFilm({ ready = true }) {
     v.addEventListener("ended", finish);
     return () => {
       window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("scroll", onScrollBack);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("keydown", onKey, { capture: true });

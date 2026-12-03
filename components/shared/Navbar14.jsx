@@ -161,19 +161,19 @@ export function Navbar14() {
         <div className={`relative mx-auto flex h-[56px] max-w-[1400px] items-center justify-between px-4 md:h-[64px] md:px-[5vw] ${isMono ? "lg:h-[72px]" : ""}`}>
 
           {/* Inline SVG Logo with dynamic fill to match page background */}
-          <Link href="/" className="flex items-center overflow-visible">
+          <Link href="/" className="flex shrink-0 items-center overflow-visible">
             <img
               data-nav-logo
               {...rimg(isHomepage ? "/logo/qamar-logo-light.webp" : "/logo/qamar-logo-dark.webp")}
               alt="Qamar Properties"
               width={912}
               height={144}
-              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-8" : ""} ${pathname === "/" && !nav.isMobileMenuOpen && !nav.hasFilm ? "q-navlogo" : ""}`}
+              className={`h-7 w-auto translate-y-[9%] transition-opacity duration-300 md:h-10 ${isMono ? "lg:h-6 xl:h-8" : ""} ${pathname === "/" && !nav.isMobileMenuOpen && !nav.hasFilm ? "q-navlogo" : ""}`}
             />
           </Link>
 
           {/* Navegação (computador): todos os itens com a mesma altura e a mesma linha de base */}
-          <nav className="hidden h-full items-center gap-9 lg:flex" aria-label="Principal">
+          <nav className="mx-3 hidden h-full items-center gap-4 lg:flex xl:mx-0 xl:gap-9" aria-label="Principal">
             {navLinks.map(({ href, label }) => {
               const isActive = pathname === href;
               return (
