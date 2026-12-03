@@ -49,8 +49,10 @@ export function HeroFilm({ ready = true }) {
   const [phase, setPhase] = useState("idle"); // idle | playing | closing | done
   const [prog, setProg] = useState(0);
 
+  const phaseAt = useRef(0); // quando mudou de fase (para ignorar a inércia do gesto anterior)
   const set = (p) => {
     phaseRef.current = p;
+    phaseAt.current = performance.now();
     setPhase(p);
   };
 
@@ -130,12 +132,19 @@ export function HeroFilm({ ready = true }) {
             document.documentElement.style.overflow = "";
           }
         };
-        document.documentElement.style.overflow = "";
         requestAnimationFrame(step);
       }, 950);
     };
 
+    // um gesto é "novo" quando há uma pausa antes dele (a inércia do trackpad não conta)
+    let lastWheel = 0;
+    let gestureStart = 0;
     const onWheel = (e) => {
+      const now = performance.now();
+      if (now - lastWheel > 220) gestureStart = now;
+      lastWheel = now;
+      // gesto começado depois da última mudança de fase (e com a fase já assente)
+      const fresh = gestureStart > phaseAt.current + 150;
       const p = phaseRef.current;
       if (p === "closing" || p === "leaving") {
         e.preventDefault();
@@ -145,14 +154,14 @@ export function HeroFilm({ ready = true }) {
       if (p === "done" && atTop() && e.deltaY > 0) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        leave();
+        if (fresh) leave();
         return;
       }
       if (p === "playing") {
         e.preventDefault();
         e.stopImmediatePropagation();
         // um segundo gesto (não a inércia do primeiro) salta para o fim
-        if (e.deltaY > 0 && performance.now() - startedAt.current > 1200) finish();
+        if (e.deltaY > 0 && fresh) finish();
         return;
       }
       if (p === "idle" && atTop() && e.deltaY > 0) {
@@ -162,7 +171,11 @@ export function HeroFilm({ ready = true }) {
       }
     };
     let ty = 0;
-    const onTouchStart = (e) => (ty = e.touches[0].clientY);
+    let touchAt = 0;
+    const onTouchStart = (e) => {
+      ty = e.touches[0].clientY;
+      touchAt = performance.now();
+    };
     const onTouchMove = (e) => {
       const p = phaseRef.current;
       const dy = ty - e.touches[0].clientY;
@@ -172,12 +185,12 @@ export function HeroFilm({ ready = true }) {
       }
       if (p === "done" && atTop() && dy > 12) {
         e.preventDefault();
-        leave();
+        if (touchAt > phaseAt.current + 150) leave();
         return;
       }
       if (p === "playing") {
         e.preventDefault();
-        if (dy > 40 && performance.now() - startedAt.current > 1200) finish();
+        if (dy > 40 && touchAt > phaseAt.current + 150) finish();
         return;
       }
       if (p === "idle" && atTop() && dy > 12) {
