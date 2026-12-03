@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MonoPage, Section, SectionHead, PageHero, NumberedRows, Columns, DarkCta, Btn, openBuyer } from "../MonoKit";
+import { VipMap } from "../VipMap";
 
 // /lista-vip — lista de compradores que veem as casas antes dos portais.
 // Página oculta por agora: não está no menu nem no sitemap e pede aos motores para não indexar.
@@ -48,6 +49,13 @@ export function VipPage() {
       >
         <Btn onClick={openBuyer}>Entrar na lista VIP</Btn>
       </PageHero>
+
+      <Section>
+        <SectionHead eyebrow="No mapa" title="As casas da lista, na Região de Aveiro." text="Filtre por zona, tipologia e orçamento. Clique numa casa para ver o essencial." />
+        <div className="mt-10 md:mt-14">
+          <VipMap />
+        </div>
+      </Section>
 
       <Section>
         <SectionHead eyebrow="Como funciona" title="Três passos." text="Sem custos para quem compra." />
