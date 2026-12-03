@@ -87,6 +87,7 @@ function useNavbar() {
 const navLinks = [
   { href: "/", label: "Início" },
   { href: "/oportunidades", label: "Comprar" },
+  { href: "/lista-vip", label: "Lista VIP" },
   { href: "/ferramentas", label: "Ferramentas" },
   { href: "/equipe", label: "Equipa" },
 ];
@@ -182,7 +183,7 @@ export function Navbar14() {
           </Link>
 
           {/* Navegação (computador): todos os itens com a mesma altura e a mesma linha de base */}
-          <nav className="mx-3 hidden h-full items-center gap-4 lg:flex xl:mx-0 xl:gap-9" aria-label="Principal">
+          <nav className="mx-3 hidden h-full items-center gap-4 lg:flex xl:mx-6 xl:gap-6 2xl:gap-9" aria-label="Principal">
             {navLinks.map(({ href, label }) => {
               const isActive = pathname === href;
               return (
@@ -190,7 +191,7 @@ export function Navbar14() {
                   key={href}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group inline-flex h-10 items-center text-[11px] font-medium uppercase leading-none tracking-[0.18em] transition-colors duration-300 ${isActive ? activeColorClass : textColorClass}`}
+                  className={`group inline-flex h-10 items-center whitespace-nowrap text-[11px] font-medium uppercase leading-none tracking-[0.18em] transition-colors duration-300 ${isActive ? activeColorClass : textColorClass}`}
                 >
                   <span className="nav-slide" data-text={label}>
                     <span>{label}</span>
@@ -237,8 +238,8 @@ export function Navbar14() {
                         </Link>
                       );
                     })}
-                    {/* Lista VIP (inscrição) e páginas reservadas (palavra-passe) */}
-                    {LOCKED_LINKS.map(({ href, label, locked }) => (
+                    {/* páginas reservadas: abrem o ecrã da palavra-passe (a Lista VIP está no menu principal) */}
+                    {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label, locked }) => (
                       <Link
                         key={href}
                         href={href}
@@ -263,19 +264,21 @@ export function Navbar14() {
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event("open-contact"))}
+              aria-label="Contacto"
               className={`inline-flex h-10 items-center gap-2 px-3 text-[11px] font-medium uppercase leading-none tracking-[0.18em] transition-colors duration-300 ${textColorClass}`}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
-              Contacto
+              <span className="hidden xl:inline">Contacto</span>
             </button>
             <Link
               href="/#formulario"
               onClick={openSeller}
               className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] ${isHomepage ? "btn-lux--ghost-light" : "btn-lux--solid-dark"}`}
             >
-              Vender a minha casa
+              <span className="xl:hidden">Vender casa</span>
+              <span className="hidden xl:inline">Vender a minha casa</span>
             </Link>
           </div>
 
@@ -346,7 +349,7 @@ export function Navbar14() {
                     </Link>
                   );
                 })}
-                {LOCKED_LINKS.map(({ href, label, locked }) => (
+                {LOCKED_LINKS.filter((x) => x.locked).map(({ href, label, locked }) => (
                   <Link
                     key={href}
                     href={href}

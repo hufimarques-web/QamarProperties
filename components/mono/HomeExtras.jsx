@@ -410,3 +410,61 @@ export function MonoGallery() {
   );
 }
 
+
+// ── Lista VIP na página inicial: à vista, para as pessoas se inscreverem ──
+// Fotografia à esquerda (revela-se de baixo para cima), texto e botão para a inscrição.
+export function HomeVip() {
+  const E = [0.16, 1, 0.3, 1];
+  return (
+    <section className="bg-[#F5F3EE] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12 md:gap-16">
+        <motion.div
+          className="md:col-span-6"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 1.1, ease: E }}
+        >
+          <div className="aspect-[4/3] overflow-hidden">
+            <motion.img
+              src="/real/sala-janelas.jpg"
+              alt="Sala com janelas grandes"
+              loading="lazy"
+              className="h-full w-full object-cover"
+              initial={{ scale: 1.15 }}
+              whileInView={{ scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.6, ease: E }}
+            />
+          </div>
+        </motion.div>
+        <motion.div
+          className="md:col-span-5 md:col-start-8"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1, ease: E, delay: 0.15 }}
+        >
+          <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+            <span className="h-px w-8 bg-neutral-400" />
+            Lista VIP
+          </p>
+          <h2 className="mt-5 leading-[1.02] text-[#0A0A0A]" style={{ fontFamily: PSERIF, fontSize: "clamp(38px, 4.6vw, 76px)" }}>
+            Veja as casas <em className="italic">antes de todos.</em>
+          </h2>
+          <p className="mt-6 max-w-[42ch] text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
+            Deixe o seu contacto e o que procura. Quando entra uma casa assim, enviamos-lha antes de chegar aos portais, com o dossier completo. Sem custos para quem compra.
+          </p>
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href="/lista-vip#inscricao" className="btn-lux btn-lux--solid-dark btn-lux--block-mobile">
+              Entrar na lista VIP
+            </a>
+            <a href="/lista-vip" className="text-[13px] text-neutral-500 underline underline-offset-4 hover:text-[#0A0A0A]">
+              Como funciona
+            </a>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

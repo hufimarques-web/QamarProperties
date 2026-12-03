@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { MonoStatement, MonoGallery as MadeGallery } from "./HomeExtras";
+import { MonoStatement, MonoGallery as MadeGallery, HomeVip } from "./HomeExtras";
 import Link from "next/link";
 import { motion, useInView, useSpring, animate, AnimatePresence } from "framer-motion";
 import { faqs } from "@/lib/faqs";
@@ -720,6 +720,7 @@ export function MonoHome() {
       <SimSection />
       <GrowScene />
       <MonoCards />
+      <HomeVip />
       <MonoPeople />
       <MonoStats />
       <MonoQuote />
