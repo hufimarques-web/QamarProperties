@@ -269,7 +269,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
             </p>
             <ul className="mt-4 space-y-2 font-body text-[14px] leading-relaxed text-white/75">
               <li>— Sem comissão a descontar: só ganhamos o que vendermos acima do seu valor.</li>
-              <li>— Venda em 60 dias. Se não vendermos, saímos e fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.</li>
+              <li>— Mais de 3 propostas em 30 dias. Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.</li>
               <li>— Antes de decidir o valor, recebe o estudo de mercado da sua casa.</li>
             </ul>
           </div>

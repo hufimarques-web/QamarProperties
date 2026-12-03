@@ -35,7 +35,7 @@ function Eyebrow({ children, light }) {
 // Em cima, a contagem; em baixo, três barras que enchem (valor, prazo, comissão).
 const PROMISE = [
   { k: "Valor", img: "/video/hero-end.jpg", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
-  { k: "Prazo", img: "/casas/sala.jpg", t: "Vendemos em *60 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
+  { k: "Propostas", img: "/casas/sala.jpg", t: "+ de 3 propostas *em 30 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
   { k: "Comissão", img: "/real/apt-sala-mesa.jpg", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
 ];
 
@@ -401,7 +401,7 @@ export function MonoGallery() {
               <MadeRow key={m.t} m={m} i={i} active={active} onActive={onActive} />
             ))}
             <li className="border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
-              Se não vendermos, fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
+              Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
             </li>
           </ol>
         </div>

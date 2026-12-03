@@ -274,7 +274,7 @@ export function MonoPeople() {
 // (5% de 200 000 € = 10 000 €, mais 23% de IVA = 12 300 €).
 const nfStat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
 const STATS = [
-  { k: "Prazo para vender", parts: [{ from: 0, to: 60 }], fmt: ([a]) => `${a} dias`, note: "A venda mais rápida do mercado" },
+  { k: "Propostas em 30 dias", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `+ de ${a}`, note: "Compradores com crédito já simulado" },
   { k: "Comissão a somar", parts: [{ from: 12300, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Modelo habitual de 5% + IVA a 23%, numa casa de 200\u00a0000\u00a0€: 12\u00a0300\u00a0€" },
   { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}`, note: "A partir da escritura" },
 ];
@@ -408,7 +408,7 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
 }
 
 const QUOTE =
-  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. Se não vendermos em 60 dias, saímos — e fica com tudo o que produzimos para a sua casa.";
+  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. E fica com tudo o que produzimos para a sua casa.";
 
 // o que fica com o vendedor se não vendermos: aparece depois da frase
 const KEEP = [
@@ -713,7 +713,7 @@ export function MonoHome() {
         id="processo"
         kicker="Por dentro da venda"
         title="Da primeira visita à escritura."
-        text="Cinco etapas, cada uma com o seu responsável e tudo por escrito. Se não vendermos em 60 dias, saímos e fica com todo o material que produzimos."
+        text="Cinco etapas, cada uma com o seu responsável e tudo por escrito. Mais de 3 propostas em 30 dias, e fica com todo o material que produzimos."
       />
       <StackPanels />
       <SimSection />

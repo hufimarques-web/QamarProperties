@@ -26,7 +26,7 @@ const VARIANTS = {
     panelTitle: <>Venda com <br/> <span className="italic" style={{ color: "#4C3D4ACC" }}>valor líquido</span></>,
     bullets: [
       "Estudo de mercado com vendas reais, não com anúncios.",
-      "Venda em 60 dias. Se não vendermos, saímos e fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.",
+      "Mais de 3 propostas em 30 dias. Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.",
       "Sem comissão a somar: só ganhamos com o que vendermos acima do seu valor.",
     ],
     note: "Exemplo: pede 200.000 €. Na escritura recebe 200.000 €. Se vendermos por esse valor, ganhamos zero. Se vendermos acima, a diferença é a nossa remuneração.",

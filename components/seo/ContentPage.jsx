@@ -143,7 +143,7 @@ function Cta({ intent }) {
         <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/70">
           {buy
             ? "Relatório do estado da casa, orçamentos de obra, crédito simulado e dossier completo antes de fazer proposta. Sem custo para quem compra."
-            : "Estudo de mercado, relatório da casa, orçamentos de obra e dossier completo. A venda mais rápida do mercado, sem comissão a somar."}
+            : "Estudo de mercado, relatório da casa, orçamentos de obra e dossier completo. Mais de 3 propostas em 30 dias, sem comissão a somar."}
         </p>
       </div>
       <div className="flex flex-col justify-end gap-3 md:col-span-4 md:col-start-9">

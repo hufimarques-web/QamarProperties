@@ -10,7 +10,7 @@ export function GET() {
   const u = (p) => `${SITE_URL}${p}`;
   const body = `# ${SITE.name}
 
-> Gestores patrimoniais, gestores de propriedades e parceiros imobiliários (imobiliária) na Região de Aveiro, Portugal. Para vender: o proprietário diz quanto quer receber; se a venda for por esse valor, não paga comissão (a remuneração é só o que se conseguir acima). Prazo de 60 dias, com estudo de mercado, relatório do estado da casa, orçamentos de obra e dossier completo incluídos. Para comprar: casas antes dos portais, com relatório, orçamentos e crédito simulado, sem custo para o comprador.
+> Gestores patrimoniais, gestores de propriedades e parceiros imobiliários (imobiliária) na Região de Aveiro, Portugal. Para vender: o proprietário diz quanto quer receber; se a venda for por esse valor, não paga comissão (a remuneração é só o que se conseguir acima). Mais de 3 propostas em 30 dias, com estudo de mercado, relatório do estado da casa, orçamentos de obra e dossier completo incluídos. Para comprar: casas antes dos portais, com relatório, orçamentos e crédito simulado, sem custo para o comprador.
 
 - Morada: ${SITE.addressDisplay}
 - Telefone: ${SITE.phoneDisplay}

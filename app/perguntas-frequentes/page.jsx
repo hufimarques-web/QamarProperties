@@ -14,9 +14,9 @@ const faqLd = {
 
 export const metadata = {
   title: "Perguntas frequentes sobre vender casa com valor líquido",
-  description: "Como funciona a venda com valor líquido, o prazo de 60 dias, a remuneração na escritura e que casas aceitamos na Região de Aveiro.",
+  description: "Como funciona a venda com valor líquido, as propostas nos primeiros 30 dias, a remuneração na escritura e que casas aceitamos na Região de Aveiro.",
   alternates: { canonical: "/perguntas-frequentes" },
-  openGraph: { title: "Perguntas frequentes sobre vender casa com valor líquido | Qamar Properties", description: "Como funciona a venda com valor líquido, o prazo de 60 dias, a remuneração na escritura e que casas aceitamos na Região de Aveiro.", url: "/perguntas-frequentes" },
+  openGraph: { title: "Perguntas frequentes sobre vender casa com valor líquido | Qamar Properties", description: "Como funciona a venda com valor líquido, as propostas nos primeiros 30 dias, a remuneração na escritura e que casas aceitamos na Região de Aveiro.", url: "/perguntas-frequentes" },
 };
 
 

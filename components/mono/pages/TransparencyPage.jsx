@@ -16,17 +16,16 @@ const COMPARE_HEAD = ["Modelo habitual", "Qamar"];
 const COMPARE_ROWS = [
   ["Comissão", "Percentagem sobre o preço, descontada ao que recebe.", "0 € a somar. Recebe o valor que nos disse."],
   ["Remuneração", "Percentagem do preço de venda.", "Só o que vendermos acima do seu valor."],
-  ["Prazo", "Definido em cada contrato.", "60 dias. Se não vendermos, saímos."],
+  ["Propostas", "Sem compromisso.", "Mais de 3 propostas em 30 dias."],
   ["Materiais da venda", "Fotografia e anúncio.", "Estudo de mercado, relatório da casa, orçamentos de obra, fotografia, plantas e dossier. Ficam consigo."],
   ["Para quem compra", "Informação do anúncio.", "Relatório da casa e motivos para não comprar, por escrito."],
-  ["Propostas", "Negociação caso a caso.", "Janela de propostas com data limite, cada uma registada."],
+  ["Negociação", "Negociação caso a caso.", "Janela de propostas com data limite, cada uma registada."],
   ["Depois da escritura", "Varia de caso para caso.", "3 meses de acompanhamento a partir da escritura."],
 ];
 
 const EXAMPLE = [
   { k: "Vendemos por 200.000 €", you: "200.000 €", us: "0 €", note: "Vendemos pelo seu valor: não ganhamos nada." },
   { k: "Vendemos por 215.000 €", you: "200.000 €", us: "15.000 €", note: "O que passa do seu valor é a nossa remuneração." },
-  { k: "Não vendemos em 60 dias", you: "A casa", us: "0 €", note: "Saímos. Fica com todo o material que produzimos." },
 ];
 
 const ROWS = [

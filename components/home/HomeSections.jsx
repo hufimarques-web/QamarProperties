@@ -156,7 +156,7 @@ export function HomeHero({ ready = true }) {
 }
 
 // ── 2. As três frases (assinatura Qamar): sobem uma a uma, presas ao ecrã ──
-const PHRASES = ["Diga quanto quer receber.", "A venda mais rápida do mercado.", "Sem comissão a somar."];
+const PHRASES = ["Diga quanto quer receber.", "+ de 3 propostas em 30 dias.", "Sem comissão a somar."];
 
 export function PhrasesScene() {
   return (

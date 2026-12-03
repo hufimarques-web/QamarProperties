@@ -370,7 +370,7 @@ export function HeroFilm({ ready = true }) {
         transition={{ duration: phase === "gliding" ? 0.75 : 0.3, ease: "easeInOut" }}
       />
 
-      <h1 className="sr-only">O comprador já vem a caminho. A Qamar traz compradores com crédito simulado e vende a sua casa em Aveiro em 60 dias, sem comissão a somar.</h1>
+      <h1 className="sr-only">O comprador já vem a caminho. A Qamar traz compradores com crédito simulado e consegue mais de 3 propostas em 30 dias pela sua casa em Aveiro, sem comissão a somar.</h1>
 
       {/* abertura: capítulo, título em serifa (segunda linha em itálico e recuada) e texto */}
       <AnimatePresence>

@@ -21,7 +21,7 @@ export const metadata = {
     template: "%s | Qamar Properties",
   },
   description:
-    "Gestores patrimoniais e parceiros imobiliários em Aveiro para vender e comprar casa. Diga quanto quer receber: estudo de mercado, relatório da casa, orçamentos de obra e venda em 60 dias, sem comissão a somar.",
+    "Gestores patrimoniais e parceiros imobiliários em Aveiro para vender e comprar casa. Diga quanto quer receber: estudo de mercado, relatório da casa, orçamentos de obra e mais de 3 propostas em 30 dias, sem comissão a somar.",
   keywords: [
     "imobiliária Aveiro",
     "vender casa Aveiro",

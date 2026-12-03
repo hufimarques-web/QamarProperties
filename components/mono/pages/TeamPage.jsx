@@ -15,7 +15,7 @@ import { img as rimg } from "@/lib/img";
 
 const NUMBERS = [
   { v: "6", k: "Equipas em cada venda, do estudo de mercado à escritura." },
-  { v: "60 dias", k: "A venda mais rápida do mercado. Se não vendermos, saímos." },
+  { v: "+ de 3", k: "Propostas nos primeiros 30 dias, de compradores com crédito já simulado." },
   { v: "4+", k: "Parceiros em cada processo: obras, crédito, advogado e engenheiro." },
   { v: "3 meses", k: "De acompanhamento, a partir da escritura." },
 ];

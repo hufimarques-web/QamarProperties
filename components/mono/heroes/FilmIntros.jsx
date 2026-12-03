@@ -31,11 +31,11 @@ const fade = (ready, delay = 0, y = 10) => ({
   transition: { duration: 1, ease: EASE, delay },
 });
 
-// Suíço: letra sem serifa, maiúsculas grandes e coladas; no canto, o "60" em contorno
+// Suíço: letra sem serifa, maiúsculas grandes e coladas; no canto, o "+3" em contorno
 function Swiss({ ready }) {
   return (
     <div className="absolute inset-0 px-5 md:px-[4vw]" style={{ color: "#FFFFFF" }}>
-      {/* detalhe: o "60" em contorno, no canto de cima, meio cortado pela margem */}
+      {/* detalhe: o "+3" (propostas) em contorno, no canto de cima, meio cortado pela margem */}
       <div aria-hidden="true" className="pointer-events-none absolute right-0 top-[calc(5rem+env(safe-area-inset-top))] overflow-hidden md:top-[12vh]">
         <motion.div
           className="translate-x-[18%] select-none font-light leading-[0.8] text-transparent"
@@ -44,7 +44,7 @@ function Swiss({ ready }) {
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
           transition={{ duration: 1.8, ease: EASE, delay: 0.4 }}
         >
-          60
+          +3
         </motion.div>
       </div>
       <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.8] md:inset-x-[4vw] md:bottom-[14vh] text-[min(56px,calc((100vw-40px)/7.7))] md:text-[clamp(40px,min(6vw,11vh),112px)]" style={{ letterSpacing: "-0.055em" }}>
@@ -62,7 +62,7 @@ function Swiss({ ready }) {
           já vem a caminho.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>
-          Trazemos à sua porta compradores com crédito já simulado. A casa vende-se em 60 dias, sem comissão a somar.
+          Trazemos à sua porta compradores com crédito já simulado. Mais de 3 propostas em 30 dias, sem comissão a somar.
         </motion.p>
       </div>
     </div>

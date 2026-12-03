@@ -70,7 +70,7 @@ export function SoldPage() {
       <DarkCta
         eyebrow="A sua casa"
         title="A próxima pode ser a sua."
-        text="Diga quanto quer receber. Vendemos em 60 dias, sem comissão a somar."
+        text="Diga quanto quer receber. Mais de 3 propostas em 30 dias, sem comissão a somar."
         image="/real/sala-janelas.jpg"
       >
         <Btn variant="solid-light" onClick={openSeller}>Pedir estudo de mercado</Btn>
