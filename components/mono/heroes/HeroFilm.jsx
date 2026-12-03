@@ -19,6 +19,7 @@ const RATE = 2.6; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const CREAM = "#F5F3EE";
+const IVORY = "#F4EFE6"; // branco quente, para assentar na luz do vídeo
 const CUT = [0.76, 0, 0.24, 1];
 // texto do fecho: linhas alternadas, as recuadas com recuo; *itálico*
 const CLOSE_LINES = [
@@ -295,24 +296,29 @@ export function HeroFilm({ ready = true }) {
         {phase === "idle" && (
           <motion.div
             key="intro"
-            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(15rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[17vh]"
+            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(15rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[16vh]"
+            style={{ color: IVORY }}
             exit={{ opacity: 0, y: -24, filter: "blur(6px)", transition: { duration: 0.8, ease: EASE } }}
           >
             <motion.p
-              className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-white/75 md:text-[11px]"
+              className="mb-5 flex items-center gap-4 text-[10px] font-normal uppercase tracking-[0.38em] opacity-80 md:mb-6"
               initial={{ opacity: 0 }}
-              animate={{ opacity: ready ? 1 : 0 }}
+              animate={{ opacity: ready ? 0.8 : 0 }}
               transition={{ delay: 0.25, duration: 1 }}
             >
-              <span className="h-px w-8 bg-white/60" />
+              <span className="h-px w-10 bg-current opacity-60" />
               Capítulo 01 — A casa
             </motion.p>
-            <div aria-hidden="true" className="leading-[0.95]" style={{ fontFamily: SERIF, fontSize: "clamp(42px, 7.4vw, 140px)", fontWeight: 400 }}>
+            <div
+              aria-hidden="true"
+              className="leading-[0.92] [text-shadow:0_2px_40px_rgba(0,0,0,0.28)]"
+              style={{ fontFamily: SERIF, fontSize: "clamp(44px, 7.2vw, 136px)", letterSpacing: "-0.012em" }}
+            >
               {[
-                ["A sua casa,", ""],
-                ["vendida em 60 dias.", "italic md:pl-[0.55em]"],
+                ["A sua casa,", "font-light"],
+                ["vendida em 60 dias.", "font-normal italic opacity-95 md:pl-[0.6em]"],
               ].map(([l, cls], k) => (
-                <span key={l} className="block overflow-hidden pb-[0.08em]">
+                <span key={l} className="block overflow-hidden pb-[0.1em]">
                   <motion.span
                     className={`block ${cls}`}
                     initial={{ y: "110%" }}
@@ -324,15 +330,18 @@ export function HeroFilm({ ready = true }) {
                 </span>
               ))}
             </div>
-            <motion.p
-              className="mt-6 max-w-[46ch] text-[14px] leading-relaxed text-white/80 md:text-[15px]"
+            <motion.div
+              className="mt-7 flex max-w-[40ch] flex-col gap-5 md:mt-9"
               initial={{ opacity: 0, y: 10 }}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
               transition={{ delay: 0.55, duration: 1, ease: EASE }}
             >
-              A Qamar vende a sua casa pelo valor líquido que nos disser. Estudo de mercado, fotografia e compradores
-              prontos, sem comissão a somar.
-            </motion.p>
+              <span className="h-px w-12 bg-current opacity-40" />
+              <p className="text-[13px] font-light leading-[1.75] tracking-[0.01em] opacity-80 md:text-[15px]">
+                A Qamar vende a sua casa pelo valor líquido que nos disser. Estudo de mercado, fotografia e compradores
+                prontos, sem comissão a somar.
+              </p>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -405,7 +414,7 @@ export function HeroFilm({ ready = true }) {
 
       {/* "scroll" ao centro, com a linha a correr */}
       <motion.div
-        className="absolute inset-x-0 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-white/80 md:bottom-[9vh]"
+        className="absolute inset-x-0 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 text-[10px] font-medium uppercase tracking-[0.38em] text-[#F4EFE6]/80 md:bottom-[9vh]"
         initial={{ opacity: 0 }}
         animate={{ opacity: ready && !closed ? 1 : 0 }}
         transition={{ delay: closed ? 0 : 0.9, duration: closed ? 0.3 : 1 }}
@@ -426,7 +435,7 @@ export function HeroFilm({ ready = true }) {
         <AnimatePresence mode="wait">
           <motion.p
             key={chapter}
-            className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.32em] text-white/80 md:text-[11px]"
+            className="flex items-center gap-4 text-[10px] font-normal uppercase tracking-[0.38em] text-[#F4EFE6]/80"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
