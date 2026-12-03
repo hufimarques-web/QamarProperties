@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { MonoHero } from "./mono/MonoHero";
+import { IntroFilm } from "./mono/IntroFilm";
 import { FirstStep } from "./mono/Conversion";
 
 // Imagens do loader (rodam no centro enquanto o contador sobe)
@@ -356,14 +357,10 @@ export function IntroHero() {
     <>
       {/* Cobre a página até sabermos se a entrada corre (evita ver o hero por um instante) */}
       {showIntro === null && (
-        <div className="fixed inset-0 z-[2000] bg-[#120F0E] md:bg-[#EEECE7]" />
+        <div className="fixed inset-0 z-[2000] bg-[#0A0A0A]" />
       )}
-      {showIntro &&
-        (isMobile ? (
-          <IntroMobile onReveal={reveal} onDone={finish} />
-        ) : (
-          <Intro onReveal={reveal} onDone={finish} />
-        ))}
+      {/* entrada: preto, QAMAR e linha (igual no computador e no telemóvel) */}
+      {showIntro && <IntroFilm onReveal={reveal} onDone={finish} />}
 
       {/* Topo ao estilo MONO (computador e telemóvel) */}
       <MonoHero ready={revealed} />

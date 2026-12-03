@@ -17,7 +17,6 @@ const POSTER = "/video/hero-poster.jpg";
 const RATE = 1.8; // velocidade a que o vídeo passa
 const END_AT = 13.5; // segundos do vídeo que passam (a parte de fora da casa)
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
-const openSeller = (detail = {}) => window.dispatchEvent(new CustomEvent("open-investment-form", { detail }));
 
 export function HeroFilm({ ready = true }) {
   const vref = useRef(null);
@@ -145,31 +144,39 @@ export function HeroFilm({ ready = true }) {
         transition={{ duration: 2, ease: EASE }}
       >
         <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/5 to-black/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/70" />
       </motion.div>
 
-      <h1 className="sr-only">Diga quanto quer receber. Vendemos a sua casa em Aveiro em 60 dias, sem comissão a somar.</h1>
+      <h1 className="sr-only">A sua casa, vendida em 60 dias. A Qamar vende a sua casa em Aveiro pelo valor líquido que nos disser, sem comissão a somar.</h1>
 
-      {/* texto de abertura: sai quando o vídeo começa */}
+      {/* abertura: capítulo, título em serifa (segunda linha em itálico e recuada) e texto */}
       <AnimatePresence>
         {phase === "idle" && (
           <motion.div
             key="intro"
-            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(10rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[14vh]"
-            exit={{ opacity: 0, y: -30, transition: { duration: 0.7, ease: EASE } }}
+            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(15rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[17vh]"
+            exit={{ opacity: 0, y: -24, filter: "blur(6px)", transition: { duration: 0.8, ease: EASE } }}
           >
-            <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.24em] text-white/75">Qamar · Imobiliária em Aveiro</p>
-            <div aria-hidden="true" className="leading-[0.92] tracking-[-0.01em]" style={{ fontFamily: SERIF, fontSize: "clamp(52px, 8vw, 150px)" }}>
+            <motion.p
+              className="mb-4 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-white/75 md:text-[11px]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: ready ? 1 : 0 }}
+              transition={{ delay: 0.5, duration: 1 }}
+            >
+              <span className="h-px w-8 bg-white/60" />
+              Capítulo 01 — A casa
+            </motion.p>
+            <div aria-hidden="true" className="leading-[0.95]" style={{ fontFamily: SERIF, fontSize: "clamp(50px, 7.4vw, 140px)", fontWeight: 400 }}>
               {[
-                ["Diga quanto", ""],
-                ["quer receber.", "italic"],
-              ].map(([l, it], k) => (
+                ["A sua casa,", ""],
+                ["vendida em 60 dias.", "italic pl-[0.55em]"],
+              ].map(([l, cls], k) => (
                 <span key={l} className="block overflow-hidden pb-[0.08em]">
                   <motion.span
-                    className={`block ${it} ${k ? "pl-[0.6em]" : ""}`}
+                    className={`block ${cls}`}
                     initial={{ y: "110%" }}
                     animate={{ y: ready ? "0%" : "110%" }}
-                    transition={{ duration: 1.4, ease: EASE, delay: 0.6 + k * 0.14 }}
+                    transition={{ duration: 1.5, ease: EASE, delay: 0.6 + k * 0.16 }}
                   >
                     {l}
                   </motion.span>
@@ -177,79 +184,73 @@ export function HeroFilm({ ready = true }) {
               ))}
             </div>
             <motion.p
-              className="mt-6 max-w-[40ch] text-[15px] leading-relaxed text-white/80 md:text-[16px]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: ready ? 1 : 0 }}
-              transition={{ delay: 1.2, duration: 1 }}
+              className="mt-6 max-w-[46ch] text-[14px] leading-relaxed text-white/80 md:text-[15px]"
+              initial={{ opacity: 0, y: 10 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+              transition={{ delay: 1.2, duration: 1, ease: EASE }}
             >
-              Vendemos a sua casa em 60 dias, pelo valor líquido que nos disser. Sem comissão a somar.
+              A Qamar vende a sua casa pelo valor líquido que nos disser. Estudo de mercado, fotografia e compradores
+              prontos, sem comissão a somar.
             </motion.p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* capítulos enquanto o vídeo passa */}
-      <AnimatePresence mode="wait">
-        {phase === "playing" && (
-          <motion.p
-            key={`c-${chapter}`}
-            className="absolute bottom-[calc(10rem+env(safe-area-inset-bottom))] left-5 z-10 md:bottom-[14vh] md:left-[5vw]"
-            style={{ fontFamily: SERIF, fontSize: "clamp(40px, 5vw, 88px)" }}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -24 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            <span className="mr-4 align-middle font-sans text-[12px] font-medium tracking-[0.2em] text-white/70" style={{ fontFamily: SANS }}>
-              {String(chapter + 1).padStart(2, "0")}
-            </span>
-            <span className="italic">{CHAPTERS[chapter]}</span>
-          </motion.p>
-        )}
-      </AnimatePresence>
-
-      {/* fim: ação */}
+      {/* fim: frase ao centro, em cima, com o capítulo por cima */}
       <AnimatePresence>
         {phase === "done" && (
           <motion.div
             key="end"
-            className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(10rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-[12vh]"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: EASE }}
+            className="absolute inset-x-0 top-[18vh] z-10 px-5 text-center md:top-[16vh]"
+            initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 1.2, ease: EASE }}
           >
-            <p className="leading-[0.95]" style={{ fontFamily: SERIF, fontSize: "clamp(48px, 7vw, 128px)" }}>
-              Vendemos em <span className="italic">60 dias.</span>
+            <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-white/75 md:text-[11px]">03 — A sua casa</p>
+            <p className="mt-4 leading-[1]" style={{ fontFamily: SERIF, fontSize: "clamp(40px, 5.2vw, 96px)" }}>
+              Recebe o valor <span className="italic">que nos disser.</span>
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              <button type="button" onClick={() => openSeller()} className="btn-lux btn-lux--solid-light">
-                Pedir estudo de mercado
-              </button>
-              <button type="button" onClick={() => openSeller({ view: "sim" })} className="py-2 text-[14px] text-white/85 underline underline-offset-4">
-                Quanto lhe sobra numa venda tradicional?
-              </button>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* linha de baixo: capítulo, tempo do vídeo e "scroll" */}
-      <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:px-[5vw] md:pb-8">
-        <div className="relative h-px bg-white/25">
-          <div className="absolute inset-y-0 left-0 bg-white" style={{ width: `${prog * 100}%`, transition: "width 0.25s linear" }} />
-        </div>
-        <div className="mt-3 flex items-center justify-between pr-14 text-[11px] font-medium uppercase tracking-[0.22em] text-white/75">
-          <span>
-            {String(chapter + 1).padStart(2, "0")} — {CHAPTERS[chapter]}
-          </span>
-          <span className="flex items-center gap-3">
-            {phase === "idle" ? "Faça scroll" : phase === "playing" ? "A ver a casa" : "Continue a descer"}
-            <span className="relative h-5 w-px overflow-hidden bg-white/30">
-              <motion.span className="absolute inset-x-0 top-0 h-1/2 bg-white" animate={{ y: ["-100%", "200%"] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
+      {/* "scroll" ao centro, com a linha a correr */}
+      <motion.div
+        className="absolute inset-x-0 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-10 flex flex-col items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-white/80 md:bottom-[9vh]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: ready ? 1 : 0 }}
+        transition={{ delay: 1.6, duration: 1 }}
+      >
+        <span>{phase === "playing" ? "A ver a casa" : "Scroll"}</span>
+        <span className="relative h-10 w-px overflow-hidden bg-white/25">
+          <motion.span className="absolute inset-x-0 top-0 h-1/2 bg-white" animate={{ y: ["-100%", "200%"] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }} />
+        </span>
+      </motion.div>
+
+      {/* em baixo à esquerda: número e nome do capítulo; a linha enche com o vídeo */}
+      <motion.div
+        className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-5 z-10 md:bottom-8 md:left-[5vw]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: ready ? 1 : 0 }}
+        transition={{ delay: 1.6, duration: 1 }}
+      >
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={chapter}
+            className="flex items-center gap-4 text-[10px] font-medium uppercase tracking-[0.32em] text-white/80 md:text-[11px]"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            <span className="tabular-nums">{String(chapter + 1).padStart(2, "0")}</span>
+            <span className="relative h-px w-10 bg-white/30">
+              <span className="absolute inset-y-0 left-0 bg-white" style={{ width: `${((prog * CHAPTERS.length) % 1 || (prog >= 1 ? 1 : 0)) * 100}%` }} />
             </span>
-          </span>
-        </div>
-      </div>
+            {CHAPTERS[chapter]}
+          </motion.p>
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 }

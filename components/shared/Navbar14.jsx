@@ -168,7 +168,7 @@ export function Navbar14() {
                   key={href}
                   href={href}
                   data-text={label}
-                  className={`nav-slide ${isMono ? "text-[14px] font-normal" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${
+                  className={`nav-slide ${lightOver ? "text-[11px] font-medium uppercase tracking-[0.22em]" : isMono ? "text-[14px] font-normal" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${
                     isActive ? activeColorClass : textColorClass
                   }`}
                 >
@@ -185,7 +185,7 @@ export function Navbar14() {
             >
               <button
                 data-text="Recursos"
-                className={`nav-slide flex items-center gap-1.5 ${isMono ? "text-[14px] font-normal" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${textColorClass}`}
+                className={`nav-slide flex items-center gap-1.5 ${lightOver ? "text-[11px] font-medium uppercase tracking-[0.22em]" : isMono ? "text-[14px] font-normal" : "font-body text-base tracking-wide font-medium"} transition-colors duration-300 ${textColorClass}`}
               >
                 <span>Recursos</span>
                 <motion.span

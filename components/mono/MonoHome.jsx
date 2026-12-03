@@ -38,15 +38,29 @@ function Eyebrow({ children, light }) {
 // passam de cinzento claro a preto à medida que se lê, com uma nota por baixo.
 // Em cima, a contagem; em baixo, três barras que enchem (valor, prazo, comissão).
 const PROMISE = [
-  { k: "Valor", t: "Diga quanto quer receber.", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
-  { k: "Prazo", t: "Vendemos em 60 dias.", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
-  { k: "Comissão", t: "Sem comissão a somar.", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
+  { k: "Valor", img: "/real/sala-janelas.jpg", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
+  { k: "Prazo", img: "/casas/sala.jpg", t: "Vendemos em *60 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
+  { k: "Comissão", img: "/real/apt-sala-mesa.jpg", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
 ];
 
-function PromiseWord({ p, a, b, children }) {
+const PSERIF = "'Cormorant Garamond', Georgia, serif";
+const plain = (t) => t.replace(/\*/g, "");
+// "Diga quanto *quer receber.*" → palavras, com as que estão entre * em itálico
+const splitWords = (t) => {
+  let it = false;
+  return t.split(" ").map((w) => {
+    const start = w.startsWith("*");
+    if (start) it = true;
+    const out = { w: w.replace(/\*/g, ""), it };
+    if (w.endsWith("*")) it = false;
+    return out;
+  });
+};
+
+function PromiseWord({ p, a, b, italic, children }) {
   const opacity = useTransform(p, [a, b], [0.14, 1]);
   return (
-    <motion.span className="inline-block pr-[0.24em]" style={{ opacity }}>
+    <motion.span className={`inline-block pr-[0.22em] ${italic ? "italic" : ""}`} style={{ opacity }}>
       {children}
     </motion.span>
   );
@@ -71,7 +85,7 @@ function PromiseLine({ p, i, n, item }) {
   }
   const y = useTransform(p, at, ys);
   const opacity = useTransform(p, at, ops);
-  const words = item.t.split(" ");
+  const words = splitWords(item.t);
   // as palavras enchem na primeira metade do terço; a nota entra a seguir
   const span = (e - s) * 0.5;
   const w0 = first ? 0 : 0.03;
@@ -80,19 +94,43 @@ function PromiseLine({ p, i, n, item }) {
     <motion.div className="absolute inset-x-0 top-1/2 -translate-y-1/2" style={{ opacity }} aria-hidden={i > 0}>
       <motion.div style={{ y }}>
         <h2
-          className="max-w-[14ch] font-medium leading-[0.98] tracking-[-0.045em] text-[#0A0A0A]"
-          style={{ fontSize: "clamp(46px, 7.4vw, 132px)" }}
+          className="max-w-[13ch] leading-[1.02] text-[#1A1714] md:max-w-[15ch]"
+          style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(48px, 6.6vw, 124px)" }}
         >
           {words.map((w, k) => (
-            <PromiseWord key={k} p={p} a={s + w0 + (k / words.length) * span} b={s + w0 + ((k + 1) / words.length) * span}>
-              {w}
+            <PromiseWord key={k} p={p} italic={w.it} a={s + w0 + (k / words.length) * span} b={s + w0 + ((k + 1) / words.length) * span}>
+              {w.w}
             </PromiseWord>
           ))}
         </h2>
-        <motion.p className="mt-8 max-w-[44ch] text-[16px] leading-relaxed text-neutral-500 md:mt-10 md:text-[18px]" style={{ opacity: noteOpacity }}>
+        <motion.p className="mt-8 max-w-[44ch] text-[15px] leading-relaxed text-[#6B645C] md:mt-10 md:text-[17px]" style={{ opacity: noteOpacity }}>
           {item.d}
         </motion.p>
       </motion.div>
+    </motion.div>
+  );
+}
+
+function PromiseImage({ p, i, n, item }) {
+  const s = i / n;
+  const e = (i + 1) / n;
+  const at = i === 0 ? [0] : [s - 0.01, s + 0.05];
+  const ops = i === 0 ? [1] : [0, 1];
+  const sc = i === 0 ? [1] : [1.12, 1];
+  if (i < n - 1) {
+    at.push(e - 0.01, e + 0.05);
+    ops.push(1, 0);
+    sc.push(1, 1);
+  } else {
+    at.push(1);
+    ops.push(1);
+    sc.push(1);
+  }
+  const opacity = useTransform(p, at, ops);
+  const scale = useTransform(p, at, sc);
+  return (
+    <motion.div className="absolute inset-0 overflow-hidden" style={{ opacity }}>
+      <motion.img src={item.img} alt="" className="h-full w-full object-cover" style={{ scale }} />
     </motion.div>
   );
 }
@@ -128,8 +166,8 @@ export function MonoStatement() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const n = PROMISE.length;
   return (
-    <section ref={ref} className="relative h-[320vh] bg-white" style={{ fontFamily: SANS }}>
-      <h2 className="sr-only">{PROMISE.map((x) => x.t).join(" ")}</h2>
+    <section ref={ref} className="relative h-[320vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
+      <h2 className="sr-only">{PROMISE.map((x) => plain(x.t)).join(" ")}</h2>
       <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
           <span>A nossa promessa</span>
@@ -144,6 +182,12 @@ export function MonoStatement() {
           {PROMISE.map((item, i) => (
             <PromiseLine key={item.k} p={p} i={i} n={n} item={item} />
           ))}
+          {/* fotografia pequena à direita, troca com a frase */}
+          <div className="absolute right-0 top-1/2 hidden aspect-[3/4] w-[min(22vw,320px)] -translate-y-1/2 bg-neutral-200 md:block">
+            {PROMISE.map((item, i) => (
+              <PromiseImage key={item.k} p={p} i={i} n={n} item={item} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
