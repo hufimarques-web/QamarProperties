@@ -47,7 +47,7 @@ function Swiss({ ready }) {
           60
         </motion.div>
       </div>
-      <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.8] md:inset-x-[4vw] md:bottom-[14vh] text-[min(56px,calc((100vw-40px)/7.7))] md:text-[clamp(44px,9vw,176px)]" style={{ letterSpacing: "-0.055em" }}>
+      <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.8] md:inset-x-[4vw] md:bottom-[14vh] text-[min(56px,calc((100vw-40px)/7.7))] md:text-[clamp(40px,min(6vw,11vh),112px)]" style={{ letterSpacing: "-0.055em" }}>
         <Rise ready={ready} delay={0.12} className="pt-[0.14em]">
           O comprador
         </Rise>
