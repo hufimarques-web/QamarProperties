@@ -3,7 +3,7 @@ import { VipPage } from "@/components/mono/pages/VipPage";
 import { LockedPage } from "@/components/mono/pages/LockedPage";
 import { LOCKED } from "@/lib/locked";
 
-// Bloqueada por agora (lib/locked.js): mostra "Em breve"; ?previa=1 mostra a página. Sem indexação.
+// Acesso reservado (lib/locked.js): mostra o pedido de acesso; ?previa=1 mostra a página. Sem indexação.
 export const metadata = {
   title: "Lista VIP: casas em Aveiro antes dos portais",
   description: "Entre na lista VIP da Qamar Properties e receba as casas na Região de Aveiro antes de chegarem aos portais, com o dossier completo.",
@@ -15,7 +15,7 @@ export default function Page({ searchParams }) {
   return (
     <div>
       <Navbar14 />
-      {locked ? <LockedPage title="Lista VIP" text="Em breve vai poder receber as casas da Qamar antes de chegarem aos portais." /> : <VipPage />}
+      {locked ? <LockedPage title="Lista VIP" text="As casas que chegam primeiro aos compradores da lista, antes dos portais. Reservado a membros: inscreva-se para entrar." action="buyer" actionLabel="Entrar na lista VIP" /> : <VipPage />}
     </div>
   );
 }

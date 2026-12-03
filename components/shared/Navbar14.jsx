@@ -242,14 +242,14 @@ export function Navbar14() {
                       <span
                         key={href}
                         aria-disabled="true"
-                        title="Em breve"
+                        title="Acesso reservado"
                         className="flex cursor-not-allowed items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-400"
                       >
                         <span className="flex items-center gap-2">
                           <Lock />
                           {label}
                         </span>
-                        <span className="text-[9px] tracking-[0.2em] text-neutral-400">Em breve</span>
+                        <span className="text-[9px] tracking-[0.2em] text-neutral-400">Reservado</span>
                       </span>
                     ))}
                   </motion.nav>
@@ -356,7 +356,7 @@ export function Navbar14() {
                       <Lock />
                       {label}
                     </span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">Em breve</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-neutral-400">Reservado</span>
                   </span>
                 ))}
                 <div className="mt-5 flex flex-col gap-3">
