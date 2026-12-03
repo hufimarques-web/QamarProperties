@@ -47,15 +47,15 @@ function Swiss({ ready }) {
           60
         </motion.div>
       </div>
-      <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.86] md:inset-x-[4vw] md:bottom-[14vh]" style={{ fontSize: "clamp(50px, 9.4vw, 184px)", letterSpacing: "-0.055em" }}>
-        <Rise ready={ready} delay={0.12}>
-          Diga quanto
+      <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.86] md:inset-x-[4vw] md:bottom-[14vh]" style={{ fontSize: "clamp(44px, 9vw, 176px)", letterSpacing: "-0.055em" }}>
+        <Rise ready={ready} delay={0.12} className="pt-[0.14em]">
+          O comprador
         </Rise>
-        <Rise ready={ready} delay={0.22}>
-          quer receber.
+        <Rise ready={ready} delay={0.22} className="pt-[0.14em]">
+          já vem a caminho.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>
-          Vendemos a sua casa em 60 dias. Estudo de mercado, fotografia e compradores prontos, por nossa conta.
+          Trazemos à sua porta compradores com crédito já simulado. A casa vende-se em 60 dias, sem comissão a somar.
         </motion.p>
       </div>
     </div>
