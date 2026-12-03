@@ -16,7 +16,7 @@ const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
-const RATE = 2.6; // velocidade a que o vídeo passa
+const RATE = 3.2; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const CREAM = "#F5F3EE";
@@ -69,21 +69,38 @@ export function HeroFilm({ ready = true }) {
 
     let closeTimer = 0;
     const finish = () => {
-      if (phaseRef.current === "done" || phaseRef.current === "closing") return;
+      if (phaseRef.current !== "playing" && phaseRef.current !== "idle") return;
       v.pause();
       if (v.duration) v.currentTime = Math.min(END_AT, v.duration - 0.05);
       setProg(1);
       if (reduced) {
-        set("done");
+        set("left");
         document.documentElement.style.overflow = "";
         return;
       }
-      // o vídeo encolhe e sai por cima; o scroll só volta quando o texto já entrou
-      set("closing");
+      // no fim, a página desce sozinha e suavemente para a secção seguinte
+      // (sem paragem intermédia: o topo encaixa direto no resto do site)
+      set("gliding");
       closeTimer = setTimeout(() => {
-        set("done");
+        const from = window.scrollY;
+        const to = from + sref.current.getBoundingClientRect().bottom;
+        const t0 = performance.now();
+        const D = 1100;
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / D);
+          const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          window.scrollTo({ top: from + (to - from) * e, behavior: "instant" });
+          if (k < 1) requestAnimationFrame(step);
+          else {
+            set("left");
+            document.documentElement.style.overflow = "";
+          }
+        };
+        // o bloqueio por overflow impede o scroll do próprio código: solta-o e
+        // trava os gestos pelos handlers (a fase atual ignora rodas e toques)
         document.documentElement.style.overflow = "";
-      }, 1200);
+        requestAnimationFrame(step);
+      }, 120);
     };
     const start = () => {
       if (phaseRef.current !== "idle") return;
@@ -131,13 +148,16 @@ export function HeroFilm({ ready = true }) {
         const step = (now) => {
           const k = Math.min(1, (now - t0) / D);
           const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-          window.scrollTo(0, from + (to - from) * e);
+          window.scrollTo({ top: from + (to - from) * e, behavior: "instant" });
           if (k < 1) requestAnimationFrame(step);
           else {
             set("left");
             document.documentElement.style.overflow = "";
           }
         };
+        // o bloqueio por overflow impede o scroll do próprio código: solta-o e
+        // trava os gestos pelos handlers (a fase atual ignora rodas e toques)
+        document.documentElement.style.overflow = "";
         requestAnimationFrame(step);
       }, 950);
     };
@@ -152,7 +172,7 @@ export function HeroFilm({ ready = true }) {
       // gesto começado depois da última mudança de fase (e com a fase já assente)
       const fresh = gestureStart > phaseAt.current + 150;
       const p = phaseRef.current;
-      if (p === "closing" || p === "leaving") {
+      if (p === "closing" || p === "leaving" || p === "gliding") {
         e.preventDefault();
         e.stopImmediatePropagation();
         return;
@@ -185,7 +205,7 @@ export function HeroFilm({ ready = true }) {
     const onTouchMove = (e) => {
       const p = phaseRef.current;
       const dy = ty - e.touches[0].clientY;
-      if (p === "closing" || p === "leaving") {
+      if (p === "closing" || p === "leaving" || p === "gliding") {
         e.preventDefault();
         return;
       }
@@ -207,6 +227,10 @@ export function HeroFilm({ ready = true }) {
     const onKey = (e) => {
       if (!["ArrowDown", "PageDown", " ", "Spacebar"].includes(e.key)) return;
       const p = phaseRef.current;
+      if (p === "gliding" || p === "leaving" || p === "closing") {
+        e.preventDefault();
+        return;
+      }
       if (p === "playing") {
         e.preventDefault();
         finish();
@@ -259,8 +283,8 @@ export function HeroFilm({ ready = true }) {
   }, []);
 
   const chapter = Math.min(CHAPTERS.length - 1, Math.floor(prog * CHAPTERS.length));
-  const closed = phase === "closing" || phase === "done" || phase === "leaving" || phase === "left";
-  const out = phase === "leaving" || phase === "left";
+  const closed = phase === "closing" || phase === "done" || phase === "leaving";
+  const out = phase === "leaving";
 
   return (
     <section
