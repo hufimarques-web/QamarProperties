@@ -141,10 +141,9 @@ function PromiseImage({ p, i, n, item }) {
     sc.push(1);
   }
   const opacity = useTransform(p, at, ops);
-  const scale = useTransform(p, at, sc);
   return (
     <motion.div className="absolute inset-0 overflow-hidden" style={{ opacity }}>
-      <motion.img src={item.img} alt="" className="h-full w-full object-cover" style={{ scale }} />
+      <img src={item.img} alt="" className="h-full w-full object-cover" />
     </motion.div>
   );
 }
@@ -175,7 +174,7 @@ function PromiseCount({ p, n }) {
   );
 }
 
-// medida da caixa da fotografia dentro do ecrã preso (para a fotografia abrir a partir dela)
+// medida da caixa da fotografia dentro do ecrã preso, e do próprio ecrã
 function useBox(boxRef) {
   const [box, setBox] = useState(null);
   useEffect(() => {
@@ -185,7 +184,7 @@ function useBox(boxRef) {
       if (!el || !stick) return;
       const r = el.getBoundingClientRect();
       const st = stick.getBoundingClientRect();
-      setBox({ t: r.top - st.top, r: st.right - r.right, b: st.bottom - r.bottom, l: r.left - st.left });
+      setBox({ x: r.left - st.left, y: r.top - st.top, w: r.width, h: r.height, W: st.width, H: st.height });
     };
     measure();
     window.addEventListener("resize", measure);
@@ -198,23 +197,32 @@ function useBox(boxRef) {
   return box;
 }
 
+// a fotografia em ecrã inteiro reduzida até ao tamanho da caixa: a caixa tem a mesma
+// proporção do ecrã, por isso pequena e grande mostram exatamente o mesmo enquadramento
+const smooth = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+function useFrame(box, g) {
+  const k = (v) => smooth(Math.max(0, Math.min(1, v)));
+  const s0 = box ? box.w / box.W : 0.3;
+  const x0 = box ? box.x + box.w / 2 - box.W / 2 : 0;
+  const y0 = box ? box.y + box.h / 2 - box.H / 2 : 0;
+  const scale = useTransform(g, (v) => s0 + (1 - s0) * k(v));
+  const x = useTransform(g, (v) => x0 * (1 - k(v)));
+  const y = useTransform(g, (v) => y0 * (1 - k(v)));
+  return { scale, x, y };
+}
+
 // passagem entre dois pontos: a fotografia do ponto atual abre até encher o ecrã e,
 // já com a fotografia do ponto seguinte, volta a fechar para a caixa
-const smooth = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
 function PromiseOpen({ p, box, at, from, to }) {
   const W = 0.075;
   const g = useTransform(p, [at - W, at, at + W], [0, 1, 0]);
-  const clip = useTransform(g, (v) => {
-    const e = smooth(Math.max(0, Math.min(1, v)));
-    return box ? `inset(${box.t * (1 - e)}px ${box.r * (1 - e)}px ${box.b * (1 - e)}px ${box.l * (1 - e)}px)` : "inset(50% 50% 50% 50%)";
-  });
+  const frame = useFrame(box, g);
   const show = useTransform(p, [at - W, at - W + 0.002, at + W - 0.002, at + W], [0, 1, 1, 0]);
   const before = useTransform(p, [at - 0.001, at + 0.001], [1, 0]);
-  const scale = useTransform(g, [0, 1], [1.12, 1]);
   return (
-    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ clipPath: clip, opacity: show }} aria-hidden="true">
-      <motion.img src={to} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale }} />
-      <motion.img src={from} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale, opacity: before }} />
+    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ ...frame, opacity: show }} aria-hidden="true">
+      <img src={to} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <motion.img src={from} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: before }} />
     </motion.div>
   );
 }
@@ -222,15 +230,11 @@ function PromiseOpen({ p, box, at, from, to }) {
 // no fim, a última fotografia abre até encher o ecrã e fica assim até a secção seguinte entrar
 function PromiseEnd({ p, box, src }) {
   const g = useTransform(p, [0.86, 0.98], [0, 1]);
-  const clip = useTransform(g, (v) => {
-    const e = smooth(v);
-    return box ? `inset(${box.t * (1 - e)}px ${box.r * (1 - e)}px ${box.b * (1 - e)}px ${box.l * (1 - e)}px)` : "inset(50% 50% 50% 50%)";
-  });
+  const frame = useFrame(box, g);
   const show = useTransform(p, [0.859, 0.861], [0, 1]);
-  const scale = useTransform(g, [0, 1], [1.12, 1]);
   return (
-    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ clipPath: clip, opacity: show }} aria-hidden="true">
-      <motion.img src={src} alt="" className="h-full w-full object-cover" style={{ scale }} />
+    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ ...frame, opacity: show }} aria-hidden="true">
+      <img src={src} alt="" className="h-full w-full object-cover" />
     </motion.div>
   );
 }
@@ -261,7 +265,11 @@ export function MonoStatement() {
             <PromiseLine key={item.k} p={q} i={i} n={n} item={item} />
           ))}
           {/* fotografia pequena à direita, troca com a frase */}
-          <div ref={boxRef} className="absolute bottom-0 right-0 aspect-[3/4] w-[38vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(22vw,320px)] md:-translate-y-1/2">
+          <div
+            ref={boxRef}
+            className="absolute bottom-0 right-0 w-[34vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(32vw,480px)] md:-translate-y-1/2"
+            style={{ aspectRatio: box ? `${box.W} / ${box.H}` : "16 / 10" }}
+          >
             {PROMISE.map((item, i) => (
               <PromiseImage key={item.k} p={q} i={i} n={n} item={item} />
             ))}
