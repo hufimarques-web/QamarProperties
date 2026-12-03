@@ -31,16 +31,10 @@ const fade = (ready, delay = 0, y = 10) => ({
   transition: { duration: 1, ease: EASE, delay },
 });
 
-// Suíço: letra sem serifa, maiúsculas grandes e coladas, com etiquetas no topo
+// Suíço: letra sem serifa, maiúsculas grandes e coladas
 function Swiss({ ready }) {
   return (
     <div className="absolute inset-0 px-5 md:px-[4vw]" style={{ color: "#FFFFFF" }}>
-      <motion.div className="absolute inset-x-5 top-[calc(5.5rem+env(safe-area-inset-top))] flex justify-between text-[10px] font-medium uppercase tracking-[0.18em] md:inset-x-[4vw] md:top-[16vh] md:text-[11px]" {...fade(ready, 0.3, 0)}>
-        <span>Qamar / Aveiro</span>
-        <span>Valor líquido</span>
-        <span className="hidden md:inline">Escritura em 60 dias</span>
-        <span>0 € comissão</span>
-      </motion.div>
       <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.86] md:inset-x-[4vw] md:bottom-[14vh]" style={{ fontSize: "clamp(50px, 9.4vw, 184px)", letterSpacing: "-0.055em" }}>
         <Rise ready={ready} delay={0.12}>
           Diga quanto
