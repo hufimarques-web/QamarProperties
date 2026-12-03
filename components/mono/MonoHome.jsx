@@ -219,40 +219,59 @@ function PromiseOpen({ p, box, at, from, to }) {
   );
 }
 
+// no fim, a última fotografia abre até encher o ecrã e fica assim até a secção seguinte entrar
+function PromiseEnd({ p, box, src }) {
+  const g = useTransform(p, [0.86, 0.98], [0, 1]);
+  const clip = useTransform(g, (v) => {
+    const e = smooth(v);
+    return box ? `inset(${box.t * (1 - e)}px ${box.r * (1 - e)}px ${box.b * (1 - e)}px ${box.l * (1 - e)}px)` : "inset(50% 50% 50% 50%)";
+  });
+  const show = useTransform(p, [0.859, 0.861], [0, 1]);
+  const scale = useTransform(g, [0, 1], [1.12, 1]);
+  return (
+    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ clipPath: clip, opacity: show }} aria-hidden="true">
+      <motion.img src={src} alt="" className="h-full w-full object-cover" style={{ scale }} />
+    </motion.div>
+  );
+}
+
 export function MonoStatement() {
   const ref = useRef(null);
   const boxRef = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const n = PROMISE.length;
   const box = useBox(boxRef);
+  // os três pontos usam os primeiros 85% do caminho; o resto é a última fotografia a abrir
+  const q = useTransform(p, [0, 0.85], [0, 1]);
   return (
-    <section ref={ref} className="relative h-[360vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="relative h-[420vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
       <h2 className="sr-only">{PROMISE.map((x) => plain(x.t)).join(" ")}</h2>
       <div data-promise-stick className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
           <span>A nossa promessa</span>
-          <PromiseCount p={p} n={n} />
+          <PromiseCount p={q} n={n} />
         </div>
         <div className="mt-6 grid grid-cols-3 gap-4 md:gap-8">
           {PROMISE.map((item, i) => (
-            <PromiseBar key={item.k} p={p} i={i} n={n} item={item} />
+            <PromiseBar key={item.k} p={q} i={i} n={n} item={item} />
           ))}
         </div>
         <div className="relative flex-1">
           {PROMISE.map((item, i) => (
-            <PromiseLine key={item.k} p={p} i={i} n={n} item={item} />
+            <PromiseLine key={item.k} p={q} i={i} n={n} item={item} />
           ))}
           {/* fotografia pequena à direita, troca com a frase */}
           <div ref={boxRef} className="absolute bottom-0 right-0 aspect-[3/4] w-[38vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(22vw,320px)] md:-translate-y-1/2">
             {PROMISE.map((item, i) => (
-              <PromiseImage key={item.k} p={p} i={i} n={n} item={item} />
+              <PromiseImage key={item.k} p={q} i={i} n={n} item={item} />
             ))}
           </div>
         </div>
         {/* ao passar de um ponto para o seguinte, a fotografia abre e fecha */}
         {PROMISE.slice(0, -1).map((item, i) => (
-          <PromiseOpen key={item.k} p={p} box={box} at={(i + 1) / n} from={item.img} to={PROMISE[i + 1].img} />
+          <PromiseOpen key={item.k} p={q} box={box} at={(i + 1) / n} from={item.img} to={PROMISE[i + 1].img} />
         ))}
+        <PromiseEnd p={p} box={box} src={PROMISE[n - 1].img} />
       </div>
     </section>
   );
