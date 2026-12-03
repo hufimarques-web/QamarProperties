@@ -18,7 +18,8 @@ const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
 const RATE = 4.2; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
-const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
+// o vídeo é a visita de um comprador: chega, entra e vê a casa
+const CHAPTERS = ["A chegada", "A entrada", "A visita"];
 const CREAM = "#F5F3EE";
 const IVORY = "#F4EFE6"; // branco quente, para assentar na luz do vídeo
 // textura de grão (ruído SVG), para o vídeo parecer película
@@ -344,7 +345,7 @@ export function HeroFilm({ ready = true }) {
         transition={{ duration: phase === "gliding" ? 0.75 : 0.3, ease: "easeInOut" }}
       />
 
-      <h1 className="sr-only">A sua casa, vendida em 60 dias. A Qamar vende a sua casa em Aveiro pelo valor líquido que nos disser, sem comissão a somar.</h1>
+      <h1 className="sr-only">O comprador já vem a caminho. A Qamar traz compradores com crédito simulado e vende a sua casa em Aveiro em 60 dias, sem comissão a somar.</h1>
 
       {/* abertura: capítulo, título em serifa (segunda linha em itálico e recuada) e texto */}
       <AnimatePresence>
