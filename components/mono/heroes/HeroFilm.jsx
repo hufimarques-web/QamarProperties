@@ -16,7 +16,7 @@ const SERIF = "'Cormorant Garamond', Georgia, serif";
 const VIDEO = "/video/hero.mp4";
 const POSTER = "/video/hero-poster.jpg";
 const RATE = 1.8; // velocidade a que o vídeo passa
-const END_AT = 13.5; // segundos do vídeo que passam (a parte de fora da casa)
+const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 const CHAPTERS = ["O exterior", "O jardim", "A sua casa"];
 const CREAM = "#F5F3EE";
 const CUT = [0.76, 0, 0.24, 1];
@@ -85,6 +85,13 @@ export function HeroFilm({ ready = true }) {
       document.documentElement.style.overflow = "hidden";
       v.playbackRate = RATE;
       v.play().catch(finish);
+      // timeupdate só chega ~4 vezes por segundo: mede mais vezes para abrandar suave
+      const watch = () => {
+        if (phaseRef.current !== "playing") return;
+        onTime();
+        requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
     };
     // o topo conta como "no início" enquanto quase todo visível
     const atTop = () => {
@@ -146,7 +153,11 @@ export function HeroFilm({ ready = true }) {
       if (!v.duration) return;
       const end = Math.min(END_AT, v.duration);
       setProg(Math.min(1, v.currentTime / end));
-      if (phaseRef.current === "playing" && v.currentTime >= end) finish();
+      if (phaseRef.current !== "playing") return;
+      // no último segundo e meio abranda, para parar suave em vez de cortar a meio
+      const left = end - v.currentTime;
+      if (left < 1.5) v.playbackRate = Math.max(0.35, RATE * (left / 1.5));
+      if (left <= 0.02) finish();
     };
 
     window.addEventListener("wheel", onWheel, { passive: false, capture: true });
