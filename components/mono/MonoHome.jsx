@@ -175,14 +175,60 @@ function PromiseCount({ p, n }) {
   );
 }
 
+// medida da caixa da fotografia dentro do ecrã preso (para a fotografia abrir a partir dela)
+function useBox(boxRef) {
+  const [box, setBox] = useState(null);
+  useEffect(() => {
+    const measure = () => {
+      const el = boxRef.current;
+      const stick = el?.closest("[data-promise-stick]");
+      if (!el || !stick) return;
+      const r = el.getBoundingClientRect();
+      const st = stick.getBoundingClientRect();
+      setBox({ t: r.top - st.top, r: st.right - r.right, b: st.bottom - r.bottom, l: r.left - st.left });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const t = setTimeout(measure, 600);
+    return () => {
+      window.removeEventListener("resize", measure);
+      clearTimeout(t);
+    };
+  }, [boxRef]);
+  return box;
+}
+
+// passagem entre dois pontos: a fotografia do ponto atual abre até encher o ecrã e,
+// já com a fotografia do ponto seguinte, volta a fechar para a caixa
+const smooth = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+function PromiseOpen({ p, box, at, from, to }) {
+  const W = 0.075;
+  const g = useTransform(p, [at - W, at, at + W], [0, 1, 0]);
+  const clip = useTransform(g, (v) => {
+    const e = smooth(Math.max(0, Math.min(1, v)));
+    return box ? `inset(${box.t * (1 - e)}px ${box.r * (1 - e)}px ${box.b * (1 - e)}px ${box.l * (1 - e)}px)` : "inset(50% 50% 50% 50%)";
+  });
+  const show = useTransform(p, [at - W, at - W + 0.002, at + W - 0.002, at + W], [0, 1, 1, 0]);
+  const before = useTransform(p, [at - 0.001, at + 0.001], [1, 0]);
+  const scale = useTransform(g, [0, 1], [1.12, 1]);
+  return (
+    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ clipPath: clip, opacity: show }} aria-hidden="true">
+      <motion.img src={to} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale }} />
+      <motion.img src={from} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ scale, opacity: before }} />
+    </motion.div>
+  );
+}
+
 export function MonoStatement() {
   const ref = useRef(null);
+  const boxRef = useRef(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const n = PROMISE.length;
+  const box = useBox(boxRef);
   return (
-    <section ref={ref} className="relative h-[320vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="relative h-[360vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
       <h2 className="sr-only">{PROMISE.map((x) => plain(x.t)).join(" ")}</h2>
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
+      <div data-promise-stick className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
           <span>A nossa promessa</span>
           <PromiseCount p={p} n={n} />
@@ -197,12 +243,16 @@ export function MonoStatement() {
             <PromiseLine key={item.k} p={p} i={i} n={n} item={item} />
           ))}
           {/* fotografia pequena à direita, troca com a frase */}
-          <div className="absolute bottom-0 right-0 aspect-[3/4] w-[38vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(22vw,320px)] md:-translate-y-1/2">
+          <div ref={boxRef} className="absolute bottom-0 right-0 aspect-[3/4] w-[38vw] bg-neutral-200 md:bottom-auto md:top-1/2 md:w-[min(22vw,320px)] md:-translate-y-1/2">
             {PROMISE.map((item, i) => (
               <PromiseImage key={item.k} p={p} i={i} n={n} item={item} />
             ))}
           </div>
         </div>
+        {/* ao passar de um ponto para o seguinte, a fotografia abre e fecha */}
+        {PROMISE.slice(0, -1).map((item, i) => (
+          <PromiseOpen key={item.k} p={p} box={box} at={(i + 1) / n} from={item.img} to={PROMISE[i + 1].img} />
+        ))}
       </div>
     </section>
   );
