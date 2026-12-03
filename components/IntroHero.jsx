@@ -289,12 +289,8 @@ export function IntroHero() {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("qamar-intro") === "1";
-    } catch (e) {}
-    // ?intro no endereço volta a mostrar a entrada (útil para testar)
-    if (new URLSearchParams(window.location.search).has("intro")) seen = false;
+    // a entrada com o logótipo corre sempre que se abre a página inicial
+    const seen = false;
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia &&
