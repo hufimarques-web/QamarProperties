@@ -16,7 +16,7 @@ export function generateMetadata({ params }) {
     title: z.title,
     description: z.description,
     path: `${z.base}/${z.l.slug}`,
-    keywords: [`${INTENTS[INTENT].verbo.toLowerCase()} ${z.n}`, `imobiliária ${z.n}`, `casas ${z.n}`, `apartamentos ${z.n}`, `moradias ${z.n}`],
+    keywords: [`${INTENTS[INTENT].verbo.toLowerCase()} ${z.n}`, `gestão patrimonial ${z.n}`, `casas ${z.n}`, `apartamentos ${z.n}`, `moradias ${z.n}`],
   });
 }
 

@@ -23,7 +23,7 @@ export const metadata = {
   description:
     "Gestores patrimoniais e parceiros imobiliários em Aveiro para vender e comprar casa. Diga quanto quer receber: estudo de mercado, relatório da casa, orçamentos de obra e mais de 3 propostas em 30 dias, sem comissão a somar.",
   keywords: [
-    "imobiliária Aveiro",
+    "gestão patrimonial Aveiro",
     "vender casa Aveiro",
     "comprar casa Aveiro",
     "vender apartamento Aveiro",

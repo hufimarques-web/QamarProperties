@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 // Entrada (como na referência):
 // 1. ecrã preto, uma linha fina cresce ao centro e o QAMAR do logótipo, grande, aparece por cima;
-//    "Imobiliária · Aveiro" por baixo e, em baixo, "A carregar" → "Pronto";
+//    "Gestão patrimonial · Aveiro" por baixo e, em baixo, "A carregar" → "Pronto";
 // 2. a linha abre até às pontas e o vídeo abre a partir dela, como uma faixa que cresce
 //    (o preto parte-se em duas metades que fogem para cima e para baixo);
 // 3. ao mesmo tempo o QAMAR grande sobe e encolhe até ao lugar do logótipo da barra de cima.
@@ -100,7 +100,7 @@ export function IntroFilm({ onReveal, onDone }) {
         animate={{ opacity: step >= 2 ? 0 : 1 }}
         transition={{ duration: 0.6, delay: step >= 2 ? 0 : 1 }}
       >
-        Imobiliária · Aveiro
+        Gestão patrimonial · Aveiro
       </motion.p>
       <motion.p
         className="absolute inset-x-0 bottom-[8vh] text-center text-[10px] font-medium uppercase tracking-[0.42em] text-white/50"
