@@ -210,8 +210,10 @@ function useFrame(box, g) {
 // passagem entre dois pontos: a fotografia do ponto atual abre até encher o ecrã; já
 // quase inteira, a seguinte sobe de baixo como uma cortina, inclinada em 3D e a assentar,
 // enquanto a anterior recua e escurece; depois volta a fechar para a caixa
+// metade da passagem (abrir ou fechar), em fração do caminho dos três pontos
+const OPEN_W = 0.12;
 function PromiseOpen({ p, box, at, from, to }) {
-  const W = 0.09; // secção mais curta: a janela da passagem é proporcionalmente maior
+  const W = OPEN_W;
   const SWAP = 0.03; // a troca acontece com a fotografia entre ~85% e 100% aberta
   const g = useTransform(p, [at - W, at, at + W], [0, 1, 0]);
   const frame = useFrame(box, g);
@@ -247,9 +249,9 @@ function PromiseOpen({ p, box, at, from, to }) {
 
 // no fim, a última fotografia abre até encher o ecrã e fica assim até a secção seguinte entrar
 function PromiseEnd({ p, box, src }) {
-  const g = useTransform(p, [0.86, 0.98], [0, 1]);
+  const g = useTransform(p, [0.8, 0.95], [0, 1]);
   const frame = useFrame(box, g);
-  const show = useTransform(p, [0.859, 0.861], [0, 1]);
+  const show = useTransform(p, [0.799, 0.801], [0, 1]);
   return (
     <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ ...frame, opacity: show }} aria-hidden="true">
       <img src={src} alt="" className="h-full w-full object-cover" />
@@ -265,10 +267,13 @@ export function MonoStatement() {
   const p = useSpring(raw, { stiffness: 140, damping: 32, mass: 0.35, restDelta: 0.0005 });
   const n = PROMISE.length;
   const box = useBox(boxRef);
-  // os três pontos usam os primeiros 85% do caminho; o resto é a última fotografia a abrir
-  const q = useTransform(p, [0, 0.85], [0, 1]);
+  // os três pontos usam os primeiros 80% do caminho; o resto é a última fotografia a abrir.
+  // A primeira frase já chega acesa, por isso o caminho começa logo onde a fotografia
+  // começa a crescer (Q0): ao primeiro scroll, a fotografia já está a abrir
+  const Q0 = 1 / n - OPEN_W;
+  const q = useTransform(p, [0, 0.8], [Q0, 1]);
   return (
-    <section ref={ref} className="relative h-[270vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="relative h-[250vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
       <h2 className="sr-only">{PROMISE.map((x) => plain(x.t)).join(" ")}</h2>
       <div data-promise-stick className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
