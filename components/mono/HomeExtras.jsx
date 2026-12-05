@@ -207,18 +207,40 @@ function useFrame(box, g) {
   return { scale, x, y };
 }
 
-// passagem entre dois pontos: a fotografia do ponto atual abre até encher o ecrã e,
-// já com a fotografia do ponto seguinte, volta a fechar para a caixa
+// passagem entre dois pontos: a fotografia do ponto atual abre até encher o ecrã; já
+// quase inteira, a seguinte sobe de baixo como uma cortina, inclinada em 3D e a assentar,
+// enquanto a anterior recua e escurece; depois volta a fechar para a caixa
 function PromiseOpen({ p, box, at, from, to }) {
   const W = 0.075;
+  const SWAP = 0.03; // a troca acontece com a fotografia entre ~85% e 100% aberta
   const g = useTransform(p, [at - W, at, at + W], [0, 1, 0]);
   const frame = useFrame(box, g);
   const show = useTransform(p, [at - W, at - W + 0.002, at + W - 0.002, at + W], [0, 1, 1, 0]);
-  const before = useTransform(p, [at - 0.001, at + 0.001], [1, 0]);
+  const m = useTransform(p, [at - SWAP, at + SWAP], [0, 1]);
+  const mk = useTransform(m, (v) => smooth(v));
+  // fotografia anterior: recua e escurece
+  const oldScale = useTransform(mk, [0, 1], [1, 0.9]);
+  const oldY = useTransform(mk, [0, 1], ["0%", "-6%"]);
+  const shade = useTransform(mk, [0, 1], [0, 0.55]);
+  // fotografia seguinte: cortina de baixo para cima, inclinada e a assentar
+  const clip = useTransform(mk, (v) => `inset(${(1 - v) * 100}% 0% 0% 0%)`);
+  const newScale = useTransform(mk, [0, 1], [1.22, 1]);
+  const newRot = useTransform(mk, [0, 1], [14, 0]);
+  const newY = useTransform(mk, [0, 1], ["12%", "0%"]);
   return (
-    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ ...frame, opacity: show }} aria-hidden="true">
-      <img src={to} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <motion.img src={from} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: before }} />
+    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#0A0A0A]" style={{ ...frame, opacity: show }} aria-hidden="true">
+      <motion.div className="absolute inset-0" style={{ scale: oldScale, y: oldY }}>
+        <img src={from} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
+      </motion.div>
+      <motion.div className="absolute inset-0 overflow-hidden" style={{ clipPath: clip }}>
+        <motion.img
+          src={to}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ scale: newScale, rotateX: newRot, y: newY, transformPerspective: 1100, transformOrigin: "50% 100%" }}
+        />
+      </motion.div>
     </motion.div>
   );
 }

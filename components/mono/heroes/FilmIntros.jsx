@@ -48,21 +48,21 @@ function Swiss({ ready }) {
         </motion.div>
       </div>
       <div aria-hidden="true" className="absolute inset-x-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] font-semibold uppercase leading-[0.8] md:inset-x-[4vw] md:bottom-[14vh] text-[min(56px,calc((100vw-40px)/7.7))] md:text-[clamp(40px,min(6vw,11vh),112px)]" style={{ letterSpacing: "-0.055em" }}>
-        <Rise ready={ready} delay={0.12} className="pt-[0.14em]">
-          O comprador
+        {/* telemóvel: três linhas certas; computador: duas */}
+        <Rise ready={ready} delay={0.12} className="pt-[0.14em] md:hidden">
+          + de 3
         </Rise>
-        {/* telemóvel: três linhas certas (sem a frase partir sozinha a meio) */}
         <Rise ready={ready} delay={0.22} className="pt-[0.14em] md:hidden">
-          já vem a
+          propostas
         </Rise>
-        <Rise ready={ready} delay={0.32} className="pt-[0.14em] md:hidden">
-          caminho.
+        <Rise ready={ready} delay={0.12} className="hidden pt-[0.14em] md:block">
+          + de 3 propostas
         </Rise>
-        <Rise ready={ready} delay={0.22} className="hidden pt-[0.14em] md:block">
-          já vem a caminho.
+        <Rise ready={ready} delay={0.32} className="pt-[0.14em]">
+          em 30 dias.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>
-          Trazemos à sua porta compradores com crédito já simulado. Mais de 3 propostas em 30 dias, sem comissão a somar.
+          Trazemos à sua porta compradores com crédito já simulado, sem comissão a somar.
         </motion.p>
       </div>
     </div>

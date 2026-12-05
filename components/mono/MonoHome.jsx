@@ -637,7 +637,7 @@ const FOOT = [
 
 export function MonoFooter() {
   return (
-    <footer data-hide-cta className="bg-white px-4 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
+    <footer data-hide-cta className="overflow-x-clip bg-white px-4 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
@@ -687,8 +687,9 @@ export function MonoFooter() {
         </nav>
         <p
           aria-hidden="true"
-          className="q3d-rise-soft pointer-events-none mt-14 select-none text-center font-light leading-[0.8] text-[#0A0A0A]"
-          style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "24vw", letterSpacing: "0.01em" }}
+          // ocupa a largura toda do ecrã (sai do contentor de 1400px), para ficar sempre ao centro
+          className="q3d-rise-soft pointer-events-none mt-14 select-none whitespace-nowrap text-center font-light leading-[0.8] text-[#0A0A0A]"
+          style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "24vw", letterSpacing: "0.01em", textIndent: "0.01em", marginInline: "calc(50% - 50vw)" }}
         >
           QAMAR
         </p>
