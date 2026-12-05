@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useInView, useSpring } from "framer-motion";
 import { SANS } from "./heroes/sans";
 
 // Duas secções da página inicial trazidas do redesenho (melhorias-site):
@@ -211,7 +211,7 @@ function useFrame(box, g) {
 // quase inteira, a seguinte sobe de baixo como uma cortina, inclinada em 3D e a assentar,
 // enquanto a anterior recua e escurece; depois volta a fechar para a caixa
 function PromiseOpen({ p, box, at, from, to }) {
-  const W = 0.075;
+  const W = 0.09; // secção mais curta: a janela da passagem é proporcionalmente maior
   const SWAP = 0.03; // a troca acontece com a fotografia entre ~85% e 100% aberta
   const g = useTransform(p, [at - W, at, at + W], [0, 1, 0]);
   const frame = useFrame(box, g);
@@ -260,13 +260,15 @@ function PromiseEnd({ p, box, src }) {
 export function MonoStatement() {
   const ref = useRef(null);
   const boxRef = useRef(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // o scroll da roda chega aos saltos: uma mola leve torna o movimento contínuo
+  const p = useSpring(raw, { stiffness: 140, damping: 32, mass: 0.35, restDelta: 0.0005 });
   const n = PROMISE.length;
   const box = useBox(boxRef);
   // os três pontos usam os primeiros 85% do caminho; o resto é a última fotografia a abrir
   const q = useTransform(p, [0, 0.85], [0, 1]);
   return (
-    <section ref={ref} className="relative h-[420vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="relative h-[270vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
       <h2 className="sr-only">{PROMISE.map((x) => plain(x.t)).join(" ")}</h2>
       <div data-promise-stick className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
