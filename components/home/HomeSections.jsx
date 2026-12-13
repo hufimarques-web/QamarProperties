@@ -231,7 +231,7 @@ function Panel({ s, i, total }) {
       <div className="absolute inset-0" style={next ? { animationTimeline: next } : undefined} {...(next ? { className: "q3d-panel-out absolute inset-0" } : {})}>
         {/* sobe inclinado e endireita-se ao entrar */}
         <div className={`absolute inset-0 ${i > 0 ? "q3d-panel-in" : ""}`} style={i > 0 ? { animationTimeline: own } : undefined}>
-          <img {...rimg(s.src)} alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover" />
+          <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>

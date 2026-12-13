@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
+import { img as rimg } from "@/lib/img";
 
 // Topo "filme": vídeo em ecrã inteiro, parado no primeiro plano, com o título.
 // Basta um gesto de scroll (roda, trackpad, dedo ou tecla) e o vídeo corre até ao
@@ -15,7 +16,9 @@ import { FILM_INTROS } from "./FilmIntros";
 
 const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
-const VIDEO = "/video/hero.mp4";
+// só os primeiros 13 s (a passagem acaba aos 12,5 s), sem som; 720p no telemóvel, 1080p no computador
+const VIDEO_SM = "/video/hero-720.mp4";
+const VIDEO_LG = "/video/hero-1080.mp4";
 const POSTER = "/video/hero-poster.jpg";
 // último plano do vídeo (a sala): no fim encolhe até à fotografia de "A nossa promessa"
 const END_FRAME = "/video/hero-end.jpg";
@@ -61,6 +64,11 @@ export function HeroFilm({ ready = true }) {
   const landRef = useRef(null); // imagem fixa que faz a passagem do vídeo para a caixa
   const shadeRef = useRef(null);
   const [landing, setLanding] = useState(false);
+  const [src, setSrc] = useState(null); // escolhido no cliente, conforme o ecrã
+  const [frameReady, setFrameReady] = useState(false); // o vídeo já tem imagem: esconde a capa
+  useEffect(() => {
+    setSrc(window.matchMedia("(max-width: 767px)").matches ? VIDEO_SM : VIDEO_LG);
+  }, []);
 
   const phaseAt = useRef(0); // quando mudou de fase (para ignorar a inércia do gesto anterior)
   const set = (p) => {
@@ -131,6 +139,9 @@ export function HeroFilm({ ready = true }) {
     const start = () => {
       if (phaseRef.current !== "idle") return;
       if (reduced) return finish();
+      // rede lenta (telemóvel): se o vídeo ainda não tem dados para tocar, não prende a página
+      // à espera dele, segue logo para a secção seguinte
+      if (v.readyState < 3) return finish();
       set("playing");
       startedAt.current = performance.now();
       const r = sref.current.getBoundingClientRect();
@@ -139,8 +150,19 @@ export function HeroFilm({ ready = true }) {
       v.playbackRate = RATE;
       v.play().catch(finish);
       // timeupdate só chega ~4 vezes por segundo: mede mais vezes para parar no sítio certo
+      let lastT = -1;
+      let lastMove = performance.now();
       const watch = () => {
         if (phaseRef.current !== "playing") return;
+        // se o vídeo encravar (a carregar) mais de 0,7 s, não deixa a página parada
+        const now = performance.now();
+        if (v.currentTime !== lastT) {
+          lastT = v.currentTime;
+          lastMove = now;
+        } else if (now - lastMove > 700) {
+          finish();
+          return;
+        }
         onTime();
         requestAnimationFrame(watch);
       };
@@ -345,7 +367,17 @@ export function HeroFilm({ ready = true }) {
             animate={{ scale: phase === "idle" && ready ? 1.07 : 1 }}
             transition={{ duration: phase === "idle" ? 22 : 1.2, ease: phase === "idle" ? "linear" : EASE }}
           >
-            <video ref={vref} src={VIDEO} poster={POSTER} muted playsInline preload="auto" className="h-full w-full object-cover" />
+            <video ref={vref} src={src || undefined} muted playsInline preload="auto" onLoadedData={() => setFrameReady(true)} className="h-full w-full object-cover" />
+            {/* capa (o primeiro plano do vídeo), no tamanho certo para cada ecrã, até o vídeo ter imagem */}
+            <img
+              {...rimg(POSTER)}
+              loading="eager"
+              fetchPriority="high"
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
+              style={{ opacity: frameReady ? 0 : 1 }}
+            />
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/80 md:via-black/10 md:to-black/70" />
           {/* computador: sombra suave à esquerda, onde está o texto */}

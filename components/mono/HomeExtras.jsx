@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView, useSpring } from "framer-motion";
 import { SANS } from "./heroes/sans";
+import { img as rimg } from "@/lib/img";
 
 // Duas secções da página inicial trazidas do redesenho (melhorias-site):
 // 1. A promessa: três frases em serifa presas ao scroll, com barras, notas e fotografia.
@@ -139,7 +140,7 @@ function PromiseImage({ p, i, n, item }) {
   const opacity = useTransform(p, at, ops);
   return (
     <motion.div className="absolute inset-0 overflow-hidden" style={{ opacity }}>
-      <img src={item.img} alt="" className="h-full w-full object-cover" />
+      <img {...rimg(item.img)} alt="" className="h-full w-full object-cover" />
     </motion.div>
   );
 }
@@ -232,12 +233,12 @@ function PromiseOpen({ p, box, at, from, to }) {
   return (
     <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#0A0A0A]" style={{ ...frame, opacity: show }} aria-hidden="true">
       <motion.div className="absolute inset-0" style={{ scale: oldScale, y: oldY }}>
-        <img src={from} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <img {...rimg(from)} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
       </motion.div>
       <motion.div className="absolute inset-0 overflow-hidden" style={{ clipPath: clip }}>
         <motion.img
-          src={to}
+          {...rimg(to)}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           style={{ scale: newScale, rotateX: newRot, y: newY, transformPerspective: 1100, transformOrigin: "50% 100%" }}
@@ -254,7 +255,7 @@ function PromiseEnd({ p, box, src }) {
   const show = useTransform(p, [0.799, 0.801], [0, 1]);
   return (
     <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" style={{ ...frame, opacity: show }} aria-hidden="true">
-      <img src={src} alt="" className="h-full w-full object-cover" />
+      <img {...rimg(src)} alt="" className="h-full w-full object-cover" />
     </motion.div>
   );
 }
@@ -340,7 +341,7 @@ function MadeRow({ m, i, active, onActive }) {
           transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
         >
           <motion.img
-            src={m.src}
+            {...rimg(m.src, "(min-width: 768px) 50vw, 100vw")}
             alt={m.alt}
             loading="lazy"
             className="h-full w-full object-cover"
@@ -404,7 +405,7 @@ export function MonoGallery() {
               {MADE.map((m, i) => (
                 <motion.img
                   key={m.src}
-                  src={m.src}
+                  {...rimg(m.src, "(min-width: 768px) 50vw, 100vw")}
                   alt={m.alt}
                   loading={i ? "lazy" : "eager"}
                   className="absolute inset-0 h-full w-full object-cover"
@@ -456,7 +457,7 @@ export function HomeVip() {
         >
           <div className="aspect-[4/3] overflow-hidden">
             <motion.img
-              src="/real/sala-janelas.jpg"
+              {...rimg("/real/sala-janelas.jpg", "(min-width: 768px) 50vw, 100vw")}
               alt="Sala com janelas grandes"
               loading="lazy"
               className="h-full w-full object-cover"
