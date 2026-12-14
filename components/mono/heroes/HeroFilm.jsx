@@ -16,8 +16,7 @@ import { img as rimg } from "@/lib/img";
 
 const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
-// só os primeiros 13 s (a passagem acaba aos 12,5 s), sem som; 720p no telemóvel, 1080p no computador
-const VIDEO_SM = "/video/hero-720.mp4";
+// só os primeiros 13 s (a passagem acaba aos 12,5 s), sem som; só no computador
 const VIDEO_LG = "/video/hero-1080.mp4";
 const POSTER = "/video/hero-poster.jpg";
 // último plano do vídeo (a sala): no fim encolhe até à fotografia de "A nossa promessa"
@@ -67,7 +66,8 @@ export function HeroFilm({ ready = true }) {
   const [src, setSrc] = useState(null); // escolhido no cliente, conforme o ecrã
   const [frameReady, setFrameReady] = useState(false); // o vídeo já tem imagem: esconde a capa
   useEffect(() => {
-    setSrc(window.matchMedia("(max-width: 767px)").matches ? VIDEO_SM : VIDEO_LG);
+    // telemóvel: o topo é o HeroMobile (fotografia com movimento); o vídeo é só no computador
+    if (!window.matchMedia("(max-width: 767px)").matches) setSrc(VIDEO_LG);
   }, []);
 
   const phaseAt = useRef(0); // quando mudou de fase (para ignorar a inércia do gesto anterior)
@@ -80,6 +80,7 @@ export function HeroFilm({ ready = true }) {
   useEffect(() => {
     const v = vref.current;
     if (!v) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return; // sem vídeo nem scroll preso no telemóvel
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     new Image().src = END_FRAME;
 
@@ -340,7 +341,7 @@ export function HeroFilm({ ready = true }) {
       id="hero-desktop"
       data-hide-cta
       data-hide-nav={phase === "done" || phase === "leaving" || phase === "left" || phase === "gliding" ? "dark" : "light"}
-      className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
+      className="mono-root relative hidden h-[100svh] min-h-[600px] overflow-hidden text-white md:block md:h-screen"
       style={{ fontFamily: SANS, backgroundColor: closed || phase === "gliding" || phase === "left" ? CREAM : "#221A16", transition: "background-color 0.6s" }}
     >
       {/* vídeo: no fecho encolhe para um retângulo e depois para uma faixa no topo */}

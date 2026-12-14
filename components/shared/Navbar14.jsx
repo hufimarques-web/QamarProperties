@@ -32,7 +32,8 @@ function useNavbar() {
   useEffect(() => {
     const onScroll = () => {
       setIsScrolled(window.scrollY > 24);
-      const h = document.querySelector("[data-hide-nav]");
+      // o topo visível (no telemóvel e no computador são secções diferentes)
+      const h = [...document.querySelectorAll("[data-hide-nav]")].find((el) => el.getClientRects().length > 0);
       setHasFilm(!!h);
       setOverHero(!!h && window.scrollY <= 24 && h.getBoundingClientRect().bottom > 72);
       setHeroTone(h && h.dataset.hideNav === "light" ? "light" : "dark");
