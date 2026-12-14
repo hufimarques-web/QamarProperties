@@ -25,7 +25,7 @@ const PEOPLE = [
   {
     initial: "AQ",
     img: "/ilustracoes/equipa-financeiro.jpg",
-    name: "André Barbosa Queiroz",
+    name: "André Barbosa Queirós",
     role: "Gestor financeiro e de processos",
     text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
   },

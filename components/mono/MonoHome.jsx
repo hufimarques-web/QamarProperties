@@ -202,7 +202,7 @@ export function MonoCards() {
 const FOUNDERS = [
   {
     initials: "AQ",
-    name: "André Barbosa Queiroz",
+    name: "André Barbosa Queirós",
     role: "Fundador · Finanças e processos",
     text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
     img: null,
