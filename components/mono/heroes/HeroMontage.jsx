@@ -9,8 +9,9 @@ import { img as rimg } from "@/lib/img";
 // Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 13 s em loop,
 // sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor,
 // uma cozinha e uma sala (cortes de ~3 s com fundido curto).
-// Duas versões: vertical 540x960 (~1 MB) no telemóvel e horizontal 1920x1080 no computador,
-// em AV1 (~5,1 MB, nítido) com H.264 (~8,8 MB) para os browsers sem AV1; cada ecrã pede só a sua. Nunca é pedida com poupança de dados ou
+// Duas versões, cada ecrã pede só a sua: vertical no telemóvel (AV1 1080x1920 ~4,2 MB, ou
+// H.264 720x1280 ~4,4 MB nos browsers sem AV1) e horizontal 1920x1080 no computador
+// (AV1 ~7 MB, ou H.264 ~8,8 MB). Nunca é pedida com poupança de dados ou
 // "reduzir movimento"; até ter imagem fica a capa (o primeiro plano).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
 // Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
@@ -19,7 +20,10 @@ import { img as rimg } from "@/lib/img";
 const EASE = [0.16, 1, 0.3, 1];
 const POSTER_M = "/video/aveiro-mobile.jpg";
 const POSTER_D = "/video/aveiro-montagem-h.jpg";
-const VIDEO_M = "/video/aveiro-montagem.mp4";
+const VIDEO_M = [
+  { src: "/video/aveiro-montagem-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/aveiro-montagem.mp4", type: "video/mp4" },
+];
 const VIDEO_D = [
   { src: "/video/aveiro-montagem-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
   { src: "/video/aveiro-montagem-h.mp4", type: "video/mp4" },
