@@ -7,14 +7,14 @@ import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
 // Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 12 s em loop,
-// sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor,
-// uma cozinha e uma sala (cortes de ~2,4 s com fundido curto; a TV da sala aparece desligada).
+// sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor
+// e uma cozinha (cortes de ~3 s com fundido curto).
 // Duas versões: vertical 540x960 (~0,9 MB) no telemóvel e horizontal 1920x1080 no computador,
 // em AV1 (~4,7 MB, nítido) com H.264 (~7,3 MB) para os browsers sem AV1; cada ecrã pede só a sua. Nunca é pedida com poupança de dados ou
 // "reduzir movimento"; até ter imagem fica a capa (o primeiro plano).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
 // Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
-// Cá Bảo 40187585 e 41352461, Fernanda Neitzel 36030668.
+// Cá Bảo 40187585 e 41352461.
 
 const EASE = [0.16, 1, 0.3, 1];
 const POSTER_M = "/video/aveiro-mobile.jpg";
