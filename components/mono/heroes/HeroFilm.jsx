@@ -370,7 +370,10 @@ export function HeroFilm({ ready = true }) {
           >
             <video ref={vref} src={src || undefined} muted playsInline preload="auto" onLoadedData={() => setFrameReady(true)} className="h-full w-full object-cover" />
             {/* capa (o primeiro plano do vídeo), no tamanho certo para cada ecrã, até o vídeo ter imagem */}
-            <img
+            <picture>
+              {/* no telemóvel esta secção está escondida: não descarrega a capa */}
+              <source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+              <img
               {...rimg(POSTER)}
               loading="eager"
               fetchPriority="high"
@@ -379,6 +382,7 @@ export function HeroFilm({ ready = true }) {
               className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
               style={{ opacity: frameReady ? 0 : 1 }}
             />
+            </picture>
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/80 md:via-black/10 md:to-black/70" />
           {/* computador: sombra suave à esquerda, onde está o texto */}

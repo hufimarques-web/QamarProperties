@@ -2,20 +2,23 @@ import { Navbar14 } from "@/components/shared/Navbar14";
 import { IntroHero } from "@/components/IntroHero";
 import { InvestmentForm } from "@/components/inicio/InvestmentForm";
 import { MonoHome } from "@/components/mono/MonoHome";
-import ReactDOM from "react-dom";
 import { img as rimg } from "@/lib/img";
 
-// primeiro plano do vídeo do topo, pedido logo no início do HTML (LCP)
+// capa do topo, pedida logo no início do HTML (LCP): no computador o primeiro plano do
+// vídeo da casa, no telemóvel Aveiro visto do ar (cada ecrã pede só a sua)
 const POSTER = "/video/hero-poster.jpg";
+const POSTER_M = "/video/aveiro-mobile.jpg";
 
 // Página inicial ao estilo Emaar (igual no computador e no telemóvel), com scroll sempre nativo:
 // topo num ecrã, capítulos escuros e as etapas em painéis empilhados (sticky do próprio browser).
 export default function Page() {
   // a capa no tamanho certo para cada ecrã (a mesma que o <img> do topo pede)
   const cover = rimg(POSTER);
-  ReactDOM.preload(cover.src, { as: "image", fetchPriority: "high", imageSrcSet: cover.srcSet, imageSizes: cover.sizes });
+  const coverM = rimg(POSTER_M);
   return (
     <div>
+      <link rel="preload" as="image" media="(min-width: 768px)" fetchPriority="high" href={cover.src} imageSrcSet={cover.srcSet} imageSizes={cover.sizes} />
+      <link rel="preload" as="image" media="(max-width: 767px)" fetchPriority="high" href={coverM.src} imageSrcSet={coverM.srcSet} imageSizes={coverM.sizes} />
       <Navbar14 />
       <IntroHero />
       {/* Formulário: só o modal (abre a partir dos botões, no telemóvel e no computador) */}
