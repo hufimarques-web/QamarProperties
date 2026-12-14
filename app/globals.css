@@ -661,3 +661,49 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 :is(h1, h2, h3) :is(em, .italic) { color: #93664C; }
 :is(.bg-black, .bg-mocha, .bg-camurca, [class*="bg-[#221A16]"], [class*="bg-[#4E3D33]"], .text-white) :is(h1, h2, h3) :is(em, .italic),
 :is(h1, h2, h3).text-white :is(em, .italic) { color: #D2A98A; }
+
+/* ── Silk: gradiente da marca, como seda (reflexo ouro rosé que passa devagar) ── */
+.silk-dark,
+.silk-light {
+  isolation: isolate;
+}
+/* o reflexo precisa de um pai posicionado: quem não é absolute fica relative */
+.silk-dark:not(.absolute):not(.fixed),
+.silk-light:not(.absolute):not(.fixed) {
+  position: relative;
+}
+.silk-dark {
+  background:
+    radial-gradient(110% 70% at 12% 0%, rgba(210, 169, 138, 0.22), transparent 58%),
+    radial-gradient(90% 70% at 100% 100%, rgba(168, 148, 130, 0.2), transparent 62%),
+    linear-gradient(158deg, #2B211C 0%, #221A16 42%, #3A2D26 72%, #4E3D33 100%);
+}
+.silk-light {
+  background:
+    radial-gradient(100% 70% at 85% 0%, rgba(228, 186, 158, 0.42), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, rgba(210, 169, 138, 0.22), transparent 62%),
+    linear-gradient(160deg, #F8F4EF 0%, #F5F0EA 45%, #EFE4D9 100%);
+}
+/* o reflexo: uma faixa de luz larga e suave que atravessa a superfície */
+.silk-dark::before,
+.silk-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(228, 186, 158, 0.16) 45%, rgba(255, 255, 255, 0.07) 50%, rgba(228, 186, 158, 0.12) 55%, transparent 70%);
+  background-size: 250% 250%;
+  animation: silkSheen 14s ease-in-out infinite alternate;
+}
+.silk-light::before {
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 46%, rgba(228, 186, 158, 0.25) 52%, transparent 68%);
+  background-size: 250% 250%;
+}
+@keyframes silkSheen {
+  from { background-position: 100% 0%; }
+  to { background-position: 0% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .silk-dark::before, .silk-light::before { animation: none; }
+}

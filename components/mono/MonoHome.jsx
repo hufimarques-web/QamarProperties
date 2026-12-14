@@ -133,7 +133,7 @@ const CARDS = [
 // Três cartões lado a lado (empilhados no telemóvel): sem faixa a deslizar, tudo à vista
 export function MonoCards() {
   return (
-    <section className="relative bg-[#221A16] px-4 py-20 text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="silk-dark px-4 py-20 text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
@@ -190,6 +190,108 @@ export function MonoCards() {
             );
           })}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ── 5a. Quem somos: os fundadores ──
+// Fotografias e vídeos de apresentação ainda por chegar: quando chegarem, basta pôr o
+// caminho em `img` (ex.: "/equipa/andre.jpg") e em `video` (ex.: "/video/andre.mp4").
+// Até lá fica o monograma sobre o gradiente silk (nunca uma fotografia de outra pessoa).
+const FOUNDERS = [
+  {
+    initials: "AQ",
+    name: "André Barbosa Queiroz",
+    role: "Fundador · Finanças e processos",
+    text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
+    img: null,
+    video: null,
+  },
+  {
+    initials: "HM",
+    name: "Hugo Marques",
+    role: "Fundador · Compradores e visitas",
+    text: "Base de compradores, visitas acompanhadas, propostas e negociação até ao CPCV.",
+    img: null,
+    video: null,
+  },
+];
+
+function FounderMedia({ f }) {
+  const [play, setPlay] = useState(false);
+  if (f.video && play) {
+    return <video src={f.video} poster={f.img || undefined} controls autoPlay playsInline className="absolute inset-0 h-full w-full object-cover" />;
+  }
+  return (
+    <>
+      {f.img ? (
+        <img {...rimg(f.img, "(min-width: 768px) 40vw, 92vw")} alt={f.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
+      ) : (
+        <div className="silk-dark absolute inset-0 flex items-center justify-center">
+          <span className="select-none font-light text-[#E4BA9E]/80" style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(88px, 12vw, 170px)", letterSpacing: "0.02em" }}>
+            {f.initials}
+          </span>
+          <span className="absolute bottom-5 left-5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#A89482]">Fotografia em breve</span>
+        </div>
+      )}
+      {f.video && (
+        <button
+          type="button"
+          onClick={() => setPlay(true)}
+          className="absolute bottom-5 right-5 flex items-center gap-3 rounded-full bg-[#D2A98A] py-2.5 pl-3 pr-5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#221A16] transition-colors hover:bg-[#E4BA9E]"
+        >
+          <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-[#221A16] text-[10px] text-[#F5F0EA]">▶</span>
+          Ver apresentação
+        </button>
+      )}
+    </>
+  );
+}
+
+export function MonoFounders() {
+  return (
+    <section id="quem-somos" className="silk-light scroll-mt-20 px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px]">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div>
+            <Eyebrow>Quem somos</Eyebrow>
+            <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
+              Os <em className="not-italic">fundadores.</em>
+            </h2>
+          </div>
+          <p className="max-w-md text-[15px] leading-relaxed text-[#4E3D33] md:text-[16px]">
+            Uma casa é o património de uma família. Por isso é tratada por quem dá a cara: cada venda passa pelas nossas mãos, do
+            estudo de mercado à escritura.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-2 md:gap-6">
+          {FOUNDERS.map((f, i) => (
+            <motion.article
+              key={f.name}
+              className="group"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] shadow-[0_30px_60px_-30px_rgba(78,61,51,0.45)] md:aspect-[5/6]">
+                <FounderMedia f={f} />
+              </div>
+              <div className="mt-5 flex flex-col gap-1">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#93664C]">{f.role}</p>
+                <h3 className="text-[24px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[28px]">{f.name}</h3>
+                <p className="mt-1 max-w-[46ch] text-[15px] leading-relaxed text-[#4E3D33]">{f.text}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <Link href="/equipe" className="mt-12 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
+          <span className="block h-px w-10 bg-[#221A16]" />
+          Conhecer a equipa toda
+        </Link>
       </div>
     </section>
   );
@@ -403,7 +505,7 @@ export function MonoQuote() {
   const [typed, setTyped] = useState(false);
   const imgIn = useInView(ref, { once: true, amount: 0.15 });
   return (
-    <section ref={ref} data-hide-cta className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-black py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
+    <section ref={ref} data-hide-cta className="silk-dark flex min-h-[100svh] items-center justify-center overflow-hidden py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
       <motion.img
         {...rimg("/real/aveiro-canal-dourado.jpg")}
         alt="Canal de Aveiro com luz dourada"
@@ -699,6 +801,7 @@ export function MonoHome() {
       <SimSection />
       <GrowScene />
       <MonoCards />
+      <MonoFounders />
       <HomeVip />
       <MonoPeople />
       <MonoStats />

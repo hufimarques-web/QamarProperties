@@ -1,19 +1,21 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
-// Topo do telemóvel: fotografia parada em ecrã inteiro (como a Emaar) com movimento 3D.
-// Ao abrir, a fotografia assenta (vem inclinada e de perto); parada, aproxima-se muito
-// devagar; com o scroll (sempre livre, nada fica preso) inclina-se para trás e afasta-se,
-// enquanto o título sobe mais depressa e desaparece.
+// Topo do telemóvel, como a Emaar: vídeo vertical em ecrã inteiro, a tocar em loop, sem som.
+// Ao abrir, o vídeo assenta (vem inclinado e de perto); com o scroll (sempre livre, nada
+// fica preso) inclina-se para trás e afasta-se, enquanto o título sobe e desaparece.
+// Até o vídeo ter imagem (ou com rede lenta / poupança de dados) fica a fotografia.
 
 const EASE = [0.16, 1, 0.3, 1];
 // o mesmo plano que abre o vídeo no computador, centrado na oliveira e na porta
 const PHOTO = "/video/hero-poster.jpg";
+// a visita à casa, em vertical (540×960, 7 s, 1 MB), feita a partir do vídeo do computador
+const VIDEO = "/video/hero-mobile.mp4";
 
 export function HeroMobile({ ready = true }) {
   const ref = useRef(null);
@@ -27,6 +29,14 @@ export function HeroMobile({ ready = true }) {
   const shade = useTransform(p, [0, 0.8], [0, 0.55]);
   const textY = useTransform(p, [0, 1], [0, reduced ? 0 : -160]);
   const textO = useTransform(p, [0, 0.45], [1, 0]);
+  // o vídeo só é pedido no telemóvel (no computador esta secção está escondida)
+  const [src, setSrc] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const saver = navigator.connection && navigator.connection.saveData;
+    if (small && !saver && !reduced) setSrc(VIDEO);
+  }, [reduced]);
 
   return (
     <section
@@ -52,17 +62,29 @@ export function HeroMobile({ ready = true }) {
             transition={{ duration: 2.4, ease: EASE }}
             style={{ transformPerspective: 1100 }}
           >
-            {/* parada: aproxima-se e desliza muito devagar (dá vida sem distrair) */}
-            <motion.img
+            {/* fotografia: aparece logo e fica enquanto o vídeo não tem imagem */}
+            <img
               {...rimg(PHOTO)}
               loading="eager"
               fetchPriority="high"
               alt="Terraço coberto de uma casa com oliveira e sofás, ao fim da tarde"
               className="absolute inset-0 h-full w-full object-cover"
               style={{ objectPosition: "36% 50%" }}
-              animate={ready && !reduced ? { scale: [1, 1.09], x: ["0%", "-2.5%"] } : { scale: 1, x: "0%" }}
-              transition={{ duration: 18, ease: "linear", repeat: Infinity, repeatType: "mirror" }}
             />
+            {src && (
+              <video
+                src={src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                onPlaying={() => setPlaying(true)}
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+                style={{ opacity: playing ? 1 : 0 }}
+              />
+            )}
           </motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/85" />
           <div className="absolute inset-0" style={{ background: "radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(34,26,22,0.45) 100%)" }} />
