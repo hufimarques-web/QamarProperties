@@ -10,7 +10,7 @@ import { img as rimg } from "@/lib/img";
 // 2. Valorizar: lista numerada do que produzimos, com a imagem presa ao lado.
 
 const EASE = [0.16, 1, 0.3, 1];
-const INK = "#0A0A0A";
+const INK = "#221A16";
 
 const openSeller = () => window.dispatchEvent(new Event("open-investment-form"));
 const openSim = () => window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }));
@@ -91,7 +91,7 @@ function PromiseLine({ p, i, n, item }) {
     <motion.div className="absolute inset-x-0 top-[6%] md:top-1/2 md:-translate-y-1/2" style={{ opacity }} aria-hidden={i > 0}>
       <motion.div style={{ y }}>
         <h2
-          className="max-w-[13ch] leading-[1.02] text-[#1A1714] md:max-w-[15ch]"
+          className="max-w-[13ch] leading-[1.02] text-[#221A16] md:max-w-[15ch]"
           style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(48px, 6.6vw, 124px)" }}
         >
           {words.map((w, k) =>
@@ -114,7 +114,7 @@ function PromiseLine({ p, i, n, item }) {
             )
           )}
         </h2>
-        <motion.p className="mt-8 max-w-[44ch] text-[15px] leading-relaxed text-[#6B645C] md:mt-10 md:text-[17px]" style={{ opacity: noteOpacity }}>
+        <motion.p className="mt-8 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-10 md:text-[17px]" style={{ opacity: noteOpacity }}>
           {item.d}
         </motion.p>
       </motion.div>
@@ -147,11 +147,11 @@ function PromiseImage({ p, i, n, item }) {
 
 function PromiseBar({ p, i, n, item }) {
   const width = useTransform(p, [i / n, (i + 1) / n], ["0%", "100%"]);
-  const color = useTransform(p, [i / n - 0.001, i / n], ["#A3A3A3", "#0A0A0A"]);
+  const color = useTransform(p, [i / n - 0.001, i / n], ["#A89482", "#221A16"]);
   return (
     <div>
       <div className="relative h-px bg-neutral-200">
-        <motion.div className="absolute inset-y-0 left-0 bg-[#0A0A0A]" style={{ width }} />
+        <motion.div className="absolute inset-y-0 left-0 bg-[#221A16]" style={{ width }} />
       </div>
       <motion.p className="mt-3 flex gap-3 text-[12px] font-medium md:text-[13px]" style={{ color }}>
         <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -231,7 +231,7 @@ function PromiseOpen({ p, box, at, from, to }) {
   const newRot = useTransform(mk, [0, 1], [14, 0]);
   const newY = useTransform(mk, [0, 1], ["12%", "0%"]);
   return (
-    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#0A0A0A]" style={{ ...frame, opacity: show }} aria-hidden="true">
+    <motion.div className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#221A16]" style={{ ...frame, opacity: show }} aria-hidden="true">
       <motion.div className="absolute inset-0" style={{ scale: oldScale, y: oldY }}>
         <img {...rimg(from)} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <motion.div className="absolute inset-0 bg-black" style={{ opacity: shade }} />
@@ -274,7 +274,7 @@ export function MonoStatement() {
   const Q0 = 1 / n - OPEN_W;
   const q = useTransform(p, [0, 0.8], [Q0, 1]);
   return (
-    <section ref={ref} className="relative h-[250vh] bg-[#F5F3EE]" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="relative h-[250vh] bg-[#F5F0EA]" style={{ fontFamily: SANS }}>
       <h2 className="sr-only">{PROMISE.map((x) => plain(x.t)).join(" ")}</h2>
       <div data-promise-stick className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-24 md:h-screen md:px-[5vw] md:pb-24 md:pt-28">
         <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
@@ -357,12 +357,12 @@ function MadeRow({ m, i, active, onActive }) {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
       >
-        <span className={`w-10 shrink-0 text-[13px] tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#0A0A0A]" : "text-neutral-400"}`}>
+        <span className={`w-10 shrink-0 text-[13px] tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#221A16]" : "text-neutral-400"}`}>
           {String(i + 1).padStart(2, "0")}
         </span>
         <div>
           <h3
-            className={`font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-500 ${on ? "text-[#0A0A0A]" : "text-[#0A0A0A] md:text-neutral-300"}`}
+            className={`font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-500 ${on ? "text-[#221A16]" : "text-[#221A16] md:text-neutral-300"}`}
             style={{ fontSize: "clamp(30px, 3.6vw, 58px)" }}
           >
             {m.t}
@@ -382,7 +382,7 @@ export function MonoGallery() {
   const [active, setActive] = useState(0);
   const onActive = React.useCallback((i) => setActive(i), []);
   return (
-    <section className="bg-white px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-7">
@@ -401,7 +401,7 @@ export function MonoGallery() {
         <div className="mt-14 grid grid-cols-1 md:mt-24 md:grid-cols-12 md:gap-10">
           {/* imagem presa: revela-se de baixo para cima a cada linha */}
           <div className="hidden md:col-span-6 md:block">
-            <div className="sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F2F1EE]">
+            <div className="sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F5F0EA]">
               {MADE.map((m, i) => (
                 <motion.img
                   key={m.src}
@@ -418,7 +418,7 @@ export function MonoGallery() {
                   style={{ zIndex: i }}
                 />
               ))}
-              <div className="absolute bottom-0 left-0 z-10 flex items-center gap-3 bg-white px-4 py-3 text-[12px] font-medium tabular-nums text-[#0A0A0A]">
+              <div className="absolute bottom-0 left-0 z-10 flex items-center gap-3 bg-white px-4 py-3 text-[12px] font-medium tabular-nums text-[#221A16]">
                 <span>{String(active + 1).padStart(2, "0")}</span>
                 <span className="h-px w-8 bg-neutral-300" />
                 <span className="text-neutral-400">{String(MADE.length).padStart(2, "0")}</span>
@@ -446,7 +446,7 @@ export function MonoGallery() {
 export function HomeVip() {
   const E = [0.16, 1, 0.3, 1];
   return (
-    <section className="bg-[#F5F3EE] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-[#F5F0EA] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12 md:gap-16">
         <motion.div
           className="md:col-span-6"
@@ -479,17 +479,17 @@ export function HomeVip() {
             <span className="h-px w-8 bg-neutral-400" />
             Lista VIP
           </p>
-          <h2 className="mt-5 leading-[1.02] text-[#0A0A0A]" style={{ fontFamily: PSERIF, fontSize: "clamp(38px, 4.6vw, 76px)" }}>
+          <h2 className="mt-5 leading-[1.02] text-[#221A16]" style={{ fontFamily: PSERIF, fontSize: "clamp(38px, 4.6vw, 76px)" }}>
             Veja as casas <em className="italic">antes de todos.</em>
           </h2>
           <p className="mt-6 max-w-[42ch] text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
             Deixe o seu contacto e o que procura. Quando entra uma casa assim, enviamos-lha antes de chegar aos portais, com o dossier completo. Sem custos para quem compra.
           </p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href="/lista-vip#inscricao" className="btn-lux btn-lux--solid-dark btn-lux--block-mobile">
+            <a href="/lista-vip#inscricao" className="btn-lux btn-lux--rose btn-lux--block-mobile">
               Entrar na lista VIP
             </a>
-            <a href="/lista-vip" className="text-[13px] text-neutral-500 underline underline-offset-4 hover:text-[#0A0A0A]">
+            <a href="/lista-vip" className="text-[13px] text-neutral-500 underline underline-offset-4 hover:text-[#221A16]">
               Como funciona
             </a>
           </div>

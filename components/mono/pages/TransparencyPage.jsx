@@ -120,14 +120,14 @@ export function TransparencyPage() {
       <Section>
         <SectionHead eyebrow="Em cada casa, por escrito" title={<>Vermelho e amarelo.</>}>
           <p className="text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
-            <span className="font-medium text-[#0A0A0A]">Vermelho:</span> recomendamos não avançar.{" "}
-            <span className="font-medium text-[#0A0A0A]">Amarelo:</span> avançar, mas com condições.
+            <span className="font-medium text-[#221A16]">Vermelho:</span> recomendamos não avançar.{" "}
+            <span className="font-medium text-[#221A16]">Amarelo:</span> avançar, mas com condições.
           </p>
         </SectionHead>
         <div className="mt-14 border-t border-neutral-300 md:mt-20">
           {ROWS.map((r, i) => (
             <motion.div key={r.area} className="grid grid-cols-1 gap-5 border-b border-neutral-300 py-8 md:grid-cols-12 md:gap-10 md:py-10" {...fadeUp(i * 0.05)}>
-              <p className="text-[26px] font-medium tracking-[-0.025em] text-[#0A0A0A] md:col-span-3 md:text-[32px]">{r.area}</p>
+              <p className="text-[26px] font-medium tracking-[-0.025em] text-[#221A16] md:col-span-3 md:text-[32px]">{r.area}</p>
               <div className="md:col-span-4 md:col-start-5">
                 <Dot color="bg-red-600" label="Vermelho" />
                 <p className="mt-2 text-[15px] leading-relaxed text-neutral-700">{r.red}</p>
@@ -160,7 +160,7 @@ export function TransparencyPage() {
           <div key={o.q} className="flex h-[46vh] w-[78vw] shrink-0 flex-col justify-between border-t border-neutral-300 pt-6 md:h-[50vh] md:w-[26vw] md:pr-6">
             <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")} / {String(OBJECTIONS.length).padStart(2, "0")}</p>
             <div>
-              <p className="text-[30px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[36px]">{o.q}</p>
+              <p className="text-[30px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">{o.q}</p>
               <p className="mt-4 text-[15px] leading-relaxed text-neutral-600">{o.a}</p>
             </div>
           </div>

@@ -20,7 +20,7 @@ function Crumbs({ items }) {
           <li key={it.href} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden="true">/</span>}
             {i < items.length - 1 ? (
-              <Link href={it.href} className="transition-colors hover:text-[#0A0A0A]">
+              <Link href={it.href} className="transition-colors hover:text-[#221A16]">
                 {it.name}
               </Link>
             ) : (
@@ -39,7 +39,7 @@ function Section({ s, i }) {
   return (
     <motion.section className="border-t border-neutral-200 py-10 md:py-12" {...fadeUp(0)}>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
-        <h2 className="q3d-title text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:col-span-4 md:text-[32px]">{s.h}</h2>
+        <h2 className="q3d-title text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#221A16] md:col-span-4 md:text-[32px]">{s.h}</h2>
         <div className="md:col-span-7 md:col-start-6">
           {s.p?.map((t, k) => (
             <p key={k} className="mb-4 text-[17px] leading-relaxed text-neutral-600 last:mb-0">
@@ -50,7 +50,7 @@ function Section({ s, i }) {
             <ul className="space-y-3">
               {s.list.map((t, k) => (
                 <li key={k} className="flex gap-3 text-[17px] leading-relaxed text-neutral-600">
-                  <span aria-hidden="true" className="mt-[11px] block h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A0A0A]" />
+                  <span aria-hidden="true" className="mt-[11px] block h-1.5 w-1.5 shrink-0 rounded-full bg-[#221A16]" />
                   <span>{t}</span>
                 </li>
               ))}
@@ -63,7 +63,7 @@ function Section({ s, i }) {
                   key={l.href}
                   href={l.href}
                   {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
-                  className="border border-neutral-300 px-4 py-2 text-[14px] text-[#0A0A0A] transition-colors hover:border-[#0A0A0A]"
+                  className="border border-neutral-300 px-4 py-2 text-[14px] text-[#221A16] transition-colors hover:border-[#221A16]"
                 >
                   {l.label}
                   {l.external ? " ↗" : " →"}
@@ -81,11 +81,11 @@ function Faqs({ faqs }) {
   return (
     <section className="border-t border-neutral-200 py-10 md:py-12">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
-        <h2 className="q3d-title text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:col-span-4 md:text-[32px]">Perguntas frequentes</h2>
+        <h2 className="q3d-title text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-[#221A16] md:col-span-4 md:text-[32px]">Perguntas frequentes</h2>
         <div className="border-t border-neutral-200 md:col-span-7 md:col-start-6">
           {faqs.map((f) => (
             <details key={f.q} className="group border-b border-neutral-200">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A] [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium tracking-[-0.01em] text-[#221A16] [&::-webkit-details-marker]:hidden">
                 <h3 className="font-medium">{f.q}</h3>
                 <span aria-hidden="true" className="text-2xl font-light text-neutral-500 transition-transform duration-300 group-open:rotate-45">
                   +
@@ -113,7 +113,7 @@ function Related({ groups }) {
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
-                    className="flex items-center justify-between gap-4 py-3 text-[15px] text-[#0A0A0A] transition-colors hover:text-neutral-500"
+                    className="flex items-center justify-between gap-4 py-3 text-[15px] text-[#221A16] transition-colors hover:text-neutral-500"
                   >
                     <span>
                       {l.label}
@@ -134,7 +134,7 @@ function Related({ groups }) {
 function Cta({ intent }) {
   const buy = intent === "comprar";
   return (
-    <section className="mt-6 grid grid-cols-1 gap-8 bg-[#0A0A0A] p-8 text-white md:grid-cols-12 md:p-14">
+    <section className="mt-6 grid grid-cols-1 gap-8 bg-[#221A16] p-8 text-white md:grid-cols-12 md:p-14">
       <div className="md:col-span-7">
         <Eyebrow light>{buy ? "Comprar com a Qamar" : "Vender com a Qamar"}</Eyebrow>
         <p className="mt-5 font-medium leading-[1.05] tracking-[-0.03em]" style={{ fontSize: "clamp(34px, 4vw, 60px)" }}>
@@ -166,13 +166,13 @@ function Cta({ intent }) {
 export function ContentPage({ crumbs, eyebrow, title, lead, answer, img, imgAlt = "", tool, sections = [], faqs = [], related = [], intent = "vender", updated, children }) {
   return (
     <MonoPage buyer={intent === "comprar"}>
-      <article className="bg-white px-4 pb-16 pt-28 md:px-[5vw] md:pb-24 md:pt-36" style={{ fontFamily: SANS }}>
+      <article className="bg-leite px-4 pb-16 pt-28 md:px-[5vw] md:pb-24 md:pt-36" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px]">
           <Crumbs items={crumbs} />
           <div className="mt-8 grid grid-cols-1 items-end gap-10 md:mt-12 md:grid-cols-12">
             <header className={`q-rise ${img ? "md:col-span-7" : "md:col-span-9"}`}>
               {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-              <h1 className="mt-5 font-medium leading-[1] tracking-[-0.04em] text-[#0A0A0A]" style={{ fontSize: "clamp(40px, 5.2vw, 88px)" }}>
+              <h1 className="mt-5 font-medium leading-[1] tracking-[-0.04em] text-[#221A16]" style={{ fontSize: "clamp(40px, 5.2vw, 88px)" }}>
                 {title}
               </h1>
               {lead && <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-neutral-600 md:text-[20px]">{lead}</p>}
@@ -180,15 +180,15 @@ export function ContentPage({ crumbs, eyebrow, title, lead, answer, img, imgAlt 
             </header>
             {img && (
               <div className="q-rise q-rise--late md:col-span-4 md:col-start-9">
-                <img {...rimg(img)} alt={imgAlt} className="aspect-square w-full rounded-[3px] bg-[#F4F3F0] object-cover" />
+                <img {...rimg(img)} alt={imgAlt} className="aspect-square w-full rounded-[3px] bg-[#F5F0EA] object-cover" />
               </div>
             )}
           </div>
 
           {answer && (
-            <div className="q-rise q-rise--late mt-12 border-l-2 border-[#0A0A0A] bg-[#F4F3F0] px-6 py-5 md:mt-16 md:px-8 md:py-7">
+            <div className="q-rise q-rise--late mt-12 border-l-2 border-[#221A16] bg-[#F5F0EA] px-6 py-5 md:mt-16 md:px-8 md:py-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Resposta rápida</p>
-              <p className="mt-3 text-[18px] leading-relaxed text-[#0A0A0A] md:text-[20px]">{answer}</p>
+              <p className="mt-3 text-[18px] leading-relaxed text-[#221A16] md:text-[20px]">{answer}</p>
             </div>
           )}
 

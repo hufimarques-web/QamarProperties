@@ -16,7 +16,7 @@ import { img as rimg } from "@/lib/img";
 // branco, Inter, muito espaço, imagens grandes e transições presas ao scroll.
 
 const EASE = [0.16, 1, 0.3, 1];
-const INK = "#0A0A0A";
+const INK = "#221A16";
 
 const openSeller = () => window.dispatchEvent(new Event("open-investment-form"));
 const openSim = () => window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }));
@@ -59,7 +59,7 @@ const DELIVERABLES = [
 
 export function MonoGallery() {
   return (
-    <section className="relative z-10 bg-[#F3F1EC] pb-20 md:pb-32">
+    <section className="relative z-10 bg-[#F5F0EA] pb-20 md:pb-32">
       {/* telemóvel: o título fica e os pontos passam para o lado com o scroll; computador: grelha */}
       <HRow
         name="--deliv"
@@ -82,8 +82,8 @@ export function MonoGallery() {
                   Para além da fotografia e das plantas, cada casa leva o relatório do seu estado e os orçamentos de obra. O comprador
                   decide com toda a informação, e a venda avança com mais segurança e rapidez. Tudo por nossa conta.
                 </p>
-                <Link href="/oportunidade" className="mt-6 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#0A0A0A] md:mt-8">
-                  <span className="block h-px w-10 bg-[#0A0A0A]" />
+                <Link href="/oportunidade" className="mt-6 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16] md:mt-8">
+                  <span className="block h-px w-10 bg-[#221A16]" />
                   Ver o dossier da casa
                 </Link>
               </div>
@@ -98,7 +98,7 @@ export function MonoGallery() {
           >
             <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
             <div className="mt-4 md:mt-0">
-              <p className="text-[19px] font-medium tracking-[-0.01em] text-[#0A0A0A] md:text-[17px]">{d.t}</p>
+              <p className="text-[19px] font-medium tracking-[-0.01em] text-[#221A16] md:text-[17px]">{d.t}</p>
               <p className="mt-2 text-[15px] leading-relaxed text-neutral-600 md:mt-1.5 md:text-[14px]">{d.d}</p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export function MonoGallery() {
       <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
         <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:mt-16 md:auto-rows-[clamp(200px,19vw,290px)] md:grid-cols-4 md:gap-4">
           {TILES.map((t, i) => (
-            <figure key={t.src} className={`q3d-rise group relative overflow-hidden rounded-[2px] bg-[#E9E6DF] ${t.cls}`}>
+            <figure key={t.src} className={`q3d-rise group relative overflow-hidden rounded-[2px] bg-[#E8DFD6] ${t.cls}`}>
               <img
                 {...rimg(t.src)}
                 alt={t.alt}
@@ -124,96 +124,74 @@ export function MonoGallery() {
 }
 
 // ── 5. Três cartões (como "Compact / Standard / Premium") ──
-// Cartão que se inclina em 3D a seguir o rato (só no computador; no telemóvel fica parado)
-function TiltCard({ children, className = "" }) {
-  const rx = useSpring(0, { stiffness: 160, damping: 18 });
-  const ry = useSpring(0, { stiffness: 160, damping: 18 });
-  const onMove = (e) => {
-    if (e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 12);
-    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 10);
-  };
-  const reset = () => {
-    rx.set(0);
-    ry.set(0);
-  };
-  return (
-    <div className={className} style={{ perspective: 1000 }}>
-      <motion.div style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }} onPointerMove={onMove} onPointerLeave={reset}>
-        {children}
-      </motion.div>
-    </div>
-  );
-}
-
 const CARDS = [
-  { title: "Vender", alt: "Ilustração 3D de notas e moedas com uma chave: vender a casa pelo valor que quer receber", text: "Diga quanto quer receber. Valor líquido, sem comissão.", meta: "0 € comissão", img: "/ilustracoes/porta-vender.jpg", action: openSeller },
-  { title: "Comprar", alt: "Ilustração 3D de uma casa nova com a chave à porta: comprar casa em Aveiro", text: "Casas antes dos portais, com o crédito já simulado.", meta: "Base de compradores", img: "/ilustracoes/porta-comprar.jpg", href: "/oportunidades" },
-  { title: "Fazer as contas", alt: "Ilustração 3D de uma calculadora: simular quanto recebe na venda", text: "Quanto recebe pela sua casa, ao euro?", meta: "Simulador", img: "/ilustracoes/porta-contas.jpg", action: openSim },
+  { n: "01", title: "Vender", text: "Diga quanto quer receber. Fixamos o valor líquido antes de começar, sem comissão a somar.", meta: "0 € de comissão", cta: "Dizer o meu valor", action: openSeller },
+  { n: "02", title: "Comprar", text: "Casas antes dos portais, para quem já tem o crédito simulado. Entre na base de compradores.", meta: "Base de compradores", cta: "Ver oportunidades", href: "/oportunidades" },
+  { n: "03", title: "Fazer as contas", text: "Quanto recebe pela sua casa, ao euro, comparado com o modelo habitual de comissão.", meta: "Simulador", cta: "Simular agora", action: openSim },
 ];
 
+// Três cartões lado a lado (empilhados no telemóvel): sem faixa a deslizar, tudo à vista
 export function MonoCards() {
   return (
-    <HRow
-      name="--doors"
-      n={CARDS.length}
-      className="bg-[#0B0B0B] text-white"
-      style={{ fontFamily: SANS }}
-      head={
-        <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-12 md:pt-28">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-            <div>
-              <Eyebrow light>Por onde começar</Eyebrow>
-              <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
-                Três portas de entrada.
-              </h2>
-            </div>
-            <p className="q-hrow-lead max-w-sm text-[15px] leading-relaxed text-white/70 md:text-[16px]">
-              Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
-            </p>
+    <section className="relative bg-[#221A16] px-4 py-20 text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px]">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div>
+            <Eyebrow light>Por onde começar</Eyebrow>
+            <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-white" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
+              Três portas de <em className="not-italic">entrada.</em>
+            </h2>
           </div>
+          <p className="max-w-sm text-[15px] leading-relaxed text-[#A89482] md:text-[16px]">
+            Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
+          </p>
         </div>
-      }
-    >
-      {CARDS.map((c) => {
-        const inner = (
-          <>
-            <div className="relative overflow-hidden rounded-[3px] bg-[#F4F3F0]">
-              <img
-                {...rimg(c.img, "(min-width: 768px) 34vw, 80vw")}
-                alt={c.alt}
-                loading="lazy"
-                className="aspect-square max-h-[34svh] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05] md:aspect-[5/4] md:max-h-[52vh]"
-              />
-            </div>
-            <div className="mt-4 flex items-start justify-between gap-6 text-left md:mt-5">
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/60">{c.meta}</p>
-                <h3 className="mt-2 text-[22px] font-medium tracking-[-0.01em] text-white md:text-[24px]">{c.title}</h3>
-                <p className="mt-1.5 max-w-[32ch] text-[14px] leading-relaxed text-white/65">{c.text}</p>
-              </div>
-              <span aria-hidden="true" className="mt-7 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-colors group-hover:bg-white group-hover:text-[#0A0A0A]">
-                →
-              </span>
-            </div>
-          </>
-        );
-        return (
-          <TiltCard key={c.title} className="q-hrow-item">
-            {c.href ? (
-              <Link href={c.href} className="group block">
-                {inner}
-              </Link>
-            ) : (
-              <button type="button" onClick={c.action} className="group block w-full">
-                {inner}
-              </button>
-            )}
-          </TiltCard>
-        );
-      })}
-    </HRow>
+
+        <div className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-3 md:gap-5">
+          {CARDS.map((c, i) => {
+            const inner = (
+              <>
+                <div className="flex items-start justify-between">
+                  <span className="text-[13px] font-medium tabular-nums tracking-[0.2em] text-[#D2A98A]">{c.n}</span>
+                  <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A89482]">{c.meta}</span>
+                </div>
+                <h3 className="mt-14 font-medium leading-[1.02] tracking-[-0.025em] text-white md:mt-20" style={{ fontSize: "clamp(30px, 2.6vw, 44px)" }}>
+                  {c.title}
+                </h3>
+                <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[#F5F0EA]/75">{c.text}</p>
+                <span className="mt-10 flex items-center justify-between border-t border-[#A89482]/30 pt-5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#F5F0EA] transition-colors duration-500 group-hover:text-[#D2A98A]">
+                  {c.cta}
+                  <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full border border-[#A89482]/50 text-[15px] transition-all duration-500 group-hover:border-[#D2A98A] group-hover:bg-[#D2A98A] group-hover:text-[#221A16]">
+                    →
+                  </span>
+                </span>
+              </>
+            );
+            const cls =
+              "group flex h-full w-full flex-col rounded-[18px] border border-[#A89482]/15 bg-[#4E3D33] p-6 text-left transition-[transform,border-color,background-color] duration-500 ease-out hover:-translate-y-1 hover:border-[#D2A98A]/60 hover:bg-[#56443A] md:p-8";
+            return (
+              <motion.div
+                key={c.title}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
+              >
+                {c.href ? (
+                  <Link href={c.href} className={cls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <button type="button" onClick={c.action} className={cls}>
+                    {inner}
+                  </button>
+                )}
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -229,7 +207,7 @@ export function MonoPeople() {
     <HRow
       name="--people"
       n={MOMENTS.length}
-      className="bg-white"
+      className="bg-leite"
       style={{ fontFamily: SANS }}
       head={
         <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-12 md:pt-28">
@@ -258,7 +236,7 @@ export function MonoPeople() {
             />
           </div>
           <figcaption className="mt-4">
-            <p className="text-[18px] font-medium tracking-[-0.015em] text-[#0A0A0A] md:text-[20px]">{m.t}</p>
+            <p className="text-[18px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[20px]">{m.t}</p>
             <p className="mt-1 text-[14px] leading-relaxed text-neutral-500">{m.d}</p>
           </figcaption>
         </figure>
@@ -318,10 +296,10 @@ export function MonoStats() {
   const rowRef = useRef(null);
   const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
   return (
-    <section ref={ref} className="bg-[#F3F1EC] px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="bg-[#F5F0EA] px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <motion.div className="mx-auto max-w-2xl text-center" {...fadeUp()}>
         <Eyebrow>Gestores patrimoniais</Eyebrow>
-        <h2 className="q3d-title mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
+        <h2 className="q3d-title mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
           Uma forma diferente de vender.
         </h2>
         <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600">
@@ -336,13 +314,13 @@ export function MonoStats() {
             {...fadeUp(i * 0.12)}
           >
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{s.k}</p>
-            <p className="mt-4 font-normal tracking-[-0.03em] text-[#0A0A0A]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
+            <p className="mt-4 font-normal tracking-[-0.03em] text-[#221A16]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
               <StatValue stat={s} delay={0.15 + i * 0.18} />
             </p>
             {/* linha que se desenha por baixo do número */}
             <motion.span
               aria-hidden="true"
-              className="mx-auto mt-5 block h-px w-12 origin-left bg-[#0A0A0A]"
+              className="mx-auto mt-5 block h-px w-12 origin-left bg-[#221A16]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: rowInView ? 1 : 0 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.18 }}
@@ -480,7 +458,7 @@ export function MonoLinks() {
     { t: "Comprar casa em", base: "/comprar-casa", all: "Todas as zonas", items: CONCELHOS },
   ];
   return (
-    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-5">
@@ -497,17 +475,17 @@ export function MonoLinks() {
         <div className="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-3">
           {cols.map((c) => (
             <div key={c.t}>
-              <p className="text-[13px] font-medium text-[#0A0A0A]">{c.t}</p>
+              <p className="text-[13px] font-medium text-[#221A16]">{c.t}</p>
               <ul className="mt-4 grid grid-cols-2 gap-x-4 border-t border-neutral-200">
                 {c.items.map((l) => (
                   <li key={l.slug} className="q3d-rise-soft border-b border-neutral-200">
-                    <Link href={`${c.base}/${l.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#0A0A0A]">
+                    <Link href={`${c.base}/${l.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]">
                       {l.nome}
                     </Link>
                   </li>
                 ))}
                 <li className="border-b border-neutral-200">
-                  <Link href={c.base} className="block py-2.5 text-[14px] font-medium text-[#0A0A0A]">
+                  <Link href={c.base} className="block py-2.5 text-[14px] font-medium text-[#221A16]">
                     {c.all} →
                   </Link>
                 </li>
@@ -515,11 +493,11 @@ export function MonoLinks() {
             </div>
           ))}
           <div>
-            <p className="text-[13px] font-medium text-[#0A0A0A]">Ferramentas grátis</p>
+            <p className="text-[13px] font-medium text-[#221A16]">Ferramentas grátis</p>
             <ul className="mt-4 border-t border-neutral-200">
               {TOOLS.map((t) => (
                 <li key={t.slug} className="q3d-rise-soft border-b border-neutral-200">
-                  <Link href={`/ferramentas/${t.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#0A0A0A]">
+                  <Link href={`/ferramentas/${t.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]">
                     {t.nome}
                   </Link>
                 </li>
@@ -537,7 +515,7 @@ export function MonoFaq() {
   const [open, setOpen] = useState(0);
   const list = faqs.slice(0, 6);
   return (
-    <section className="bg-white px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-12">
         <motion.div className="md:col-span-4" {...fadeUp()}>
           <Eyebrow>Perguntas</Eyebrow>
@@ -546,7 +524,7 @@ export function MonoFaq() {
             <br />
             claras.
           </h2>
-          <Link href="/perguntas-frequentes" className="btn-lux btn-lux--link mt-8 text-[#0A0A0A]">
+          <Link href="/perguntas-frequentes" className="btn-lux btn-lux--link mt-8 text-[#221A16]">
             Todas as perguntas
           </Link>
         </motion.div>
@@ -561,7 +539,7 @@ export function MonoFaq() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-6 py-5 text-left md:py-6"
                 >
-                  <span className="text-[16px] font-medium md:text-[18px] tracking-[-0.01em] text-[#0A0A0A]">{f.q}</span>
+                  <span className="text-[16px] font-medium md:text-[18px] tracking-[-0.01em] text-[#221A16]">{f.q}</span>
                   <span className={`text-2xl font-light text-neutral-500 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
                 </button>
                 <AnimatePresence initial={false}>
@@ -637,7 +615,7 @@ const FOOT = [
 
 export function MonoFooter() {
   return (
-    <footer data-hide-cta className="overflow-x-clip bg-white px-4 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
+    <footer data-hide-cta className="overflow-x-clip bg-leite px-4 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
@@ -649,19 +627,19 @@ export function MonoFooter() {
           </div>
           {FOOT.map((c) => (
             <div key={c.t} className="q3d-rise-soft col-span-1 md:col-span-2">
-              <p className="text-[13px] font-medium text-[#0A0A0A]">{c.t}</p>
+              <p className="text-[13px] font-medium text-[#221A16]">{c.t}</p>
               <ul className="mt-5 space-y-3">
                 {c.l.map((l) => (
                   <li key={l.label} className="break-words text-[14px] text-neutral-500">
                     {l.onClick ? (
-                      <button type="button" onClick={l.onClick} className="text-left transition-colors hover:text-[#0A0A0A]">
+                      <button type="button" onClick={l.onClick} className="text-left transition-colors hover:text-[#221A16]">
                         {l.label}
                       </button>
                     ) : l.href ? (
                       <a
                         href={l.href}
                         {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="transition-colors hover:text-[#0A0A0A]"
+                        className="transition-colors hover:text-[#221A16]"
                       >
                         {l.label}
                       </a>
@@ -675,11 +653,11 @@ export function MonoFooter() {
           ))}
         </div>
         <nav aria-label="Zonas" className="mt-14 border-t border-neutral-200 pt-6 text-[12px] leading-relaxed text-neutral-600 md:mt-20">
-          <span className="font-medium text-[#0A0A0A]">Vender e comprar casa em: </span>
+          <span className="font-medium text-[#221A16]">Vender e comprar casa em: </span>
           {CONCELHOS.map((l, i) => (
             <React.Fragment key={l.slug}>
               {i > 0 && " · "}
-              <Link href={`/vender-casa/${l.slug}`} className="transition-colors hover:text-[#0A0A0A]">
+              <Link href={`/vender-casa/${l.slug}`} className="transition-colors hover:text-[#221A16]">
                 {l.nome}
               </Link>
             </React.Fragment>
@@ -688,7 +666,7 @@ export function MonoFooter() {
         <p
           aria-hidden="true"
           // ocupa a largura toda do ecrã (sai do contentor de 1400px), para ficar sempre ao centro
-          className="q3d-rise-soft pointer-events-none mt-14 select-none whitespace-nowrap text-center font-light leading-[0.8] text-[#0A0A0A]"
+          className="q3d-rise-soft pointer-events-none mt-14 select-none whitespace-nowrap text-center font-light leading-[0.8] text-[#221A16]"
           style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "24vw", letterSpacing: "0.01em", textIndent: "0.01em", marginInline: "calc(50% - 50vw)" }}
         >
           QAMAR
@@ -696,7 +674,7 @@ export function MonoFooter() {
         <div className="mt-6 flex flex-col items-center gap-3 border-t border-neutral-200 pt-6 text-center text-[12px] text-neutral-600 md:flex-row md:justify-center md:gap-6">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
           <span aria-hidden="true" className="hidden text-neutral-300 md:inline">·</span>
-          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="transition-colors hover:text-[#0A0A0A]">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="transition-colors hover:text-[#221A16]">
             Voltar ao topo ↑
           </a>
         </div>

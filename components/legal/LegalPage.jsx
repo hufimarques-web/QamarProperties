@@ -28,17 +28,17 @@ export function LegalPage({ eyebrow = "Informação legal", title, updated, intr
             transition={{ duration: 0.9, ease: EASE }}
           >
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="mt-5 font-medium leading-[1] tracking-[-0.035em] text-[#0A0A0A]" style={{ fontSize: "clamp(38px, 4vw, 64px)" }}>
+            <h1 className="mt-5 font-medium leading-[1] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(38px, 4vw, 64px)" }}>
               {title}
             </h1>
             {updated && <p className="mt-6 text-[13px] text-neutral-500">Última atualização: {updated}</p>}
             <nav className="mt-10 hidden border-t border-neutral-200 md:block" aria-label="Páginas legais">
               {LEGAL_LINKS.map((l) => (
-                <Link key={l.href} href={l.href} className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-500 transition-colors hover:text-[#0A0A0A]">
+                <Link key={l.href} href={l.href} className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-500 transition-colors hover:text-[#221A16]">
                   {l.label}
                 </Link>
               ))}
-              <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-500 transition-colors hover:text-[#0A0A0A]">
+              <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-500 transition-colors hover:text-[#221A16]">
                 Livro de Reclamações
               </a>
             </nav>
@@ -58,7 +58,7 @@ export function LegalPage({ eyebrow = "Informação legal", title, updated, intr
             )}
             {sections.map((sec) => (
               <section key={sec.h} className="mt-12 border-t border-neutral-200 pt-8">
-                <h2 className="text-[22px] font-medium tracking-[-0.02em] text-[#0A0A0A]">{sec.h}</h2>
+                <h2 className="text-[22px] font-medium tracking-[-0.02em] text-[#221A16]">{sec.h}</h2>
                 {sec.p?.map((t, i) => (
                   <p key={i} className="mt-4 text-[16px] leading-relaxed text-neutral-600">
                     {t}
@@ -68,7 +68,7 @@ export function LegalPage({ eyebrow = "Informação legal", title, updated, intr
                   <ul className="mt-4 space-y-2">
                     {sec.list.map((t, i) => (
                       <li key={i} className="flex gap-3 text-[16px] leading-relaxed text-neutral-600">
-                        <span aria-hidden="true" className="mt-[10px] block h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A0A0A]" />
+                        <span aria-hidden="true" className="mt-[10px] block h-1.5 w-1.5 shrink-0 rounded-full bg-[#221A16]" />
                         <span>{t}</span>
                       </li>
                     ))}

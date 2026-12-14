@@ -16,7 +16,7 @@ const dec = (s) => Number(String(s).replace(/\s/g, "").replace(",", ".")) || 0;
 
 const label = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600";
 const field =
-  "h-12 w-full border border-neutral-300 bg-white px-4 text-[17px] tabular-nums text-[#0A0A0A] outline-none transition-colors focus:border-[#0A0A0A]";
+  "h-12 w-full border border-neutral-300 bg-white px-4 text-[17px] tabular-nums text-[#221A16] outline-none transition-colors focus:border-[#221A16]";
 
 function Money({ id, label: l, value, onChange, hint }) {
   return (
@@ -55,7 +55,7 @@ function Choice({ label: l, value, options, onChange }) {
             type="button"
             aria-pressed={value === v}
             onClick={() => onChange(v)}
-            className={`min-h-[44px] border px-3 text-[14px] transition-colors ${value === v ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-neutral-300 text-[#0A0A0A] hover:border-[#0A0A0A]"}`}
+            className={`min-h-[44px] border px-3 text-[14px] transition-colors ${value === v ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 text-[#221A16] hover:border-[#221A16]"}`}
           >
             {t}
           </button>
@@ -67,12 +67,12 @@ function Choice({ label: l, value, options, onChange }) {
 
 function Row({ k, v, strong, neg, sub }) {
   return (
-    <div className={`flex items-baseline justify-between gap-6 border-b border-neutral-200 py-3 ${strong ? "text-[#0A0A0A]" : ""}`}>
+    <div className={`flex items-baseline justify-between gap-6 border-b border-neutral-200 py-3 ${strong ? "text-[#221A16]" : ""}`}>
       <span className={strong ? "text-[15px] font-medium" : "text-[14px] text-neutral-600"}>
         {k}
         {sub && <span className="block text-[12px] text-neutral-600">{sub}</span>}
       </span>
-      <span className={`shrink-0 tabular-nums ${strong ? "text-[22px] font-medium" : "text-[15px]"} ${neg ? "text-[#B0483B]" : ""}`}>{v}</span>
+      <span className={`shrink-0 tabular-nums ${strong ? "text-[22px] font-medium" : "text-[15px]"} ${neg ? "text-[#93664C]" : ""}`}>{v}</span>
     </div>
   );
 }
@@ -94,7 +94,7 @@ const openSeller = (detail = {}) => window.dispatchEvent(new CustomEvent("open-i
 // ── Quanto recebe na venda ──
 function ToolNet() {
   return (
-    <div className="border border-neutral-200 bg-[#FAF8F4] p-5 md:p-10">
+    <div className="border border-neutral-200 bg-[#F5F0EA] p-5 md:p-10">
       <NetSimulator idPrefix="tool-net" eyebrow="Simulador · Venda tradicional" onContinue={(sim) => openSeller({ simulacao: sim })} />
     </div>
   );
@@ -131,8 +131,8 @@ function ToolComissao() {
           <Row k="IVA a 23%" v={eur(iva)} />
           <Row k="Total que paga" v={eur(base + iva)} strong neg />
           <Row k="Fica para si (antes de outros custos)" v={eur(preco - base - iva)} />
-          <div className="mt-6 border border-neutral-200 bg-[#F4F3F0] p-4 text-[14px] leading-relaxed text-neutral-700">
-            <span className="font-medium text-[#0A0A0A]">Com a Qamar:</span> diz-nos quanto quer receber. Se vendermos por esse valor,
+          <div className="mt-6 border border-neutral-200 bg-[#F5F0EA] p-4 text-[14px] leading-relaxed text-neutral-700">
+            <span className="font-medium text-[#221A16]">Com a Qamar:</span> diz-nos quanto quer receber. Se vendermos por esse valor,
             não paga comissão. A nossa remuneração é só o que conseguirmos acima.
           </div>
         </>
@@ -206,7 +206,7 @@ function ToolEsforco() {
   const [outros, setOutros] = useState(0);
   const t = rendimento > 0 ? (prestacao + outros) / rendimento : 0;
   const max50 = Math.max(0, rendimento * 0.5 - outros);
-  const status = t <= 0.35 ? ["Confortável", "text-[#2F6B3F]"] : t <= 0.5 ? ["No limite do Banco de Portugal", "text-[#9A6B12]"] : ["Acima do limite", "text-[#B0483B]"];
+  const status = t <= 0.35 ? ["Confortável", "text-[#4E3D33]"] : t <= 0.5 ? ["No limite do Banco de Portugal", "text-[#93664C]"] : ["Acima do limite", "text-[#93664C]"];
   return (
     <Panel
       inputs={

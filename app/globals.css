@@ -4,12 +4,18 @@
 
 @layer base {
   :root {
-    --navy: #6B5B69;
-    --navy-deep: #4C3D4A;
-    --gold: #CBA94B;
-    --gold-light: #D4B97B;
-    --cream: #F5F2ED;
-    --ink: #1A1A1A;
+    --navy: #4E3D33;
+    --navy-deep: #4E3D33;
+    --gold: #D2A98A;
+    --gold-light: #D2A98A;
+    --cream: #F5F0EA;
+    --ink: #221A16;
+    --mocha: #221A16;
+    --camurca: #4E3D33;
+    --taupe: #A89482;
+    --leite: #F5F0EA;
+    --rose: #D2A98A;
+    --rose-deep: #93664C;
   }
 
   html {
@@ -44,7 +50,7 @@
   right: 0;
   z-index: 9999;
   height: 2px;
-  background: #CBA94B;
+  background: #D2A98A;
   animation: loadingLine 1.6s ease-in-out forwards;
   pointer-events: none;
 }
@@ -86,14 +92,14 @@
 
 /* ── Hero background image (with CSS gradient fallback) ───────────── */
 .hero-bg-img {
-  background-color: #6B5B69; /* navy-deep fallback colour */
+  background-color: #4E3D33; /* navy-deep fallback colour */
 }
 .hero-bg-fallback {
   background-image: linear-gradient(
     135deg,
-    #7C3AED 0%,
-    #F97316 45%,
-    #4C3D4A 100%
+    #221A16 0%,
+    #4E3D33 45%,
+    #4E3D33 100%
   ) !important;
 }
 
@@ -213,42 +219,53 @@ body.qamar-intro [data-nav-logo] {
 }
 
 .btn-lux--solid-light {
-  background: #f5f2ed;
-  color: #1c1719;
-  border-color: #f5f2ed;
+  background: #F5F0EA;
+  color: #221A16;
+  border-color: #F5F0EA;
 }
 .btn-lux--solid-light:hover {
   background: transparent;
-  color: #f5f2ed;
+  color: #F5F0EA;
 }
 .btn-lux--ghost-light {
   background: transparent;
-  color: #f5f2ed;
+  color: #F5F0EA;
   border-color: rgba(245, 242, 237, 0.4);
 }
 .btn-lux--ghost-light:hover {
-  background: #f5f2ed;
-  color: #1c1719;
-  border-color: #f5f2ed;
+  background: #F5F0EA;
+  color: #221A16;
+  border-color: #F5F0EA;
 }
 .btn-lux--solid-dark {
-  background: #1c1719;
-  color: #f5f2ed;
-  border-color: #1c1719;
+  background: #221A16;
+  color: #F5F0EA;
+  border-color: #221A16;
 }
 .btn-lux--solid-dark:hover {
   background: transparent;
-  color: #1c1719;
+  color: #221A16;
 }
 .btn-lux--ghost-dark {
   background: transparent;
-  color: #1c1719;
+  color: #221A16;
   border-color: rgba(28, 23, 25, 0.3);
 }
 .btn-lux--ghost-dark:hover {
-  background: #1c1719;
-  color: #f5f2ed;
-  border-color: #1c1719;
+  background: #221A16;
+  color: #F5F0EA;
+  border-color: #221A16;
+}
+/* Ouro rosé: só o botão principal (10 % da paleta) */
+.btn-lux--rose {
+  background: #D2A98A;
+  color: #221A16;
+  border-color: #D2A98A;
+}
+.btn-lux--rose:hover {
+  background: #E4BA9E;
+  border-color: #E4BA9E;
+  color: #221A16;
 }
 .btn-lux--link {
   min-height: 0;
@@ -556,9 +573,9 @@ figcaption {
 }
 
 /* ── Detalhes ── */
-::selection { background: #0a0a0a; color: #fff; }
-:focus-visible { outline: 1px solid #0a0a0a; outline-offset: 3px; }
-.bg-black :focus-visible, .bg-\[\#0B0B0B\] :focus-visible { outline-color: #fff; }
+::selection { background: #D2A98A; color: #221A16; }
+:focus-visible { outline: 1px solid #221A16; outline-offset: 3px; }
+.bg-black :focus-visible, .bg-\[\#221A16\] :focus-visible { outline-color: #fff; }
 .q-progress { transform: scaleX(0); }
 @supports (animation-timeline: scroll()) {
   .q-progress {
@@ -620,7 +637,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 }
 @media (min-width: 768px) {
   .q-hrow--m .q-hrow-view { max-width: 1400px; margin: 3.5rem auto 0; padding-inline: 5vw; }
-  .q-hrow--m .q-hrow-track { border-top: 1px solid #e5e5e5; }
+  .q-hrow--m .q-hrow-track { border-top: 1px solid #E8DFD6; }
 }
 /* telemóvel: o cartão inteiro (imagem + texto) cabe entre o menu e a barra de baixo */
 @supports (animation-timeline: view()) {
@@ -638,3 +655,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
     .q-hrow-stick h2 { font-size: 30px !important; }
   }
 }
+
+/* ── Paleta da marca: a palavra-chave de cada título em ouro rosé ──
+   sobre claro o tom escuro (#93664C), sobre escuro e fotografia o claro */
+:is(h1, h2, h3) :is(em, .italic) { color: #93664C; }
+:is(.bg-black, .bg-mocha, .bg-camurca, [class*="bg-[#221A16]"], [class*="bg-[#4E3D33]"], .text-white) :is(h1, h2, h3) :is(em, .italic),
+:is(h1, h2, h3).text-white :is(em, .italic) { color: #D2A98A; }

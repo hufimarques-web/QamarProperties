@@ -12,7 +12,7 @@ import { sendWhatsApp, fmtValue } from "@/lib/contact";
 // Telemóvel: ocupa o ecrã todo, com área segura do iPhone.
 
 const SERIF = "var(--font-serif), Georgia, serif";
-const INK = "#1C1719";
+const INK = "#221A16";
 
 const VARIANTS = {
   vendedor: {
@@ -23,7 +23,7 @@ const VARIANTS = {
     eyebrow: "Para quem vende",
     modalTitle: "Peça o estudo de mercado",
     modalText: "Diga-nos como o contactar. Mostramos-lhe o valor a que casas como a sua se vendem de facto, antes de nos dizer o seu valor.",
-    panelTitle: <>Venda com <br/> <span className="italic" style={{ color: "#4C3D4ACC" }}>valor líquido</span></>,
+    panelTitle: <>Venda com <br/> <span className="italic" style={{ color: "#4E3D33CC" }}>valor líquido</span></>,
     bullets: [
       "Estudo de mercado com vendas reais, não com anúncios.",
       "Mais de 3 propostas em 30 dias. Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.",
@@ -80,7 +80,7 @@ const VARIANTS = {
     eyebrow: "Para quem compra",
     modalTitle: "Entre na base de compradores",
     modalText: "Ajudamos com a simulação de crédito e enviamos-lhe as casas compatíveis antes de chegarem aos portais.",
-    panelTitle: <>A casa <br/> <span className="italic" style={{ color: "#4C3D4ACC" }}>como a quer</span></>,
+    panelTitle: <>A casa <br/> <span className="italic" style={{ color: "#4E3D33CC" }}>como a quer</span></>,
     bullets: [
       "Vê as casas antes de chegarem aos portais.",
       "Renders à escala, orçamento de obra, cenários de crédito e relatório técnico.",
@@ -133,7 +133,7 @@ const VARIANTS = {
 
 const SANS = "var(--font-sans), system-ui, sans-serif";
 const fieldCls =
-  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#0A0A0A]";
+  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#221A16]";
 const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600";
 
 // valor em euros, escrito à mão (só algarismos, com espaços a separar os milhares)
@@ -165,13 +165,13 @@ function Progress({ n, total }) {
     <div style={{ fontFamily: SANS }}>
       <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">
         <span>
-          Passo <span className="text-[#0A0A0A]">{n}</span> de {total}
+          Passo <span className="text-[#221A16]">{n}</span> de {total}
         </span>
         <span className="tabular-nums">{Math.round((n / total) * 100)}%</span>
       </div>
       <div className="mt-3 h-[3px] w-full bg-neutral-200">
         <motion.div
-          className="h-full bg-[#0A0A0A]"
+          className="h-full bg-[#221A16]"
           initial={false}
           animate={{ width: `${(n / total) * 100}%` }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -187,7 +187,7 @@ function CloseButton({ onClick, className = "" }) {
       type="button"
       onClick={onClick}
       aria-label="Fechar"
-      className={`flex size-11 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] ${className}`}
+      className={`flex size-11 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-[#221A16] transition-colors hover:border-[#221A16] ${className}`}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
         <path d="M6 6l12 12M18 6 6 18" />
@@ -253,7 +253,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
           >
             {!isContact ? (
               <>
-                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[36px]">
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">
                   {q.question}
                 </h2>
                 {q.subtext && <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{q.subtext}</p>}
@@ -293,7 +293,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
                           aria-checked={on}
                           onClick={() => pick(q, o)}
                           className={`flex min-h-[64px] w-full items-center justify-between gap-4 border px-5 py-4 text-left text-[17px] transition-colors ${
-                            on ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-neutral-300 bg-white text-[#0A0A0A] hover:border-[#0A0A0A]"
+                            on ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 bg-white text-[#221A16] hover:border-[#221A16]"
                           }`}
                         >
                           <span>{o}</span>
@@ -313,7 +313,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
                   if (nameOk && phoneOk) onSubmit();
                 }}
               >
-                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[36px]">
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">
                   {contact.question}
                 </h2>
                 {contact.subtext && <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{contact.subtext}</p>}
@@ -339,7 +339,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
                       Telemóvel
                     </label>
                     <div className="flex gap-3">
-                      <span className="flex h-16 shrink-0 items-center border border-neutral-300 bg-white px-4 text-[17px] text-[#0A0A0A]">+351</span>
+                      <span className="flex h-16 shrink-0 items-center border border-neutral-300 bg-white px-4 text-[17px] text-[#221A16]">+351</span>
                       <input
                         id={`${cfg.sectionId}-tel`}
                         required
@@ -379,7 +379,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
         <button
           type="button"
           onClick={back}
-          className="mt-8 flex items-center gap-2 self-start py-2 text-[14px] text-neutral-500 transition-colors hover:text-[#0A0A0A]"
+          className="mt-8 flex items-center gap-2 self-start py-2 text-[14px] text-neutral-500 transition-colors hover:text-[#221A16]"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <path d="M19 12H5M11 6l-6 6 6 6" />
@@ -508,7 +508,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
           <motion.div
             ref={scrollRef}
             className={`relative h-full w-full overflow-y-auto md:h-auto md:max-h-[92vh] ${
-              view === "sim" && !done ? "bg-[#FAF8F4] md:max-w-[1040px]" : "bg-white md:max-w-[620px]"
+              view === "sim" && !done ? "bg-[#F5F0EA] md:max-w-[1040px]" : "bg-white md:max-w-[620px]"
             }`}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -523,7 +523,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
                   </div>
                   <CloseButton onClick={() => setOpen(false)} />
                 </div>
-                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="mt-12 text-[36px] font-medium leading-[1.02] tracking-[-0.03em] text-[#0A0A0A]">
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="mt-12 text-[36px] font-medium leading-[1.02] tracking-[-0.03em] text-[#221A16]">
                   Pedido recebido.
                 </h2>
                 <p className="mt-4 max-w-md text-[16px] leading-relaxed text-neutral-600">{cfg.successText}</p>
@@ -569,7 +569,7 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
   return (
     <section
       id={sectionId || cfg.sectionId}
-      className={`relative flex min-h-[80svh] flex-col items-center justify-center bg-[#EDE8E1] px-6 py-24 text-center md:min-h-screen ${sectionClassName}`}
+      className={`relative flex min-h-[80svh] flex-col items-center justify-center bg-[#E8DFD6] px-6 py-24 text-center md:min-h-screen ${sectionClassName}`}
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -578,14 +578,14 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         className="flex max-w-3xl flex-col items-center"
       >
-        <p className="font-body text-[11px] font-medium uppercase tracking-[0.3em] text-[#6B6157]">{cfg.eyebrow}</p>
+        <p className="font-body text-[11px] font-medium uppercase tracking-[0.3em] text-[#4E3D33]">{cfg.eyebrow}</p>
         <h2
-          className="mt-6 font-light leading-[0.98] tracking-tight text-[#1C1719]"
+          className="mt-6 font-light leading-[0.98] tracking-tight text-[#221A16]"
           style={{ fontFamily: SERIF, fontSize: "clamp(3rem, 8vw, 6.5rem)" }}
         >
           {cfg.ctaTitle}
         </h2>
-        <p className="mt-6 max-w-xl font-body text-[16px] font-light leading-relaxed text-[#4A423C] md:text-lg">
+        <p className="mt-6 max-w-xl font-body text-[16px] font-light leading-relaxed text-[#4E3D33] md:text-lg">
           {cfg.ctaText}
         </p>
         <div className="mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">

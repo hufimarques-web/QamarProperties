@@ -13,7 +13,7 @@ import { img as rimg } from "@/lib/img";
 // Still/Form, Lenval): títulos que sobem linha a linha, fotos que se revelam como uma cortina,
 // moldura que se abre até ao ecrã inteiro, galeria horizontal presa, frases que se acendem.
 
-export const INK = "#0A0A0A";
+export const INK = "#221A16";
 export const EASE = [0.16, 1, 0.3, 1];
 
 export const openSeller = () => window.dispatchEvent(new Event("open-investment-form"));
@@ -52,7 +52,7 @@ export function Eyebrow({ children, light, n }) {
 export function Title({ as: Tag = "h2", children, light, size = "md", className = "" }) {
   const fontSize = size === "xl" ? "clamp(48px, 7.2vw, 128px)" : "clamp(40px, 4.4vw, 72px)";
   return (
-    <Tag className={`q3d-title font-medium leading-[1] tracking-[-0.035em] ${light ? "text-white" : "text-[#0A0A0A]"} ${className}`} style={{ fontSize }}>
+    <Tag className={`q3d-title font-medium leading-[1] tracking-[-0.035em] ${light ? "text-white" : "text-[#221A16]"} ${className}`} style={{ fontSize }}>
       {children}
     </Tag>
   );
@@ -76,10 +76,10 @@ export function Btn({ children, href, onClick, variant = "solid-dark", className
 export const TONES = {
   white: "bg-white",
   paper: "bg-white",
-  grey: "bg-[#F7F7F5]",
-  beige: "bg-[#F7F7F5]",
-  dark: "bg-[#0A0A0A] text-white",
-  plum: "bg-[#0A0A0A] text-white",
+  grey: "bg-[#F5F0EA]",
+  beige: "bg-[#F5F0EA]",
+  dark: "bg-[#221A16] text-white",
+  plum: "bg-[#221A16] text-white",
 };
 
 export function Section({ children, id, className = "", dark, tone }) {
@@ -114,7 +114,7 @@ export function SectionHead({ eyebrow, title, text, light, children, n }) {
 export function StaggerTitle({ lines, as: Tag = "h1", className = "", size = "xl", light, delay = 0.1 }) {
   const fontSize = size === "xl" ? "clamp(48px, 7.2vw, 128px)" : size === "lg" ? "clamp(44px, 6vw, 108px)" : "clamp(40px, 4.4vw, 72px)";
   return (
-    <Tag className={`font-medium leading-[1.02] tracking-[-0.035em] ${light ? "text-white" : "text-[#0A0A0A]"} ${className}`} style={{ fontSize }}>
+    <Tag className={`font-medium leading-[1.02] tracking-[-0.035em] ${light ? "text-white" : "text-[#221A16]"} ${className}`} style={{ fontSize }}>
       {lines.map((l, i) => (
         <span key={i} className="block overflow-hidden pb-[0.06em]" style={{ paddingLeft: l.indent || 0 }}>
           <motion.span
@@ -193,7 +193,7 @@ function CountUp({ value, delay = 0 }) {
 // Topo: título que sobe linha a linha + foto que se revela como uma cortina
 export function EditorialHero({ label, title, lines, text, image, imageAlt = "", children }) {
   return (
-    <header className="bg-white" style={{ fontFamily: SANS }}>
+    <header className="bg-leite" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-4 pb-20 pt-32 md:grid-cols-12 md:px-[5vw] md:pb-28 md:pt-44">
         <div className="md:col-span-8 md:self-end">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
@@ -222,7 +222,7 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", children,
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   return (
-    <header className="bg-white" style={{ fontFamily: SANS }}>
+    <header className="bg-leite" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
         <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-8">
@@ -321,7 +321,7 @@ export function WordReveal({ text, light, className = "" }) {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
   const words = text.split(" ");
   return (
-    <p ref={ref} className={`font-medium leading-[1.1] tracking-[-0.03em] ${light ? "text-white" : "text-[#0A0A0A]"} ${className}`} style={{ fontSize: "clamp(30px, 3.8vw, 64px)" }}>
+    <p ref={ref} className={`font-medium leading-[1.1] tracking-[-0.03em] ${light ? "text-white" : "text-[#221A16]"} ${className}`} style={{ fontSize: "clamp(30px, 3.8vw, 64px)" }}>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {words.map((w, i) => (
@@ -343,7 +343,7 @@ export function Statement({ label, text, note, light }) {
           {label}
         </motion.p>
       )}
-      <motion.p className={`mt-8 font-medium tracking-[-0.035em] ${light ? "text-white" : "text-[#0A0A0A]"}`} style={{ fontSize: "clamp(32px, 4.2vw, 72px)", lineHeight: 1.05 }} {...blurIn(0.05)}>
+      <motion.p className={`mt-8 font-medium tracking-[-0.035em] ${light ? "text-white" : "text-[#221A16]"}`} style={{ fontSize: "clamp(32px, 4.2vw, 72px)", lineHeight: 1.05 }} {...blurIn(0.05)}>
         {text}
       </motion.p>
       {note && (
@@ -358,7 +358,7 @@ export function Statement({ label, text, note, light }) {
 // Galeria horizontal: fila que desliza com o dedo ou o trackpad (scroll nativo, com paragens)
 export function HorizontalScroll({ head, children }) {
   return (
-    <section className="relative bg-[#F3F1EC] py-20 md:py-28" style={{ fontFamily: SANS }}>
+    <section className="relative bg-[#F5F0EA] py-20 md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px] px-4 md:px-[5vw]">{head}</div>
       <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] md:mt-14 md:gap-6 md:px-[5vw] [&>*]:snap-start">
         {children}
@@ -374,7 +374,7 @@ export function ValueCards({ items }) {
       {items.map((it, i) => (
         <motion.div key={it.title} className="border-t border-neutral-300 pt-6" {...fadeUp(i * 0.1)}>
           <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
-          <h3 className="mt-10 text-[24px] font-medium leading-[1.1] tracking-[-0.025em] text-[#0A0A0A] md:mt-16 md:text-[30px]">{it.title}</h3>
+          <h3 className="mt-10 text-[24px] font-medium leading-[1.1] tracking-[-0.025em] text-[#221A16] md:mt-16 md:text-[30px]">{it.title}</h3>
           <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-neutral-600">{it.text}</p>
         </motion.div>
       ))}
@@ -390,12 +390,12 @@ export function StatsRow({ items, light }) {
     <div ref={rowRef} className={`mt-12 grid grid-cols-2 gap-x-6 gap-y-12 border-t pt-10 md:mt-16 md:grid-cols-4 ${light ? "border-white/20" : "border-neutral-200"}`}>
       {items.map((s, i) => (
         <motion.div key={s.k} {...fadeUp(i * 0.1)}>
-          <p className={`font-normal leading-none tracking-[-0.03em] ${light ? "text-white" : "text-[#0A0A0A]"}`} style={{ fontSize: "clamp(40px, 4.6vw, 76px)" }}>
+          <p className={`font-normal leading-none tracking-[-0.03em] ${light ? "text-white" : "text-[#221A16]"}`} style={{ fontSize: "clamp(40px, 4.6vw, 76px)" }}>
             <CountUp value={s.v} delay={0.15 + i * 0.15} />
           </p>
           <motion.span
             aria-hidden="true"
-            className={`mt-5 block h-px w-12 origin-left ${light ? "bg-white" : "bg-[#0A0A0A]"}`}
+            className={`mt-5 block h-px w-12 origin-left ${light ? "bg-white" : "bg-[#221A16]"}`}
             initial={{ scaleX: 0 }}
             animate={{ scaleX: inView ? 1 : 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.15 }}
@@ -419,7 +419,7 @@ function StepItem({ it, i, onActive }) {
       <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">
         {String(i + 1).padStart(2, "0")} · {it.label}
       </p>
-      <h3 className="mt-5 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] md:text-[40px]">{it.title}</h3>
+      <h3 className="mt-5 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#221A16] md:text-[40px]">{it.title}</h3>
       <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-neutral-600">{it.text}</p>
       {it.image && (
         <div className="mt-8 aspect-[16/10] overflow-hidden rounded-[3px] bg-neutral-100 md:hidden">
@@ -472,10 +472,10 @@ export function NumberedRows({ items, cta }) {
             <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">
               {String(i + 1).padStart(2, "0")} · {it.label}
             </p>
-            <h3 className="mt-5 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#0A0A0A] md:text-[40px]">{it.title}</h3>
+            <h3 className="mt-5 text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#221A16] md:text-[40px]">{it.title}</h3>
             <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-neutral-600">{it.text}</p>
             {cta && (
-              <button type="button" onClick={cta.onClick} className="btn-lux btn-lux--link mt-7 text-[#0A0A0A]">
+              <button type="button" onClick={cta.onClick} className="btn-lux btn-lux--link mt-7 text-[#221A16]">
                 {cta.label}
               </button>
             )}
@@ -499,7 +499,7 @@ export function Columns({ items, cols = 3, light }) {
         <motion.div key={it.title} className={`border-t pt-6 ${light ? "border-white/20" : "border-neutral-200"}`} {...fadeUp(i * 0.08)}>
           {it.meta && <p className={`text-[12px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/55" : "text-neutral-500"}`}>{it.meta}</p>}
           <h3
-            className={`${it.meta ? "mt-4" : ""} font-medium tracking-[-0.02em] ${light ? "text-white" : "text-[#0A0A0A]"} ${
+            className={`${it.meta ? "mt-4" : ""} font-medium tracking-[-0.02em] ${light ? "text-white" : "text-[#221A16]"} ${
               it.big ? "text-[34px] leading-[1.05] md:text-[44px]" : "text-[20px] leading-snug md:text-[22px]"
             }`}
           >
@@ -529,7 +529,7 @@ export function CompareTable({ head, rows, note }) {
             <tr className="border-b border-neutral-300">
               <th className="w-[28%] py-4 pr-6" />
               {head.map((h, i) => (
-                <th key={h} className={`py-4 pr-6 text-[15px] font-medium tracking-[-0.01em] md:text-[17px] ${i === head.length - 1 ? "text-[#0A0A0A]" : "text-neutral-500"}`}>
+                <th key={h} className={`py-4 pr-6 text-[15px] font-medium tracking-[-0.01em] md:text-[17px] ${i === head.length - 1 ? "text-[#221A16]" : "text-neutral-500"}`}>
                   {h}
                 </th>
               ))}
@@ -545,9 +545,9 @@ export function CompareTable({ head, rows, note }) {
                 viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.7, ease: EASE, delay: ri * 0.06 }}
               >
-                <th scope="row" className="py-5 pr-6 text-[14px] font-medium text-[#0A0A0A] md:text-[15px]">{r[0]}</th>
+                <th scope="row" className="py-5 pr-6 text-[14px] font-medium text-[#221A16] md:text-[15px]">{r[0]}</th>
                 {r.slice(1).map((c, i) => (
-                  <td key={i} className={`py-5 pr-6 text-[14px] leading-relaxed md:text-[15px] ${i === r.length - 2 ? "font-medium text-[#0A0A0A]" : "text-neutral-500"}`}>
+                  <td key={i} className={`py-5 pr-6 text-[14px] leading-relaxed md:text-[15px] ${i === r.length - 2 ? "font-medium text-[#221A16]" : "text-neutral-500"}`}>
                     {c}
                   </td>
                 ))}
@@ -568,12 +568,12 @@ export function ExploreLinks({ items }) {
         const inner = (
           <>
             <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
-            <p className="mt-8 text-[22px] font-medium tracking-[-0.02em] text-[#0A0A0A] md:mt-14 md:text-[26px]">{it.title}</p>
+            <p className="mt-8 text-[22px] font-medium tracking-[-0.02em] text-[#221A16] md:mt-14 md:text-[26px]">{it.title}</p>
             <p className="mt-2 text-[14px] leading-relaxed text-neutral-500">{it.text}</p>
-            <span className="mt-6 inline-block text-[#0A0A0A] transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span className="mt-6 inline-block text-[#221A16] transition-transform duration-300 group-hover:translate-x-1">→</span>
           </>
         );
-        const cls = "group flex flex-col items-start justify-start border-b border-neutral-200 py-8 text-left transition-colors hover:bg-[#F7F7F5] md:border-b-0 md:border-r md:px-6 md:py-10 md:first:pl-0 md:last:border-r-0";
+        const cls = "group flex flex-col items-start justify-start border-b border-neutral-200 py-8 text-left transition-colors hover:bg-[#F5F0EA] md:border-b-0 md:border-r md:px-6 md:py-10 md:first:pl-0 md:last:border-r-0";
         return it.href ? (
           <a key={it.title} href={it.href} className={cls}>{inner}</a>
         ) : (
@@ -623,7 +623,7 @@ export function FaqList({ items, eyebrow = "Perguntas", title, aside }) {
           return (
             <div key={f.q} className="border-b border-neutral-200">
               <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-5 text-left md:py-6">
-                <span className="text-[16px] font-medium tracking-[-0.01em] text-[#0A0A0A] md:text-[18px]">{f.q}</span>
+                <span className="text-[16px] font-medium tracking-[-0.01em] text-[#221A16] md:text-[18px]">{f.q}</span>
                 <span className={`text-2xl font-light text-neutral-500 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
               <AnimatePresence initial={false}>
@@ -644,7 +644,7 @@ export function FaqList({ items, eyebrow = "Perguntas", title, aside }) {
 // Página: conteúdo + rodapé da home + os formulários (só o modal)
 export function MonoPage({ children, buyer = false }) {
   return (
-    <div className="mono-root bg-white" style={{ fontFamily: SANS }}>
+    <div className="mono-root bg-leite" style={{ fontFamily: SANS }}>
       {children}
       <MonoFooter />
       <InvestmentForm sectionClassName="hidden" sectionId="formulario-modal" />

@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 
 const EASE = [0.16, 1, 0.3, 1];
 const SERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
-const IVORY = "#F4EFE6";
+const IVORY = "#F5F0EA";
 
 function Rise({ ready, delay = 0, className = "", children }) {
   return (
@@ -58,7 +58,7 @@ function Swiss({ ready }) {
         <Rise ready={ready} delay={0.12} className="hidden pt-[0.14em] md:block">
           + de 3 propostas
         </Rise>
-        <Rise ready={ready} delay={0.32} className="pt-[0.14em]">
+        <Rise ready={ready} delay={0.32} className="pt-[0.14em] text-[#E4BA9E]">
           em 30 dias.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>

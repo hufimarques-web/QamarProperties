@@ -52,12 +52,12 @@ export function IntroFilm({ onReveal, onDone }) {
     <div className="fixed inset-0 z-[2000]" style={{ fontFamily: SANS }} aria-hidden="true">
       {/* as duas metades pretas: partem-se a partir da linha */}
       <motion.div
-        className="absolute inset-x-0 top-0 h-[54%] bg-[#0A0A0A]"
+        className="absolute inset-x-0 top-0 h-[54%] bg-[#221A16]"
         animate={{ y: open ? "-101%" : "0%" }}
         transition={{ duration: 0.9, ease: CUT }}
       />
       <motion.div
-        className="absolute inset-x-0 bottom-0 h-[46%] bg-[#0A0A0A]"
+        className="absolute inset-x-0 bottom-0 h-[46%] bg-[#221A16]"
         animate={{ y: open ? "101%" : "0%" }}
         transition={{ duration: 0.9, ease: CUT }}
       />

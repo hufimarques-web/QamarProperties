@@ -33,7 +33,7 @@ export function ScrollCue({ light = true, label = "Scroll para explorar", classN
     <div className={`pointer-events-none flex flex-col items-center gap-3 ${light ? "text-white/80" : "text-neutral-600"} ${className}`} aria-hidden="true">
       <span className="text-[10px] font-medium uppercase tracking-[0.3em]">{label}</span>
       <span className={`relative block h-10 w-px overflow-hidden ${light ? "bg-white/25" : "bg-black/15"}`}>
-        <span className={`absolute inset-x-0 top-0 block h-1/2 ${light ? "bg-white" : "bg-[#0A0A0A]"} animate-[cueLine_2s_cubic-bezier(0.65,0,0.35,1)_infinite]`} />
+        <span className={`absolute inset-x-0 top-0 block h-1/2 ${light ? "bg-white" : "bg-[#221A16]"} animate-[cueLine_2s_cubic-bezier(0.65,0,0.35,1)_infinite]`} />
       </span>
     </div>
   );
@@ -65,7 +65,7 @@ export function HomeHero({ ready = true }) {
     transition: { duration: 1.1, ease: EASE, delay },
   });
   return (
-    <section id="topo" className="q-hero mono-root relative bg-white" style={{ fontFamily: SANS, viewTimelineName: "--hero" }}>
+    <section id="topo" className="q-hero mono-root relative bg-leite" style={{ fontFamily: SANS, viewTimelineName: "--hero" }}>
       <div className="q-hero-stick relative h-[100svh] min-h-[600px] overflow-hidden">
         {/* coluna do meio: a cena inteira, recortada com o scroll */}
         <div className="q-hero-clip absolute inset-0 bg-white">
@@ -120,7 +120,7 @@ export function HomeHero({ ready = true }) {
                 </motion.h1>
                 <motion.div className="mt-6 grid grid-cols-3 overflow-hidden border border-white/25 bg-black/30 backdrop-blur-md md:mt-8 md:max-w-[880px]" {...show(0.85)}>
                   {HELP.map((h, i) => {
-                    const cls = `group flex min-h-[64px] flex-col justify-center px-3 py-3 text-left text-white transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A] md:min-h-[76px] md:px-6 ${i > 0 ? "border-l border-white/20" : ""}`;
+                    const cls = `group flex min-h-[64px] flex-col justify-center px-3 py-3 text-left text-white transition-colors duration-300 hover:bg-white hover:text-[#221A16] md:min-h-[76px] md:px-6 ${i > 0 ? "border-l border-white/20" : ""}`;
                     const inner = (
                       <>
                         <span className="text-[13px] font-medium md:text-[15px]">{h.k}</span>
@@ -160,12 +160,12 @@ const PHRASES = ["Diga quanto quer receber.", "+ de 3 propostas em 30 dias.", "S
 
 export function PhrasesScene() {
   return (
-    <section className="q-phr mono-root relative bg-white" style={{ fontFamily: SANS, viewTimelineName: "--phr" }}>
+    <section className="q-phr mono-root relative bg-leite" style={{ fontFamily: SANS, viewTimelineName: "--phr" }}>
       <div className="q-phr-stick flex flex-col items-center justify-center gap-10 px-4 py-24">
         {PHRASES.map((t, i) => (
           <h2
             key={t}
-            className={`q-phr-${i + 1} text-center font-normal tracking-[-0.03em] text-[#0A0A0A]`}
+            className={`q-phr-${i + 1} text-center font-normal tracking-[-0.03em] text-[#221A16]`}
             style={{ fontSize: "clamp(40px, 5.6vw, 96px)", lineHeight: 1 }}
           >
             {t}
@@ -179,7 +179,7 @@ export function PhrasesScene() {
 // ── Capítulo escuro: título centrado e "Scroll para explorar" ──
 export function Chapter({ kicker, title, text, id }) {
   return (
-    <section id={id} className="relative flex min-h-[78svh] items-center justify-center bg-[#0B0B0B] px-6 py-24 text-center text-white md:min-h-[86vh]" style={{ fontFamily: SANS }}>
+    <section id={id} className="relative flex min-h-[78svh] items-center justify-center bg-[#221A16] px-6 py-24 text-center text-white md:min-h-[86vh]" style={{ fontFamily: SANS }}>
       <div className="max-w-3xl">
         <motion.div {...reveal(0)}>
           <Kicker light>{kicker}</Kicker>
@@ -273,19 +273,19 @@ export function StackPanels() {
 // ── Faça as contas: texto + simulador lado a lado (creme) ──
 export function SimSection() {
   return (
-    <section id="contas" className="relative z-10 bg-[#F3F1EC] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section id="contas" className="relative z-10 bg-[#F5F0EA] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
         <motion.div className="md:col-span-5" {...reveal()}>
           <Kicker>Faça as contas</Kicker>
-          <h2 className="q3d-title mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#0A0A0A]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
+          <h2 className="q3d-title mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#221A16]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
             Quanto recebe pela sua casa, ao euro.
           </h2>
           <p className="mt-6 max-w-md text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
             Compare com o modelo habitual de comissão. Connosco, se vendermos pelo valor que nos disser, não paga comissão: a
             nossa remuneração é só o que conseguirmos acima.
           </p>
-          <Link href="/ferramentas" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#0A0A0A]">
-            <span className="block h-px w-10 bg-[#0A0A0A]" />
+          <Link href="/ferramentas" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
+            <span className="block h-px w-10 bg-[#221A16]" />
             Todas as ferramentas
           </Link>
         </motion.div>
@@ -307,7 +307,7 @@ export function GrowScene() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
         </div>
         <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]">
-          <div className="mb-6 w-full max-w-[340px] bg-white px-5 py-4 text-[#0A0A0A] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
+          <div className="mb-6 w-full max-w-[340px] bg-white px-5 py-4 text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
             <p className="mt-2 text-[15px] font-medium leading-snug">Infiltração no teto da sala</p>
             <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">

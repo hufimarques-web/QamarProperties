@@ -69,7 +69,7 @@ export function WhatsAppButton() {
       } transition-all duration-500 ease-out`}
       style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
     >
-      <span className="pointer-events-none hidden max-w-0 md:inline-block overflow-hidden whitespace-nowrap bg-white text-[13px] font-medium text-[#0A0A0A] opacity-0 shadow-[0_10px_30px_rgba(0,0,0,0.15)] transition-all duration-300 group-hover:max-w-[220px] group-hover:px-4 group-hover:py-2.5 group-hover:opacity-100">
+      <span className="pointer-events-none hidden max-w-0 md:inline-block overflow-hidden whitespace-nowrap bg-white text-[13px] font-medium text-[#221A16] opacity-0 shadow-[0_10px_30px_rgba(0,0,0,0.15)] transition-all duration-300 group-hover:max-w-[220px] group-hover:px-4 group-hover:py-2.5 group-hover:opacity-100">
         Falar por WhatsApp
       </span>
       <span className="flex size-[52px] items-center md:size-14 justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-transform duration-300 group-hover:scale-105">

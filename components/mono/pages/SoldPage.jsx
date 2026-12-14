@@ -21,15 +21,15 @@ function Sold({ v, i }) {
       <dl className="mt-5 grid grid-cols-3 gap-4 text-[13px] text-neutral-500">
         <div>
           <dt>Pedido</dt>
-          <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#0A0A0A]">{eur.format(v.pedido)}</dd>
+          <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#221A16]">{eur.format(v.pedido)}</dd>
         </div>
         <div>
           <dt>Vendido</dt>
-          <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#0A0A0A]">{eur.format(v.vendido)}</dd>
+          <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#221A16]">{eur.format(v.vendido)}</dd>
         </div>
         <div>
           <dt>Prazo</dt>
-          <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#0A0A0A]">{v.dias} dias</dd>
+          <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#221A16]">{v.dias} dias</dd>
         </div>
       </dl>
     </motion.article>
@@ -60,7 +60,7 @@ export function SoldPage() {
         ) : (
           <motion.div className="border-t border-neutral-200 py-16 text-center" {...fadeUp()}>
             <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">Lista de vendas</p>
-            <p className="mx-auto mt-5 max-w-xl text-[22px] leading-snug tracking-[-0.02em] text-[#0A0A0A] md:text-[28px]">
+            <p className="mx-auto mt-5 max-w-xl text-[22px] leading-snug tracking-[-0.02em] text-[#221A16] md:text-[28px]">
               Peça-nos a lista das últimas vendas, com valor pedido, valor de venda e prazo.
             </p>
           </motion.div>

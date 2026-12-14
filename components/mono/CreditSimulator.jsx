@@ -209,7 +209,7 @@ const num = (v, d = 2) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, 
 
 // ── campos ──
 const fieldCls =
-  "h-12 w-full border border-neutral-300 bg-white px-4 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#0A0A0A]";
+  "h-12 w-full border border-neutral-300 bg-white px-4 text-[16px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#221A16]";
 const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600";
 
 function Money({ id, label, value, onChange, hint, suffix = "€" }) {
@@ -271,7 +271,7 @@ function Choice({ label, value, options, onChange }) {
               aria-checked={on}
               onClick={() => onChange(v)}
               className={`min-h-[48px] border px-2 text-[14px] transition-colors ${
-                on ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-neutral-300 text-[#0A0A0A] hover:border-[#0A0A0A]"
+                on ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 text-[#221A16] hover:border-[#221A16]"
               }`}
             >
               {t}
@@ -287,10 +287,10 @@ function Row({ k, v, sub, strong, neg }) {
   return (
     <div className="flex items-baseline justify-between gap-4 py-2.5">
       <div>
-        <p className={`text-[14px] ${strong ? "font-medium text-[#0A0A0A]" : "text-neutral-700"}`}>{k}</p>
+        <p className={`text-[14px] ${strong ? "font-medium text-[#221A16]" : "text-neutral-700"}`}>{k}</p>
         {sub ? <p className="mt-0.5 text-[12px] text-neutral-600">{sub}</p> : null}
       </div>
-      <p className={`shrink-0 tabular-nums text-[14px] ${strong ? "font-medium text-[#0A0A0A]" : neg ? "text-neutral-700" : "text-neutral-700"}`}>{v}</p>
+      <p className={`shrink-0 tabular-nums text-[14px] ${strong ? "font-medium text-[#221A16]" : neg ? "text-neutral-700" : "text-neutral-700"}`}>{v}</p>
     </div>
   );
 }
@@ -380,7 +380,7 @@ export function CreditSimulator({ onContinue }) {
         <div>
           <div className="flex items-baseline justify-between">
             <label htmlFor="cs-prazo" className={labelCls}>Prazo</label>
-            <span className="text-[14px] font-medium tabular-nums text-[#0A0A0A]">{r.prazo} anos</span>
+            <span className="text-[14px] font-medium tabular-nums text-[#221A16]">{r.prazo} anos</span>
           </div>
           <input
             id="cs-prazo"
@@ -390,7 +390,7 @@ export function CreditSimulator({ onContinue }) {
             step={1}
             value={Math.min(v.prazo, r.prazoMax)}
             onChange={(e) => set("prazo")(parseInt(e.target.value, 10))}
-            className="w-full accent-[#0A0A0A]"
+            className="w-full accent-[#221A16]"
           />
           <p className="mt-1 text-[12px] text-neutral-600">
             Máximo {r.prazoMax} anos para {v.idade <= 35 ? "quem tem até 35 anos" : "quem tem mais de 35 anos"}.
@@ -416,9 +416,9 @@ export function CreditSimulator({ onContinue }) {
           ) : null}
           {r.acima70 > 0 ? (
             <label className="flex cursor-pointer items-start gap-3 border border-neutral-300 bg-white p-4">
-              <input type="checkbox" checked={v.reformado} onChange={(e) => set("reformado")(e.target.checked)} className="mt-1 size-4 accent-[#0A0A0A]" />
+              <input type="checkbox" checked={v.reformado} onChange={(e) => set("reformado")(e.target.checked)} className="mt-1 size-4 accent-[#221A16]" />
               <span>
-                <span className="block text-[14px] font-medium text-[#0A0A0A]">Já estou reformado</span>
+                <span className="block text-[14px] font-medium text-[#221A16]">Já estou reformado</span>
                 <span className="mt-1 block text-[12px] leading-snug text-neutral-600">
                   O crédito acaba depois dos 70 anos: o banco corta o rendimento na conta da taxa de esforço, a não ser que já esteja reformado.
                 </span>
@@ -431,7 +431,7 @@ export function CreditSimulator({ onContinue }) {
       {/* ── resultado ── */}
       <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
         <div className="border border-neutral-200 bg-white p-6 md:p-8">
-          <div className={`mb-6 flex items-start gap-3 px-4 py-3 text-[14px] leading-snug ${ok ? "bg-[#F1F5EF] text-[#24402A]" : "bg-[#FBF1EE] text-[#7A2E1F]"}`}>
+          <div className={`mb-6 flex items-start gap-3 px-4 py-3 text-[14px] leading-snug ${ok ? "bg-[#F5F0EA] text-[#4E3D33]" : "bg-[#F3E6DC] text-[#93664C]"}`}>
             <span aria-hidden="true" className="mt-0.5">{ok ? "✓" : "!"}</span>
             <span>
               {r.falta > 0
@@ -443,7 +443,7 @@ export function CreditSimulator({ onContinue }) {
           </div>
 
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600">Prestação mensal</p>
-          <p className="mt-2 font-medium tabular-nums tracking-[-0.03em] text-[#0A0A0A]" style={{ fontSize: "clamp(44px, 5vw, 64px)", lineHeight: 1 }}>
+          <p className="mt-2 font-medium tabular-nums tracking-[-0.03em] text-[#221A16]" style={{ fontSize: "clamp(44px, 5vw, 64px)", lineHeight: 1 }}>
             {eur0(r.mensalTotal)}
           </p>
           <p className="mt-2 text-[13px] text-neutral-500">
@@ -506,7 +506,7 @@ export function CreditSimulator({ onContinue }) {
               <Block title="Se a Euribor mudar">
                 <div className="grid grid-cols-4 gap-2 py-3 text-center">
                   {r.cenarios.map((c) => (
-                    <div key={c.d} className={`border px-2 py-3 ${c.d === 0 ? "border-[#0A0A0A]" : "border-neutral-200"}`}>
+                    <div key={c.d} className={`border px-2 py-3 ${c.d === 0 ? "border-[#221A16]" : "border-neutral-200"}`}>
                       <p className="text-[11px] text-neutral-600">{c.d === 0 ? "Hoje" : `${c.d > 0 ? "+" : "−"}${num(Math.abs(c.d), 1)} p.p.`}</p>
                       <p className="mt-1 text-[15px] font-medium tabular-nums">{eur0(c.prest)}</p>
                     </div>
@@ -517,7 +517,7 @@ export function CreditSimulator({ onContinue }) {
 
 
             <div className="border-t border-neutral-200 pt-5">
-              <button type="button" onClick={() => setPlano((p) => !p)} className="flex w-full items-center justify-between text-[14px] font-medium text-[#0A0A0A]">
+              <button type="button" onClick={() => setPlano((p) => !p)} className="flex w-full items-center justify-between text-[14px] font-medium text-[#221A16]">
                 Plano de pagamentos, ano a ano
                 <span aria-hidden="true">{plano ? "−" : "+"}</span>
               </button>

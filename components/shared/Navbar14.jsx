@@ -126,7 +126,7 @@ export function Navbar14() {
     ? "text-white hover:text-white/70"
     : isMono
       ? "text-neutral-500 hover:text-black"
-      : "text-[#4C3D4A] hover:text-[#4C3D4A]/70";
+      : "text-[#4E3D33] hover:text-[#4E3D33]/70";
   const activeColorClass = lightOver ? "text-white" : isMono ? "text-black" : "text-gold";
   // todas as páginas têm o formulário (modal): abre-o sem sair da página
   const openSeller = (e) => {
@@ -148,7 +148,7 @@ export function Navbar14() {
             : clearOver
               ? "bg-transparent py-2"
               : nav.isScrolled
-              ? (isMono ? "bg-white/[0.97] py-2 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F2ED] py-2 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
+              ? (isMono ? "bg-white/[0.97] py-2 shadow-[0_1px_0_rgba(0,0,0,0.06)]" : "bg-[#F5F0EA] py-2 shadow-[0_1px_0_rgba(76,61,74,0.08)]")
               : "bg-transparent py-2"
         } ${
           nav.isPastHero ? "opacity-0 pointer-events-none" : "opacity-100"
@@ -167,7 +167,7 @@ export function Navbar14() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
         {/* linha de progresso do scroll (animação do próprio browser) */}
-        <span aria-hidden="true" className="q-progress pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-[#0A0A0A]/70" />
+        <span aria-hidden="true" className="q-progress pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-[#221A16]/70" />
         <div className={`relative mx-auto flex h-[56px] max-w-[1400px] items-center justify-between px-4 md:h-[64px] md:px-[5vw] ${isMono ? "lg:h-[72px]" : ""}`}>
 
           {/* Inline SVG Logo with dynamic fill to match page background */}
@@ -231,7 +231,7 @@ export function Navbar14() {
                           key={href}
                           href={href}
                           className={`block px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] transition-colors ${
-                            isActive ? "bg-neutral-100 text-[#0A0A0A]" : "text-neutral-600 hover:bg-neutral-50 hover:text-[#0A0A0A]"
+                            isActive ? "bg-neutral-100 text-[#221A16]" : "text-neutral-600 hover:bg-neutral-50 hover:text-[#221A16]"
                           }`}
                         >
                           {label}
@@ -244,7 +244,7 @@ export function Navbar14() {
                         key={href}
                         href={href}
                         title={locked ? "Acesso reservado: pede palavra-passe" : undefined}
-                        className="flex items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#0A0A0A]"
+                        className="flex items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#221A16]"
                       >
                         <span className="flex items-center gap-2">
                           {locked && <Lock />}
@@ -275,7 +275,7 @@ export function Navbar14() {
             <Link
               href="/#formulario"
               onClick={openSeller}
-              className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] ${isHomepage ? "btn-lux--ghost-light" : "btn-lux--solid-dark"}`}
+              className={`btn-lux btn-lux--no-arrow min-h-[40px] px-5 text-[10px] btn-lux--rose`}
             >
               <span className="xl:hidden">Vender casa</span>
               <span className="hidden xl:inline">Vender a minha casa</span>
@@ -287,7 +287,7 @@ export function Navbar14() {
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-contact"))}
             aria-label="Contacto"
-            className={`ml-auto mr-1 flex size-11 items-center justify-center transition-colors duration-300 lg:hidden ${lightOver ? "text-white" : "text-[#0A0A0A]"}`}
+            className={`ml-auto mr-1 flex size-11 items-center justify-center transition-colors duration-300 lg:hidden ${lightOver ? "text-white" : "text-[#221A16]"}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
@@ -305,7 +305,7 @@ export function Navbar14() {
               <motion.span
                 key={i}
                 className={`h-px w-6 transition-colors duration-300 ${
-                  lightOver ? "bg-white" : isMono ? "bg-[#0A0A0A]" : isHomepage ? "bg-cream" : "bg-[#4C3D4A]"
+                  lightOver ? "bg-white" : isMono ? "bg-[#221A16]" : isHomepage ? "bg-cream" : "bg-[#4E3D33]"
                 }`}
                 animate={
                   nav.isMobileMenuOpen
@@ -329,7 +329,7 @@ export function Navbar14() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className={isMono ? "overflow-hidden border-t border-neutral-200 bg-white" : "overflow-hidden border-t border-white/10 bg-[#4C3D4A]/95 backdrop-blur-md"}
+              className={isMono ? "overflow-hidden border-t border-neutral-200 bg-white" : "overflow-hidden border-t border-white/10 bg-[#4E3D33]/95 backdrop-blur-md"}
             >
               <nav className="flex flex-col px-6 py-4">
                 {[...navLinks, ...dropdownLinks].map(({ href, label }) => {
@@ -340,7 +340,7 @@ export function Navbar14() {
                       href={href}
                       className={
                         isMono
-                          ? `border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] last:border-0 ${isActive ? "text-[#0A0A0A]" : "text-neutral-500"}`
+                          ? `border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] last:border-0 ${isActive ? "text-[#221A16]" : "text-neutral-500"}`
                           : `border-b border-white/10 py-4 font-body text-base font-medium last:border-0 hover:text-gold ${isActive ? "text-gold font-semibold" : "text-cream/80"}`
                       }
                       onClick={() => nav.setIsMobileMenuOpen(false)}
@@ -373,7 +373,7 @@ export function Navbar14() {
                   </Link>
                   <Link
                     href="/#formulario"
-                    className={`btn-lux w-full ${isMono ? "btn-lux--solid-dark" : "btn-lux--solid-light"}`}
+                    className="btn-lux btn-lux--rose w-full"
                     onClick={(e) => {
                       e.preventDefault();
                       nav.setIsMobileMenuOpen(false);

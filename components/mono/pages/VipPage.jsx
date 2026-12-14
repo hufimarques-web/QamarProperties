@@ -50,7 +50,7 @@ export function VipPage() {
         image="/real/aveiro-canal-tarde.jpg"
         imageAlt="Canal Central de Aveiro ao fim do dia"
       >
-        <Btn onClick={toForm}>Entrar na lista VIP</Btn>
+        <Btn variant="rose" onClick={toForm}>Entrar na lista VIP</Btn>
       </PageHero>
 
       <Section id="inscricao" className="scroll-mt-20">
@@ -84,7 +84,7 @@ export function VipPage() {
         text="Inscreva-se e receba as casas na Região de Aveiro antes de toda a gente."
         image="/real/costa-nova.jpg"
       >
-        <Btn variant="solid-light" onClick={toForm}>Entrar na lista VIP</Btn>
+        <Btn variant="rose" onClick={toForm}>Entrar na lista VIP</Btn>
       </DarkCta>
     </MonoPage>
   );

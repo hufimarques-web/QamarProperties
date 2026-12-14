@@ -87,7 +87,7 @@ function Gallery() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`h-10 border px-4 text-[13px] font-medium transition-colors ${tab === t ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-neutral-300 text-[#0A0A0A] hover:border-[#0A0A0A]"}`}
+            className={`h-10 border px-4 text-[13px] font-medium transition-colors ${tab === t ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 text-[#221A16] hover:border-[#221A16]"}`}
           >
             {t}
           </button>
@@ -134,7 +134,7 @@ function States() {
           </AnimatePresence>
           <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 bg-white/90 px-4 py-3 backdrop-blur">
             <span className="text-[13px] text-neutral-600">{STATES[active].ex}</span>
-            <span className="border border-[#0A0A0A] px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#0A0A0A]">{STATES[active].h}</span>
+            <span className="border border-[#221A16] px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#221A16]">{STATES[active].h}</span>
           </div>
         </div>
       </div>
@@ -152,7 +152,7 @@ function States() {
               aria-expanded={active === i}
               className={`block w-full border-b border-neutral-200 py-5 text-left transition-opacity duration-300 ${active === i ? "opacity-100" : "opacity-40 hover:opacity-70"}`}
             >
-              <span className="text-[20px] font-medium tracking-[-0.015em] text-[#0A0A0A] md:text-[22px]">{s.h}</span>
+              <span className="text-[20px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[22px]">{s.h}</span>
               <motion.span
                 initial={false}
                 animate={{ height: active === i ? "auto" : 0, opacity: active === i ? 1 : 0 }}
@@ -173,7 +173,7 @@ export function DossierPage() {
   return (
     <MonoPage buyer>
       {/* 1. Título + barra de factos (como numa página de imóvel) */}
-      <header className="bg-white" style={{ fontFamily: SANS }}>
+      <header className="bg-leite" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px] px-4 pb-10 pt-32 md:px-[5vw] md:pb-14 md:pt-44">
           <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-8">
@@ -200,7 +200,7 @@ export function DossierPage() {
             {FACTS.map(([k, v], i) => (
               <div key={k} className={`py-5 md:px-5 md:first:pl-0 ${i > 0 ? "md:border-l md:border-neutral-200" : ""} ${i % 2 === 1 ? "pl-4 border-l border-neutral-200 md:pl-5" : ""}`}>
                 <dt className="text-[12px] text-neutral-600">{k}</dt>
-                <dd className="mt-1 text-[17px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{v}</dd>
+                <dd className="mt-1 text-[17px] font-medium tracking-[-0.01em] text-[#221A16]">{v}</dd>
               </div>
             ))}
           </motion.dl>
@@ -208,7 +208,7 @@ export function DossierPage() {
       </header>
 
       {/* 2. Galeria com separadores */}
-      <section className="bg-white px-4 md:px-[5vw]" style={{ fontFamily: SANS }}>
+      <section className="bg-leite px-4 md:px-[5vw]" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px]">
           <Gallery />
         </div>
@@ -227,7 +227,7 @@ export function DossierPage() {
                 <motion.div key={r.b} className="grid grid-cols-1 gap-2 border-b border-neutral-200 py-7 md:grid-cols-[48px_1fr]" {...fadeUp(i * 0.05)}>
                   <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
                   <div>
-                    <p className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A]">{r.b}</p>
+                    <p className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16]">{r.b}</p>
                     <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-neutral-600">{r.t}</p>
                   </div>
                 </motion.div>
@@ -237,7 +237,7 @@ export function DossierPage() {
             {/* 4. Cenários de crédito */}
             <motion.div className="mt-20" {...fadeUp()}>
               <Eyebrow>Cenários de crédito · Exemplo</Eyebrow>
-              <h3 className="mt-5 text-[38px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A] md:text-[52px]">
+              <h3 className="mt-5 text-[38px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[52px]">
                 Se o banco avaliar abaixo do preço.
               </h3>
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-neutral-600">
@@ -250,16 +250,16 @@ export function DossierPage() {
                       <th className="py-3 pr-4 font-medium">Avaliação</th>
                       <th className="py-3 pr-4 font-medium">Valor avaliado</th>
                       <th className="py-3 pr-4 font-medium">Crédito máximo</th>
-                      <th className="py-3 font-medium text-[#0A0A0A]">Capital próprio</th>
+                      <th className="py-3 font-medium text-[#221A16]">Capital próprio</th>
                     </tr>
                   </thead>
                   <tbody>
                     {SCENARIOS.map((s) => (
                       <tr key={s.pct} className="border-b border-neutral-200">
-                        <td className="py-4 pr-4 font-medium text-[#0A0A0A]">{s.pct}%</td>
+                        <td className="py-4 pr-4 font-medium text-[#221A16]">{s.pct}%</td>
                         <td className="py-4 pr-4 tabular-nums text-neutral-600">{eur(s.aval)}</td>
                         <td className="py-4 pr-4 tabular-nums text-neutral-600">{eur(s.loan)}</td>
-                        <td className="py-4 tabular-nums font-medium text-[#0A0A0A]">{eur(s.capital)}</td>
+                        <td className="py-4 tabular-nums font-medium text-[#221A16]">{eur(s.capital)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -271,7 +271,7 @@ export function DossierPage() {
 
           <aside className="md:col-span-4 md:col-start-9">
             <div className="md:sticky md:top-28">
-              <div className="bg-[#0A0A0A] p-6 text-white md:p-8">
+              <div className="bg-[#221A16] p-6 text-white md:p-8">
                 <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-white/55">Próximo dossier</p>
                 <p className="mt-3 text-[26px] font-medium leading-[1.1] tracking-[-0.025em] text-white">Quer receber o próximo?</p>
                 <p className="mt-3 text-[14px] leading-relaxed text-white/70">
@@ -325,7 +325,7 @@ export function DossierPage() {
           aside={
             <div className="mt-8">
               <p className="text-[15px] text-neutral-600">Ainda tem dúvidas? Fale connosco diretamente.</p>
-              <Link href="/equipe#contacto" className="btn-lux btn-lux--link mt-4 text-[#0A0A0A]">Contacto</Link>
+              <Link href="/equipe#contacto" className="btn-lux btn-lux--link mt-4 text-[#221A16]">Contacto</Link>
             </div>
           }
         />

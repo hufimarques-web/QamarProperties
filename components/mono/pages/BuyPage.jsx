@@ -106,7 +106,7 @@ function OptionChip({ active, children, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`h-11 border px-3 text-[14px] transition-colors ${active ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-neutral-300 bg-white text-[#0A0A0A] hover:border-[#0A0A0A]"}`}
+      className={`h-11 border px-3 text-[14px] transition-colors ${active ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 bg-white text-[#221A16] hover:border-[#221A16]"}`}
     >
       {children}
     </button>
@@ -128,7 +128,7 @@ function BuyerStart() {
   return (
     <div className="bg-white p-6 md:p-9">
       <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Passo 1 de 2 · Sem compromisso</p>
-      <p className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#0A0A0A]">O que procura?</p>
+      <p className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-[#221A16]">O que procura?</p>
       <div className="mt-5 grid grid-cols-3 gap-2">
         {TIPOS.map((t) => (
           <OptionChip key={t} active={tipo === t} onClick={() => setTipo(tipo === t ? "" : t)}>{t}</OptionChip>
@@ -139,10 +139,10 @@ function BuyerStart() {
         id="buyer-zona"
         value={zona}
         onChange={(e) => setZona(e.target.value)}
-        className={`mt-2 h-11 w-full border border-neutral-300 bg-white px-3 text-[14px] outline-none focus:border-[#0A0A0A] ${zona ? "text-[#0A0A0A]" : "text-neutral-500"}`}
+        className={`mt-2 h-11 w-full border border-neutral-300 bg-white px-3 text-[14px] outline-none focus:border-[#221A16] ${zona ? "text-[#221A16]" : "text-neutral-500"}`}
       >
         <option value="">Escolher</option>
-        {ZONAS.map((z) => <option key={z} value={z} className="text-[#0A0A0A]">{z}</option>)}
+        {ZONAS.map((z) => <option key={z} value={z} className="text-[#221A16]">{z}</option>)}
       </select>
       <label htmlFor="buyer-orcamento" className="mt-5 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Orçamento</label>
       <div className="relative mt-2">
@@ -152,7 +152,7 @@ function BuyerStart() {
           inputMode="numeric"
           autoComplete="off"
           placeholder="Ex.: 250 000"
-          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#0A0A0A] outline-none placeholder:text-neutral-500 focus:border-[#0A0A0A]"
+          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#221A16] outline-none placeholder:text-neutral-500 focus:border-[#221A16]"
           value={orcamento ? orcamento.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""}
           onChange={(e) => setOrcamento(e.target.value.replace(/\D/g, "").slice(0, 9))}
         />
@@ -224,7 +224,7 @@ export function BuyPage() {
           {BASE_VS_PORTAL.map((r) => (
             <div key={r.k} className="py-5">
               <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">{r.k}</p>
-              <p className="mt-2 text-[15px] font-medium text-[#0A0A0A]">Na base: {r.base}</p>
+              <p className="mt-2 text-[15px] font-medium text-[#221A16]">Na base: {r.base}</p>
               <p className="mt-1 text-[14px] text-neutral-500">Nos portais: {r.portal}</p>
             </div>
           ))}
@@ -235,7 +235,7 @@ export function BuyPage() {
             <thead>
               <tr className="border-b border-neutral-300 text-[12px] uppercase tracking-[0.18em] text-neutral-600">
                 <th className="w-[28%] py-4 font-medium"></th>
-                <th className="w-[36%] py-4 font-medium text-[#0A0A0A]">Na base de compradores</th>
+                <th className="w-[36%] py-4 font-medium text-[#221A16]">Na base de compradores</th>
                 <th className="w-[36%] py-4 font-medium">Nos portais</th>
               </tr>
             </thead>
@@ -243,7 +243,7 @@ export function BuyPage() {
               {BASE_VS_PORTAL.map((r) => (
                 <tr key={r.k} className="border-b border-neutral-200">
                   <td className="py-5 pr-4 text-neutral-500">{r.k}</td>
-                  <td className="py-5 pr-4 font-medium text-[#0A0A0A]">{r.base}</td>
+                  <td className="py-5 pr-4 font-medium text-[#221A16]">{r.base}</td>
                   <td className="py-5 text-neutral-500">{r.portal}</td>
                 </tr>
               ))}
@@ -324,9 +324,9 @@ export function BuyPage() {
             <div className="mt-5 flex items-start justify-between gap-6">
               <div>
                 <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">{d.zone}</p>
-                <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#0A0A0A]">{d.title}</h3>
+                <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16]">{d.title}</h3>
               </div>
-              <p className="shrink-0 pt-6 text-[15px] font-medium text-[#0A0A0A]">{d.type}</p>
+              <p className="shrink-0 pt-6 text-[15px] font-medium text-[#221A16]">{d.type}</p>
             </div>
           </button>
         ))}

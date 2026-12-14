@@ -12,7 +12,7 @@ import { openBuyer } from "./MonoKit";
 // Para muito tráfego, trocar por um serviço com chave (ex.: MapTiler) em TILE_URL.
 
 const TILE = 256;
-export const MAP_BG = "#E9E8E5"; // cor de fundo igual ao mapa (a secção usa a mesma)
+export const MAP_BG = "#E8DFD6"; // cor de fundo igual ao mapa (a secção usa a mesma)
 const MIN_Z = 10;
 const MAX_Z = 16;
 const START = { lat: 40.628, lon: -8.69, z: 12 };
@@ -41,7 +41,7 @@ function Select({ label, value, options, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full cursor-pointer appearance-none truncate bg-transparent pr-5 text-[13px] text-[#0A0A0A] outline-none"
+        className="w-full cursor-pointer appearance-none truncate bg-transparent pr-5 text-[13px] text-[#221A16] outline-none"
       >
         {options.map((o) => (
           <option key={o} value={o}>
@@ -50,7 +50,7 @@ function Select({ label, value, options, onChange }) {
         ))}
       </select>
       <svg className="pointer-events-none absolute bottom-3 right-3 md:right-4" width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M6 9l6 6 6-6" stroke="#0A0A0A" strokeWidth="2" />
+        <path d="M6 9l6 6 6-6" stroke="#221A16" strokeWidth="2" />
       </svg>
     </label>
   );
@@ -237,7 +237,7 @@ export function VipMap() {
           <div className="hidden min-w-0 flex-1 sm:flex">
             <Select label="Orçamento" value={budget} options={BUDGETS.map((b) => b.label)} onChange={setBudget} />
           </div>
-          <button type="submit" aria-label="Procurar" className="ml-1.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
+          <button type="submit" aria-label="Procurar" className="ml-1.5 flex size-10 shrink-0 items-center justify-center rounded-full bg-[#221A16] text-white">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
               <path d="M16 16l4 4" stroke="currentColor" strokeWidth="2" />
@@ -266,7 +266,7 @@ export function VipMap() {
               type="button"
               onClick={() => setOpen(g.items[0].id)}
               className={`absolute z-10 size-11 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full ring-[3px] transition-[transform,opacity] duration-500 hover:scale-110 ${
-                open === g.items[0].id ? "scale-110 ring-[#0A0A0A]" : "ring-white"
+                open === g.items[0].id ? "scale-110 ring-[#221A16]" : "ring-white"
               } shadow-[0_6px_18px_rgba(0,0,0,0.25)]`}
               style={{ left: g.sx, top: g.sy, opacity: pinsIn ? 1 : 0, transitionDelay: pinsIn ? `${i * 70}ms` : "0ms" }}
               aria-label={g.items[0].titulo}
@@ -292,11 +292,11 @@ export function VipMap() {
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img src={sel.foto} alt={sel.titulo} className="h-full w-full object-cover" />
                 <div className="absolute right-2 top-2 flex gap-1">
-                  {demo && <span className="bg-[#0A0A0A]/80 px-2 py-0.5 text-[10px] text-white">Exemplo</span>}
-                  {sel.novo && <span className="bg-white px-2 py-0.5 text-[10px] text-[#0A0A0A]">Novo</span>}
+                  {demo && <span className="bg-[#221A16]/80 px-2 py-0.5 text-[10px] text-white">Exemplo</span>}
+                  {sel.novo && <span className="bg-white px-2 py-0.5 text-[10px] text-[#221A16]">Novo</span>}
                 </div>
               </div>
-              <p className="mt-3 text-[14px] font-medium tracking-[-0.01em] text-[#0A0A0A]">{sel.titulo}</p>
+              <p className="mt-3 text-[14px] font-medium tracking-[-0.01em] text-[#221A16]">{sel.titulo}</p>
               <p className="mt-1 text-[11px] text-neutral-500">{sel.zona}</p>
               <p className="mt-2 flex gap-3 text-[11px] text-neutral-600">
                 <span>{sel.area} m²</span>
@@ -304,8 +304,8 @@ export function VipMap() {
                 <span>{sel.wc} WC</span>
               </p>
               <div className="mt-3 flex items-center justify-between border-t border-neutral-200 pt-3">
-                <span className="text-[16px] font-medium tracking-[-0.02em] text-[#0A0A0A]">{eur.format(sel.preco)}</span>
-                <button type="button" onClick={openBuyer} className="border border-neutral-300 px-3 py-1.5 text-[11px] text-[#0A0A0A] hover:border-[#0A0A0A]">
+                <span className="text-[16px] font-medium tracking-[-0.02em] text-[#221A16]">{eur.format(sel.preco)}</span>
+                <button type="button" onClick={openBuyer} className="border border-neutral-300 px-3 py-1.5 text-[11px] text-[#221A16] hover:border-[#221A16]">
                   Ver casa
                 </button>
               </div>
@@ -319,7 +319,7 @@ export function VipMap() {
             ["+", 1],
             ["−", -1],
           ].map(([t, d]) => (
-            <button key={t} type="button" onClick={() => zoomTo(view.z + d)} className="flex size-9 items-center justify-center rounded-full bg-white text-[16px] text-[#0A0A0A] shadow-[0_6px_18px_rgba(0,0,0,0.12)]" aria-label={d > 0 ? "Aproximar" : "Afastar"}>
+            <button key={t} type="button" onClick={() => zoomTo(view.z + d)} className="flex size-9 items-center justify-center rounded-full bg-white text-[16px] text-[#221A16] shadow-[0_6px_18px_rgba(0,0,0,0.12)]" aria-label={d > 0 ? "Aproximar" : "Afastar"}>
               {t}
             </button>
           ))}

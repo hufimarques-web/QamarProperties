@@ -7,10 +7,10 @@ export default function NotFound() {
   return (
     <div>
       <Navbar14 />
-      <main className="mono-root flex min-h-[100svh] items-center bg-white px-4 md:px-[5vw]">
+      <main className="mono-root flex min-h-[100svh] items-center bg-leite px-4 md:px-[5vw]">
         <div className="mx-auto w-full max-w-[1400px]">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">Erro 404</p>
-          <h1 className="mt-5 max-w-3xl font-medium leading-[1] tracking-[-0.04em] text-[#0A0A0A]" style={{ fontSize: "clamp(44px, 6vw, 96px)" }}>
+          <h1 className="mt-5 max-w-3xl font-medium leading-[1] tracking-[-0.04em] text-[#221A16]" style={{ fontSize: "clamp(44px, 6vw, 96px)" }}>
             Esta página não existe.
           </h1>
           <p className="mt-6 max-w-lg text-[18px] leading-relaxed text-neutral-600">

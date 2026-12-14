@@ -97,7 +97,7 @@ export function TeamPage() {
   return (
     <MonoPage buyer>
       {/* 1. Missão: título desencontrado (Lenval) */}
-      <header className="bg-white" style={{ fontFamily: SANS }}>
+      <header className="bg-leite" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px] px-4 pb-16 pt-32 md:px-[5vw] md:pb-24 md:pt-44">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <Eyebrow>Equipa</Eyebrow>
@@ -148,7 +148,7 @@ export function TeamPage() {
         <div className="mt-12 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-3 md:gap-4">
           {PEOPLE.map((p, i) => (
             <motion.div key={p.name} className="flex flex-col" {...fadeUp(i * 0.08)}>
-              <div className="overflow-hidden rounded-[3px] bg-[#F4F3F0]">
+              <div className="overflow-hidden rounded-[3px] bg-[#F5F0EA]">
                 <img
                   {...rimg(p.img)}
                   alt={`${p.role}: ${p.name}`}
@@ -158,7 +158,7 @@ export function TeamPage() {
               </div>
               <div className="border-t border-neutral-200 pt-6 mt-6">
                 <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">{p.role}</p>
-                <h3 className="mt-3 text-[30px] font-medium leading-[1.05] tracking-[-0.03em] text-[#0A0A0A] md:text-[34px]">{p.name}</h3>
+                <h3 className="mt-3 text-[30px] font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16] md:text-[34px]">{p.name}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{p.text}</p>
               </div>
             </motion.div>
@@ -200,12 +200,12 @@ export function TeamPage() {
                   <a
                     href={c.href}
                     {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="text-right text-[18px] font-medium tracking-[-0.01em] text-[#0A0A0A] underline-offset-4 hover:underline md:text-[20px]"
+                    className="text-right text-[18px] font-medium tracking-[-0.01em] text-[#221A16] underline-offset-4 hover:underline md:text-[20px]"
                   >
                     {c.v}
                   </a>
                 ) : (
-                  <p className="text-right text-[18px] font-medium tracking-[-0.01em] text-[#0A0A0A] md:text-[20px]">{c.v}</p>
+                  <p className="text-right text-[18px] font-medium tracking-[-0.01em] text-[#221A16] md:text-[20px]">{c.v}</p>
                 )}
               </motion.div>
             ))}

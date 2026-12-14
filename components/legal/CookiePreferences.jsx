@@ -25,12 +25,12 @@ function Toggle({ label, text, checked, onChange, disabled }) {
   return (
     <label className={`flex items-start justify-between gap-6 border-t border-neutral-200 py-4 ${disabled ? "opacity-70" : "cursor-pointer"}`}>
       <span>
-        <span className="block text-[14px] font-medium text-[#0A0A0A]">{label}</span>
+        <span className="block text-[14px] font-medium text-[#221A16]">{label}</span>
         <span className="mt-1 block text-[13px] leading-relaxed text-neutral-500">{text}</span>
       </span>
       <input
         type="checkbox"
-        className="mt-1 h-5 w-5 shrink-0 accent-[#0A0A0A]"
+        className="mt-1 h-5 w-5 shrink-0 accent-[#221A16]"
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange?.(e.target.checked)}

@@ -26,8 +26,8 @@ const RATE = 4.2; // velocidade a que o vídeo passa
 const END_AT = 12.5; // acaba já dentro de casa, num plano parado da sala
 // o vídeo é a visita de um comprador: chega, entra e vê a casa
 const CHAPTERS = ["A chegada", "A entrada", "A visita"];
-const CREAM = "#F5F3EE";
-const IVORY = "#F4EFE6"; // branco quente, para assentar na luz do vídeo
+const CREAM = "#F5F0EA";
+const IVORY = "#F5F0EA"; // branco quente, para assentar na luz do vídeo
 // textura de grão (ruído SVG), para o vídeo parecer película
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
@@ -341,7 +341,7 @@ export function HeroFilm({ ready = true }) {
       data-hide-cta
       data-hide-nav={phase === "done" || phase === "leaving" || phase === "left" || phase === "gliding" ? "dark" : "light"}
       className="mono-root relative h-[100svh] min-h-[600px] md:h-screen overflow-hidden text-white"
-      style={{ fontFamily: SANS, backgroundColor: closed || phase === "gliding" || phase === "left" ? CREAM : "#0A0A0A", transition: "background-color 0.6s" }}
+      style={{ fontFamily: SANS, backgroundColor: closed || phase === "gliding" || phase === "left" ? CREAM : "#221A16", transition: "background-color 0.6s" }}
     >
       {/* vídeo: no fecho encolhe para um retângulo e depois para uma faixa no topo */}
       <motion.div
@@ -419,15 +419,15 @@ export function HeroFilm({ ready = true }) {
 
       {/* fecho: fundo creme, texto em serifa com linhas alternadas e fotografia à direita */}
       {closed && (
-        <div className="absolute inset-0 z-10 flex items-start px-5 pt-[calc(6.5rem+env(safe-area-inset-top))] text-[#1A1714] md:items-center md:px-[6vw] md:pt-0">
+        <div className="absolute inset-0 z-10 flex items-start px-5 pt-[calc(6.5rem+env(safe-area-inset-top))] text-[#221A16] md:items-center md:px-[6vw] md:pt-0">
           <motion.div className="w-full md:w-[64%]" animate={{ opacity: out ? 0 : 1, y: out ? -30 : 0 }} transition={{ duration: 0.6, ease: EASE }}>
             <motion.p
-              className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-[#6B645C] md:text-[11px]"
+              className="mb-8 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.32em] text-[#4E3D33] md:text-[11px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7, duration: 0.8 }}
             >
-              <span className="h-px w-8 bg-[#6B645C]/60" />
+              <span className="h-px w-8 bg-[#4E3D33]/60" />
               02 — A forma Qamar
             </motion.p>
             <div className="leading-[1.08]" style={{ fontFamily: SERIF, fontSize: "clamp(30px, 4.3vw, 78px)" }}>
@@ -444,7 +444,7 @@ export function HeroFilm({ ready = true }) {
               ))}
             </div>
             <motion.p
-              className="mt-6 max-w-[48ch] text-[14px] leading-relaxed text-[#6B645C] md:mt-10 md:text-[15px]"
+              className="mt-6 max-w-[48ch] text-[14px] leading-relaxed text-[#4E3D33] md:mt-10 md:text-[15px]"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.9, ease: EASE }}
@@ -485,7 +485,7 @@ export function HeroFilm({ ready = true }) {
 
       {/* "scroll" ao centro, com a linha a correr */}
       <motion.div
-        className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] right-5 z-10 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.38em] text-[#F4EFE6]/80 md:inset-x-0 md:bottom-[9vh] md:flex-col"
+        className="absolute bottom-[calc(1.75rem+env(safe-area-inset-bottom))] right-5 z-10 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.38em] text-[#F5F0EA]/80 md:inset-x-0 md:bottom-[9vh] md:flex-col"
         initial={{ opacity: 0 }}
         animate={{ opacity: ready && !closed ? 1 : 0 }}
         transition={{ delay: closed ? 0 : 0.9, duration: closed ? 0.3 : 1 }}
@@ -506,7 +506,7 @@ export function HeroFilm({ ready = true }) {
         <AnimatePresence mode="wait">
           <motion.p
             key={chapter}
-            className="flex items-center gap-4 text-[10px] font-normal uppercase tracking-[0.38em] text-[#F4EFE6]/80"
+            className="flex items-center gap-4 text-[10px] font-normal uppercase tracking-[0.38em] text-[#F5F0EA]/80"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}

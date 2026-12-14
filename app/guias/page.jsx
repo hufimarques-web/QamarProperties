@@ -41,7 +41,7 @@ export default function Page() {
             <li key={g.slug} className="border-b border-neutral-200 md:odd:pr-10">
               <Link href={`/guias/${g.slug}`} className="group block py-7">
                 <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">{g.intent === "comprar" ? "Comprar" : "Vender"}</p>
-                <h2 className="mt-2 text-[22px] font-medium leading-snug tracking-[-0.02em] text-[#0A0A0A] group-hover:underline group-hover:underline-offset-4">{g.h1}</h2>
+                <h2 className="mt-2 text-[22px] font-medium leading-snug tracking-[-0.02em] text-[#221A16] group-hover:underline group-hover:underline-offset-4">{g.h1}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-neutral-500">{g.description}</p>
               </Link>
             </li>

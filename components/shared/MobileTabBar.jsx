@@ -110,7 +110,7 @@ export function MobileTabBar() {
               const content = (
                 <span
                   className={`flex h-[60px] min-w-0 flex-col items-center justify-center gap-1 text-[9px] font-medium uppercase tracking-[0.06em] min-[380px]:text-[10px] min-[380px]:tracking-[0.12em] transition-colors ${
-                    item.active ? "text-[#0A0A0A]" : "text-neutral-500 active:text-[#0A0A0A]"
+                    item.active ? "text-[#221A16]" : "text-neutral-500 active:text-[#221A16]"
                   }`}
                 >
                   <Icon name={item.icon} />
@@ -120,7 +120,7 @@ export function MobileTabBar() {
               return (
                 <li key={item.key} className="relative">
                   {item.active && (
-                    <span className="absolute inset-x-5 top-0 h-[2px] bg-[#0A0A0A]" aria-hidden="true" />
+                    <span className="absolute inset-x-5 top-0 h-[2px] bg-[#221A16]" aria-hidden="true" />
                   )}
                   {item.external ? (
                     <a href={item.href} target="_blank" rel="noopener noreferrer">

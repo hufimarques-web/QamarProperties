@@ -114,7 +114,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         {/* Espaço para a barra inferior do telemóvel não tapar o rodapé */}
-        <div className="h-[calc(60px+env(safe-area-inset-bottom))] bg-[#141011] md:hidden" aria-hidden="true" />
+        <div className="h-[calc(60px+env(safe-area-inset-bottom))] bg-[#221A16] md:hidden" aria-hidden="true" />
         <MobileTabBar />
         <WhatsAppButton />
         <CookiePreferences />

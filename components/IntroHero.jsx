@@ -81,7 +81,7 @@ function Intro({ onReveal, onDone }) {
       {/* Fundo creme + imagens do loader + contador — dissolve-se no fim */}
       <motion.div
         className="pointer-events-none fixed inset-0 z-[2000] overflow-hidden"
-        style={{ background: "#EEECE7" }}
+        style={{ background: "#F5F0EA" }}
         animate={{ opacity: flying ? 0 : 1 }}
         transition={{ duration: 1.2, ease: [0.65, 0, 0.35, 1], delay: flying ? 0.2 : 0 }}
         aria-hidden="true"
@@ -111,7 +111,7 @@ function Intro({ onReveal, onDone }) {
 
         {/* contador */}
         <motion.div
-          className="absolute bottom-[5vh] right-[5vw] leading-none text-[#1A1A1A]"
+          className="absolute bottom-[5vh] right-[5vw] leading-none text-[#221A16]"
           style={{ fontFamily: SERIF, fontSize: "clamp(48px, 6vw, 96px)", fontVariantNumeric: "lining-nums tabular-nums" }}
           animate={{ opacity: loading ? 1 : 0, y: loading ? 0 : 20 }}
           transition={{ duration: 0.5 }}
@@ -148,7 +148,7 @@ function Intro({ onReveal, onDone }) {
             <img src="/logo/qamar-logo-dark.webp" alt="" width={912} height={144} className="block h-auto w-full" />
           </motion.div>
           <motion.span
-            className="mt-8 block h-px w-20 origin-center bg-[#1A1A1A]/60"
+            className="mt-8 block h-px w-20 origin-center bg-[#221A16]/60"
             initial={{ scaleX: 0 }}
             animate={phase === "logo" ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
             transition={phase === "logo" ? { duration: 0.8, ease: [0.65, 0, 0.35, 1], delay: 0.35 } : { duration: 0.35 }}
@@ -320,7 +320,7 @@ export function IntroHero() {
   return (
     <>
       {/* Cobre a página até sabermos se a entrada corre (evita ver o hero por um instante) */}
-      {showIntro === null && <div className="fixed inset-0 z-[2000] bg-[#0A0A0A]" />}
+      {showIntro === null && <div className="fixed inset-0 z-[2000] bg-[#221A16]" />}
       {/* entrada: preto, QAMAR grande e linha que abre o vídeo (computador e telemóvel) */}
       {showIntro && <IntroFilm onReveal={reveal} onDone={finish} />}
 

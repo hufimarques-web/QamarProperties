@@ -13,7 +13,7 @@ export const openContact = () => window.dispatchEvent(new Event("open-contact"))
 
 const EASE = [0.16, 1, 0.3, 1];
 const field =
-  "w-full border-0 border-b border-neutral-300 bg-transparent px-0 pb-3 pt-2 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0A0A0A]";
+  "w-full border-0 border-b border-neutral-300 bg-transparent px-0 pb-3 pt-2 text-[16px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#221A16]";
 const label = "block text-[10px] font-medium uppercase tracking-[0.22em] text-neutral-600";
 
 export function ContactPanel() {
@@ -87,11 +87,11 @@ export function ContactPanel() {
               <div className="flex items-start justify-between gap-6">
                 <div>
                   <p className={label}>Contacto</p>
-                  <h2 id="contact-title" className="mt-4 font-sans text-[34px] font-normal leading-[1.05] tracking-[-0.02em] text-[#0A0A0A] md:text-[44px]">
+                  <h2 id="contact-title" className="mt-4 font-sans text-[34px] font-normal leading-[1.05] tracking-[-0.02em] text-[#221A16] md:text-[44px]">
                     Fale connosco.
                   </h2>
                 </div>
-                <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" className="-mr-2 flex size-11 items-center justify-center text-neutral-600 transition-colors hover:text-[#0A0A0A]">
+                <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" className="-mr-2 flex size-11 items-center justify-center text-neutral-600 transition-colors hover:text-[#221A16]">
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                     <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" strokeWidth="1.2" />
                   </svg>
@@ -105,7 +105,7 @@ export function ContactPanel() {
                 {DIRECT.map((d) => (
                   <div key={d.k} className="flex items-baseline justify-between gap-6 border-b border-neutral-200 py-4">
                     <dt className={label}>{d.k}</dt>
-                    <dd className="text-right text-[15px] text-[#0A0A0A]">
+                    <dd className="text-right text-[15px] text-[#221A16]">
                       {d.href ? (
                         <a href={d.href} {...(d.external ? { target: "_blank", rel: "noopener" } : {})} className="underline-offset-4 hover:underline">
                           {d.v}
@@ -121,7 +121,7 @@ export function ContactPanel() {
               <AnimatePresence mode="wait" initial={false}>
                 {sent ? (
                   <motion.div key="ok" className="mt-10" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease: EASE }}>
-                    <p className="text-[22px] font-normal tracking-[-0.01em] text-[#0A0A0A]">Obrigado, {f.name.trim().split(" ")[0]}.</p>
+                    <p className="text-[22px] font-normal tracking-[-0.01em] text-[#221A16]">Obrigado, {f.name.trim().split(" ")[0]}.</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-neutral-600">
                       Abrimos o WhatsApp com a sua mensagem já escrita: só tem de carregar em enviar. Se não abriu, escreva-nos para{" "}
                       {SITE.phoneDisplay}.
