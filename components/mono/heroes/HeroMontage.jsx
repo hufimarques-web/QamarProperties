@@ -6,19 +6,23 @@ import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
-// Topo do telemóvel, ao estilo Emaar: uma montagem vertical de 12 s em loop, sem som,
-// da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor, uma
-// cozinha e uma sala (cortes de ~2,4 s com fundido curto). Leve: ~0,9 MB, só é pedida no
-// telemóvel e nunca com poupança de dados ou "reduzir movimento"; até ter imagem fica a
-// capa (o primeiro plano). Movimento da página: só um assentar ao abrir e parallax no scroll.
+// Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 12 s em loop,
+// sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor,
+// uma cozinha e uma sala (cortes de ~2,4 s com fundido curto; a TV da sala aparece desligada).
+// Duas versões: vertical 540x960 (~0,9 MB) no telemóvel e horizontal 1920x1080 (~3,4 MB)
+// no computador; cada ecrã pede só a sua. Nunca é pedida com poupança de dados ou
+// "reduzir movimento"; até ter imagem fica a capa (o primeiro plano).
+// Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
 // Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
 // Cá Bảo 40187585 e 41352461, Fernanda Neitzel 36030668.
 
 const EASE = [0.16, 1, 0.3, 1];
-const POSTER = "/video/aveiro-mobile.jpg";
-const VIDEO = "/video/aveiro-montagem.mp4";
+const POSTER_M = "/video/aveiro-mobile.jpg";
+const POSTER_D = "/video/aveiro-montagem-h.jpg";
+const VIDEO_M = "/video/aveiro-montagem.mp4";
+const VIDEO_D = "/video/aveiro-montagem-h.mp4";
 
-export function HeroMobile({ ready = true }) {
+export function HeroMontage({ ready = true }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   const Intro = FILM_INTROS[0].C;
@@ -29,17 +33,19 @@ export function HeroMobile({ ready = true }) {
   const [src, setSrc] = useState(null);
   const [playing, setPlaying] = useState(false);
   useEffect(() => {
-    const small = window.matchMedia("(max-width: 767px)").matches;
     const saver = navigator.connection && navigator.connection.saveData;
-    if (small && !saver && !reduced) setSrc(VIDEO);
+    if (saver || reduced) return;
+    setSrc(window.matchMedia("(max-width: 767px)").matches ? VIDEO_M : VIDEO_D);
   }, [reduced]);
+
+  const pd = rimg(POSTER_D);
 
   return (
     <section
       ref={ref}
       data-hide-cta
       data-hide-nav="light"
-      className="mono-root relative h-[100svh] min-h-[560px] overflow-hidden bg-[#221A16] text-white md:hidden"
+      className="mono-root relative h-[100svh] min-h-[560px] overflow-hidden bg-[#221A16] text-white md:h-screen md:min-h-[600px]"
       style={{ fontFamily: SANS }}
     >
       <h1 className="sr-only">Mais de 3 propostas em 30 dias. A Qamar traz compradores com crédito simulado à sua casa em Aveiro, sem comissão a somar.</h1>
@@ -51,16 +57,16 @@ export function HeroMobile({ ready = true }) {
           animate={{ scale: ready || reduced ? 1 : 1.08 }}
           transition={{ duration: 1.8, ease: EASE }}
         >
+          {/* capa: cada ecrã descarrega só a sua (vertical no telemóvel, horizontal no computador) */}
           <picture>
-            {/* no computador esta secção está escondida: não descarrega a capa */}
-            <source media="(min-width: 768px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+            <source media="(min-width: 768px)" srcSet={pd.srcSet} sizes={pd.sizes} />
             <img
-            {...rimg(POSTER)}
-            loading="eager"
-            fetchPriority="high"
-            alt="Aveiro visto do ar: o Canal Central com moliceiros e as fachadas à volta, a abrir uma sequência de interiores de casas"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+              {...rimg(POSTER_M)}
+              loading="eager"
+              fetchPriority="high"
+              alt="Aveiro visto do ar: o Canal Central com moliceiros e as fachadas à volta, a abrir uma sequência de interiores de casas"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </picture>
           {src && (
             <video
@@ -77,8 +83,10 @@ export function HeroMobile({ ready = true }) {
             />
           )}
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/90 md:from-black/45 md:via-black/15 md:to-black/75" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#221A16]/70 to-transparent" />
+        {/* computador: sombra suave à esquerda, onde está o texto */}
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-black/35 via-black/5 to-transparent md:block" />
       </motion.div>
 
       <motion.div className="absolute inset-0 z-10" style={{ opacity: textO }}>

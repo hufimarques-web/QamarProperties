@@ -4,9 +4,9 @@ import { InvestmentForm } from "@/components/inicio/InvestmentForm";
 import { MonoHome } from "@/components/mono/MonoHome";
 import { img as rimg } from "@/lib/img";
 
-// capa do topo, pedida logo no início do HTML (LCP): no computador o primeiro plano do
-// vídeo da casa, no telemóvel Aveiro visto do ar (cada ecrã pede só a sua)
-const POSTER = "/video/hero-poster.jpg";
+// capa do topo, pedida logo no início do HTML (LCP): o primeiro plano da montagem
+// (Aveiro visto do ar), horizontal no computador e vertical no telemóvel (cada ecrã pede só a sua)
+const POSTER = "/video/aveiro-montagem-h.jpg";
 const POSTER_M = "/video/aveiro-mobile.jpg";
 
 // Página inicial ao estilo Emaar (igual no computador e no telemóvel), com scroll sempre nativo:

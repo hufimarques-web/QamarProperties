@@ -2,8 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { HeroFilm } from "./mono/heroes/HeroFilm";
-import { HeroMobile } from "./mono/heroes/HeroMobile";
+import { HeroMontage } from "./mono/heroes/HeroMontage";
 import { IntroFilm } from "./mono/IntroFilm";
 import { img as rimg } from "@/lib/img";
 
@@ -325,10 +324,8 @@ export function IntroHero() {
       {/* entrada: preto, QAMAR grande e linha que abre o vídeo (computador e telemóvel) */}
       {showIntro && <IntroFilm onReveal={reveal} onDone={finish} />}
 
-      {/* topo em vídeo: um scroll e o vídeo passa */}
-      <HeroFilm ready={revealed} />
-      {/* telemóvel: fotografia em ecrã inteiro com movimento 3D, scroll sempre livre */}
-      <HeroMobile ready={revealed} />
+      {/* topo: montagem em vídeo ao estilo Emaar (telemóvel e computador), scroll sempre livre */}
+      <HeroMontage ready={revealed} />
 
     </>
   );
