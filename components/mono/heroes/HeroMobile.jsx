@@ -6,15 +6,17 @@ import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
-// Topo do telemóvel: Aveiro visto do ar (Canal Central e Rossio), em vertical, a tocar em
-// loop sem som. Limpo e leve: o vídeo tem ~1 MB, só é pedido no telemóvel e nunca com
-// poupança de dados ou "reduzir movimento". Até ter imagem fica a capa (o mesmo plano).
-// Movimento: só um assentar ao abrir e um parallax suave no scroll.
-// Vídeo: Fábio Rocha, Pexels (licença gratuita), pexels.com/video/41404776
+// Topo do telemóvel, ao estilo Emaar: uma montagem vertical de 12 s em loop, sem som,
+// da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor, uma
+// cozinha e uma sala (cortes de ~2,4 s com fundido curto). Leve: ~0,9 MB, só é pedida no
+// telemóvel e nunca com poupança de dados ou "reduzir movimento"; até ter imagem fica a
+// capa (o primeiro plano). Movimento da página: só um assentar ao abrir e parallax no scroll.
+// Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
+// Cá Bảo 40187585 e 41352461, Fernanda Neitzel 36030668.
 
 const EASE = [0.16, 1, 0.3, 1];
 const POSTER = "/video/aveiro-mobile.jpg";
-const VIDEO = "/video/aveiro-mobile.mp4";
+const VIDEO = "/video/aveiro-montagem.mp4";
 
 export function HeroMobile({ ready = true }) {
   const ref = useRef(null);
@@ -56,7 +58,7 @@ export function HeroMobile({ ready = true }) {
             {...rimg(POSTER)}
             loading="eager"
             fetchPriority="high"
-            alt="Aveiro visto do ar: o Canal Central com moliceiros e as fachadas à volta"
+            alt="Aveiro visto do ar: o Canal Central com moliceiros e as fachadas à volta, a abrir uma sequência de interiores de casas"
             className="absolute inset-0 h-full w-full object-cover"
           />
           </picture>
