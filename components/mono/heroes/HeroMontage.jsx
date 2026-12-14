@@ -9,8 +9,8 @@ import { img as rimg } from "@/lib/img";
 // Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 12 s em loop,
 // sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor,
 // uma cozinha e uma sala (cortes de ~2,4 s com fundido curto; a TV da sala aparece desligada).
-// Duas versões: vertical 540x960 (~0,9 MB) no telemóvel e horizontal 1920x1080 (~3,4 MB)
-// no computador; cada ecrã pede só a sua. Nunca é pedida com poupança de dados ou
+// Duas versões: vertical 540x960 (~0,9 MB) no telemóvel e horizontal 1920x1080 no computador,
+// em AV1 (~4,7 MB, nítido) com H.264 (~7,3 MB) para os browsers sem AV1; cada ecrã pede só a sua. Nunca é pedida com poupança de dados ou
 // "reduzir movimento"; até ter imagem fica a capa (o primeiro plano).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
 // Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
@@ -20,7 +20,10 @@ const EASE = [0.16, 1, 0.3, 1];
 const POSTER_M = "/video/aveiro-mobile.jpg";
 const POSTER_D = "/video/aveiro-montagem-h.jpg";
 const VIDEO_M = "/video/aveiro-montagem.mp4";
-const VIDEO_D = "/video/aveiro-montagem-h.mp4";
+const VIDEO_D = [
+  { src: "/video/aveiro-montagem-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/aveiro-montagem-h.mp4", type: "video/mp4" },
+];
 
 export function HeroMontage({ ready = true }) {
   const ref = useRef(null);
@@ -70,7 +73,7 @@ export function HeroMontage({ ready = true }) {
           </picture>
           {src && (
             <video
-              src={src}
+              src={typeof src === "string" ? src : undefined}
               autoPlay
               muted
               loop
@@ -80,7 +83,9 @@ export function HeroMontage({ ready = true }) {
               onPlaying={() => setPlaying(true)}
               className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
               style={{ opacity: playing ? 1 : 0 }}
-            />
+            >
+              {Array.isArray(src) && src.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
+            </video>
           )}
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/90 md:from-black/45 md:via-black/15 md:to-black/75" />
