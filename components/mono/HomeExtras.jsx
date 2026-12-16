@@ -107,9 +107,9 @@ export function MonoStatement() {
 const MADE = [
   { t: "Fotografia profissional", d: "Luz natural e cada divisão no melhor ângulo. É a primeira coisa que o comprador vê.", src: "/casas/fachada.jpg", alt: "Fachada de moradia com piscina" },
   { t: "Renders à escala", d: "A casa como pode ficar, desenhada com as medidas reais de cada divisão.", src: "/casas/sala.jpg", alt: "Sala decorada com luz natural" },
-  { t: "Plantas", d: "Áreas certas e alternativas de layout, para o comprador imaginar a vida lá dentro.", src: "/casas/cozinha.jpg", alt: "Cozinha comprida em madeira clara" },
-  { t: "Orçamento de obra", d: "Quanto custa cada melhoria, com valores de empreiteiro. Sem surpresas depois da escritura.", src: "/casas/acabamentos.jpg", alt: "Pormenor de acabamentos" },
-  { t: "Dossier da casa", d: "Documentos, certificados e relatório técnico num só sítio, prontos para o banco.", src: "/casas/quarto.jpg", alt: "Quarto claro com janela" },
+  { t: "Plantas", d: "Áreas certas e alternativas de layout, para o comprador imaginar a vida lá dentro.", src: "/real/feito-plantas.jpg", alt: "Planta de uma casa com régua, caneta e óculos em cima" },
+  { t: "Orçamento de obra", d: "Quanto custa cada melhoria, com valores de empreiteiro. Sem surpresas depois da escritura.", src: "/real/feito-obra.jpg", alt: "Plantas da obra com nível e capacete, vistas de cima" },
+  { t: "Dossier da casa", d: "Documentos, certificados e relatório técnico num só sítio, prontos para o banco.", src: "/real/feito-dossier.jpg", alt: "Pasta de documentos da casa com óculos e caneta" },
 ];
 
 function MadeRow({ m, i, active, onActive }) {

@@ -211,11 +211,11 @@ export function Chapter({ kicker, title, text, id }) {
 
 // ── Painéis empilhados (sticky nativo): cada etapa ocupa um ecrã e a seguinte desliza por cima ──
 const STEPS = [
-  { src: "/real/aveiro-moliceiros.jpg", alt: "Moliceiros no canal central de Aveiro", n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de nos dizer o seu valor." },
-  { src: "/opt/estudar.jpg", alt: "Relatório da casa sobre a secretária", n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
-  { src: "/real/apt-cozinha-mesa.jpg", alt: "Cozinha e sala de um apartamento", n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
-  { src: "/real/apt-sala.jpg", alt: "Sala de um apartamento renovado", n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
-  { src: "/opt/vender.jpg", alt: "Entrega das chaves na escritura", n: "05", t: "Escritura", d: "Recebe o valor que nos disse. Acompanhamos 3 meses a partir da escritura." },
+  { src: "/real/etapa-estudo.jpg", alt: "Consultora a mostrar um relatório com gráficos de vendas da zona", pos: "30% 50%", n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de nos dizer o seu valor." },
+  { src: "/real/etapa-inspecao.jpg", alt: "Técnico de capacete a inspecionar o teto e as paredes de uma casa", pos: "50% 40%", n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
+  { src: "/real/feito-dossier.jpg", alt: "Pasta de documentos da casa com óculos e caneta sobre a secretária", pos: "40% 50%", n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
+  { src: "/real/etapa-visita.jpg", alt: "Casal a visitar uma casa acompanhado pela consultora", pos: "6% 50%", n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
+  { src: "/real/etapa-chaves.jpg", alt: "Casal a receber as chaves da casa no dia da escritura", pos: "44% 40%", n: "05", t: "Escritura", d: "Recebe o valor que nos disse. Acompanhamos 3 meses a partir da escritura." },
 ];
 
 function Panel({ s, i, total }) {
@@ -231,8 +231,8 @@ function Panel({ s, i, total }) {
       <div className="absolute inset-0" style={next ? { animationTimeline: next } : undefined} {...(next ? { className: "q3d-panel-out absolute inset-0" } : {})}>
         {/* sobe inclinado e endireita-se ao entrar */}
         <div className={`absolute inset-0 ${i > 0 ? "q3d-panel-in" : ""}`} style={i > 0 ? { animationTimeline: own } : undefined}>
-          <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25" />
+          <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20 md:from-black/75 md:via-black/15 md:to-black/25" />
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
               <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/70" {...reveal(0.05, 16)}>
