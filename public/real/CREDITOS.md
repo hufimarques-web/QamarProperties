@@ -6,6 +6,7 @@ Fotografias reais (licença livre):
 - pessoas/*.jpg — Unsplash License: Michael DeMoya, Omar Lopez, Jelly Marketing, OurWhisky Foundation,
   Apartment Life, Jakub Żerdzicki, Keith Tanner, Stephen Okonkwo, Rodrigo Rodrigues, Vitaly Gariev
 - real/aveiro-*.jpg, real/costa-nova.jpg e real/defeito-infiltracao.jpg — fotografias reais já existentes no projeto
+- real/defeito-fissura.jpg — Marina Zasorina, Pexels 7717787 (Pexels License), com tratamento de cor
 
 Imagens geradas (ilustrativas):
 - ilustracoes/*.jpg — ilustrações 3D geradas com IA (KreatorFlow)

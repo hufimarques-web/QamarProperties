@@ -303,16 +303,16 @@ export function GrowScene() {
     <section className="q-grow mono-root relative bg-black" style={{ fontFamily: SANS, viewTimelineName: "--grow" }}>
       <div className="q-grow-stick relative h-[100svh] min-h-[600px] overflow-hidden">
         <div className="q-grow-box absolute inset-0 overflow-hidden">
-          <img {...rimg("/real/defeito-infiltracao.jpg")} alt="Teto com infiltração e estuque a cair" className="q-grow-img absolute inset-0 h-full w-full object-cover" />
+          <img {...rimg("/real/defeito-fissura.jpg")} alt="Parede com uma fissura vertical e o reboco a descascar junto ao chão" className="q-grow-img absolute inset-0 h-full w-full object-cover object-[58%_50%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
         </div>
         <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]">
           <div className="mb-6 w-full max-w-[340px] rounded-[var(--q-r)] bg-white px-5 py-4 text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
-            <p className="mt-2 text-[15px] font-medium leading-snug">Infiltração no teto da sala</p>
+            <p className="mt-2 text-[15px] font-medium leading-snug">Fissura na parede da sala</p>
             <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">
               <span className="text-neutral-600">Reparação estimada</span>
-              <span className="font-medium tabular-nums">2 800 €</span>
+              <span className="font-medium tabular-nums">1 600 €</span>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between text-[13px]">
               <span className="text-neutral-600">Orçamento de obra</span>
