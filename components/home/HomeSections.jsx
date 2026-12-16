@@ -223,7 +223,7 @@ function Panel({ s, i, total }) {
   const next = i < total - 1 ? `--qp${i + 1}` : null;
   return (
     <section
-      className="sticky top-0 h-[100svh] overflow-hidden bg-black md:relative md:h-[92vh]"
+      className="sticky top-0 h-[100svh] overflow-hidden bg-black md:relative md:mx-[1.5vw] md:mb-[1.5vw] md:h-[88vh] md:rounded-[var(--q-r-lg)]"
       style={{ zIndex: i + 1, viewTimelineName: own }}
       aria-label={`${s.n}. ${s.t}`}
     >
@@ -289,7 +289,7 @@ export function SimSection() {
             Todas as ferramentas
           </Link>
         </motion.div>
-        <div className="q3d-rise-soft border border-neutral-200 bg-white p-5 md:col-span-6 md:col-start-7 md:p-10">
+        <div className="q3d-rise-soft q-round-lg border border-neutral-200 bg-white p-5 md:col-span-6 md:col-start-7 md:p-10">
           <CompactSim />
         </div>
       </div>
@@ -307,7 +307,7 @@ export function GrowScene() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
         </div>
         <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]">
-          <div className="mb-6 w-full max-w-[340px] bg-white px-5 py-4 text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
+          <div className="mb-6 w-full max-w-[340px] rounded-[var(--q-r)] bg-white px-5 py-4 text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
             <p className="mt-2 text-[15px] font-medium leading-snug">Infiltração no teto da sala</p>
             <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">

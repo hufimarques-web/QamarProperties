@@ -6,28 +6,31 @@ import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
-// Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 13 s em loop,
-// sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor,
-// uma cozinha e uma sala (cortes de ~2,5 s com fundido de 0,5 s).
-// Cada plano foi reamostrado a 30 fps com passos de movimento iguais (fluxo ótico): a sala
-// original tinha fotogramas em falta e dava saltos; agora a câmara anda sempre à mesma velocidade.
-// Duas versões, cada ecrã pede só a sua: vertical no telemóvel (AV1 1080x1920 ~3,8 MB, ou
-// H.264 720x1280 ~3,6 MB nos browsers sem AV1) e horizontal 1920x1080 no computador
-// (AV1 ~5,8 MB, ou H.264 ~8,4 MB). Nunca é pedida com poupança de dados ou
-// "reduzir movimento"; até ter imagem fica a capa (o primeiro fotograma).
+// Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 11,6 s em loop,
+// sem som, da cidade para dentro de casa: Aveiro visto do ar, um corredor, uma cozinha e uma
+// sala (cortes de ~3 s com fundido de 0,6 s).
+// Cada plano foi reamostrado a 30 fps com passos de movimento iguais (fluxo ótico), para a
+// câmara andar sempre à mesma velocidade, e tratado em cor para a paleta do site (sombras
+// mocha, altas luzes leite, saturação contida, vinheta suave).
+// Alta qualidade em todos os browsers: AV1 primeiro, HEVC para iPhone/Safari sem AV1, H.264
+// para os restantes. Telemóvel 1080x1920 (AV1 ~5,7 MB, HEVC ~5,3 MB, H.264 ~7,7 MB);
+// computador 1920x1080 (AV1 ~8,6 MB, HEVC ~7,3 MB, H.264 ~10,5 MB). Nunca é pedida com
+// poupança de dados ou "reduzir movimento"; até ter imagem fica a capa (o primeiro fotograma).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
-// Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
-// Cá Bảo 40187585 e 41352461, Abdullah 10135156.
+// Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Cá Bảo 40187585 e 41352461,
+// Abdullah 10135156.
 
 const EASE = [0.16, 1, 0.3, 1];
 const POSTER_M = "/video/aveiro-mobile.jpg";
 const POSTER_D = "/video/aveiro-montagem-h.jpg";
 const VIDEO_M = [
   { src: "/video/aveiro-montagem-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/aveiro-montagem-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
   { src: "/video/aveiro-montagem.mp4", type: "video/mp4" },
 ];
 const VIDEO_D = [
   { src: "/video/aveiro-montagem-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/aveiro-montagem-h-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
   { src: "/video/aveiro-montagem-h.mp4", type: "video/mp4" },
 ];
 

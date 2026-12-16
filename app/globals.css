@@ -713,3 +713,80 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 @media (prefers-reduced-motion: reduce) {
   .silk-dark::before, .silk-light::before { animation: none; }
 }
+
+/* ── Movimento 3D ao estilo Emaar (abaixo do topo), feito pelo browser e ligado ao scroll ──
+   .q3d-media: a imagem chega inclinada e mais pequena, endireita-se e abre os cantos;
+   .q3d-media-img: dentro dela, a fotografia afasta-se devagar (profundidade);
+   .q3d-lift: texto que sobe e ganha nitidez;
+   .q3d-fan > *: cartões que abrem em leque (os de fora rodam para dentro). */
+:root {
+  --q-r: 18px;
+  --q-r-lg: 24px;
+}
+@media (min-width: 768px) {
+  :root { --q-r: 22px; --q-r-lg: 32px; }
+}
+.q-round { border-radius: var(--q-r); overflow: hidden; isolation: isolate; }
+.q-round-lg { border-radius: var(--q-r-lg); overflow: hidden; isolation: isolate; }
+
+@supports (animation-timeline: view()) {
+  .q3d-media {
+    animation: q3dMedia linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+  .q3d-media-img {
+    animation: q3dMediaImg linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  .q3d-lift {
+    animation: q3dLift linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+  .q3d-fan > * {
+    animation: q3dFanMid linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+    transform-origin: 50% 100%;
+  }
+  @media (min-width: 768px) {
+    .q3d-fan > :nth-child(3n + 1) { animation-name: q3dFanLeft; transform-origin: 100% 100%; }
+    .q3d-fan > :nth-child(3n + 3) { animation-name: q3dFanRight; transform-origin: 0% 100%; }
+    .q3d-fan > :nth-child(3n + 2) { animation-range: entry 10% cover 46%; }
+  }
+}
+@keyframes q3dMedia {
+  from { transform: perspective(1600px) translate3d(0, 80px, -40px) rotateX(16deg) scale(0.9); opacity: 0.35; border-radius: calc(var(--q-r-lg) * 2); }
+  to { transform: none; opacity: 1; }
+}
+@keyframes q3dMediaImg {
+  from { transform: scale(1.22) translateY(-3%); }
+  to { transform: scale(1.04) translateY(3%); }
+}
+@keyframes q3dLift {
+  from { opacity: 0; transform: translate3d(0, 36px, 0); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes q3dFanMid {
+  from { opacity: 0; transform: perspective(1400px) translate3d(0, 110px, -120px) rotateX(18deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes q3dFanLeft {
+  from { opacity: 0; transform: perspective(1400px) translate3d(-8%, 80px, -160px) rotateY(22deg) rotateX(8deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes q3dFanRight {
+  from { opacity: 0; transform: perspective(1400px) translate3d(8%, 80px, -160px) rotateY(-22deg) rotateX(8deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q3d-media, .q3d-media-img, .q3d-lift, .q3d-fan > * { animation: none !important; }
+}
+
+/* ── Cantos arredondados (site moderno): botões em pílula, cartões e caixas com raio suave ── */
+.btn-lux { border-radius: 999px; padding: 0 2.1rem; }
+.btn-lux--link { border-radius: 0; padding: 0.35rem 0; }

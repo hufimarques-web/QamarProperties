@@ -54,7 +54,7 @@ const Title = ({ t }) => {
 function PromiseRow({ item, i }) {
   return (
     <li className="grid grid-cols-1 items-center gap-8 border-t border-[#E8DFD6] py-14 md:grid-cols-12 md:gap-10 md:py-24">
-      <motion.div className="md:col-span-6" {...fadeUp(0.05)}>
+      <div className={`q3d-lift md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
         <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
           <span className="tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
           <span className="h-px w-8 bg-[#D6C8BB]" />
@@ -67,29 +67,16 @@ function PromiseRow({ item, i }) {
           <Title t={item.t} />
         </h3>
         <p className="mt-6 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px]">{item.d}</p>
-      </motion.div>
-      {/* a caixa de fora deteta a entrada no ecrã; a de dentro abre de baixo para cima */}
-      <motion.div
-        className="aspect-[4/3] md:col-span-5 md:col-start-8"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <motion.div
-          className="h-full w-full overflow-hidden bg-[#E8DFD6]"
-          variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
-          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <motion.img
-            {...rimg(item.img, "(min-width: 768px) 42vw, 100vw")}
-            alt={item.alt}
-            loading="lazy"
-            className="h-full w-full object-cover"
-            variants={{ hidden: { scale: 1.12 }, show: { scale: 1 } }}
-            transition={{ duration: 1.6, ease: EASE }}
-          />
-        </motion.div>
-      </motion.div>
+      </div>
+      {/* imagem ao estilo Emaar: chega inclinada, endireita-se e a fotografia ganha profundidade */}
+      <div className={`q3d-media q-round-lg aspect-[4/3] bg-[#E8DFD6] shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)] md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
+        <img
+          {...rimg(item.img, "(min-width: 768px) 42vw, 100vw")}
+          alt={item.alt}
+          loading="lazy"
+          className="q3d-media-img h-full w-full object-cover"
+        />
+      </div>
     </li>
   );
 }
@@ -98,9 +85,9 @@ export function MonoStatement() {
   return (
     <section className="bg-[#F5F0EA] px-5 pt-20 md:px-[5vw] md:pt-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <motion.div {...fadeUp()}>
+        <div className="q3d-lift">
           <Eyebrow>A nossa promessa</Eyebrow>
-        </motion.div>
+        </div>
         <ol className="mt-8 md:mt-12">
           {PROMISE.map((item, i) => (
             <PromiseRow key={item.k} item={item} i={i} />
@@ -133,22 +120,14 @@ function MadeRow({ m, i, active, onActive }) {
     <li ref={ref} className="border-t border-neutral-200 py-8 md:flex md:min-h-[68vh] md:flex-col md:justify-center md:py-12">
       {/* telemóvel: cada linha com a sua imagem */}
       {/* a caixa de fora (sem recorte) é que deteta a entrada no ecrã; a de dentro abre de baixo para cima */}
-      <motion.div className="mb-6 aspect-[4/3] md:hidden" initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
-        <motion.div
-          className="h-full w-full overflow-hidden"
-          variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, show: { clipPath: "inset(0% 0% 0% 0%)" } }}
-          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <motion.img
-            {...rimg(m.src, "(min-width: 768px) 50vw, 100vw")}
-            alt={m.alt}
-            loading="lazy"
-            className="h-full w-full object-cover"
-            variants={{ hidden: { scale: 1.18 }, show: { scale: 1 } }}
-            transition={{ duration: 1.6, ease: EASE }}
-          />
-        </motion.div>
-      </motion.div>
+      <div className="q3d-media q-round-lg mb-6 aspect-[4/3] bg-[#E8DFD6] md:hidden">
+        <img
+          {...rimg(m.src, "(min-width: 768px) 50vw, 100vw")}
+          alt={m.alt}
+          loading="lazy"
+          className="q3d-media-img h-full w-full object-cover"
+        />
+      </div>
       <motion.div
         className="flex items-baseline gap-6 md:gap-10"
         initial={{ opacity: 0, y: 28 }}
@@ -200,7 +179,7 @@ export function MonoGallery() {
         <div className="mt-14 grid grid-cols-1 md:mt-24 md:grid-cols-12 md:gap-10">
           {/* imagem presa: revela-se de baixo para cima a cada linha */}
           <div className="hidden md:col-span-6 md:block">
-            <div className="sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F5F0EA]">
+            <div className="q-round-lg sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F5F0EA]">
               {MADE.map((m, i) => (
                 <motion.img
                   key={m.src}
@@ -254,7 +233,7 @@ export function HomeVip() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.1, ease: E }}
         >
-          <div className="aspect-[4/3] overflow-hidden">
+          <div className="q-round-lg aspect-[4/3] overflow-hidden">
             <motion.img
               {...rimg("/real/sala-janelas.jpg", "(min-width: 768px) 50vw, 100vw")}
               alt="Sala com janelas grandes"

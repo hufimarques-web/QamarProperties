@@ -94,7 +94,7 @@ export function MonoGallery() {
         {DELIVERABLES.map((d, i) => (
           <div
             key={d.t}
-            className="q-hrow-item flex min-h-[180px] flex-col border border-neutral-300/70 bg-white p-6 md:min-h-0 md:flex-row md:gap-4 md:border-0 md:border-b md:border-neutral-200 md:bg-transparent md:px-0 md:py-6 md:pr-8"
+            className="q-hrow-item flex min-h-[180px] flex-col rounded-[var(--q-r)] border border-neutral-300/70 bg-white p-6 md:rounded-none md:min-h-0 md:flex-row md:gap-4 md:border-0 md:border-b md:border-neutral-200 md:bg-transparent md:px-0 md:py-6 md:pr-8"
           >
             <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
             <div className="mt-4 md:mt-0">
@@ -305,45 +305,44 @@ const MOMENTS = [
 ];
 
 export function MonoPeople() {
+  // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
   return (
-    <HRow
-      name="--people"
-      n={MOMENTS.length}
-      className="bg-leite"
-      style={{ fontFamily: SANS }}
-      head={
-        <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-12 md:pt-28">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-            <div>
-              <Eyebrow>Para quem vende e para quem compra</Eyebrow>
-              <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
-                Decisões tranquilas.
-              </h2>
-            </div>
-            <p className="q-hrow-lead max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
-              Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
-            </p>
+    <section className="bg-leite px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto w-full max-w-[1400px]">
+        <div className="q3d-lift flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div>
+            <Eyebrow>Para quem vende e para quem compra</Eyebrow>
+            <h2 className="mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
+              Decisões tranquilas.
+            </h2>
           </div>
+          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
+            Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
+          </p>
         </div>
-      }
-    >
-      {MOMENTS.map((m) => (
-        <figure key={m.src} className="q-hrow-item">
-          <div className="overflow-hidden rounded-[3px] bg-neutral-100">
-            <img
-              {...rimg(m.src, "(min-width: 768px) 34vw, 80vw")}
-              alt={m.alt}
-              loading="lazy"
-              className="aspect-[4/5] max-h-[36svh] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.03] md:aspect-[5/4] md:max-h-[52vh]"
-            />
-          </div>
-          <figcaption className="mt-4">
-            <p className="text-[18px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[20px]">{m.t}</p>
-            <p className="mt-1 text-[14px] leading-relaxed text-neutral-500">{m.d}</p>
-          </figcaption>
-        </figure>
-      ))}
-    </HRow>
+        <div className="q3d-fan mt-12 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-3 md:gap-8 lg:gap-10">
+          {MOMENTS.map((m, i) => (
+            <figure key={m.src} className={i === 1 ? "md:mt-24" : ""}>
+              <div className="q-round-lg bg-[#E8DFD6] shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
+                <img
+                  {...rimg(m.src, "(min-width: 768px) 32vw, 92vw")}
+                  alt={m.alt}
+                  loading="lazy"
+                  className="q3d-media-img aspect-[4/5] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-5 flex gap-4">
+                <span className="pt-1 text-[12px] tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="block text-[19px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[21px]">{m.t}</span>
+                  <span className="mt-1 block text-[14px] leading-relaxed text-neutral-500">{m.d}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
