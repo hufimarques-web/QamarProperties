@@ -816,3 +816,47 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 /* os cartões em leque começam deslocados para os lados: nunca podem criar scroll horizontal */
 .q3d-fan { overflow-x: clip; overflow-clip-margin: 24px; }
 html, body { overflow-x: clip; }
+
+/* ── Telemóvel: faixas que deslizam para o lado (encurtam a página) ── */
+@media (max-width: 767px) {
+  .q-rail {
+    display: flex !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    padding: 10px 1.25rem 22px !important;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    overflow-clip-margin: 0;
+  }
+  .q-rail::-webkit-scrollbar { display: none; }
+  .q-rail > * { flex: 0 0 84% !important; scroll-snap-align: start; margin-top: 0 !important; min-width: 0; }
+  .q-rail > .q-rail-skip { display: none !important; }
+}
+.q-rail-bar { position: relative; height: 3px; width: 88px; margin: 6px auto 0; border-radius: 3px; overflow: hidden; background: rgba(34, 26, 22, 0.12); }
+.q-rail-bar > span { position: absolute; inset: 0; border-radius: 3px; background: #221a16; transform-origin: 0 50%; transform: scaleX(0.34); }
+.q-rail-bar--light { background: rgba(245, 240, 234, 0.18); }
+.q-rail-bar--light > span { background: #d2a98a; }
+@keyframes qRailBar { from { transform: scaleX(0.34); } to { transform: scaleX(1); } }
+@keyframes qRailCard {
+  0% { transform: perspective(1000px) rotateY(-18deg) scale(0.86); opacity: 0.5; }
+  38%, 62% { transform: none; opacity: 1; }
+  100% { transform: perspective(1000px) rotateY(18deg) scale(0.86); opacity: 0.5; }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) {
+    .q-rail-bar > span { animation: qRailBar linear both; }
+    .q-rail > *, .q-rail.q3d-fan > :nth-child(n) {
+      animation: qRailCard linear both !important;
+      animation-timeline: view(inline) !important;
+      animation-range: cover 0% cover 100% !important;
+      transform-origin: 50% 60%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-rail > *, .q-rail-bar > span { animation: none !important; transform: none !important; opacity: 1 !important; }
+}

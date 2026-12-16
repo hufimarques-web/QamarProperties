@@ -1,5 +1,7 @@
 "use client";
 
+import { Rail } from "./Rail";
+
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { SANS } from "./heroes/sans";
@@ -34,9 +36,9 @@ function Eyebrow({ children, light }) {
 // Sem prender o ecrã nem molas: cada promessa entra quando chega ao ecrã (texto sobe,
 // a fotografia abre de baixo para cima), uma de cada vez.
 const PROMISE = [
-  { k: "Valor", img: "/video/hero-end.jpg", alt: "Sala ampla com mesa de jantar e sofá, luz quente no teto", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
-  { k: "Propostas", img: "/real/apt-cozinha.jpg", alt: "Cozinha branca com azulejo verde e forno embutido", t: "+ de 3 propostas *em 30 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
-  { k: "Comissão", img: "/real/apt-sala-mesa.jpg", alt: "Sala com mesa de jantar e cozinha aberta", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
+  { k: "Valor", img: "/pessoas/casal-sala.jpg", alt: "Casal na sala da sua casa, a ver o telemóvel juntos", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
+  { k: "Propostas", img: "/pessoas/casal-sofa.jpg", alt: "Casal jovem a rir no sofá da casa nova", t: "+ de 3 propostas *em 30 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
+  { k: "Comissão", img: "/pessoas/mulher-sala.jpg", alt: "Mulher a rir, descontraída, na sala de casa", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
 ];
 
 const PSERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
@@ -53,23 +55,23 @@ const Title = ({ t }) => {
 
 function PromiseRow({ item, i }) {
   return (
-    <li className="grid grid-cols-1 items-center gap-8 border-t border-[#E8DFD6] py-14 md:grid-cols-12 md:gap-10 md:py-24">
-      <div className={`q3d-lift md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}>
-        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+    <li className="grid grid-cols-1 content-start gap-5 rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 max-md:shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)] md:grid-cols-12 md:items-center md:gap-10 md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0 md:py-24">
+      <div className={`q3d-lift px-2 md:col-span-6 md:px-0 ${i % 2 ? "md:order-2 md:col-start-7 md:text-right" : "md:order-1"}`}>
+        <div className={`flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500 ${i % 2 ? "md:flex-row-reverse" : ""}`}>
           <span className="tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
           <span className="h-px w-8 bg-[#D6C8BB]" />
           <span>{item.k}</span>
         </div>
         <h3
-          className="mt-6 max-w-[13ch] leading-[1.02] text-[#221A16]"
-          style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(44px, 5.4vw, 96px)" }}
+          className={`mt-4 max-w-[13ch] leading-[1.02] text-[#221A16] md:mt-6 ${i % 2 ? "md:ml-auto" : ""}`}
+          style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(34px, 5.4vw, 96px)" }}
         >
           <Title t={item.t} />
         </h3>
-        <p className="mt-6 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px]">{item.d}</p>
+        <p className={`mt-3 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px] ${i % 2 ? "md:ml-auto" : ""}`}>{item.d}</p>
       </div>
       {/* imagem ao estilo Emaar: chega inclinada, endireita-se e a fotografia ganha profundidade */}
-      <div className={`q3d-media q-round-lg aspect-[4/3] bg-[#E8DFD6] shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)] md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
+      <div className={`q3d-media order-first aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E8DFD6] md:rounded-[var(--q-r-lg)] md:shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)] md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:order-2 md:col-start-8"}`}>
         <img
           {...rimg(item.img, "(min-width: 768px) 42vw, 100vw")}
           alt={item.alt}
@@ -83,16 +85,17 @@ function PromiseRow({ item, i }) {
 
 export function MonoStatement() {
   return (
-    <section className="bg-[#F5F0EA] px-5 pt-20 md:px-[5vw] md:pt-28" style={{ fontFamily: SANS }}>
+    <section className="bg-[#F5F0EA] px-5 pt-16 md:px-[5vw] md:pt-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="q3d-lift">
+        <div className="q3d-lift flex items-center justify-between gap-6">
           <Eyebrow>A nossa promessa</Eyebrow>
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#93664C] md:hidden">Deslize →</span>
         </div>
-        <ol className="mt-8 md:mt-12">
+        <Rail name="rail-promessa" as="ol" className="mt-6 md:mt-12 md:block">
           {PROMISE.map((item, i) => (
             <PromiseRow key={item.k} item={item} i={i} />
           ))}
-        </ol>
+        </Rail>
       </div>
     </section>
   );
@@ -117,10 +120,10 @@ function MadeRow({ m, i, active, onActive }) {
   }, [inView, i, onActive]);
   const on = active === i;
   return (
-    <li ref={ref} className="border-t border-neutral-200 py-8 md:flex md:min-h-[68vh] md:flex-col md:justify-center md:py-12">
+    <li ref={ref} className="rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 md:flex md:min-h-[68vh] md:flex-col md:justify-center md:rounded-none md:border-0 md:border-t md:border-neutral-200 md:bg-transparent md:p-0 md:py-12">
       {/* telemóvel: cada linha com a sua imagem */}
       {/* a caixa de fora (sem recorte) é que deteta a entrada no ecrã; a de dentro abre de baixo para cima */}
-      <div className="q3d-media q-round-lg mb-6 aspect-[4/3] bg-[#E8DFD6] md:hidden">
+      <div className="mb-5 aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E8DFD6] md:hidden">
         <img
           {...rimg(m.src, "(min-width: 768px) 50vw, 100vw")}
           alt={m.alt}
@@ -129,24 +132,24 @@ function MadeRow({ m, i, active, onActive }) {
         />
       </div>
       <motion.div
-        className="flex items-baseline gap-6 md:gap-10"
+        className="flex items-baseline gap-4 px-2 md:gap-10 md:px-0"
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
       >
-        <span className={`w-10 shrink-0 text-[13px] tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#221A16]" : "text-neutral-400"}`}>
+        <span className={`w-7 shrink-0 text-[13px] md:w-10 tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#221A16]" : "text-neutral-400"}`}>
           {String(i + 1).padStart(2, "0")}
         </span>
         <div>
           <h3
             className={`font-medium leading-[1.02] tracking-[-0.035em] transition-colors duration-500 ${on ? "text-[#221A16]" : "text-[#221A16] md:text-neutral-300"}`}
-            style={{ fontSize: "clamp(30px, 3.6vw, 58px)" }}
+            style={{ fontSize: "clamp(26px, 3.6vw, 58px)" }}
           >
             {m.t}
           </h3>
           <p
-            className={`mt-4 max-w-[46ch] text-[15px] leading-relaxed text-neutral-600 transition-opacity duration-500 md:text-[16px] ${on ? "md:opacity-100" : "md:opacity-0"}`}
+            className={`mt-3 max-w-[46ch] text-[15px] leading-relaxed text-neutral-600 md:mt-4 transition-opacity duration-500 md:text-[16px] ${on ? "md:opacity-100" : "md:opacity-0"}`}
           >
             {m.d}
           </p>
@@ -160,10 +163,10 @@ export function MonoGallery() {
   const [active, setActive] = useState(0);
   const onActive = React.useCallback((i) => setActive(i), []);
   return (
-    <section className="bg-leite px-5 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
-          <div className="md:col-span-7">
+        <motion.div className="grid grid-cols-1 items-end gap-6 text-right md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-7 md:col-start-6 md:row-start-1">
             <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
             <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(44px, 6vw, 104px)", color: INK }}>
               Mostramos a casa
@@ -171,12 +174,12 @@ export function MonoGallery() {
               <span className="text-neutral-400">como pode ficar.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
+          <p className="ml-auto max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-1 md:row-start-1 md:ml-0 md:text-left">
             O comprador vê o potencial da casa antes da visita. Cinco peças que produzimos para cada casa.
           </p>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 md:mt-24 md:grid-cols-12 md:gap-10">
+        <div className="mt-8 grid grid-cols-1 md:mt-24 md:grid-cols-12 md:gap-10">
           {/* imagem presa: revela-se de baixo para cima a cada linha */}
           <div className="hidden md:col-span-6 md:block">
             <div className="q-round-lg sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F5F0EA]">
@@ -204,14 +207,19 @@ export function MonoGallery() {
             </div>
           </div>
 
-          <ol className="md:col-span-6 md:pb-[20vh]">
-            {MADE.map((m, i) => (
-              <MadeRow key={m.t} m={m} i={i} active={active} onActive={onActive} />
-            ))}
-            <li className="border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
-              Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
-            </li>
-          </ol>
+          <div className="min-w-0 md:col-span-6 md:pb-[20vh]">
+            <Rail name="rail-feito" as="ol" className="md:block">
+              {MADE.map((m, i) => (
+                <MadeRow key={m.t} m={m} i={i} active={active} onActive={onActive} />
+              ))}
+              <li className="q-rail-skip border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
+                Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
+              </li>
+            </Rail>
+            <p className="mt-6 text-right text-[14px] leading-relaxed text-neutral-500 md:hidden">
+              Fica com todo o material: estudo de mercado, fotografias, renders, plantas e dossier.
+            </p>
+          </div>
         </div>
       </div>
     </section>

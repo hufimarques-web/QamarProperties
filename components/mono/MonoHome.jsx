@@ -1,5 +1,7 @@
 "use client";
 
+import { Rail } from "./Rail";
+
 import React, { useEffect, useRef, useState } from "react";
 import { MonoStatement, MonoGallery as MadeGallery, HomeVip } from "./HomeExtras";
 import Link from "next/link";
@@ -133,21 +135,21 @@ const CARDS = [
 // Três cartões lado a lado (empilhados no telemóvel): sem faixa a deslizar, tudo à vista
 export function MonoCards() {
   return (
-    <section className="silk-dark px-4 py-20 text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="silk-dark px-5 py-16 text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+        <div className="flex flex-col items-end gap-5 text-right md:flex-row-reverse md:items-end md:justify-between md:gap-10">
           <div>
             <Eyebrow light>Por onde começar</Eyebrow>
             <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-white" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
               Três portas de <em className="not-italic">entrada.</em>
             </h2>
           </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-[#A89482] md:text-[16px]">
+          <p className="max-w-sm text-[15px] leading-relaxed text-[#A89482] md:text-left md:text-[16px]">
             Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-3 md:gap-5">
+        <Rail name="rail-portas" light className="mt-10 md:mt-16 md:grid md:grid-cols-3 md:gap-5">
           {CARDS.map((c, i) => {
             const inner = (
               <>
@@ -155,7 +157,7 @@ export function MonoCards() {
                   <span className="text-[13px] font-medium tabular-nums tracking-[0.2em] text-[#D2A98A]">{c.n}</span>
                   <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A89482]">{c.meta}</span>
                 </div>
-                <h3 className="mt-14 font-medium leading-[1.02] tracking-[-0.025em] text-white md:mt-20" style={{ fontSize: "clamp(30px, 2.6vw, 44px)" }}>
+                <h3 className="mt-10 font-medium leading-[1.02] tracking-[-0.025em] text-white md:mt-20" style={{ fontSize: "clamp(30px, 2.6vw, 44px)" }}>
                   {c.title}
                 </h3>
                 <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[#F5F0EA]/75">{c.text}</p>
@@ -189,7 +191,7 @@ export function MonoCards() {
               </motion.div>
             );
           })}
-        </div>
+        </Rail>
       </div>
     </section>
   );
@@ -251,7 +253,7 @@ function FounderMedia({ f }) {
 
 export function MonoFounders() {
   return (
-    <section id="quem-somos" className="silk-light scroll-mt-20 px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section id="quem-somos" className="silk-light scroll-mt-20 px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
@@ -266,7 +268,7 @@ export function MonoFounders() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-2 md:gap-6">
+        <Rail name="rail-fundadores" className="mt-10 md:mt-16 md:grid md:grid-cols-2 md:gap-6">
           {FOUNDERS.map((f, i) => (
             <motion.article
               key={f.name}
@@ -286,9 +288,9 @@ export function MonoFounders() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </Rail>
 
-        <Link href="/equipe" className="mt-12 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
+        <Link href="/equipe" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
           <span className="block h-px w-10 bg-[#221A16]" />
           Conhecer a equipa toda
         </Link>
@@ -307,20 +309,20 @@ const MOMENTS = [
 export function MonoPeople() {
   // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
   return (
-    <section className="bg-leite px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px]">
-        <div className="q3d-lift flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+        <div className="q3d-lift flex flex-col items-end gap-4 text-right md:flex-row-reverse md:items-end md:justify-between md:gap-10">
           <div>
             <Eyebrow>Para quem vende e para quem compra</Eyebrow>
             <h2 className="mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
               Decisões tranquilas.
             </h2>
           </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
+          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-left md:text-[16px]">
             Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
           </p>
         </div>
-        <div className="q3d-fan mt-12 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-3 md:gap-8 lg:gap-10">
+        <Rail name="rail-decisoes" className="q3d-fan mt-10 md:mt-20 md:grid md:grid-cols-3 md:gap-8 lg:gap-10">
           {MOMENTS.map((m, i) => (
             <figure key={m.src} className={i === 1 ? "md:mt-24" : ""}>
               <div className="q-round-lg bg-[#E8DFD6] shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
@@ -340,7 +342,7 @@ export function MonoPeople() {
               </figcaption>
             </figure>
           ))}
-        </div>
+        </Rail>
       </div>
     </section>
   );
@@ -397,17 +399,18 @@ export function MonoStats() {
   const rowRef = useRef(null);
   const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
   return (
-    <section ref={ref} className="bg-[#F5F0EA] px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
-      <motion.div className="mx-auto max-w-2xl text-center" {...fadeUp()}>
+    <section ref={ref} className="bg-[#F5F0EA] px-5 py-16 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+      <motion.div className="mx-auto max-w-2xl text-left md:text-center" {...fadeUp()}>
         <Eyebrow>Gestores patrimoniais</Eyebrow>
         <h2 className="q3d-title mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
           Uma forma diferente de vender.
         </h2>
-        <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600">
+        <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600 md:mx-auto">
           Prazo, remuneração e acompanhamento definidos à partida. Sem surpresas para quem vende nem para quem compra.
         </p>
       </motion.div>
-      <div ref={rowRef} className="q3d-fan mx-auto mt-12 grid max-w-[1200px] grid-cols-1 gap-4 md:mt-16 md:grid-cols-3 md:gap-6">
+      <div ref={rowRef}>
+      <Rail name="rail-numeros" className="q3d-fan mx-auto mt-8 max-w-[1200px] md:mt-16 md:grid md:grid-cols-3 md:gap-6">
         {STATS.map((s, i) => (
           <div
             key={s.k}
@@ -437,6 +440,7 @@ export function MonoStats() {
             )}
           </div>
         ))}
+      </Rail>
       </div>
     </section>
   );
@@ -557,25 +561,46 @@ export function MonoLinks() {
     { t: "Vender casa em", base: "/vender-casa", all: "Todas as zonas", items: CONCELHOS },
     { t: "Comprar casa em", base: "/comprar-casa", all: "Todas as zonas", items: CONCELHOS },
   ];
+  // telemóvel: uma lista só, com um seletor Vender / Comprar (a mesma lista aparecia duas vezes)
+  const [mode, setMode] = useState(0);
   return (
-    <section className="bg-leite px-4 py-20 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
-          <div className="md:col-span-5">
+        <motion.div className="grid grid-cols-1 gap-6 text-right md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-5 md:col-start-8 md:row-start-1">
             <Eyebrow>Onde trabalhamos</Eyebrow>
             <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 3.8vw, 60px)", color: INK }}>
               Toda a Região de Aveiro.
             </h2>
           </div>
-          <p className="text-[16px] leading-relaxed text-neutral-600 md:col-span-5 md:col-start-8">
+          <p className="ml-auto max-w-md text-[16px] leading-relaxed text-neutral-600 md:col-span-5 md:col-start-1 md:row-start-1 md:ml-0 md:self-end md:text-left">
             Do centro de Aveiro às praias de Ílhavo e Vagos, da Bairrada a Ovar. Escolha a zona, ou use as ferramentas para fazer as
             contas antes de decidir.
           </p>
         </motion.div>
-        <div className="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-3">
-          {cols.map((c) => (
-            <div key={c.t}>
-              <p className="text-[13px] font-medium text-[#221A16]">{c.t}</p>
+        <div role="tablist" aria-label="Vender ou comprar" className="relative mt-8 grid grid-cols-2 rounded-full border border-[#E2D6CA] bg-white/60 p-1 md:hidden">
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#221A16] transition-transform duration-500 [transition-timing-function:cubic-bezier(.16,1,.3,1)]"
+            style={{ transform: `translateX(${mode * 100}%)` }}
+          />
+          {["Vender casa", "Comprar casa"].map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              role="tab"
+              aria-selected={mode === i}
+              onClick={() => setMode(i)}
+              className={`relative z-10 h-11 rounded-full text-[13px] font-medium transition-colors duration-300 ${mode === i ? "text-[#F5F0EA]" : "text-[#4E3D33]"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-3">
+          {cols.map((c, ci) => (
+            <div key={c.t} className={ci === mode ? "" : "hidden md:block"}>
+              <p className="hidden text-[13px] font-medium text-[#221A16] md:block">{c.t}</p>
               <ul className="q3d-lift mt-4 flex flex-wrap gap-2">
                 {c.items.map((l) => (
                   <li key={l.slug}>
@@ -625,8 +650,8 @@ export function MonoFaq() {
   const [open, setOpen] = useState(0);
   const list = faqs.slice(0, 6);
   return (
-    <section className="bg-leite px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-12">
+    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 md:grid-cols-12">
         <motion.div className="md:col-span-4" {...fadeUp()}>
           <Eyebrow>Perguntas</Eyebrow>
           <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(40px, 4.4vw, 72px)", color: INK }}>
@@ -642,7 +667,7 @@ export function MonoFaq() {
           {list.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className={`q3d-rise-soft rounded-[var(--q-r)] border transition-colors duration-300 ${isOpen ? "border-[#D9CBBE] bg-white" : "border-[#E8DFD6] bg-white/50"}`}>
+              <div key={f.q} className={`q3d-rise-soft rounded-[var(--q-r)] border ${i >= 4 ? "hidden md:block" : ""} transition-colors duration-300 ${isOpen ? "border-[#D9CBBE] bg-white" : "border-[#E8DFD6] bg-white/50"}`}>
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? -1 : i)}

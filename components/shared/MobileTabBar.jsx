@@ -68,14 +68,49 @@ export function MobileTabBar() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // aparece depois do topo; esconde-se ao descer (mais ecrã para a página) e volta ao subir
+    let last = window.scrollY;
+    let acc = 0;
+    let shown = false;
     const onScroll = () => {
-      // Na home espera pelo fim do topo; nas outras páginas aparece logo ao descer
+      const y = window.scrollY;
       const threshold = pathname === "/" ? window.innerHeight * 0.9 : 120;
-      setVisible(window.scrollY > threshold);
+      const dy = y - last;
+      last = y;
+      acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
+      let next = shown;
+      if (y < threshold) next = false;
+      else if (acc < -24) next = true;
+      else if (acc > 48) next = false;
+      else if (!shown && y >= threshold && dy === 0) next = true;
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) next = true;
+      if (next !== shown) {
+        shown = next;
+        setVisible(next);
+      }
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    // ao parar de fazer scroll, a barra volta sempre
+    let idle;
+    const onScrollIdle = () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        const threshold = pathname === "/" ? window.innerHeight * 0.9 : 120;
+        if (window.scrollY >= threshold && !shown) {
+          shown = true;
+          setVisible(true);
+        }
+      }, 650);
+    };
+    const handler = () => {
+      onScroll();
+      onScrollIdle();
+    };
+    handler();
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => {
+      clearTimeout(idle);
+      window.removeEventListener("scroll", handler);
+    };
   }, [pathname]);
 
   const openSellerForm = (e) => {
@@ -87,8 +122,8 @@ export function MobileTabBar() {
 
   const items = [
     { key: "home", label: "Início", href: "/", icon: "home", active: pathname === "/" },
-    { key: "sell", label: "Vender", href: "/#formulario", icon: "sell", onClick: openSellerForm },
     { key: "buy", label: "Comprar", href: "/oportunidades", icon: "buy", active: pathname === "/oportunidades" },
+    { key: "sell", label: "Vender", href: "/#formulario", icon: "sell", onClick: openSellerForm, main: true },
     { key: "faq", label: "Perguntas", href: "/perguntas-frequentes", icon: "faq", active: pathname === "/perguntas-frequentes" },
     { key: "chat", label: "WhatsApp", href: WHATSAPP, icon: "chat", external: true },
   ];
@@ -98,36 +133,50 @@ export function MobileTabBar() {
       {visible && (
         <motion.nav
           aria-label="Navegação rápida"
-          className="fixed inset-x-0 bottom-0 z-[990] border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+          className="fixed inset-x-3 bottom-[calc(10px+env(safe-area-inset-bottom))] z-[990] md:hidden"
           style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "100%" }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ y: 110, opacity: 0, scale: 0.94 }}
+          animate={{ y: 0, opacity: 1, scale: 1 }}
+          exit={{ y: 110, opacity: 0, scale: 0.94 }}
+          transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
         >
-          <ul className="grid grid-cols-5">
+          <ul className="grid h-[64px] grid-cols-5 items-center rounded-[26px] border border-white/10 bg-[#221A16]/85 px-1.5 shadow-[0_18px_50px_-12px_rgba(34,26,22,0.7)] backdrop-blur-xl backdrop-saturate-150">
             {items.map((item) => {
-              const content = (
+              const content = item.main ? (
+                <span className="flex flex-col items-center gap-1">
+                  <span className="relative flex size-[42px] items-center justify-center rounded-full bg-gradient-to-br from-[#4E3D33] via-[#3A2D26] to-[#221A16] text-[#F5F0EA] shadow-[0_8px_22px_-8px_rgba(0,0,0,0.8)] ring-1 ring-[#D2A98A]/70 transition-transform duration-200 active:scale-90">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span className="text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#E4BA9E]">{item.label}</span>
+                </span>
+              ) : (
                 <span
-                  className={`flex h-[60px] min-w-0 flex-col items-center justify-center gap-1 text-[9px] font-medium uppercase tracking-[0.06em] min-[380px]:text-[10px] min-[380px]:tracking-[0.12em] transition-colors ${
-                    item.active ? "text-[#221A16]" : "text-neutral-500 active:text-[#221A16]"
+                  className={`relative flex h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20px] text-[9.5px] font-medium uppercase tracking-[0.1em] transition-colors duration-300 active:scale-95 ${
+                    item.active ? "text-[#F5F0EA]" : "text-[#A89482] active:text-[#F5F0EA]"
                   }`}
                 >
-                  <Icon name={item.icon} />
-                  {item.label}
+                  {item.active && (
+                    <motion.span
+                      layoutId="tabbar-pill"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-[20px] bg-white/[0.09]"
+                      transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                    />
+                  )}
+                  <span className="relative">
+                    <Icon name={item.icon} />
+                  </span>
+                  <span className="relative">{item.label}</span>
                 </span>
               );
               return (
-                <li key={item.key} className="relative">
-                  {item.active && (
-                    <span className="absolute inset-x-5 top-0 h-[2px] bg-[#221A16]" aria-hidden="true" />
-                  )}
+                <li key={item.key} className="flex justify-center px-0.5">
                   {item.external ? (
-                    <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="w-full">
                       {content}
                     </a>
                   ) : (
-                    <Link href={item.href} onClick={item.onClick}>
+                    <Link href={item.href} onClick={item.onClick} aria-current={item.active ? "page" : undefined} className="w-full">
                       {content}
                     </Link>
                   )}
