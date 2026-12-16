@@ -240,22 +240,24 @@ function Panel({ s, i, total, id, label }) {
               </div>
             </div>
           ) : (
-            <picture>
-              {/* telemóvel: fotografia ao alto, para as pessoas caberem inteiras */}
-              {s.srcM && <source media="(min-width: 768px)" srcSet={rimg(s.src).srcSet} sizes="100vw" />}
-              <img {...rimg(s.srcM || s.src)} loading="lazy" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
-            </picture>
+            <img {...rimg(s.src)} loading="lazy" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20 md:from-black/75 md:via-black/15 md:to-black/25" />
           {/* fotografias claras: sombra mais forte atrás do texto */}
           {s.src && <div className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent md:h-[60%] md:via-[#1A1411]/40" />}
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
+              {/* cartão com números de exemplo: por cima do texto no telemóvel, à direita no computador */}
+              {s.demo && (
+                <motion.div className="mb-6 max-w-[360px] md:absolute md:bottom-0 md:right-6 md:mb-0 md:w-[340px]" {...reveal(0.3, 28)}>
+                  {s.demo}
+                </motion.div>
+              )}
               <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/85" {...reveal(0.05, 16)}>
                 {label} {s.n} de 0{total}
               </motion.p>
               <motion.h3
-                className="mt-3 font-normal leading-[1.02] tracking-[-0.02em]"
+                className={`mt-3 text-balance font-normal leading-[1.02] tracking-[-0.02em] ${s.demo ? "md:max-w-[62%]" : ""}`}
                 style={{ fontSize: "clamp(40px, 5.6vw, 96px)", transformOrigin: "50% 100%" }}
                 initial={{ opacity: 0, rotateX: -60, y: 24 }}
                 whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
@@ -285,7 +287,7 @@ function Panel({ s, i, total, id, label }) {
   );
 }
 
-function Stack({ items, id, label }) {
+export function Stack({ items, id, label }) {
   return (
     <div className="relative bg-[#221A16]" style={{ fontFamily: SANS, timelineScope: items.map((_, i) => `--${id}${i}`).join(", ") }}>
       {items.map((s, i) => (
@@ -297,16 +299,6 @@ function Stack({ items, id, label }) {
 
 export function StackPanels() {
   return <Stack items={STEPS} id="qp" label="Etapa" />;
-}
-
-// ── Decisões tranquilas: a mesma animação, com pessoas e momentos reais ──
-const MOMENTS = [
-  { n: "01", src: "/pessoas/mulher-rir.jpg", srcM: "/pessoas/mulher-sala.jpg", alt: "Mulher a rir, em casa", pos: "58% 50%", t: "Sabe o que vai receber", d: "Antes de decidir, com os números à frente." },
-  { n: "02", src: "/pessoas/chaves-mao.jpg", alt: "Chaves de casa na mão", pos: "50% 40%", t: "As chaves no dia combinado", d: "Prazos escritos, do primeiro contacto à escritura." },
-  { n: "03", src: "/pessoas/mae-filha-cozinha.jpg", srcM: "/pessoas/casal-sofa.jpg", alt: "Pessoas a rir juntas, em casa", pos: "62% 50%", t: "Uma casa sem surpresas", d: "O estado da casa e as obras, conhecidos à partida." },
-];
-export function MomentPanels() {
-  return <Stack items={MOMENTS} id="qm" label="Decisões tranquilas ·" />;
 }
 
 // ── Três portas de entrada: a mesma animação da venda por dentro, com um botão em cada painel ──

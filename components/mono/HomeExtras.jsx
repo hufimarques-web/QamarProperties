@@ -5,10 +5,11 @@ import { Pin } from "./Pin";
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { SANS } from "./heroes/sans";
+import { Stack } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Duas secções da página inicial trazidas do redesenho (melhorias-site):
-// 1. A promessa: três frases em serifa, cada uma com a sua fotografia (scroll livre).
+// 1. A promessa: três frases, cada uma num painel com a sua fotografia.
 // 2. Valorizar: lista numerada do que produzimos, com a imagem presa ao lado.
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -32,13 +33,11 @@ function Eyebrow({ children, light }) {
   );
 }
 
-// ── 1. A promessa: três frases, com scroll livre (igual ao resto do site) ──
-// Sem prender o ecrã nem molas: cada promessa entra quando chega ao ecrã (texto sobe,
-// a fotografia abre de baixo para cima), uma de cada vez.
+// ── 1. A promessa: três frases em painéis empilhados ──
 const PROMISE = [
-  { k: "Valor", demo: "valor", img: "/real/etapa-estudo.jpg", alt: "Duas pessoas a verem um estudo com gráficos e uma calculadora em cima da mesa", t: "Combinamos *quanto recebe.*", d: "Com o estudo de mercado à frente, combinamos o valor líquido que recebe na escritura. Por escrito." },
-  { k: "Propostas", demo: "propostas", img: "/pessoas/casal-cozinha.jpg", alt: "Casal jovem a brindar na cozinha", t: "+ de 3 propostas *em 30 dias.*", d: "Preparamos a casa e trazemos compradores com o crédito já simulado. Quem decide é sempre o proprietário." },
-  { k: "Comissão", demo: "comissao", img: "/pessoas/chave-porta.jpg", alt: "Mão a segurar as chaves de casa, com a porta aberta atrás", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor combinado. Nunca à sua custa." },
+  { demo: "valor", src: "/real/etapa-estudo.jpg", pos: "50% 50%", alt: "Duas pessoas a verem um estudo com gráficos e uma calculadora em cima da mesa", t: "Combinamos quanto recebe", d: "Com o estudo de mercado à frente, combinamos o valor líquido que recebe na escritura. Por escrito." },
+  { demo: "propostas", src: "/pessoas/casal-cozinha.jpg", pos: "56% 50%", alt: "Casal jovem a brindar na cozinha", t: "+ de 3 propostas em 30 dias", d: "Preparamos a casa e trazemos compradores com o crédito já simulado. Quem decide é sempre o proprietário." },
+  { demo: "comissao", src: "/pessoas/chave-porta.jpg", pos: "46% 50%", alt: "Mão a segurar as chaves de casa, com a porta aberta atrás", t: "Sem comissão a somar", d: "Só ganhamos se vendermos acima do valor combinado. Nunca à sua custa." },
 ];
 
 // O que cada promessa quer dizer, mostrado em cima da fotografia (valores de exemplo)
@@ -53,7 +52,7 @@ function PromiseDemo({ kind }) {
   const val = "font-medium tabular-nums text-[#221A16]";
   const title = { valor: "O seu valor", propostas: "Propostas recebidas", comissao: "Venda de 200\u00a0000\u00a0€" }[kind];
   return (
-    <div className="absolute inset-x-3 bottom-3 rounded-[16px] bg-[#FBF8F4]/95 px-4 py-3 text-[#4E3D33] shadow-[0_18px_40px_-18px_rgba(34,26,22,0.6)] backdrop-blur md:inset-x-auto md:bottom-6 md:left-6 md:w-[330px] md:rounded-[20px] md:p-5">
+    <div className="rounded-[16px] bg-[#FBF8F4]/95 px-4 py-3 text-[#4E3D33] shadow-[0_18px_40px_-18px_rgba(34,26,22,0.6)] md:rounded-[20px] md:p-5">
       <p className="flex items-center justify-between gap-3 text-[12px] font-medium text-[#221A16] md:text-[13px]">
         {title}
         <span className="text-[11px] font-normal text-[#6B584B]">Exemplo</span>
@@ -81,57 +80,14 @@ function PromiseDemo({ kind }) {
 }
 
 const PSERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
-// "Combinamos *quanto recebe.*" → a parte entre * em itálico
-const Title = ({ t }) => {
-  const [a, b = ""] = t.split("*");
-  return (
-    <>
-      {a}
-      {b && <em className="italic">{b}</em>}
-    </>
-  );
-};
-
-function PromiseRow({ item, i }) {
-  return (
-    <li className="flex flex-col gap-4 rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 max-md:shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)] md:grid md:grid-cols-12 md:items-center md:gap-10 md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0 md:py-8">
-      <div className="q3d-lift px-2 md:col-span-6 md:px-0">
-        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
-          <span className="tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
-          <span className="h-px w-8 bg-[#D6C8BB]" />
-          <span>{item.k}</span>
-        </div>
-        <h3 className="mt-3 max-w-[13ch] leading-[1.02] text-[#221A16] md:mt-6" style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(32px, 5.4vw, 96px)" }}>
-          <Title t={item.t} />
-        </h3>
-        <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px]">{item.d}</p>
-      </div>
-      {/* fotografia com a promessa explicada em cima, em números de exemplo */}
-      <div className="q3d-media relative order-first min-h-0 flex-1 overflow-hidden rounded-[18px] bg-[#E8DFD6] md:order-none md:col-span-6 md:aspect-[4/3] md:flex-none md:rounded-[var(--q-r-lg)] md:shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)]">
-        <img {...rimg(item.img, "(min-width: 768px) 48vw, 80vw")} alt={item.alt} loading="lazy" className="q3d-media-img h-full w-full object-cover object-top md:object-center" />
-        <PromiseDemo kind={item.demo} />
-      </div>
-    </li>
-  );
-}
-
+// cada promessa ocupa um ecrã e a seguinte sobe por cima (a animação de "Por dentro da venda")
 export function MonoStatement() {
   return (
-    <section className="bg-[#F5F0EA] md:px-[5vw] md:pt-16" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px]">
-        <Pin
-          as="ol"
-          className="md:mt-8 md:block"
-          head={
-            <Eyebrow>A nossa promessa</Eyebrow>
-          }
-        >
-          {PROMISE.map((item, i) => (
-            <PromiseRow key={item.k} item={item} i={i} />
-          ))}
-        </Pin>
-      </div>
-    </section>
+    <Stack
+      id="qv"
+      label="A nossa promessa ·"
+      items={PROMISE.map(({ demo, ...p }, i) => ({ ...p, n: String(i + 1).padStart(2, "0"), demo: <PromiseDemo kind={demo} /> }))}
+    />
   );
 }
 

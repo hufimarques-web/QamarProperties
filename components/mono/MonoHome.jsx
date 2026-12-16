@@ -13,7 +13,7 @@ import { CONCELHOS } from "@/lib/locais";
 import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
 import { Presentation } from "./Presentation";
-import { Chapter, StackPanels, DoorPanels, MomentPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
+import { Chapter, StackPanels, DoorPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -50,6 +50,58 @@ const TILES = [
   { src: "/casas/pormenor.jpg", alt: "Pormenor de cozinha", cls: "col-span-2" },
   { src: "/casas/acabamentos.jpg", alt: "Acabamentos interiores", cls: "col-span-2" },
 ];
+
+const MOMENTS = [
+  { src: "/pessoas/mulher-rir.jpg", alt: "Mulher a rir à mesa, em casa", t: "Sabe o que vai receber.", d: "Antes de decidir, com os números à frente." },
+  { src: "/pessoas/chaves-mao.jpg", alt: "Chaves de casa na mão", t: "As chaves no dia combinado.", d: "Prazos escritos, do primeiro contacto à escritura." },
+  { src: "/pessoas/mae-filha-cozinha.jpg", alt: "Mãe e filha a cozinhar juntas", t: "Uma casa sem surpresas.", d: "O estado da casa e as obras, conhecidos à partida." },
+];
+
+export function MonoPeople() {
+  // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
+  return (
+    <section className="bg-leite md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+      <div className="mx-auto w-full max-w-[1400px]">
+        <Pin
+          className="q3d-fan md:mt-12 md:grid md:grid-cols-3 md:gap-8 lg:gap-10"
+          head={
+            <div className="q3d-lift flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+          <div>
+            <Eyebrow>Para quem vende e para quem compra</Eyebrow>
+            <h2 className="mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
+              Decisões tranquilas.
+            </h2>
+          </div>
+          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
+            Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
+          </p>
+        </div>
+          }
+        >
+          {MOMENTS.map((m, i) => (
+            <figure key={m.src} className="max-md:flex max-md:flex-col">
+              <div className="q-round-lg bg-[#E8DFD6] max-md:min-h-0 max-md:flex-1 shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
+                <img
+                  {...rimg(m.src, "(min-width: 768px) 32vw, 92vw")}
+                  alt={m.alt}
+                  loading="lazy"
+                  className="q3d-media-img h-full w-full object-cover md:aspect-[4/5] md:h-auto"
+                />
+              </div>
+              <figcaption className="mt-5 flex gap-4">
+                <span className="pt-1 text-[12px] tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="block text-[19px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[21px]">{m.t}</span>
+                  <span className="mt-1 block text-[14px] leading-relaxed text-neutral-600">{m.d}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </Pin>
+      </div>
+    </section>
+  );
+}
 
 // ── 7. Frase grande sobre imagem ──
 // Escreve o texto letra a letra quando entra no ecrã, com um cursor a piscar.
@@ -503,7 +555,6 @@ export function MonoHome({ video = null, photos = {} }) {
       <Presentation video={video} photos={photos} />
       <MonoStatement />
       <MonoResults />
-      <MomentPanels />
       <MadeGallery />
       <Chapter
         id="processo"
@@ -515,6 +566,7 @@ export function MonoHome({ video = null, photos = {} }) {
       <SimSection />
       <GrowScene />
       <HomeVip />
+      <MonoPeople />
       <DoorPanels />
       <MonoLinks />
       <MonoFaq />
