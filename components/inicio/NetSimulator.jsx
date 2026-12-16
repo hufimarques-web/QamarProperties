@@ -265,7 +265,7 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
           <div className="mt-7 bg-[#221A16] p-6 text-[#F5F0EA]">
             <p className="font-body text-[11px] font-medium uppercase tracking-[0.26em] text-white/55">Com a Qamar · Valor líquido</p>
             <p className="mt-3 font-light leading-snug" style={{ fontFamily: SERIF, fontSize: "1.55rem" }}>
-              Diz-nos quanto quer receber. É esse o valor que recebe na escritura.
+              Depois do estudo de mercado, combinamos o valor que recebe na escritura. Fica por escrito.
             </p>
             <ul className="mt-4 space-y-2 font-body text-[14px] leading-relaxed text-white/75">
               <li>— Sem comissão a descontar: só ganhamos o que vendermos acima do seu valor.</li>

@@ -77,6 +77,11 @@ export function MobileTabBar() {
       [...document.querySelectorAll(".q-pin")].some((el) => {
         const r = el.getBoundingClientRect();
         return r.top < 60 && r.bottom > window.innerHeight - 60;
+      }) ||
+      // e por cima do vídeo de apresentação
+      [...document.querySelectorAll(".q-nodock")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.6 && r.bottom > window.innerHeight * 0.75;
       });
     const onScroll = () => {
       const y = window.scrollY;

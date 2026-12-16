@@ -62,7 +62,7 @@ function Swiss({ ready }) {
           em 30 dias.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>
-          Vendemos a sua casa em Aveiro pelo valor que quer receber, sem comissão a somar.
+          Vendemos a sua casa em Aveiro, sem comissão a somar.
         </motion.p>
       </div>
     </div>

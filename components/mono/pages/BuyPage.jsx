@@ -139,7 +139,7 @@ function BuyerStart() {
         id="buyer-zona"
         value={zona}
         onChange={(e) => setZona(e.target.value)}
-        className={`mt-2 h-11 w-full border border-neutral-300 bg-white px-3 text-[14px] outline-none focus:border-[#221A16] ${zona ? "text-[#221A16]" : "text-neutral-500"}`}
+        className={`mt-2 h-11 w-full border border-neutral-300 bg-white px-3 text-[14px] outline-none focus:border-[#221A16] ${zona ? "text-[#221A16]" : "text-neutral-600"}`}
       >
         <option value="">Escolher</option>
         {ZONAS.map((z) => <option key={z} value={z} className="text-[#221A16]">{z}</option>)}
@@ -152,11 +152,11 @@ function BuyerStart() {
           inputMode="numeric"
           autoComplete="off"
           placeholder="Ex.: 250 000"
-          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#221A16] outline-none placeholder:text-neutral-500 focus:border-[#221A16]"
+          className="h-11 w-full border border-neutral-300 bg-white px-3 pr-9 text-[14px] tabular-nums text-[#221A16] outline-none placeholder:text-neutral-600 focus:border-[#221A16]"
           value={orcamento ? orcamento.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : ""}
           onChange={(e) => setOrcamento(e.target.value.replace(/\D/g, "").slice(0, 9))}
         />
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[14px] text-neutral-500">€</span>
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[14px] text-neutral-600">€</span>
       </div>
       <button type="button" onClick={go} className="btn-lux btn-lux--solid-dark mt-6 w-full">Continuar</button>
       <p className="mt-3 text-center text-[12px] text-neutral-600">A si não cobramos nada.</p>
@@ -225,7 +225,7 @@ export function BuyPage() {
             <div key={r.k} className="py-5">
               <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">{r.k}</p>
               <p className="mt-2 text-[15px] font-medium text-[#221A16]">Na base: {r.base}</p>
-              <p className="mt-1 text-[14px] text-neutral-500">Nos portais: {r.portal}</p>
+              <p className="mt-1 text-[14px] text-neutral-600">Nos portais: {r.portal}</p>
             </div>
           ))}
         </motion.div>
@@ -242,9 +242,9 @@ export function BuyPage() {
             <tbody>
               {BASE_VS_PORTAL.map((r) => (
                 <tr key={r.k} className="border-b border-neutral-200">
-                  <td className="py-5 pr-4 text-neutral-500">{r.k}</td>
+                  <td className="py-5 pr-4 text-neutral-600">{r.k}</td>
                   <td className="py-5 pr-4 font-medium text-[#221A16]">{r.base}</td>
-                  <td className="py-5 text-neutral-500">{r.portal}</td>
+                  <td className="py-5 text-neutral-600">{r.portal}</td>
                 </tr>
               ))}
             </tbody>

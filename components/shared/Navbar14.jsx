@@ -126,7 +126,7 @@ export function Navbar14() {
   const textColorClass = isHomepage
     ? "text-white hover:text-white/70"
     : isMono
-      ? "text-neutral-500 hover:text-black"
+      ? "text-neutral-600 hover:text-black"
       : "text-[#4E3D33] hover:text-[#4E3D33]/70";
   const activeColorClass = lightOver ? "text-white" : isMono ? "text-black" : "text-gold";
   // todas as páginas têm o formulário (modal): abre-o sem sair da página
@@ -245,7 +245,7 @@ export function Navbar14() {
                         key={href}
                         href={href}
                         title={locked ? "Acesso reservado: pede palavra-passe" : undefined}
-                        className="flex items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500 transition-colors hover:bg-neutral-50 hover:text-[#221A16]"
+                        className="flex items-center justify-between gap-3 whitespace-nowrap px-4 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-[#221A16]"
                       >
                         <span className="flex items-center gap-2">
                           {locked && <Lock />}
@@ -341,7 +341,7 @@ export function Navbar14() {
                       href={href}
                       className={
                         isMono
-                          ? `border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] last:border-0 ${isActive ? "text-[#221A16]" : "text-neutral-500"}`
+                          ? `border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] last:border-0 ${isActive ? "text-[#221A16]" : "text-neutral-600"}`
                           : `border-b border-white/10 py-4 font-body text-base font-medium last:border-0 hover:text-gold ${isActive ? "text-gold font-semibold" : "text-cream/80"}`
                       }
                       onClick={() => nav.setIsMobileMenuOpen(false)}
@@ -355,7 +355,7 @@ export function Navbar14() {
                     key={href}
                     href={href}
                     onClick={() => nav.setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-between border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] text-neutral-500 last:border-0"
+                    className="flex items-center justify-between border-b border-neutral-200 py-4 text-[17px] font-medium tracking-[-0.01em] text-neutral-600 last:border-0"
                   >
                     <span className="flex items-center gap-2.5">
                       {locked && <Lock />}

@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { Navbar14 } from "@/components/shared/Navbar14";
 import { IntroHero } from "@/components/IntroHero";
 import { InvestmentForm } from "@/components/inicio/InvestmentForm";
@@ -8,6 +10,13 @@ import { img as rimg } from "@/lib/img";
 // (Aveiro visto do ar), horizontal no computador e vertical no telemóvel (cada ecrã pede só a sua)
 const POSTER = "/video/aveiro-topo-h.jpg";
 const POSTER_M = "/video/aveiro-topo.jpg";
+
+// vídeo de apresentação dos fundadores: aparece sozinho assim que o ficheiro existir em public/video
+function presentation() {
+  const has = (f) => (fs.existsSync(path.join(process.cwd(), "public", "video", f)) ? `/video/${f}` : null);
+  const src = has("apresentacao.mp4");
+  return src ? { src, poster: has("apresentacao.jpg"), captions: has("apresentacao.vtt") } : null;
+}
 
 // Página inicial ao estilo Emaar (igual no computador e no telemóvel), com scroll sempre nativo:
 // topo num ecrã, capítulos escuros e as etapas em painéis empilhados (sticky do próprio browser).
@@ -24,7 +33,7 @@ export default function Page() {
       {/* Formulário: só o modal (abre a partir dos botões, no telemóvel e no computador) */}
       <InvestmentForm sectionClassName="hidden" />
       {/* Computador e telemóvel: a mesma página */}
-      <MonoHome />
+      <MonoHome video={presentation()} />
     </div>
   );
 }

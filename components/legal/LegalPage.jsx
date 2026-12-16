@@ -31,14 +31,14 @@ export function LegalPage({ eyebrow = "Informação legal", title, updated, intr
             <h1 className="mt-5 font-medium leading-[1] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(38px, 4vw, 64px)" }}>
               {title}
             </h1>
-            {updated && <p className="mt-6 text-[13px] text-neutral-500">Última atualização: {updated}</p>}
+            {updated && <p className="mt-6 text-[13px] text-neutral-600">Última atualização: {updated}</p>}
             <nav className="mt-10 hidden border-t border-neutral-200 md:block" aria-label="Páginas legais">
               {LEGAL_LINKS.map((l) => (
-                <Link key={l.href} href={l.href} className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-500 transition-colors hover:text-[#221A16]">
+                <Link key={l.href} href={l.href} className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]">
                   {l.label}
                 </Link>
               ))}
-              <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-500 transition-colors hover:text-[#221A16]">
+              <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" className="block border-b border-neutral-200 py-3 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]">
                 Livro de Reclamações
               </a>
             </nav>

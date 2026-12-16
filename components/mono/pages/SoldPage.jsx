@@ -15,10 +15,10 @@ function Sold({ v, i }) {
   return (
     <motion.article className="border-t border-neutral-200 pt-6" {...fadeUp((i % 3) * 0.08)}>
       {v.foto && <RevealImage src={v.foto} alt={`${v.tipo} em ${v.zona}`} className="aspect-[4/3] w-full" />}
-      <p className="mt-6 text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+      <p className="mt-6 text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">
         {v.tipo} · {v.zona}
       </p>
-      <dl className="mt-5 grid grid-cols-3 gap-4 text-[13px] text-neutral-500">
+      <dl className="mt-5 grid grid-cols-3 gap-4 text-[13px] text-neutral-600">
         <div>
           <dt>Pedido</dt>
           <dd className="mt-1 text-[20px] font-medium tracking-[-0.02em] text-[#221A16]">{eur.format(v.pedido)}</dd>
@@ -59,7 +59,7 @@ export function SoldPage() {
           </>
         ) : (
           <motion.div className="border-t border-neutral-200 py-16" {...fadeUp()}>
-            <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">Lista de vendas</p>
+            <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-600">Lista de vendas</p>
             <p className="mt-5 max-w-xl text-[22px] leading-snug tracking-[-0.02em] text-[#221A16] md:text-[28px]">
               Peça-nos a lista das últimas vendas, com valor pedido, valor de venda e prazo.
             </p>
@@ -70,7 +70,7 @@ export function SoldPage() {
       <DarkCta
         eyebrow="A sua casa"
         title="A próxima pode ser a sua."
-        text="Diga quanto quer receber. Mais de 3 propostas em 30 dias, sem comissão a somar."
+        text="Combinamos quanto recebe. Mais de 3 propostas em 30 dias, sem comissão a somar."
         image="/real/sala-janelas.jpg"
       >
         <Btn variant="solid-light" onClick={openSeller}>Pedir estudo de mercado</Btn>

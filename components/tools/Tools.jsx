@@ -24,7 +24,7 @@ function Money({ id, label: l, value, onChange, hint }) {
       <label htmlFor={id} className={label}>{l}</label>
       <div className="relative">
         <input id={id} inputMode="numeric" className={`${field} pr-10`} value={nf.format(value)} onChange={(e) => onChange(Math.min(digits(e.target.value), 20000000))} />
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">€</span>
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-600">€</span>
       </div>
       {hint && <p className="mt-1.5 text-[12px] text-neutral-600">{hint}</p>}
     </div>
@@ -37,7 +37,7 @@ function Num({ id, label: l, value, onChange, suffix, hint, step = "0.01" }) {
       <label htmlFor={id} className={label}>{l}</label>
       <div className="relative">
         <input id={id} type="number" step={step} className={`${field} pr-12`} value={value} onChange={(e) => onChange(dec(e.target.value))} />
-        {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">{suffix}</span>}
+        {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-600">{suffix}</span>}
       </div>
       {hint && <p className="mt-1.5 text-[12px] text-neutral-600">{hint}</p>}
     </div>
@@ -132,7 +132,7 @@ function ToolComissao() {
           <Row k="Total que paga" v={eur(base + iva)} strong neg />
           <Row k="Fica para si (antes de outros custos)" v={eur(preco - base - iva)} />
           <div className="mt-6 border border-neutral-200 bg-[#F5F0EA] p-4 text-[14px] leading-relaxed text-neutral-700">
-            <span className="font-medium text-[#221A16]">Com a Qamar:</span> diz-nos quanto quer receber. Se vendermos por esse valor,
+            <span className="font-medium text-[#221A16]">Com a Qamar:</span> combinamos consigo quanto recebe. Se vendermos por esse valor,
             não paga comissão. A nossa remuneração é só o que conseguirmos acima.
           </div>
         </>

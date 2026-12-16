@@ -209,7 +209,7 @@ const num = (v, d = 2) => v.toLocaleString("pt-PT", { minimumFractionDigits: d, 
 
 // ── campos ──
 const fieldCls =
-  "h-12 w-full border border-neutral-300 bg-white px-4 text-[16px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#221A16]";
+  "h-12 w-full border border-neutral-300 bg-white px-4 text-[16px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-600 focus:border-[#221A16]";
 const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600";
 
 function Money({ id, label, value, onChange, hint, suffix = "€" }) {
@@ -227,7 +227,7 @@ function Money({ id, label, value, onChange, hint, suffix = "€" }) {
           value={shown}
           onChange={(e) => onChange(Number(e.target.value.replace(/\D/g, "").slice(0, 9)) || 0)}
         />
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">{suffix}</span>
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-600">{suffix}</span>
       </div>
       {hint ? <p className="mt-1.5 text-[12px] leading-snug text-neutral-600">{hint}</p> : null}
     </div>
@@ -249,7 +249,7 @@ function Rate({ id, label, value, onChange, step = 0.01, hint }) {
           value={value}
           onChange={(e) => onChange(e.target.value === "" ? 0 : parseFloat(e.target.value))}
         />
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-500">%</span>
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-neutral-600">%</span>
       </div>
       {hint ? <p className="mt-1.5 text-[12px] leading-snug text-neutral-600">{hint}</p> : null}
     </div>
@@ -446,7 +446,7 @@ export function CreditSimulator({ onContinue }) {
           <p className="mt-2 font-medium tabular-nums tracking-[-0.03em] text-[#221A16]" style={{ fontSize: "clamp(44px, 5vw, 64px)", lineHeight: 1 }}>
             {eur0(r.mensalTotal)}
           </p>
-          <p className="mt-2 text-[13px] text-neutral-500">
+          <p className="mt-2 text-[13px] text-neutral-600">
             Com seguros e impostos. Só capital e juros: {eur2(r.prestacao)}.
           </p>
 

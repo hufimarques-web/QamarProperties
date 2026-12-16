@@ -66,7 +66,7 @@ export function WhatsAppButton() {
       data-wa-button
       className={`group fixed bottom-6 right-6 z-[950] hidden items-center gap-3 md:flex ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
-      } transition-all duration-500 ease-out`}
+      } transition-[opacity,transform,max-width,padding] duration-300 ease-out`}
       style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
     >
       <span className="pointer-events-none hidden max-w-0 md:inline-block overflow-hidden whitespace-nowrap bg-white text-[13px] font-medium text-[#221A16] opacity-0 shadow-[0_10px_30px_rgba(0,0,0,0.15)] transition-all duration-300 group-hover:max-w-[220px] group-hover:px-4 group-hover:py-2.5 group-hover:opacity-100">

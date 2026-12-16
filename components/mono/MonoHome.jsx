@@ -12,7 +12,8 @@ import { SITE } from "@/lib/site";
 import { CONCELHOS } from "@/lib/locais";
 import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
-import { Chapter, StackPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
+import { Presentation } from "./Presentation";
+import { Chapter, StackPanels, DoorPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -126,174 +127,6 @@ export function MonoGallery() {
   );
 }
 
-// ── 5. Três cartões (como "Compact / Standard / Premium") ──
-const CARDS = [
-  { n: "01", title: "Vender", text: "Diga quanto quer receber. Fixamos o valor líquido antes de começar, sem comissão a somar.", meta: "0 € de comissão", cta: "Dizer o meu valor", action: openSeller },
-  { n: "02", title: "Comprar", text: "Casas antes dos portais, para quem já tem o crédito simulado. Entre na base de compradores.", meta: "Base de compradores", cta: "Ver oportunidades", href: "/oportunidades" },
-  { n: "03", title: "Fazer as contas", text: "Quanto recebe pela sua casa, ao euro, comparado com o modelo habitual de comissão.", meta: "Simulador", cta: "Simular agora", action: openSim },
-];
-
-// Três cartões lado a lado (empilhados no telemóvel): sem faixa a deslizar, tudo à vista
-export function MonoCards() {
-  return (
-    <section className="silk-dark text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px]">
-        <Pin
-          light className="md:mt-16 md:grid md:grid-cols-3 md:gap-5"
-          head={
-            <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-          <div>
-            <Eyebrow light>Por onde começar</Eyebrow>
-            <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-white" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
-              Três portas de <em className="not-italic">entrada.</em>
-            </h2>
-          </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-[#C9B9AA] md:text-[16px]">
-            Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
-          </p>
-        </div>
-          }
-        >
-          {CARDS.map((c, i) => {
-            const inner = (
-              <>
-                <div className="flex items-start justify-between">
-                  <span className="text-[13px] font-medium tabular-nums tracking-[0.2em] text-[#D2A98A]">{c.n}</span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A89482]">{c.meta}</span>
-                </div>
-                <h3 className="mt-8 font-medium leading-[1.02] tracking-[-0.025em] text-white md:mt-20" style={{ fontSize: "clamp(30px, 2.6vw, 44px)" }}>
-                  {c.title}
-                </h3>
-                <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[#F5F0EA]/75">{c.text}</p>
-                <span className="mt-10 flex items-center justify-between border-t border-[#A89482]/30 pt-5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#F5F0EA] transition-colors duration-500 group-hover:text-[#D2A98A]">
-                  {c.cta}
-                  <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full border border-[#A89482]/50 text-[15px] transition-all duration-500 group-hover:border-[#D2A98A] group-hover:bg-[#D2A98A] group-hover:text-[#221A16]">
-                    →
-                  </span>
-                </span>
-              </>
-            );
-            const cls =
-              "group flex h-full w-full flex-col rounded-[18px] border border-[#A89482]/15 bg-[#4E3D33] p-6 text-left transition-[transform,border-color,background-color] duration-500 ease-out hover:-translate-y-1 hover:border-[#D2A98A]/60 hover:bg-[#56443A] md:p-8";
-            return (
-              <div key={c.title} className="q3d-lift">
-                {c.href ? (
-                  <Link href={c.href} className={cls}>
-                    {inner}
-                  </Link>
-                ) : (
-                  <button type="button" onClick={c.action} className={cls}>
-                    {inner}
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </Pin>
-      </div>
-    </section>
-  );
-}
-
-// ── 5a. Quem somos: os fundadores ──
-// Fotografias e vídeos de apresentação ainda por chegar: quando chegarem, basta pôr o
-// caminho em `img` (ex.: "/equipa/andre.jpg") e em `video` (ex.: "/video/andre.mp4").
-// Até lá fica o monograma sobre o gradiente silk (nunca uma fotografia de outra pessoa).
-const FOUNDERS = [
-  {
-    initials: "AQ",
-    name: "André Barbosa Queirós",
-    role: "Fundador · Finanças e processos",
-    text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
-    img: null,
-    video: null,
-  },
-  {
-    initials: "HM",
-    name: "Hugo Marques",
-    role: "Fundador · Compradores e visitas",
-    text: "Base de compradores, visitas acompanhadas, propostas e negociação até ao CPCV.",
-    img: null,
-    video: null,
-  },
-];
-
-function FounderMedia({ f }) {
-  const [play, setPlay] = useState(false);
-  if (f.video && play) {
-    return <video src={f.video} poster={f.img || undefined} controls autoPlay playsInline className="absolute inset-0 h-full w-full object-cover" />;
-  }
-  return (
-    <>
-      {f.img ? (
-        <img {...rimg(f.img, "(min-width: 768px) 40vw, 92vw")} alt={f.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]" />
-      ) : (
-        <div className="silk-dark absolute inset-0 flex items-center justify-center">
-          <span className="select-none font-light text-[#E4BA9E]/80" style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(88px, 12vw, 170px)", letterSpacing: "0.02em" }}>
-            {f.initials}
-          </span>
-          <span className="absolute bottom-5 left-5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#A89482]">Fotografia em breve</span>
-        </div>
-      )}
-      {f.video && (
-        <button
-          type="button"
-          onClick={() => setPlay(true)}
-          className="absolute bottom-5 right-5 flex items-center gap-3 rounded-full bg-[#D2A98A] py-2.5 pl-3 pr-5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#221A16] transition-colors hover:bg-[#E4BA9E]"
-        >
-          <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-[#221A16] text-[10px] text-[#F5F0EA]">▶</span>
-          Ver apresentação
-        </button>
-      )}
-    </>
-  );
-}
-
-export function MonoFounders() {
-  return (
-    <section id="quem-somos" className="silk-light md:scroll-mt-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px]">
-        <Pin
-          foot={
-            <Link href="/equipe" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
-          <span className="block h-px w-10 bg-[#221A16]" />
-          Conhecer a equipa toda
-        </Link>
-          }
-          className="md:mt-16 md:grid md:grid-cols-2 md:gap-6"
-          head={
-            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
-          <div>
-            <Eyebrow>Quem somos</Eyebrow>
-            <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
-              Os <em className="not-italic">fundadores.</em>
-            </h2>
-          </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-[#4E3D33] md:text-[16px]">
-            É connosco que fala. Cada venda passa pelas nossas mãos, do estudo de mercado à escritura.
-          </p>
-        </div>
-          }
-        >
-          {FOUNDERS.map((f, i) => (
-            <article key={f.name} className="group">
-              <div className="q3d-media relative h-[30svh] overflow-hidden rounded-[var(--q-r-lg)] shadow-[0_30px_60px_-30px_rgba(78,61,51,0.45)] md:aspect-[5/6] md:h-auto">
-                <FounderMedia f={f} />
-              </div>
-              <div className="mt-5 flex flex-col gap-1">
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#93664C]">{f.role}</p>
-                <h3 className="text-[24px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[28px]">{f.name}</h3>
-                <p className="mt-1 max-w-[46ch] text-[15px] leading-relaxed text-[#4E3D33]">{f.text}</p>
-              </div>
-            </article>
-          ))}
-        </Pin>
-      </div>
-    </section>
-  );
-}
-
-// ── 5b. Pessoas: fotografias reais, momentos simples (estilo editorial) ──
 const MOMENTS = [
   { src: "/pessoas/mulher-rir.jpg", alt: "Mulher a rir à mesa, em casa", t: "Sabe o que vai receber.", d: "Antes de decidir, com os números à frente." },
   { src: "/pessoas/chaves-mao.jpg", alt: "Chaves de casa na mão", t: "As chaves no dia combinado.", d: "Prazos escritos, do primeiro contacto à escritura." },
@@ -303,10 +136,10 @@ const MOMENTS = [
 export function MonoPeople() {
   // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
   return (
-    <section className="bg-leite md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px]">
         <Pin
-          className="q3d-fan md:mt-20 md:grid md:grid-cols-3 md:gap-8 lg:gap-10"
+          className="q3d-fan md:mt-12 md:grid md:grid-cols-3 md:gap-8 lg:gap-10"
           head={
             <div className="q3d-lift flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
@@ -322,127 +155,25 @@ export function MonoPeople() {
           }
         >
           {MOMENTS.map((m, i) => (
-            <figure key={m.src} className={i === 1 ? "md:mt-24" : ""}>
-              <div className="q-round-lg bg-[#E8DFD6] shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
+            <figure key={m.src} className="max-md:flex max-md:flex-col">
+              <div className="q-round-lg bg-[#E8DFD6] max-md:min-h-0 max-md:flex-1 shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
                 <img
                   {...rimg(m.src, "(min-width: 768px) 32vw, 92vw")}
                   alt={m.alt}
                   loading="lazy"
-                  className="q3d-media-img h-[38svh] w-full object-cover md:aspect-[4/5] md:h-auto"
+                  className="q3d-media-img h-full w-full object-cover md:aspect-[4/5] md:h-auto"
                 />
               </div>
               <figcaption className="mt-5 flex gap-4">
-                <span className="pt-1 text-[12px] tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pt-1 text-[12px] tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-[19px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[21px]">{m.t}</span>
-                  <span className="mt-1 block text-[14px] leading-relaxed text-neutral-500">{m.d}</span>
+                  <span className="mt-1 block text-[14px] leading-relaxed text-neutral-600">{m.d}</span>
                 </span>
               </figcaption>
             </figure>
           ))}
         </Pin>
-      </div>
-    </section>
-  );
-}
-
-// ── 6. Imagem + números (como "Surface area / Energy use…") ──
-// Cada número conta até ao valor quando entra no ecrã (um a seguir ao outro).
-// "parts": os números a animar (de "from" até "to"); "fmt" monta o texto.
-// A comissão faz o contrário: desce dos 12 300 € do modelo habitual até 0 €
-// (5% de 200 000 € = 10 000 €, mais 23% de IVA = 12 300 €).
-const nfStat = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 });
-const STATS = [
-  { k: "Propostas em 30 dias", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `+ de ${a}`, note: "Compradores com crédito já simulado" },
-  { k: "Comissão a somar", parts: [{ from: 12300, to: 0 }], fmt: ([a]) => `${nfStat.format(a)} €`, note: "Modelo habitual de 5% + IVA a 23%, numa casa de 200\u00a0000\u00a0€: 12\u00a0300\u00a0€" },
-  { k: "Acompanhamento", parts: [{ from: 0, to: 3 }], fmt: ([a]) => `${a} ${a === 1 ? "mês" : "meses"}`, note: "A partir da escritura" },
-];
-
-function StatValue({ stat, delay }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const final = stat.fmt(stat.parts.map((p) => p.to));
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (!inView) {
-      el.textContent = stat.fmt(stat.parts.map((p) => p.from));
-      return;
-    }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      el.textContent = final;
-      return;
-    }
-    const controls = animate(0, 1, {
-      duration: 1.6,
-      delay,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (t) => {
-        el.textContent = stat.fmt(stat.parts.map((p) => Math.round(p.from + (p.to - p.from) * t)));
-      },
-    });
-    return () => controls.stop();
-  }, [inView, delay, stat, final]);
-  // o texto final fica no HTML (SEO e leitores de ecrã); a animação só o substitui no ecrã
-  return (
-    <span ref={ref} aria-label={final} className="tabular-nums">
-      {final}
-    </span>
-  );
-}
-
-export function MonoStats() {
-  const ref = useRef(null);
-  const rowRef = useRef(null);
-  const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
-  return (
-    <section ref={ref} className="bg-[#F5F0EA] md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
-      <div ref={rowRef} className="mx-auto max-w-[1400px]">
-      <Pin
-          className="q3d-fan md:mt-16 md:grid md:grid-cols-3 md:gap-6"
-          head={
-            <motion.div className="max-w-2xl" {...fadeUp()}>
-        <Eyebrow>O que lhe prometemos</Eyebrow>
-        <h2 className="q3d-title mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
-          Três números, por escrito.
-        </h2>
-        <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600">
-          Prazo, remuneração e acompanhamento definidos à partida. Sem surpresas para quem vende nem para quem compra.
-        </p>
-      </motion.div>
-          }
-        >
-        {STATS.map((s, i) => (
-          <div
-            key={s.k}
-            className="q-round-lg relative border border-[#E8DFD6] bg-white/70 px-6 py-9 shadow-[0_24px_60px_-40px_rgba(34,26,22,0.45)] backdrop-blur md:px-[3vw] md:py-10"
-          >
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{s.k}</p>
-            <p className="mt-4 font-normal tracking-[-0.03em] text-[#221A16]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
-              <StatValue stat={s} delay={0.15 + i * 0.18} />
-            </p>
-            {/* linha que se desenha por baixo do número */}
-            <motion.span
-              aria-hidden="true"
-              className="mt-5 block h-px w-12 origin-left bg-[#221A16]"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: rowInView ? 1 : 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.18 }}
-            />
-            {s.note && (
-              <motion.p
-                className="mt-3 max-w-[30ch] text-[13px] leading-snug text-neutral-500"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: rowInView ? 1 : 0 }}
-                transition={{ duration: 0.6, delay: 1.6 + i * 0.18 }}
-              >
-                {s.note}
-              </motion.p>
-            )}
-          </div>
-        ))}
-      </Pin>
       </div>
     </section>
   );
@@ -492,7 +223,7 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
 }
 
 const QUOTE =
-  "Diz-nos quanto quer receber. Nós vendemos a casa. Só ganhamos se vendermos acima desse valor.";
+  "Combinamos consigo um valor líquido. Só ganhamos se vendermos a casa acima dele.";
 
 // o que fica com o vendedor se não vendermos: aparece depois da frase
 const KEEP = [
@@ -572,7 +303,7 @@ export function MonoLinks() {
   // telemóvel: uma lista só, com um seletor Vender / Comprar (a mesma lista aparecia duas vezes)
   const [mode, setMode] = useState(0);
   return (
-    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+    <section className="relative z-10 bg-leite px-5 pb-6 pt-12 md:px-[5vw] md:pb-10 md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-6">
@@ -658,7 +389,7 @@ export function MonoFaq() {
   const [open, setOpen] = useState(0);
   const list = faqs.slice(0, 6);
   return (
-    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite px-5 py-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 md:grid-cols-12">
         <motion.div className="md:col-span-4" {...fadeUp()}>
           <Eyebrow>Perguntas</Eyebrow>
@@ -683,7 +414,7 @@ export function MonoFaq() {
                   className="flex min-h-[64px] w-full items-center justify-between gap-6 px-5 py-4 text-left md:px-7 md:py-6"
                 >
                   <span className="text-[16px] font-medium md:text-[18px] tracking-[-0.01em] text-[#221A16]">{f.q}</span>
-                  <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-full border text-[20px] font-light transition-all duration-300 ${isOpen ? "rotate-45 border-[#221A16] bg-[#221A16] text-[#F5F0EA]" : "border-[#D9CBBE] text-[#4E3D33]"}`}>+</span>
+                  <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-full border text-[20px] font-light transition-[transform,background-color,border-color,color] duration-200 ${isOpen ? "rotate-45 border-[#221A16] bg-[#221A16] text-[#F5F0EA]" : "border-[#D9CBBE] text-[#4E3D33]"}`}>+</span>
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -758,13 +489,13 @@ const FOOT = [
 
 export function MonoFooter() {
   return (
-    <footer data-hide-cta className="overflow-x-clip bg-leite px-4 pb-10 pt-16 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
+    <footer data-hide-cta className="overflow-x-clip bg-leite px-5 pb-10 pt-12 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
             <img src="/logo/qamar-logo-dark.webp" alt="Qamar Properties" width={912} height={144} loading="lazy" className="h-10 w-auto md:h-11" />
-            <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-neutral-500">
-              Gestores patrimoniais e parceiros imobiliários na Região de Aveiro. Diga quanto quer receber: estudo de mercado,
+            <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-neutral-600">
+              Gestores patrimoniais e parceiros imobiliários na Região de Aveiro. Combinamos quanto recebe: estudo de mercado,
               relatório da casa e orçamentos de obra incluídos, sem comissão a somar.
             </p>
           </div>
@@ -773,7 +504,7 @@ export function MonoFooter() {
               <p className="text-[13px] font-medium text-[#221A16]">{c.t}</p>
               <ul className="mt-5 space-y-3">
                 {c.l.map((l) => (
-                  <li key={l.label} className="break-words text-[14px] text-neutral-500">
+                  <li key={l.label} className="break-words text-[14px] text-neutral-600">
                     {l.onClick ? (
                       <button type="button" onClick={l.onClick} className="text-left transition-colors hover:text-[#221A16]">
                         {l.label}
@@ -809,7 +540,7 @@ export function MonoFooter() {
         <p
           aria-hidden="true"
           // ocupa a largura toda do ecrã (sai do contentor de 1400px), para ficar sempre ao centro
-          className="q3d-rise-soft pointer-events-none mt-14 select-none whitespace-nowrap text-center font-light leading-[0.8] text-[#221A16]"
+          className="q3d-rise-soft pointer-events-none mt-8 select-none whitespace-nowrap text-center font-light leading-[0.8] text-[#221A16]"
           style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "24vw", letterSpacing: "0.01em", textIndent: "0.01em", marginInline: "calc(50% - 50vw)" }}
         >
           QAMAR
@@ -817,7 +548,7 @@ export function MonoFooter() {
         <div className="mt-6 flex flex-col items-start gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-600 md:flex-row md:items-center md:gap-6">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
           <span aria-hidden="true" className="hidden text-neutral-300 md:inline">·</span>
-          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="transition-colors hover:text-[#221A16]">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="q-tap transition-colors hover:text-[#221A16]">
             Voltar ao topo ↑
           </a>
         </div>
@@ -831,16 +562,16 @@ export function MonoFooter() {
 const ABOUT = [
   { q: "Quem somos", a: "André Queirós e Hugo Marques, parceiros imobiliários em Aveiro. É connosco que fala, do primeiro dia à escritura." },
   { q: "O que fazemos", a: "Estudamos o mercado, preparamos e fotografamos a casa, trazemos compradores com crédito simulado e tratamos dos documentos." },
-  { q: "Quanto recebe", a: "O valor que nos disser, fixado por escrito antes de começarmos. Sem comissão a somar." },
-  { q: "Como ganhamos", a: "Só com o que conseguirmos acima desse valor. Se vendermos exatamente pelo seu valor, ganhamos zero." },
+  { q: "Quanto recebe", a: "O valor líquido que combinarmos depois de ver o estudo de mercado. Fica por escrito antes de começarmos." },
+  { q: "Como ganhamos", a: "Só com o que conseguirmos acima desse valor. Se vendermos exatamente por ele, ganhamos zero." },
 ];
 export function MonoAbout() {
   return (
-    <section id="o-que-fazemos" className="bg-[#F5F0EA] px-5 pb-8 pt-16 md:px-[5vw] md:pb-10 md:pt-32" style={{ fontFamily: SANS }}>
+    <section id="o-que-fazemos" className="bg-[#F5F0EA] px-5 pb-12 pt-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-9 md:grid-cols-12 md:gap-10">
         <motion.div className="md:col-span-6" {...fadeUp()}>
           <h2 className="font-medium leading-[1.04] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 4.6vw, 76px)" }}>
-            Vendemos a sua casa. O preço é o que <span className="text-[#93664C]">quer receber.</span>
+            Vendemos a sua casa, <span className="text-[#93664C]">sem comissão a somar.</span>
           </h2>
           <div className="mt-8 hidden gap-3 md:flex">
             <button type="button" onClick={openSeller} className="btn-lux btn-lux--rose">Pedir estudo de mercado</button>
@@ -861,6 +592,7 @@ export function MonoAbout() {
 }
 
 // ── Resultados: só vendas reais (lib/vendidos.js). Sem vendas registadas, a secção não aparece. ──
+const nfStat = new Intl.NumberFormat("pt-PT", { useGrouping: "always" });
 export function MonoResults() {
   if (!VENDIDOS.length) return null;
   const eur = (n) => `${nfStat.format(n)}\u00a0€`;
@@ -892,15 +624,14 @@ export function MonoResults() {
   );
 }
 
-export function MonoHome() {
+export function MonoHome({ video = null }) {
   return (
-    <div className="mono-root" style={{ fontFamily: SANS }}>
+    <main id="conteudo" className="mono-root" style={{ fontFamily: SANS }}>
       <MonoAbout />
+      <Presentation video={video} />
       <MonoStatement />
       <MonoResults />
-      <MonoCards />
-      <MonoFounders />
-      <MadeGallery />
+            <MadeGallery />
       <Chapter
         id="processo"
         kicker="Por dentro da venda"
@@ -912,11 +643,11 @@ export function MonoHome() {
       <GrowScene />
       <HomeVip />
       <MonoPeople />
-      <MonoStats />
+      <DoorPanels />
       <MonoLinks />
       <MonoFaq />
       <MonoQuote />
       <MonoFooter />
-    </div>
+    </main>
   );
 }

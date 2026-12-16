@@ -12,7 +12,7 @@ const ZONAS = ["Aveiro (centro)", "Esgueira / Aradas / Glória e Vera Cruz", "Í
 const TIPOS = ["T0 / T1", "T2", "T3", "T4 ou mais", "Moradia"];
 const BUDGETS = ["Até 200 000 €", "200 000 € a 300 000 €", "300 000 € a 450 000 €", "Mais de 450 000 €"];
 
-const label = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500";
+const label = "mb-2 block text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600";
 const field =
   "w-full border-0 border-b border-neutral-300 bg-transparent px-0 py-3 text-[16px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#221A16]";
 
@@ -66,14 +66,14 @@ export function VipSignup() {
             transition={{ duration: 0.7, ease: EASE }}
             className="border-t border-[#221A16] pt-8"
           >
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-500">Quase lá</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-600">Quase lá</p>
             <p className="mt-4 text-[28px] font-medium leading-[1.1] tracking-[-0.02em] text-[#221A16] md:text-[36px]">
               Só falta carregar em enviar.
             </p>
             <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-neutral-600">
               Abrimos o WhatsApp com a sua inscrição já escrita. Assim que a recebermos, fica na lista e passa a receber as casas antes dos portais.
             </p>
-            <button type="button" onClick={() => setDone(false)} className="mt-6 text-[13px] text-neutral-500 underline underline-offset-4 hover:text-[#221A16]">
+            <button type="button" onClick={() => setDone(false)} className="mt-6 text-[13px] text-neutral-600 underline underline-offset-4 hover:text-[#221A16]">
               Corrigir os dados
             </button>
           </motion.div>
@@ -108,7 +108,7 @@ export function VipSignup() {
               </div>
             </div>
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <p className="max-w-[44ch] text-[12px] leading-relaxed text-neutral-500">
+              <p className="max-w-[44ch] text-[12px] leading-relaxed text-neutral-600">
                 Os seus contactos ficam só com a Qamar, para lhe enviarmos as casas. Veja a{" "}
                 <a href="/politica-de-privacidade" className="underline underline-offset-2 hover:text-[#221A16]">política de privacidade</a>.
               </p>

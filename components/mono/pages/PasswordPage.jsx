@@ -19,7 +19,7 @@ export function PasswordPage({ pagina, title, erro }) {
               <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#221A16" strokeWidth="1.4" />
             </svg>
           </span>
-          <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.24em] text-neutral-500">Acesso reservado</p>
+          <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.24em] text-neutral-600">Acesso reservado</p>
           <h1 className="mt-5 text-[40px] font-medium leading-[1.02] tracking-[-0.035em] text-[#221A16] md:text-[56px]">{title}</h1>
           <p className="mt-5 text-[15px] leading-relaxed text-neutral-600">
             {vip ? "Reservado a membros da lista. Introduza a palavra-passe que lhe enviámos." : "Reservado a clientes. Introduza a palavra-passe que lhe enviámos."}

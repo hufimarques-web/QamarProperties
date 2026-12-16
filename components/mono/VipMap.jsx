@@ -37,7 +37,7 @@ const BUDGETS = [
 function Select({ label, value, options, onChange }) {
   return (
     <label className="relative flex min-w-0 flex-1 flex-col px-4 py-2 md:px-5">
-      <span className="text-[10px] text-neutral-500">{label}</span>
+      <span className="text-[10px] text-neutral-600">{label}</span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -297,7 +297,7 @@ export function VipMap() {
                 </div>
               </div>
               <p className="mt-3 text-[14px] font-medium tracking-[-0.01em] text-[#221A16]">{sel.titulo}</p>
-              <p className="mt-1 text-[11px] text-neutral-500">{sel.zona}</p>
+              <p className="mt-1 text-[11px] text-neutral-600">{sel.zona}</p>
               <p className="mt-2 flex gap-3 text-[11px] text-neutral-600">
                 <span>{sel.area} m²</span>
                 <span>{sel.quartos} quartos</span>
@@ -332,10 +332,10 @@ export function VipMap() {
           </div>
         )}
 
-        <p className="pointer-events-none absolute bottom-1.5 left-2 z-20 text-[10px] text-neutral-500">© Colaboradores do OpenStreetMap</p>
+        <p className="pointer-events-none absolute bottom-1.5 left-2 z-20 text-[10px] text-neutral-600">© Colaboradores do OpenStreetMap</p>
       </div>
       </motion.div>
-      {demo && <p className="mt-3 px-5 text-[12px] text-neutral-500 md:px-[5vw]">Exemplos ilustrativos. As casas da lista aparecem aqui para os membros.</p>}
+      {demo && <p className="mt-3 px-5 text-[12px] text-neutral-600 md:px-[5vw]">Exemplos ilustrativos. As casas da lista aparecem aqui para os membros.</p>}
     </div>
   );
 }

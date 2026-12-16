@@ -18,7 +18,7 @@ const VARIANTS = {
   vendedor: {
     sectionId: "formulario",
     ctaTitle: <>Quanto recebe <br/> na <span className="italic">carteira?</span></>,
-    ctaText: "Diga-nos onde fica a casa. Mostramos-lhe o estudo de mercado antes de nos dizer o valor que quer receber.",
+    ctaText: "Diga-nos onde fica a casa. Mostramos-lhe o estudo de mercado antes de combinarmos o valor que recebe.",
     ctaButton: "Pedir estudo de mercado",
     eyebrow: "Para quem vende",
     modalTitle: "Peça o estudo de mercado",
@@ -133,7 +133,7 @@ const VARIANTS = {
 
 const SANS = "var(--font-sans), system-ui, sans-serif";
 const fieldCls =
-  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-500 focus:border-[#221A16]";
+  "h-16 w-full rounded-none border border-neutral-300 bg-white px-5 text-[20px] text-[#221A16] outline-none transition-colors placeholder:text-neutral-600 focus:border-[#221A16]";
 const labelCls = "mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600";
 
 // valor em euros, escrito à mão (só algarismos, com espaços a separar os milhares)
@@ -154,7 +154,7 @@ function MoneyInput({ id, value, onChange, placeholder, onEnter }) {
         onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 9))}
         onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), onEnter?.())}
       />
-      <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[20px] text-neutral-500">€</span>
+      <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-[20px] text-neutral-600">€</span>
     </div>
   );
 }
@@ -268,7 +268,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
                       onEnter={() => answered(q) && go(i + 1)}
                     />
                     {isSeller && data.simulacao ? (
-                      <p className="mt-3 text-[13px] leading-snug text-neutral-500">
+                      <p className="mt-3 text-[13px] leading-snug text-neutral-600">
                         Numa venda tradicional sobravam-lhe cerca de {eur(data.simulacao.liquido)}.
                       </p>
                     ) : null}
@@ -362,7 +362,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
                 >
                   {submitting ? "A enviar…" : cfg.submitLabel}
                 </button>
-                <p className="mt-4 text-[13px] leading-relaxed text-neutral-500">
+                <p className="mt-4 text-[13px] leading-relaxed text-neutral-600">
                   Sem compromisso. Ao enviar, aceita a nossa{" "}
                   <a href="#" className="underline underline-offset-2">
                     política de privacidade
@@ -379,7 +379,7 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
         <button
           type="button"
           onClick={back}
-          className="mt-8 flex items-center gap-2 self-start py-2 text-[14px] text-neutral-500 transition-colors hover:text-[#221A16]"
+          className="mt-8 flex items-center gap-2 self-start py-2 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <path d="M19 12H5M11 6l-6 6 6 6" />

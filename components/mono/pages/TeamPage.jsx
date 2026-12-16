@@ -87,7 +87,7 @@ const CONTACTS = [
 ];
 
 const EXPLORE = [
-  { title: "Vender", text: "Diga quanto quer receber.", onClick: openSeller },
+  { title: "Vender", text: "Combinamos quanto recebe.", onClick: openSeller },
   { title: "Comprar", text: "Casas antes dos portais.", href: "/oportunidades" },
   { title: "Transparência", text: "Os motivos para não comprar.", href: "/depoimentos" },
   { title: "Perguntas", text: "Respostas claras.", href: "/perguntas-frequentes" },

@@ -159,7 +159,7 @@ function Intro({ onReveal, onDone }) {
             animate={phase === "logo" ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
             transition={phase === "logo" ? { duration: 0.8, delay: 0.6 } : { duration: 0.3 }}
           >
-            Diga quanto quer receber
+            Combinamos quanto recebe
           </motion.p>
         </div>
       </div>
@@ -273,7 +273,7 @@ function IntroMobile({ onReveal, onDone }) {
             animate={moving ? { opacity: 0, y: -6 } : { opacity: 1, y: 0 }}
             transition={moving ? { duration: 0.35 } : { duration: 0.8, ease: "easeOut", delay: 1.45 }}
           >
-            Diga quanto quer receber
+            Combinamos quanto recebe
           </motion.p>
         </div>
       </div>

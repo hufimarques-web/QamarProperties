@@ -87,7 +87,7 @@ function Faqs({ faqs }) {
             <details key={f.q} className="group border-b border-neutral-200">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium tracking-[-0.01em] text-[#221A16] [&::-webkit-details-marker]:hidden">
                 <h3 className="font-medium">{f.q}</h3>
-                <span aria-hidden="true" className="text-2xl font-light text-neutral-500 transition-transform duration-300 group-open:rotate-45">
+                <span aria-hidden="true" className="text-2xl font-light text-neutral-600 transition-transform duration-300 group-open:rotate-45">
                   +
                 </span>
               </summary>
@@ -113,11 +113,11 @@ function Related({ groups }) {
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener" } : {})}
-                    className="flex items-center justify-between gap-4 py-3 text-[15px] text-[#221A16] transition-colors hover:text-neutral-500"
+                    className="flex items-center justify-between gap-4 py-3 text-[15px] text-[#221A16] transition-colors hover:text-neutral-600"
                   >
                     <span>
                       {l.label}
-                      {l.text && <span className="block text-[13px] text-neutral-500">{l.text}</span>}
+                      {l.text && <span className="block text-[13px] text-neutral-600">{l.text}</span>}
                     </span>
                     <span aria-hidden="true">{l.external ? "↗" : "→"}</span>
                   </a>
@@ -138,7 +138,7 @@ function Cta({ intent }) {
       <div className="md:col-span-7">
         <Eyebrow light>{buy ? "Comprar com a Qamar" : "Vender com a Qamar"}</Eyebrow>
         <p className="mt-5 font-medium leading-[1.05] tracking-[-0.03em]" style={{ fontSize: "clamp(34px, 4vw, 60px)" }}>
-          {buy ? "Casas antes dos portais, com tudo por escrito." : "Diga quanto quer receber. Nós tratamos do resto."}
+          {buy ? "Casas antes dos portais, com tudo por escrito." : "Combinamos quanto recebe. Nós tratamos do resto."}
         </p>
         <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-white/70">
           {buy

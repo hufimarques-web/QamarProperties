@@ -56,9 +56,21 @@ export function HeroMontage({ ready = true }) {
     const v = e.currentTarget;
     setPlaying(false);
     setTimeout(() => {
+      if (!v.isConnected) return;
       v.currentTime = 0;
       v.play().catch(() => {});
     }, 750);
+  };
+
+  // o vídeo dura mais de 5 s: quem quiser pode pará-lo
+  const video = useRef(null);
+  const [stopped, setStopped] = useState(false);
+  const toggle = () => {
+    const v = video.current;
+    if (!v) return;
+    if (stopped) v.play().catch(() => {});
+    else v.pause();
+    setStopped(!stopped);
   };
 
   const pd = rimg(POSTER_D);
@@ -93,6 +105,7 @@ export function HeroMontage({ ready = true }) {
           </picture>
           {src && (
             <video
+              ref={video}
               src={typeof src === "string" ? src : undefined}
               autoPlay
               muted
@@ -117,6 +130,19 @@ export function HeroMontage({ ready = true }) {
       <motion.div className="absolute inset-0 z-10" style={{ opacity: textO }}>
         <Intro ready={ready} />
       </motion.div>
+      {src && (
+        <motion.button
+          type="button"
+          onClick={toggle}
+          aria-label={stopped ? "Retomar o vídeo de fundo" : "Parar o vídeo de fundo"}
+          style={{ opacity: textO }}
+          className="absolute bottom-[calc(5.2rem+env(safe-area-inset-bottom))] right-5 z-20 flex size-11 items-center justify-center rounded-full border border-white/40 bg-black/20 text-white md:bottom-24 md:right-[4vw]"
+        >
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+            {stopped ? <path d="M7 4.5v15l12-7.5z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
+          </svg>
+        </motion.button>
+      )}
     </section>
   );
 }

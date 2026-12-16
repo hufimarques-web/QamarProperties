@@ -26,7 +26,7 @@ const fadeUp = (delay = 0) => ({
 
 function Eyebrow({ children, light }) {
   return (
-    <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-500"}`}>
+    <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-600"}`}>
       {children}
     </p>
   );
@@ -36,9 +36,9 @@ function Eyebrow({ children, light }) {
 // Sem prender o ecrã nem molas: cada promessa entra quando chega ao ecrã (texto sobe,
 // a fotografia abre de baixo para cima), uma de cada vez.
 const PROMISE = [
-  { k: "Valor", demo: "valor", img: "/real/etapa-estudo.jpg", alt: "Duas pessoas a verem um estudo com gráficos e uma calculadora em cima da mesa", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
+  { k: "Valor", demo: "valor", img: "/real/etapa-estudo.jpg", alt: "Duas pessoas a verem um estudo com gráficos e uma calculadora em cima da mesa", t: "Combinamos *quanto recebe.*", d: "Com o estudo de mercado à frente, combinamos o valor líquido que recebe na escritura. Por escrito." },
   { k: "Propostas", demo: "propostas", img: "/pessoas/casal-cozinha.jpg", alt: "Casal jovem a brindar na cozinha", t: "+ de 3 propostas *em 30 dias.*", d: "Preparamos a casa e trazemos compradores com o crédito já simulado. Quem decide é sempre o proprietário." },
-  { k: "Comissão", demo: "comissao", img: "/pessoas/chave-porta.jpg", alt: "Mão a segurar as chaves de casa, com a porta aberta atrás", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
+  { k: "Comissão", demo: "comissao", img: "/pessoas/chave-porta.jpg", alt: "Mão a segurar as chaves de casa, com a porta aberta atrás", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor combinado. Nunca à sua custa." },
 ];
 
 // O que cada promessa quer dizer, mostrado em cima da fotografia (valores de exemplo)
@@ -61,7 +61,7 @@ function PromiseDemo({ kind }) {
       <div className="mt-1.5 divide-y divide-[#E2D6CA]">
         {kind === "valor" && (
           <>
-            <p className={row}><span>Disse-nos</span><span className={val}>200&nbsp;000&nbsp;€</span></p>
+            <p className={row}><span>Combinado</span><span className={val}>200&nbsp;000&nbsp;€</span></p>
             <p className={row}><span className="flex items-center gap-2"><Check />Recebe</span><span className={val}>200&nbsp;000&nbsp;€</span></p>
           </>
         )}
@@ -81,7 +81,7 @@ function PromiseDemo({ kind }) {
 }
 
 const PSERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
-// "Diga quanto *quer receber.*" → a parte entre * em itálico
+// "Combinamos *quanto recebe.*" → a parte entre * em itálico
 const Title = ({ t }) => {
   const [a, b = ""] = t.split("*");
   return (
@@ -94,10 +94,10 @@ const Title = ({ t }) => {
 
 function PromiseRow({ item, i }) {
   return (
-    <li className="grid grid-cols-1 content-start gap-5 rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 max-md:shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)] md:grid-cols-12 md:items-center md:gap-10 md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0 md:py-24">
+    <li className="flex flex-col gap-4 rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 max-md:shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)] md:grid md:grid-cols-12 md:items-center md:gap-10 md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0 md:py-8">
       <div className="q3d-lift px-2 md:col-span-6 md:px-0">
-        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
-          <span className="tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
+        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
+          <span className="tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
           <span className="h-px w-8 bg-[#D6C8BB]" />
           <span>{item.k}</span>
         </div>
@@ -107,7 +107,7 @@ function PromiseRow({ item, i }) {
         <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px]">{item.d}</p>
       </div>
       {/* fotografia com a promessa explicada em cima, em números de exemplo */}
-      <div className="q3d-media relative order-first h-[38svh] max-h-[340px] overflow-hidden rounded-[18px] bg-[#E8DFD6] md:order-none md:col-span-6 md:aspect-[4/3] md:h-auto md:max-h-none md:rounded-[var(--q-r-lg)] md:shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)]">
+      <div className="q3d-media relative order-first min-h-0 flex-1 overflow-hidden rounded-[18px] bg-[#E8DFD6] md:order-none md:col-span-6 md:aspect-[4/3] md:flex-none md:rounded-[var(--q-r-lg)] md:shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)]">
         <img {...rimg(item.img, "(min-width: 768px) 48vw, 80vw")} alt={item.alt} loading="lazy" className="q3d-media-img h-full w-full object-cover object-top md:object-center" />
         <PromiseDemo kind={item.demo} />
       </div>
@@ -117,11 +117,11 @@ function PromiseRow({ item, i }) {
 
 export function MonoStatement() {
   return (
-    <section className="bg-[#F5F0EA] md:px-[5vw] md:pt-28" style={{ fontFamily: SANS }}>
+    <section className="bg-[#F5F0EA] md:px-[5vw] md:pt-16" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <Pin
           as="ol"
-          className="md:mt-12 md:block"
+          className="md:mt-8 md:block"
           head={
             <Eyebrow>A nossa promessa</Eyebrow>
           }
@@ -154,7 +154,7 @@ function MadeRow({ m, i, active, onActive }) {
   }, [inView, i, onActive]);
   const on = active === i;
   return (
-    <li ref={ref} className="rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 md:flex md:min-h-[68vh] md:flex-col md:justify-center md:rounded-none md:border-0 md:border-t md:border-neutral-200 md:bg-transparent md:p-0 md:py-12">
+    <li ref={ref} className="rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 md:flex md:min-h-[46vh] md:flex-col md:justify-center md:rounded-none md:border-0 md:border-t md:border-neutral-200 md:bg-transparent md:p-0 md:py-12">
       {/* telemóvel: cada linha com a sua imagem */}
       {/* a caixa de fora (sem recorte) é que deteta a entrada no ecrã; a de dentro abre de baixo para cima */}
       <div className="mb-5 aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E8DFD6] md:hidden">
@@ -211,12 +211,12 @@ function MadeMobile() {
         }
       >
         {MADE.map((m, i) => (
-          <li key={m.t} className="rounded-[24px] border border-[#E8DFD6] bg-white/75 p-3 pb-5 shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)]">
-            <div className="aspect-[4/3] max-h-[34svh] w-full overflow-hidden rounded-[18px] bg-[#E8DFD6]">
+          <li key={m.t} className="flex flex-col rounded-[24px] border border-[#E8DFD6] bg-white/75 p-3 pb-5 shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)]">
+            <div className="min-h-0 w-full flex-1 overflow-hidden rounded-[18px] bg-[#E8DFD6]">
               <img {...rimg(m.src, "80vw")} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="mt-4 flex items-baseline gap-3 px-2">
-              <span className="text-[13px] tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[13px] tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]" style={{ fontSize: 24 }}>
                   {m.t}
@@ -235,7 +235,7 @@ export function MonoGallery() {
   const [active, setActive] = useState(0);
   const onActive = React.useCallback((i) => setActive(i), []);
   return (
-    <section className="bg-leite md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
       <MadeMobile />
       <div className="mx-auto hidden max-w-[1400px] md:block">
         <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
@@ -244,7 +244,7 @@ export function MonoGallery() {
             <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(33px, 6vw, 104px)", color: INK }}>
               Mostramos a casa
               <br />
-              <span className="text-neutral-400">como pode ficar.</span>
+              <span className="text-[#8A7566]">como pode ficar.</span>
             </h2>
           </div>
           <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
@@ -252,7 +252,7 @@ export function MonoGallery() {
           </p>
         </motion.div>
 
-        <div className="mt-8 grid grid-cols-1 md:mt-24 md:grid-cols-12 md:gap-10">
+        <div className="mt-8 grid grid-cols-1 md:mt-12 md:grid-cols-12 md:gap-10">
           {/* imagem presa: revela-se de baixo para cima a cada linha */}
           <div className="hidden md:col-span-6 md:block">
             <div className="q-round-lg sticky top-[14vh] aspect-[4/5] max-h-[72vh] w-full overflow-hidden bg-[#F5F0EA]">
@@ -280,12 +280,12 @@ export function MonoGallery() {
             </div>
           </div>
 
-          <div className="min-w-0 md:col-span-6 md:pb-[20vh]">
+          <div className="min-w-0 md:col-span-6 ">
             <ol>
               {MADE.map((m, i) => (
                 <MadeRow key={m.t} m={m} i={i} active={active} onActive={onActive} />
               ))}
-              <li className="border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
+              <li className="border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-600">
                 Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
               </li>
             </ol>
@@ -302,7 +302,7 @@ export function MonoGallery() {
 export function HomeVip() {
   const E = [0.16, 1, 0.3, 1];
   return (
-    <section className="bg-[#F5F0EA] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-[#F5F0EA] px-5 py-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12 md:gap-16">
         <motion.div
           className="md:col-span-6"
@@ -331,7 +331,7 @@ export function HomeVip() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 1, ease: E, delay: 0.15 }}
         >
-          <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
+          <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
             <span className="h-px w-8 bg-neutral-400" />
             Lista VIP
           </p>
@@ -345,7 +345,7 @@ export function HomeVip() {
             <a href="/lista-vip#inscricao" className="btn-lux btn-lux--rose btn-lux--block-mobile">
               Entrar na lista VIP
             </a>
-            <a href="/lista-vip" className="text-[13px] text-neutral-500 underline underline-offset-4 hover:text-[#221A16]">
+            <a href="/lista-vip" className="q-tap text-[13px] text-neutral-600 underline underline-offset-4 hover:text-[#221A16]">
               Como funciona
             </a>
           </div>

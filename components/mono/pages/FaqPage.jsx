@@ -40,7 +40,7 @@ function Item({ f, open, onToggle }) {
     <div className="border-b border-neutral-200">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center justify-between gap-6 py-5 text-left md:py-6">
         <span className="text-[16px] font-medium tracking-[-0.01em] text-[#221A16] md:text-[18px]">{f.q}</span>
-        <span className={`text-2xl font-light text-neutral-500 transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
+        <span className={`text-2xl font-light text-neutral-600 transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
       </button>
       <AnimatePresence initial={false}>
         {open && (
@@ -87,7 +87,7 @@ export function FaqPage() {
           <motion.div className="mt-10 max-w-2xl" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.25 }}>
             <label htmlFor="faq-search" className="sr-only">Pesquisar nas perguntas</label>
             <div className="flex items-center gap-3 border-b-2 border-[#221A16] pb-3">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5 shrink-0 text-neutral-500" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5 shrink-0 text-neutral-600" aria-hidden="true">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
@@ -97,7 +97,7 @@ export function FaqPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Pesquisar: comissão, prazo, crédito, renders…"
-                className="w-full bg-transparent text-[20px] text-[#221A16] outline-none placeholder:text-neutral-500 md:text-[26px]"
+                className="w-full bg-transparent text-[20px] text-[#221A16] outline-none placeholder:text-neutral-600 md:text-[26px]"
               />
             </div>
             <div className="mt-6 flex flex-wrap gap-2">

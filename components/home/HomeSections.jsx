@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { img as rimg } from "@/lib/img";
-import { ArtEstudo, ArtRelatorio, ArtDossier, ArtPropostas, ArtEscritura } from "./StepArt";
+import { ArtEstudo, ArtRelatorio, ArtDossier, ArtPropostas, ArtEscritura, ArtContas } from "./StepArt";
 import { CompactSim, openSeller } from "@/components/mono/Conversion";
 
 // Página inicial ao estilo Emaar: scroll sempre nativo, sem nada preso ao scroll em JavaScript.
@@ -157,7 +157,7 @@ export function HomeHero({ ready = true }) {
 }
 
 // ── 2. As três frases (assinatura Qamar): sobem uma a uma, presas ao ecrã ──
-const PHRASES = ["Diga quanto quer receber.", "+ de 3 propostas em 30 dias.", "Sem comissão a somar."];
+const PHRASES = ["Combinamos quanto recebe.", "+ de 3 propostas em 30 dias.", "Sem comissão a somar."];
 
 export function PhrasesScene() {
   return (
@@ -180,7 +180,7 @@ export function PhrasesScene() {
 // ── Capítulo escuro: título centrado e "Scroll para explorar" ──
 export function Chapter({ kicker, title, text, id }) {
   return (
-    <section id={id} className="relative flex min-h-[70svh] items-center bg-[#221A16] px-5 py-24 text-white md:min-h-[86vh] md:px-[5vw]" style={{ fontFamily: SANS }}>
+    <section id={id} className="relative bg-[#221A16] px-5 pb-10 pt-14 text-white md:px-[5vw] md:pb-14 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px]">
         <motion.div {...reveal(0)}>
           <Kicker light>{kicker}</Kicker>
@@ -202,9 +202,6 @@ export function Chapter({ kicker, title, text, id }) {
             {text}
           </motion.p>
         )}
-        <motion.div className="mt-12 flex" {...reveal(0.3)}>
-          <ScrollCue />
-        </motion.div>
       </div>
     </section>
   );
@@ -216,12 +213,12 @@ const STEPS = [
   { art: ArtRelatorio, n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
   { art: ArtDossier, n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
   { art: ArtPropostas, n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
-  { art: ArtEscritura, n: "05", t: "Escritura", d: "Recebe o valor que nos disse. Acompanhamos 3 meses a partir da escritura." },
+  { art: ArtEscritura, n: "05", t: "Escritura", d: "Recebe o valor líquido combinado. Acompanhamos 3 meses a partir da escritura." },
 ];
 
-function Panel({ s, i, total }) {
-  const own = `--qp${i}`;
-  const next = i < total - 1 ? `--qp${i + 1}` : null;
+function Panel({ s, i, total, id, label }) {
+  const own = `--${id}${i}`;
+  const next = i < total - 1 ? `--${id}${i + 1}` : null;
   return (
     <section
       className="sticky top-0 h-[100svh] overflow-hidden rounded-t-[28px] bg-black md:relative md:rounded-b-[var(--q-r-lg)] md:mx-[1.5vw] md:mb-[1.5vw] md:h-[88vh] md:rounded-[var(--q-r-lg)]"
@@ -246,10 +243,12 @@ function Panel({ s, i, total }) {
             <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20 md:from-black/75 md:via-black/15 md:to-black/25" />
-          <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
+          {/* fotografias claras: sombra mais forte atrás do texto */}
+          {s.src && <div className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent" />}
+          <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
-              <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/70" {...reveal(0.05, 16)}>
-                Etapa {s.n} de 0{total}
+              <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/85" {...reveal(0.05, 16)}>
+                {label} {s.n} de 0{total}
               </motion.p>
               <motion.h3
                 className="mt-3 font-normal leading-[1.02] tracking-[-0.02em]"
@@ -264,6 +263,15 @@ function Panel({ s, i, total }) {
               <motion.p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-white/85 md:text-[18px]" {...reveal(0.25, 16)}>
                 {s.d}
               </motion.p>
+              {s.cta && (
+                <motion.div className="mt-6" {...reveal(0.35, 16)}>
+                  {s.href ? (
+                    <Link href={s.href} className="btn-lux btn-lux--rose">{s.cta}</Link>
+                  ) : (
+                    <button type="button" onClick={s.action} className="btn-lux btn-lux--rose">{s.cta}</button>
+                  )}
+                </motion.div>
+              )}
             </div>
           </div>
         </div>
@@ -273,31 +281,46 @@ function Panel({ s, i, total }) {
   );
 }
 
-export function StackPanels() {
+function Stack({ items, id, label }) {
   return (
-    <div className="relative" style={{ fontFamily: SANS, timelineScope: STEPS.map((_, i) => `--qp${i}`).join(", ") }}>
-      {STEPS.map((s, i) => (
-        <Panel key={s.n} s={s} i={i} total={STEPS.length} />
+    <div className="relative bg-[#221A16]" style={{ fontFamily: SANS, timelineScope: items.map((_, i) => `--${id}${i}`).join(", ") }}>
+      {items.map((s, i) => (
+        <Panel key={s.n} s={s} i={i} total={items.length} id={id} label={label} />
       ))}
     </div>
   );
 }
 
+export function StackPanels() {
+  return <Stack items={STEPS} id="qp" label="Etapa" />;
+}
+
+// ── Três portas de entrada: a mesma animação da venda por dentro, com um botão em cada painel ──
+const openSimulator = () => window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }));
+const DOORS = [
+  { n: "01", src: "/real/aveiro-azulejos.jpg", alt: "Porta de uma casa com azulejos azuis e brancos em Aveiro", pos: "50% 60%", t: "Quero vender", d: "Começa pelo estudo de mercado. Depois combinamos o valor líquido, por escrito.", cta: "Pedir estudo de mercado", action: openSeller },
+  { n: "02", src: "/real/costa-nova.jpg", alt: "Casas às riscas da Costa Nova, em Ílhavo", pos: "42% 50%", t: "Quero comprar", d: "Casas antes dos portais, com relatório e orçamentos. Para quem já tem o crédito simulado.", cta: "Ver oportunidades", href: "/oportunidades" },
+  { n: "03", art: ArtContas, t: "Quero fazer contas", d: "Veja quanto lhe fica pela casa, ao euro, comparado com a comissão habitual.", cta: "Abrir o simulador", action: openSimulator },
+];
+export function DoorPanels() {
+  return <Stack items={DOORS} id="qd" label="Por onde começar ·" />;
+}
+
 // ── Faça as contas: texto + simulador lado a lado (creme) ──
 export function SimSection() {
   return (
-    <section id="contas" className="relative z-10 bg-[#F5F0EA] px-4 py-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 md:gap-10">
+    <section id="contas" className="relative z-10 bg-[#F5F0EA] px-5 py-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
         <motion.div className="md:col-span-5" {...reveal()}>
           <Kicker>Faça as contas</Kicker>
           <h2 className="q3d-title mt-5 font-normal leading-[1.05] tracking-[-0.02em] text-[#221A16]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
             Quanto recebe pela sua casa, ao euro.
           </h2>
           <p className="mt-6 max-w-md text-[16px] leading-relaxed text-neutral-600 md:text-[17px]">
-            Compare com o modelo habitual de comissão. Connosco, se vendermos pelo valor que nos disser, não paga comissão: a
+            Compare com o modelo habitual de comissão. Connosco, se vendermos pelo valor combinado, não paga comissão: a
             nossa remuneração é só o que conseguirmos acima.
           </p>
-          <Link href="/ferramentas" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
+          <Link href="/ferramentas" className="q-tap mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
             <span className="block h-px w-10 bg-[#221A16]" />
             Todas as ferramentas
           </Link>
@@ -319,7 +342,7 @@ export function GrowScene() {
           <img {...rimg("/real/defeito-fissura.jpg")} alt="Parede com uma fissura vertical e o reboco a descascar junto ao chão" className="q-grow-img absolute inset-0 h-full w-full object-cover object-[58%_50%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
         </div>
-        <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-[12vh] md:px-[6vw]">
+        <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-[12vh] md:px-[6vw]">
           <div className="mb-6 w-full max-w-[340px] rounded-[var(--q-r)] bg-white px-5 py-4 text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
             <p className="mt-2 text-[15px] font-medium leading-snug">Fissura na parede da sala</p>
@@ -340,7 +363,7 @@ export function GrowScene() {
             Infiltrações, fissuras, obras por legalizar: o que encontrarmos vai por escrito, com a reparação estimada e o orçamento de
             obra, para agir de imediato se for preciso. Tudo é conhecido antes da escritura.
           </p>
-          <Link href="/depoimentos" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-white">
+          <Link href="/depoimentos" className="q-tap mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-white">
             <span className="block h-px w-10 bg-white" />
             Como trabalhamos
           </Link>

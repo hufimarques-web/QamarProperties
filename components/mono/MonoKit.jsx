@@ -42,8 +42,8 @@ export function Serif({ children }) {
 
 export function Eyebrow({ children, light, n }) {
   return (
-    <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-500"}`}>
-      {n && <span className={`mr-3 tabular-nums ${light ? "text-white/40" : "text-neutral-500"}`}>{n} /</span>}
+    <p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-600"}`}>
+      {n && <span className={`mr-3 tabular-nums ${light ? "text-white/40" : "text-neutral-600"}`}>{n} /</span>}
       {children}
     </p>
   );
@@ -339,7 +339,7 @@ export function Statement({ label, text, note, light }) {
   return (
     <div className="flex max-w-5xl flex-col items-start text-left">
       {label && (
-        <motion.p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-500"}`} {...fadeUp()}>
+        <motion.p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-600"}`} {...fadeUp()}>
           {label}
         </motion.p>
       )}
@@ -400,7 +400,7 @@ export function StatsRow({ items, light }) {
             animate={{ scaleX: inView ? 1 : 0 }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.15 }}
           />
-          <p className={`mt-4 text-[14px] leading-snug ${light ? "text-white/65" : "text-neutral-500"}`}>{s.k}</p>
+          <p className={`mt-4 text-[14px] leading-snug ${light ? "text-white/65" : "text-neutral-600"}`}>{s.k}</p>
         </motion.div>
       ))}
     </div>
@@ -497,7 +497,7 @@ export function Columns({ items, cols = 3, light }) {
     <div className={`mt-14 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-20 ${grid}`}>
       {items.map((it, i) => (
         <motion.div key={it.title} className={`border-t pt-6 ${light ? "border-white/20" : "border-neutral-200"}`} {...fadeUp(i * 0.08)}>
-          {it.meta && <p className={`text-[12px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/55" : "text-neutral-500"}`}>{it.meta}</p>}
+          {it.meta && <p className={`text-[12px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/55" : "text-neutral-600"}`}>{it.meta}</p>}
           <h3
             className={`${it.meta ? "mt-4" : ""} font-medium tracking-[-0.02em] ${light ? "text-white" : "text-[#221A16]"} ${
               it.big ? "text-[34px] leading-[1.05] md:text-[44px]" : "text-[20px] leading-snug md:text-[22px]"
@@ -529,7 +529,7 @@ export function CompareTable({ head, rows, note }) {
             <tr className="border-b border-neutral-300">
               <th className="w-[28%] py-4 pr-6" />
               {head.map((h, i) => (
-                <th key={h} className={`py-4 pr-6 text-[15px] font-medium tracking-[-0.01em] md:text-[17px] ${i === head.length - 1 ? "text-[#221A16]" : "text-neutral-500"}`}>
+                <th key={h} className={`py-4 pr-6 text-[15px] font-medium tracking-[-0.01em] md:text-[17px] ${i === head.length - 1 ? "text-[#221A16]" : "text-neutral-600"}`}>
                   {h}
                 </th>
               ))}
@@ -547,7 +547,7 @@ export function CompareTable({ head, rows, note }) {
               >
                 <th scope="row" className="py-5 pr-6 text-[14px] font-medium text-[#221A16] md:text-[15px]">{r[0]}</th>
                 {r.slice(1).map((c, i) => (
-                  <td key={i} className={`py-5 pr-6 text-[14px] leading-relaxed md:text-[15px] ${i === r.length - 2 ? "font-medium text-[#221A16]" : "text-neutral-500"}`}>
+                  <td key={i} className={`py-5 pr-6 text-[14px] leading-relaxed md:text-[15px] ${i === r.length - 2 ? "font-medium text-[#221A16]" : "text-neutral-600"}`}>
                     {c}
                   </td>
                 ))}
@@ -569,7 +569,7 @@ export function ExploreLinks({ items }) {
           <>
             <p className="text-[12px] font-medium tabular-nums text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
             <p className="mt-8 text-[22px] font-medium tracking-[-0.02em] text-[#221A16] md:mt-14 md:text-[26px]">{it.title}</p>
-            <p className="mt-2 text-[14px] leading-relaxed text-neutral-500">{it.text}</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-neutral-600">{it.text}</p>
             <span className="mt-6 inline-block text-[#221A16] transition-transform duration-300 group-hover:translate-x-1">→</span>
           </>
         );
@@ -624,7 +624,7 @@ export function FaqList({ items, eyebrow = "Perguntas", title, aside }) {
             <div key={f.q} className="border-b border-neutral-200">
               <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-6 py-5 text-left md:py-6">
                 <span className="text-[16px] font-medium tracking-[-0.01em] text-[#221A16] md:text-[18px]">{f.q}</span>
-                <span className={`text-2xl font-light text-neutral-500 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
+                <span className={`text-2xl font-light text-neutral-600 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (
@@ -644,11 +644,11 @@ export function FaqList({ items, eyebrow = "Perguntas", title, aside }) {
 // Página: conteúdo + rodapé da home + os formulários (só o modal)
 export function MonoPage({ children, buyer = false }) {
   return (
-    <div className="mono-root bg-leite" style={{ fontFamily: SANS }}>
+    <main id="conteudo" className="mono-root bg-leite" style={{ fontFamily: SANS }}>
       {children}
       <MonoFooter />
       <InvestmentForm sectionClassName="hidden" sectionId="formulario-modal" />
       {buyer && <InvestmentForm variant="comprador" sectionClassName="hidden" sectionId="formulario-comprador-modal" />}
-    </div>
+    </main>
   );
 }

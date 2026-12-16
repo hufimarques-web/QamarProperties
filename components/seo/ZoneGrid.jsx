@@ -13,9 +13,9 @@ export function ZoneGrid({ title, base, verbo, items }) {
                 <span className="block text-[17px] font-medium text-[#221A16]">
                   {verbo} em {l.nomeCurto || l.nome}
                 </span>
-                <span className="mt-1 block text-[13px] leading-relaxed text-neutral-500">{l.destaques[0]}</span>
+                <span className="mt-1 block text-[13px] leading-relaxed text-neutral-600">{l.destaques[0]}</span>
               </span>
-              <span aria-hidden="true" className="text-neutral-500 transition-transform group-hover:translate-x-1">→</span>
+              <span aria-hidden="true" className="text-neutral-600 transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </li>
         ))}

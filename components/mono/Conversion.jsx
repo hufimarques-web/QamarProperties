@@ -24,7 +24,7 @@ export function FirstStep({ tone = "light", className = "", compact = false }) {
   const optCls = `flex min-h-[52px] flex-col items-center justify-center border px-2 text-center text-[14px] transition-colors duration-300 ${
     dark ? "border-white/30 text-white hover:border-white hover:bg-white hover:text-[#221A16]" : "border-neutral-300 text-[#221A16] hover:border-[#221A16] hover:bg-[#221A16] hover:text-white"
   }`;
-  const sub = dark ? "text-white/60" : "text-neutral-500";
+  const sub = dark ? "text-white/60" : "text-neutral-600";
   const ink = dark ? "text-white" : "text-[#221A16]";
   return (
     <div className={className}>
@@ -85,7 +85,7 @@ export function CompactSim({ className = "", dark = false }) {
   const r = useMemo(() => calcNet(v), [v]);
   const sim = { ...v, ...r };
   const ink = dark ? "text-white" : "text-[#221A16]";
-  const sub = dark ? "text-white/60" : "text-neutral-500";
+  const sub = dark ? "text-white/60" : "text-neutral-600";
   const line = dark ? "border-white/15" : "border-neutral-200";
   const rows = [
     ["Negociação (10%)", v.preco - r.venda],
@@ -150,7 +150,7 @@ export function CompactSim({ className = "", dark = false }) {
         Diferença face ao preço pedido: {eur(Math.max(0, v.preco - r.liquido))}.
       </p>
       <p className={`mt-4 border-t pt-4 text-[14px] leading-relaxed ${line} ${dark ? "text-white/80" : "text-neutral-700"}`}>
-        <span className={`font-medium ${ink}`}>Com a Qamar</span> recebe o valor que nos disser, sem comissão a descontar,
+        <span className={`font-medium ${ink}`}>Com a Qamar</span> recebe o valor combinado, sem comissão a descontar,
         com estudo de mercado, relatório da casa e orçamentos de obra incluídos.
       </p>
       <button
@@ -167,7 +167,7 @@ export function CompactSim({ className = "", dark = false }) {
       >
         Ajustar custos e prazo
       </button>
-      <p className={`mt-3 text-[11px] leading-relaxed ${dark ? "text-white/40" : "text-neutral-500"}`}>
+      <p className={`mt-3 text-[11px] leading-relaxed ${dark ? "text-white/40" : "text-neutral-600"}`}>
         Exemplo com 10% de negociação, comissão de 5% sobre o preço pedido + IVA a 23%, 4.000 € de despesas e 1.500 € de preparação. Estimativa, não uma proposta.
       </p>
     </div>
@@ -209,7 +209,7 @@ export function StickyCta() {
         >
           <div className="flex items-center gap-6 border border-black/[0.06] bg-white/90 py-2 pl-6 pr-2 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-md">
             <p className="text-[14px] text-[#221A16]">Quanto recebe pela sua casa?</p>
-            <button type="button" onClick={() => openSeller({ view: "sim" })} className="text-[13px] text-neutral-500 underline-offset-4 hover:text-black hover:underline">
+            <button type="button" onClick={() => openSeller({ view: "sim" })} className="text-[13px] text-neutral-600 underline-offset-4 hover:text-black hover:underline">
               Fazer as contas
             </button>
             <button type="button" onClick={() => openSeller()} className="btn-lux btn-lux--solid-dark btn-lux--no-arrow min-h-[44px] px-6 text-[10px]">

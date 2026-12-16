@@ -299,3 +299,34 @@ export function ArtEscritura({ fit = "slice" }) {
     </svg>
   );
 }
+
+// ── Fazer contas: o mesmo preço de venda, com a comissão habitual e com a Qamar ──
+export function ArtContas({ fit = "slice" }) {
+  const base = 640;
+  return (
+    <svg viewBox="0 0 1200 1200" preserveAspectRatio={`xMidYMid ${fit}`} className="h-full w-full" role="img" aria-label="Venda de 200 000 €: com a comissão habitual ficam 187 700 €, com a Qamar ficam 200 000 €">
+      <Backdrop id={`a6${fit}`} />
+      <g transform="translate(78 14) scale(0.87)">
+      <g className="q-art-float q-art-float--slow" filter={`url(#a6${fit}-shadow)`}>
+        <rect x="362" y="170" width="476" height="560" rx="18" fill={`url(#a6${fit}-paper)`} />
+        <text x="396" y="222" fontSize="26" fill="#221A16" style={{ fontFamily: SANS, fontWeight: 600 }}>Casa vendida</text>
+        <text x="396" y="254" fontSize="26" fill="#221A16" style={{ fontFamily: SANS, fontWeight: 600 }}>por 200 000 €</text>
+        <Tag x={708} y={200}>EXEMPLO</Tag>
+        {/* habitual: o topo tracejado é a comissão */}
+        <rect x="410" y="310" width="170" height={base - 310} rx="12" fill="none" stroke="#93664C" strokeWidth="2.5" strokeDasharray="7 6" />
+        <rect x="410" y="378" width="170" height={base - 378} rx="12" fill="#B7A595" />
+        <text x="495" y="338" textAnchor="middle" fontSize="18" fill="#93664C" style={{ fontFamily: SANS, fontWeight: 600 }}>Comissão</text>
+        <text x="495" y="362" textAnchor="middle" fontSize="18" fill="#93664C" style={{ fontFamily: SANS, fontWeight: 600 }}>12 300 €</text>
+        <text x="495" y="480" textAnchor="middle" fontSize="18" fill="#221A16" style={{ fontFamily: SANS }}>Fica com</text>
+        <text x="495" y="516" textAnchor="middle" fontSize="30" fill="#221A16" style={{ fontFamily: SANS, fontWeight: 600 }}>187 700 €</text>
+        {/* qamar */}
+        <rect x="620" y="310" width="170" height={base - 310} rx="12" fill="#221A16" />
+        <text x="705" y="480" textAnchor="middle" fontSize="18" fill="#DCCFC2" style={{ fontFamily: SANS }}>Fica com</text>
+        <text x="705" y="516" textAnchor="middle" fontSize="30" fill="#F5F0EA" style={{ fontFamily: SANS, fontWeight: 600 }}>200 000 €</text>
+        <text x="495" y="676" textAnchor="middle" fontSize="20" fill="#4E3D33" style={{ fontFamily: SANS }}>Habitual, 5% + IVA</text>
+        <text x="705" y="676" textAnchor="middle" fontSize="20" fill="#221A16" style={{ fontFamily: SANS, fontWeight: 600 }}>Qamar</text>
+      </g>
+      </g>
+    </svg>
+  );
+}

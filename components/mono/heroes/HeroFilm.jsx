@@ -454,7 +454,7 @@ export function HeroFilm({ ready = true }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.2, duration: 0.9, ease: EASE }}
             >
-              A Qamar estuda o mercado, fotografa e mostra a casa por nossa conta, e só ganha acima do valor que nos disser.
+              A Qamar estuda o mercado, fotografa e mostra a casa por nossa conta, e só ganha acima do valor combinado.
             </motion.p>
           </motion.div>
           <motion.div
