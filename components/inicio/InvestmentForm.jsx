@@ -253,10 +253,10 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
           >
             {!isContact ? (
               <>
-                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-center text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">
                   {q.question}
                 </h2>
-                {q.subtext && <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{q.subtext}</p>}
+                {q.subtext && <p className="mt-3 text-center text-[15px] leading-relaxed text-neutral-600">{q.subtext}</p>}
 
                 {q.input === "money" ? (
                   <div className="mt-8">
@@ -313,10 +313,10 @@ function Wizard({ cfg, data, set, isSeller, onEditSim, onClose, onSubmit, submit
                   if (nameOk && phoneOk) onSubmit();
                 }}
               >
-                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="text-center text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16] md:text-[36px]">
                   {contact.question}
                 </h2>
-                {contact.subtext && <p className="mt-3 text-[15px] leading-relaxed text-neutral-600">{contact.subtext}</p>}
+                {contact.subtext && <p className="mt-3 text-center text-[15px] leading-relaxed text-neutral-600">{contact.subtext}</p>}
                 <div className="mt-8 space-y-5">
                   <div>
                     <label htmlFor={`${cfg.sectionId}-name`} className={labelCls}>
@@ -523,10 +523,10 @@ export function InvestmentForm({ variant = "vendedor", sectionClassName = "", se
                   </div>
                   <CloseButton onClick={() => setOpen(false)} />
                 </div>
-                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="mt-12 text-[36px] font-medium leading-[1.02] tracking-[-0.03em] text-[#221A16]">
+                <h2 id={`${cfg.sectionId}-title`} style={{ fontFamily: SANS }} className="mt-12 text-center text-[36px] font-medium leading-[1.02] tracking-[-0.03em] text-[#221A16]">
                   Pedido recebido.
                 </h2>
-                <p className="mt-4 max-w-md text-[16px] leading-relaxed text-neutral-600">{cfg.successText}</p>
+                <p className="mx-auto mt-4 max-w-md text-center text-[16px] leading-relaxed text-neutral-600">{cfg.successText}</p>
                 <button type="button" onClick={() => setOpen(false)} className="btn-lux btn-lux--solid-dark mt-10 w-full">
                   Voltar ao site
                 </button>

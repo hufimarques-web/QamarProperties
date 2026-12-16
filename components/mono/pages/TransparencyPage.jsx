@@ -95,7 +95,7 @@ export function TransparencyPage() {
         <SectionHead light eyebrow="Como ganhamos" title={<>Exemplo: pede 200.000 €.</>} text="Na escritura recebe 200.000 €. A nossa remuneração é o que conseguirmos acima, e só na escritura." />
         <div className="mt-12 grid grid-cols-1 gap-3 md:mt-16 md:grid-cols-3 md:gap-4">
           {EXAMPLE.map((e, i) => (
-            <motion.div key={e.k} className="border-t border-white/25 pt-7 md:pr-6" {...fadeUp(i * 0.08)}>
+            <motion.div key={e.k} className="border-t border-white/25 pt-7 text-center" {...fadeUp(i * 0.08)}>
               <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-white/55">{e.k}</p>
               <dl className="mt-8 grid grid-cols-1 gap-5">
                 <div>
@@ -111,7 +111,7 @@ export function TransparencyPage() {
             </motion.div>
           ))}
         </div>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Btn onClick={openSeller} variant="solid-light">Pedir estudo de mercado</Btn>
         </div>
       </Section>

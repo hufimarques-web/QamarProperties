@@ -97,7 +97,7 @@ export function TeamPage() {
   return (
     <MonoPage buyer>
       {/* 1. Missão: título desencontrado (Lenval) */}
-      <header className="bg-leite" style={{ fontFamily: SANS }}>
+      <header className="q-paper" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px] px-4 pb-16 pt-32 md:px-[5vw] md:pb-24 md:pt-44">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <Eyebrow>Equipa</Eyebrow>
@@ -214,7 +214,7 @@ export function TeamPage() {
       </Section>
 
       {/* 7. Continuar a explorar */}
-      <Section className="!pt-0">
+      <Section className="!pt-14">
         <SectionHead eyebrow="Continuar" title={<>Por onde quer seguir?</>} />
         <ExploreLinks items={EXPLORE} />
       </Section>

@@ -128,18 +128,18 @@ export function NetSimulator({ initial, onContinue, onSkip, idPrefix = "sim", ey
 
   return (
     <div>
-      <p className="font-body text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{eyebrow}</p>
+      <p className="text-center font-body text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{eyebrow}</p>
       <h2
         id={`${idPrefix}-title`}
-        className="mt-3 font-body font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]"
+        className="mt-3 text-center font-body font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]"
         style={{ fontSize: "clamp(2rem, 3.6vw, 2.8rem)" }}
       >
         Quanto recebe, ao euro.
       </h2>
-      <p className="mt-4 max-w-2xl font-body text-[15px] leading-relaxed text-[#4E3D33]">
+      <p className="mx-auto mt-4 max-w-2xl text-center font-body text-[15px] leading-relaxed text-[#4E3D33]">
         O preço do anúncio não é o valor que recebe. Faça as contas com os seus números, com o modelo habitual de comissão.
       </p>
-      <p className="mt-3 max-w-2xl font-body text-[13px] leading-relaxed text-[#4E3D33]">
+      <p className="mx-auto mt-3 max-w-2xl text-center font-body text-[13px] leading-relaxed text-[#4E3D33]">
         Começamos com um exemplo: 10% de negociação, 5% de comissão + IVA, 4.000 € de despesas em 14 meses e 1.500 € de
         preparação. Não são médias de mercado nem uma previsão.
       </p>

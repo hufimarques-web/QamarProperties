@@ -11,7 +11,7 @@ export function PasswordPage({ pagina, title, erro }) {
   const vip = pagina === "/lista-vip";
   return (
     <MonoPage buyer={vip}>
-      <section className="flex min-h-[100svh] items-center justify-center bg-[#F5F0EA] px-6 py-32 text-center">
+      <section className="flex min-h-[100svh] items-center justify-center q-paper px-6 py-32 text-center">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE }} className="flex w-full max-w-md flex-col items-center">
           <span className="flex size-14 items-center justify-center border border-[#221A16]/15">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">

@@ -171,10 +171,10 @@ function MadeMobile() {
             <div className="min-h-0 w-full flex-1 overflow-hidden rounded-[18px] bg-[#E8DFD6]">
               <img {...rimg(m.src, "80vw")} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
-            <div className="mt-4 flex items-baseline gap-3 px-2">
+            <div className="mt-4 px-2 text-center">
               <span className="text-[13px] tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h3 className="font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]" style={{ fontSize: 24 }}>
+                <h3 className="mt-1 font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]" style={{ fontSize: 24 }}>
                   {m.t}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-neutral-600">{m.d}</p>
@@ -191,7 +191,7 @@ export function MonoGallery() {
   const [active, setActive] = useState(0);
   const onActive = React.useCallback((i) => setActive(i), []);
   return (
-    <section className="bg-leite md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-sheet max-md:pb-7 md:px-[5vw] md:pb-28 md:pt-24" style={{ fontFamily: SANS }}>
       <MadeMobile />
       <div className="mx-auto hidden max-w-[1400px] md:block">
         <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
@@ -258,7 +258,7 @@ export function MonoGallery() {
 export function HomeVip() {
   const E = [0.16, 1, 0.3, 1];
   return (
-    <section className="bg-[#F5F0EA] px-5 py-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-sheet px-5 pb-20 pt-14 md:px-[5vw] md:pb-32 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12 md:gap-16">
         <motion.div
           className="md:col-span-6"

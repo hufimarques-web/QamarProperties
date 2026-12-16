@@ -47,7 +47,7 @@ export function FirstStep({ tone = "light", className = "", compact = false }) {
 // ── Faixa entre secções ──
 export function AskBand({ eyebrow, title, text, className = "" }) {
   return (
-    <section className={`bg-[#F5F0EA] px-4 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
+    <section className={`q-paper q-sheet px-4 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12">
         <motion.div
           className="md:col-span-6"

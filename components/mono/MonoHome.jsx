@@ -60,7 +60,7 @@ const MOMENTS = [
 export function MonoPeople() {
   // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
   return (
-    <section className="bg-leite md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-paper--alt q-sheet max-md:pb-7 md:px-[5vw] md:pb-28 md:pt-20" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px]">
         <Pin
           className="q3d-fan md:mt-12 md:grid md:grid-cols-3 md:gap-8 lg:gap-10"
@@ -89,7 +89,7 @@ export function MonoPeople() {
                 />
               </div>
               <figcaption className="mt-5 flex gap-4">
-                <span className="pt-1 text-[12px] tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pt-1 text-[12px] tabular-nums text-[#4E3D33]">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-[19px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[21px]">{m.t}</span>
                   <span className="mt-1 block text-[14px] leading-relaxed text-neutral-600">{m.d}</span>
@@ -164,7 +164,7 @@ export function MonoQuote() {
   const [typed, setTyped] = useState(false);
   const imgIn = useInView(ref, { once: true, amount: 0.15 });
   return (
-    <section ref={ref} data-hide-cta className="silk-dark flex min-h-[100svh] items-center overflow-hidden py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
+    <section ref={ref} data-hide-cta className="silk-dark q-sheet flex min-h-[100svh] items-center overflow-hidden py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
       <motion.img
         {...rimg("/real/aveiro-canal-dourado.jpg")}
         alt="Canal de Aveiro com luz dourada"
@@ -176,7 +176,7 @@ export function MonoQuote() {
       />
       <div className="absolute inset-0 bg-black/45" />
       <div className="relative z-10 w-full px-5 text-white md:px-[5vw]">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto flex max-w-[1400px] flex-col items-center text-center">
         <p className="mb-5 text-[15px] font-medium text-[#E4BA9E] md:text-[18px]">A Qamar numa frase</p>
         <Typewriter
           text={QUOTE}
@@ -188,7 +188,7 @@ export function MonoQuote() {
           E, mesmo que não venda, fica com tudo isto:
         </motion.p>
         <motion.ul
-          className="mt-4 flex max-w-3xl flex-wrap gap-2"
+          className="mt-4 flex max-w-3xl flex-wrap justify-center gap-2"
           initial={{ opacity: 0, y: 16 }}
           animate={typed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.8, ease: EASE }}
@@ -200,7 +200,7 @@ export function MonoQuote() {
           ))}
         </motion.ul>
         <motion.div
-          className={`mt-8 flex flex-col items-start gap-3 md:mt-10 md:flex-row md:gap-4 ${typed ? "" : "pointer-events-none"}`}
+          className={`mt-8 flex flex-col items-center gap-3 md:mt-10 md:flex-row md:gap-4 ${typed ? "" : "pointer-events-none"}`}
           initial={{ opacity: 0, y: 20 }}
           animate={typed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8, ease: EASE }}
@@ -227,7 +227,7 @@ export function MonoLinks() {
   // telemóvel: uma lista só, com um seletor Vender / Comprar (a mesma lista aparecia duas vezes)
   const [mode, setMode] = useState(0);
   return (
-    <section className="relative z-10 bg-leite px-5 pb-6 pt-12 md:px-[5vw] md:pb-10 md:pt-20" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-sheet px-5 pb-16 pt-14 md:px-[5vw] md:pb-28 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-6">
@@ -313,7 +313,7 @@ export function MonoFaq() {
   const [open, setOpen] = useState(0);
   const list = faqs.slice(0, 6);
   return (
-    <section className="bg-leite px-5 py-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-paper--alt q-sheet px-5 pb-20 pt-14 md:px-[5vw] md:pb-32 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 md:grid-cols-12">
         <motion.div className="md:col-span-4" {...fadeUp()}>
           <Eyebrow>Perguntas</Eyebrow>
@@ -413,8 +413,8 @@ const FOOT = [
 
 export function MonoFooter() {
   return (
-    <footer data-hide-cta className="overflow-x-clip bg-leite px-5 pb-10 pt-12 md:px-[5vw] md:pt-20" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px] border-t border-neutral-200 pt-12 md:pt-16">
+    <footer data-hide-cta className="q-paper q-sheet overflow-x-clip px-5 pb-10 pt-4 md:px-[5vw] md:pt-8" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px] pt-12 md:pt-16">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
             <img src="/logo/qamar-logo-dark.webp" alt="Qamar Properties" width={912} height={144} loading="lazy" className="h-10 w-auto md:h-11" />
@@ -491,7 +491,7 @@ const ABOUT = [
 ];
 export function MonoAbout() {
   return (
-    <section id="o-que-fazemos" className="bg-[#F5F0EA] px-5 pb-12 pt-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+    <section id="o-que-fazemos" className="q-paper q-sheet px-5 pb-20 pt-14 md:px-[5vw] md:pb-32 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-9 md:grid-cols-12 md:gap-10">
         <motion.div className="md:col-span-6" {...fadeUp()}>
           <h2 className="font-medium leading-[1.04] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 4.6vw, 76px)" }}>
@@ -521,7 +521,7 @@ export function MonoResults() {
   if (!VENDIDOS.length) return null;
   const eur = (n) => `${nfStat.format(n)}\u00a0€`;
   return (
-    <section className="bg-leite md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-sheet max-md:pb-7 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
         <Pin
           className="md:mt-14 md:grid md:grid-cols-3 md:gap-6"

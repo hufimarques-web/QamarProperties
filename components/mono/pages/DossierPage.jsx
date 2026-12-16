@@ -173,7 +173,7 @@ export function DossierPage() {
   return (
     <MonoPage buyer>
       {/* 1. Título + barra de factos (como numa página de imóvel) */}
-      <header className="bg-leite" style={{ fontFamily: SANS }}>
+      <header className="q-paper" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px] px-4 pb-10 pt-32 md:px-[5vw] md:pb-14 md:pt-44">
           <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-8">
@@ -208,7 +208,7 @@ export function DossierPage() {
       </header>
 
       {/* 2. Galeria com separadores */}
-      <section className="bg-leite px-4 md:px-[5vw]" style={{ fontFamily: SANS }}>
+      <section className="q-paper q-paper--alt q-sheet px-4 md:px-[5vw]" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px]">
           <Gallery />
         </div>

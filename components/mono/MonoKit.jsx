@@ -74,12 +74,12 @@ export function Btn({ children, href, onClick, variant = "solid-dark", className
 
 // fundos da página inicial: branco, cinzento claro e preto
 export const TONES = {
-  white: "bg-white",
-  paper: "bg-white",
-  grey: "bg-[#F5F0EA]",
-  beige: "bg-[#F5F0EA]",
-  dark: "bg-[#221A16] text-white",
-  plum: "bg-[#221A16] text-white",
+  white: "q-paper q-paper--white q-sheet",
+  paper: "q-paper q-paper--white q-sheet",
+  grey: "q-paper q-paper--alt q-sheet",
+  beige: "q-paper q-paper--alt q-sheet",
+  dark: "q-sheet bg-[#221A16] text-white",
+  plum: "q-sheet bg-[#221A16] text-white",
 };
 
 export function Section({ children, id, className = "", dark, tone }) {
@@ -92,6 +92,16 @@ export function Section({ children, id, className = "", dark, tone }) {
 }
 
 export function SectionHead({ eyebrow, title, text, light, children, n }) {
+  // dentro das caixas escuras, o título vai ao centro
+  if (light)
+    return (
+      <motion.div className="mx-auto flex max-w-4xl flex-col items-center text-center" {...fadeUp()}>
+        {eyebrow && <Eyebrow light n={n}>{eyebrow}</Eyebrow>}
+        <Title light className="mt-5">{title}</Title>
+        {text && <Lead light className="mt-6 max-w-xl">{text}</Lead>}
+        {children}
+      </motion.div>
+    );
   return (
     <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10">
       <motion.div className="md:col-span-7" {...fadeUp()}>
@@ -193,7 +203,7 @@ function CountUp({ value, delay = 0 }) {
 // Topo: título que sobe linha a linha + foto que se revela como uma cortina
 export function EditorialHero({ label, title, lines, text, image, imageAlt = "", children }) {
   return (
-    <header className="bg-leite" style={{ fontFamily: SANS }}>
+    <header className="q-paper" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-4 pb-20 pt-32 md:grid-cols-12 md:px-[5vw] md:pb-28 md:pt-44">
         <div className="md:col-span-8 md:self-end">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
@@ -222,7 +232,7 @@ export function PageHero({ eyebrow, title, text, image, imageAlt = "", children,
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   return (
-    <header className="bg-leite" style={{ fontFamily: SANS }}>
+    <header className="q-paper" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px] px-4 pb-12 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
         <div className="grid grid-cols-1 items-end gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-8">
@@ -271,7 +281,7 @@ export function ExpandImage({ src, alt = "", caption, title }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
   return (
-    <section ref={ref} className="relative h-[100svh] min-h-[560px] overflow-hidden bg-black" style={{ fontFamily: SANS }}>
+    <section ref={ref} className="q-sheet h-[100svh] min-h-[560px] overflow-hidden bg-black" style={{ fontFamily: SANS }}>
       <motion.img
         {...rimg(src)}
         alt={alt}
@@ -283,7 +293,7 @@ export function ExpandImage({ src, alt = "", caption, title }) {
       <div className="absolute inset-0 bg-black/40" />
       {title && (
         <motion.div
-          className="pointer-events-none absolute inset-0 flex items-center px-5 text-left text-white md:px-[5vw]"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 text-center text-white md:px-[5vw]"
           style={{ transformPerspective: 900, transformOrigin: "50% 100%" }}
           initial={{ opacity: 0, rotateX: -60, y: 30 }}
           animate={inView ? { opacity: 1, rotateX: 0, y: 0 } : {}}
@@ -294,7 +304,7 @@ export function ExpandImage({ src, alt = "", caption, title }) {
       )}
       {caption && (
         <motion.div
-          className="absolute inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] text-white md:inset-x-[5vw] md:bottom-14"
+          className="absolute inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] text-white md:inset-x-[5vw] md:bottom-24"
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.2, ease: EASE, delay: 0.45 }}
@@ -358,7 +368,7 @@ export function Statement({ label, text, note, light }) {
 // Galeria horizontal: fila que desliza com o dedo ou o trackpad (scroll nativo, com paragens)
 export function HorizontalScroll({ head, children }) {
   return (
-    <section className="relative bg-[#F5F0EA] py-20 md:py-28" style={{ fontFamily: SANS }}>
+    <section className="q-paper q-paper--alt q-sheet py-20 md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px] px-4 md:px-[5vw]">{head}</div>
       <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] md:mt-14 md:gap-6 md:px-[5vw] [&>*]:snap-start">
         {children}
@@ -496,7 +506,7 @@ export function Columns({ items, cols = 3, light }) {
   return (
     <div className={`mt-14 grid grid-cols-1 gap-x-8 gap-y-12 md:mt-20 ${grid}`}>
       {items.map((it, i) => (
-        <motion.div key={it.title} className={`border-t pt-6 ${light ? "border-white/20" : "border-neutral-200"}`} {...fadeUp(i * 0.08)}>
+        <motion.div key={it.title} className={`border-t pt-6 ${light ? "text-center border-white/20" : "border-neutral-200"}`} {...fadeUp(i * 0.08)}>
           {it.meta && <p className={`text-[12px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/55" : "text-neutral-600"}`}>{it.meta}</p>}
           <h3
             className={`${it.meta ? "mt-4" : ""} font-medium tracking-[-0.02em] ${light ? "text-white" : "text-[#221A16]"} ${
@@ -589,17 +599,17 @@ export function DarkCta({ id, eyebrow, title, text, image, children }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   return (
-    <section ref={ref} id={id} className="relative flex min-h-[86svh] items-center overflow-hidden bg-black px-5 py-24 md:px-[5vw] md:min-h-[92vh]" style={{ fontFamily: SANS }}>
+    <section ref={ref} id={id} className="q-sheet flex min-h-[86svh] items-center overflow-hidden bg-black px-5 py-24 md:px-[5vw] md:min-h-[92vh]" style={{ fontFamily: SANS }}>
       {image && <motion.img {...rimg(image)} alt="" className="absolute inset-0 h-full w-full object-cover" initial={{ scale: 1.08 }} animate={inView ? { scale: 1 } : {}} transition={{ duration: 2.2, ease: EASE }} loading="lazy" />}
       <div className="absolute inset-0 bg-black/50" />
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-start text-left text-white">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center text-center text-white">
         {eyebrow && <motion.div {...fadeUp()}><Eyebrow light>{eyebrow}</Eyebrow></motion.div>}
         <motion.h2 className="mt-6 max-w-4xl font-medium leading-[1.02] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 5.2vw, 88px)" }} {...blurIn(0.05)}>
           {title}
         </motion.h2>
         {text && <motion.p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[18px]" {...fadeUp(0.2)}>{text}</motion.p>}
         {children && (
-          <motion.div className="mt-10 flex w-full flex-col items-start gap-3 sm:w-auto sm:flex-row md:gap-4" {...fadeUp(0.3)}>
+          <motion.div className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row md:gap-4" {...fadeUp(0.3)}>
             {children}
           </motion.div>
         )}

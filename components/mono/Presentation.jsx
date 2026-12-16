@@ -71,11 +71,16 @@ function Player({ video }) {
 
 export function Presentation({ video, photos = {} }) {
   return (
-    <section id="quem-somos" className="silk-dark scroll-mt-16 px-5 py-12 text-[#F5F0EA] md:px-[5vw] md:py-16" style={{ fontFamily: SANS }}>
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-7 md:grid-cols-12 md:items-center md:gap-10">
-        <h2 className="font-medium leading-[1.04] tracking-[-0.035em] text-white md:hidden" style={{ fontSize: 33 }}>
+    <section id="quem-somos" className="silk-dark q-sheet scroll-mt-16 px-5 pb-12 pt-14 text-[#F5F0EA] md:px-[5vw] md:py-16" style={{ fontFamily: SANS }}>
+      <div className="mx-auto flex max-w-[1400px] flex-col items-center text-center">
+        <h2 className="max-w-[18ch] font-medium leading-[1.04] tracking-[-0.035em] text-white md:max-w-none" style={{ fontSize: "clamp(33px, 4.4vw, 72px)" }}>
           Conheça quem vai vender a sua casa.
         </h2>
+        <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-[#DCCFC2] md:mt-6 md:text-[18px]">
+          Fala sempre connosco, os fundadores. Cada venda passa pelas nossas mãos, do estudo de mercado à escritura.
+        </p>
+      </div>
+      <div className="mx-auto mt-8 grid max-w-[1400px] grid-cols-1 gap-8 md:mt-12 md:grid-cols-12 md:items-center md:gap-10">
         <div className="q-nodock relative aspect-[9/16] w-full overflow-hidden rounded-[var(--q-r-lg)] bg-[#4E3D33] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.7)] md:col-span-5 md:h-[min(84vh,820px)] md:w-auto">
           {video ? (
             <Player video={video} />
@@ -91,13 +96,7 @@ export function Presentation({ video, photos = {} }) {
           )}
         </div>
         <div className="md:col-span-6 md:col-start-7">
-          <h2 className="hidden font-medium leading-[1.04] tracking-[-0.035em] text-white md:block" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
-            Conheça quem vai vender a sua casa.
-          </h2>
-          <p className="max-w-[46ch] text-[16px] leading-relaxed text-[#DCCFC2] md:mt-6 md:text-[18px]">
-            Fala sempre connosco, os fundadores. Cada venda passa pelas nossas mãos, do estudo de mercado à escritura.
-          </p>
-          <ul className="mt-7 grid grid-cols-2 gap-3 md:mt-9 md:gap-5">
+          <ul className="grid grid-cols-2 gap-3 text-center md:gap-5">
             {PEOPLE.map((p) => (
               <li key={p.id}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--q-r)] border border-[#A89482]/25 bg-[#33271F] md:aspect-auto md:h-[min(34vh,320px)]">
@@ -116,7 +115,9 @@ export function Presentation({ video, photos = {} }) {
               </li>
             ))}
           </ul>
-          <Link href="/equipe" className="btn-lux btn-lux--ghost-light mt-8">Conhecer a equipa</Link>
+          <div className="mt-8 flex justify-center">
+            <Link href="/equipe" className="btn-lux btn-lux--ghost-light">Conhecer a equipa</Link>
+          </div>
         </div>
       </div>
     </section>

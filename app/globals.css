@@ -884,3 +884,47 @@ button, a { touch-action: manipulation; }
   .q-art-short { transform: translateY(36px) scale(.76); transform-origin: 50% 0; }
   .q-art-short svg { overflow: visible; }
 }
+
+/* ── Papel: o bege da marca com luz branca em cima e castanho em baixo ──
+   O texto pequeno em rosé fica sempre na zona clara; em baixo só texto em camurça. */
+.q-paper {
+  background:
+    url("/grain.png"),
+    radial-gradient(90% 46% at 8% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(85% 42% at 104% 34%, rgba(189, 160, 134, 0.36) 0%, rgba(189, 160, 134, 0) 70%),
+    radial-gradient(80% 38% at -8% 72%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(176deg, #FFFCF8 0%, #F5F0EA 34%, #EFE6DC 66%, #D9C7B5 100%);
+}
+.q-paper--alt {
+  background:
+    url("/grain.png"),
+    radial-gradient(90% 46% at 94% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(85% 42% at -6% 38%, rgba(189, 160, 134, 0.34) 0%, rgba(189, 160, 134, 0) 70%),
+    radial-gradient(80% 38% at 108% 74%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(184deg, #FFFCF8 0%, #F5F0EA 34%, #EFE6DC 66%, #D9C7B5 100%);
+}
+.q-paper--white {
+  background:
+    url("/grain.png"),
+    radial-gradient(80% 40% at 102% 60%, rgba(205, 180, 157, 0.28) 0%, rgba(205, 180, 157, 0) 70%),
+    linear-gradient(178deg, #FFFFFF 0%, #FDFAF6 45%, #F5F0EA 76%, #E6D9CC 100%);
+}
+/* páginas de texto compridas: o mesmo jogo de luz repete-se sem costura */
+.q-paper--long {
+  background:
+    url("/grain.png"),
+    radial-gradient(46% 420px at 4% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%) 0 0 / 100% 1800px,
+    radial-gradient(46% 460px at 98% 50%, rgba(189, 160, 134, 0.34) 0%, rgba(189, 160, 134, 0) 100%) 0 760px / 100% 1800px,
+    linear-gradient(180deg, #FFFDFA 0, #F5F0EA 900px, #F1E9E0 100%);
+}
+/* folha: cada secção assenta por cima da anterior, com cantos redondos e sombra quente */
+.q-sheet {
+  --lap: 28px;
+  position: relative;
+  z-index: 10;
+  margin-top: calc(var(--lap) * -1);
+  border-radius: var(--lap) var(--lap) 0 0;
+  box-shadow: 0 -22px 50px -26px rgba(34, 26, 22, 0.38);
+}
+.q-paper.q-sheet { box-shadow: 0 -22px 50px -26px rgba(34, 26, 22, 0.38), inset 0 1px 0 #fff; }
+@media (min-width: 768px) { .q-sheet { --lap: 44px; } }

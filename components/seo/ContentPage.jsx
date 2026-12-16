@@ -134,8 +134,8 @@ function Related({ groups }) {
 function Cta({ intent }) {
   const buy = intent === "comprar";
   return (
-    <section className="mt-6 grid grid-cols-1 gap-8 bg-[#221A16] p-8 text-white md:grid-cols-12 md:p-14">
-      <div className="md:col-span-7">
+    <section className="silk-dark q-round-lg mb-10 mt-6 flex flex-col items-center gap-8 p-8 text-center text-white md:p-16">
+      <div className="flex max-w-4xl flex-col items-center">
         <Eyebrow light>{buy ? "Comprar com a Qamar" : "Vender com a Qamar"}</Eyebrow>
         <p className="mt-5 font-medium leading-[1.05] tracking-[-0.03em]" style={{ fontSize: "clamp(34px, 4vw, 60px)" }}>
           {buy ? "Casas antes dos portais, com tudo por escrito." : "Combinamos quanto recebe. Nós tratamos do resto."}
@@ -146,7 +146,7 @@ function Cta({ intent }) {
             : "Estudo de mercado, relatório da casa, orçamentos de obra e dossier completo. Mais de 3 propostas em 30 dias, sem comissão a somar."}
         </p>
       </div>
-      <div className="flex flex-col justify-end gap-3 md:col-span-4 md:col-start-9">
+      <div className="flex w-full max-w-sm flex-col gap-3 md:max-w-none md:flex-row md:justify-center md:[&>*]:!w-auto md:[&>*]:shrink-0">
         {buy ? (
           <>
             <button type="button" onClick={openBuyer} className="btn-lux btn-lux--solid-light w-full">Quero comprar</button>
@@ -166,7 +166,7 @@ function Cta({ intent }) {
 export function ContentPage({ crumbs, eyebrow, title, lead, answer, img, imgAlt = "", tool, sections = [], faqs = [], related = [], intent = "vender", updated, children }) {
   return (
     <MonoPage buyer={intent === "comprar"}>
-      <article className="bg-leite px-4 pb-16 pt-28 md:px-[5vw] md:pb-24 md:pt-36" style={{ fontFamily: SANS }}>
+      <article className="q-paper q-paper--long px-4 pb-16 pt-28 md:px-[5vw] md:pb-24 md:pt-36" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px]">
           <Crumbs items={crumbs} />
           <div className="mt-8 grid grid-cols-1 items-end gap-10 md:mt-12 md:grid-cols-12">
@@ -186,7 +186,7 @@ export function ContentPage({ crumbs, eyebrow, title, lead, answer, img, imgAlt 
           </div>
 
           {answer && (
-            <div className="q-rise q-rise--late mt-12 border-l-2 border-[#221A16] bg-[#F5F0EA] px-6 py-5 md:mt-16 md:px-8 md:py-7">
+            <div className="q-rise q-rise--late mt-12 border-l-2 border-[#221A16] bg-white/75 px-6 py-5 md:mt-16 md:px-8 md:py-7">
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Resposta rápida</p>
               <p className="mt-3 text-[18px] leading-relaxed text-[#221A16] md:text-[20px]">{answer}</p>
             </div>

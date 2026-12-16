@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div>
       <Navbar14 />
-      <main className="mono-root flex min-h-[100svh] items-center bg-leite px-4 md:px-[5vw]">
+      <main className="mono-root flex min-h-[100svh] items-center q-paper px-4 md:px-[5vw]">
         <div className="mx-auto w-full max-w-[1400px]">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Erro 404</p>
           <h1 className="mt-5 max-w-3xl font-medium leading-[1] tracking-[-0.04em] text-[#221A16]" style={{ fontSize: "clamp(44px, 6vw, 96px)" }}>

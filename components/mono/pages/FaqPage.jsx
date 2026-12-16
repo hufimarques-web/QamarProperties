@@ -76,7 +76,7 @@ export function FaqPage() {
   return (
     <MonoPage buyer>
       {/* 1. Como podemos ajudar? + pesquisa */}
-      <header className="bg-[#F5F0EA]" style={{ fontFamily: SANS }}>
+      <header className="q-paper" style={{ fontFamily: SANS }}>
         <div className="mx-auto max-w-[1400px] px-4 pb-14 pt-32 md:px-[5vw] md:pb-20 md:pt-44">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE }}>
             <h1 className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">Perguntas frequentes</h1>
@@ -139,16 +139,16 @@ export function FaqPage() {
       </Section>
 
       {/* 3. Cartão de ajuda no fim */}
-      <Section className="!pt-0">
-        <motion.div className="grid grid-cols-1 gap-8 bg-[#221A16] p-8 text-white md:grid-cols-12 md:p-14" {...fadeUp()}>
-          <div className="md:col-span-7">
+      <Section className="!pt-14">
+        <motion.div className="silk-dark q-round-lg flex flex-col items-center gap-8 p-8 text-center text-white md:p-16" {...fadeUp()}>
+          <div className="flex flex-col items-center">
             <Eyebrow light>Ainda com dúvidas?</Eyebrow>
             <h2 className="mt-5 font-medium leading-[1.08] tracking-[-0.025em]" style={{ fontSize: "clamp(44px, 5vw, 80px)" }}>
               Fale com uma pessoa.
             </h2>
             <Lead light className="mt-5 max-w-md">Quem vende e quem compra têm sempre um responsável direto na equipa. Escreva para geral@qamar.pt ou ligue-nos.</Lead>
           </div>
-          <div className="flex flex-col justify-end gap-3 md:col-span-4 md:col-start-9">
+          <div className="flex w-full max-w-sm flex-col gap-3 md:max-w-none md:flex-row md:justify-center md:[&>*]:!w-auto md:[&>*]:shrink-0">
             <a href="https://wa.me/351967708397" target="_blank" rel="noopener noreferrer" className="btn-lux btn-lux--solid-light w-full">WhatsApp</a>
             <button type="button" onClick={openSeller} className="btn-lux btn-lux--ghost-light w-full">Pedir estudo de mercado</button>
             <button type="button" onClick={openBuyer} className="btn-lux btn-lux--ghost-light w-full">Quero comprar</button>

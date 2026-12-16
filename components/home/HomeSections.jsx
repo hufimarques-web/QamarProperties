@@ -180,8 +180,8 @@ export function PhrasesScene() {
 // ── Capítulo escuro: título centrado e "Scroll para explorar" ──
 export function Chapter({ kicker, title, text, id }) {
   return (
-    <section id={id} className="relative bg-[#221A16] px-5 pb-10 pt-14 text-white md:px-[5vw] md:pb-14 md:pt-24" style={{ fontFamily: SANS }}>
-      <div className="mx-auto w-full max-w-[1400px]">
+    <section id={id} className="q-sheet bg-[#221A16] px-5 pb-10 pt-14 text-white md:px-[5vw] md:pb-14 md:pt-24" style={{ fontFamily: SANS }}>
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
         <motion.div {...reveal(0)}>
           <Kicker light>{kicker}</Kicker>
         </motion.div>
@@ -235,7 +235,7 @@ function Panel({ s, i, total, id, label }) {
               <div className="q-art-short absolute inset-0 md:hidden">
                 <s.art fit="slice" />
               </div>
-              <div className="absolute inset-0 hidden md:block">
+              <div className="absolute inset-0 hidden origin-top scale-[0.84] md:block">
                 <s.art fit="meet" />
               </div>
             </div>
@@ -246,10 +246,10 @@ function Panel({ s, i, total, id, label }) {
           {/* fotografias claras: sombra mais forte atrás do texto */}
           {s.src && <div className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent md:h-[60%] md:via-[#1A1411]/40" />}
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-16 md:px-[5vw]">
-            <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
-              {/* cartão com números de exemplo: por cima do texto no telemóvel, à direita no computador */}
+            <div className="mx-auto flex max-w-[1400px] flex-col items-center text-center" style={{ perspective: 900 }}>
+              {/* cartão com números de exemplo, por cima do texto */}
               {s.demo && (
-                <motion.div className="mb-6 max-w-[360px] md:absolute md:bottom-0 md:right-6 md:mb-0 md:w-[340px]" {...reveal(0.3, 28)}>
+                <motion.div className="mb-6 w-full max-w-[360px] text-left md:mb-8" {...reveal(0.3, 28)}>
                   {s.demo}
                 </motion.div>
               )}
@@ -257,7 +257,7 @@ function Panel({ s, i, total, id, label }) {
                 {label} {s.n} de 0{total}
               </motion.p>
               <motion.h3
-                className={`mt-3 text-balance font-normal leading-[1.02] tracking-[-0.02em] ${s.demo ? "md:max-w-[62%]" : ""}`}
+                className={`mt-3 text-balance font-normal leading-[1.02] tracking-[-0.02em]`}
                 style={{ fontSize: "clamp(40px, 5.6vw, 96px)", transformOrigin: "50% 100%" }}
                 initial={{ opacity: 0, rotateX: -60, y: 24 }}
                 whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
@@ -287,9 +287,9 @@ function Panel({ s, i, total, id, label }) {
   );
 }
 
-export function Stack({ items, id, label }) {
+export function Stack({ items, id, label, sheet = false }) {
   return (
-    <div className="relative bg-[#221A16]" style={{ fontFamily: SANS, timelineScope: items.map((_, i) => `--${id}${i}`).join(", ") }}>
+    <div className={`bg-[#221A16] pb-7 md:pb-11 ${sheet ? "q-sheet" : "relative"}`} style={{ fontFamily: SANS, timelineScope: items.map((_, i) => `--${id}${i}`).join(", ") }}>
       {items.map((s, i) => (
         <Panel key={s.n} s={s} i={i} total={items.length} id={id} label={label} />
       ))}
@@ -309,13 +309,13 @@ const DOORS = [
   { n: "03", art: ArtContas, t: "Quero fazer contas", d: "Veja quanto lhe fica pela casa, ao euro, comparado com a comissão habitual.", cta: "Abrir o simulador", action: openSimulator },
 ];
 export function DoorPanels() {
-  return <Stack items={DOORS} id="qd" label="Por onde começar ·" />;
+  return <Stack items={DOORS} id="qd" label="Por onde começar ·" sheet />;
 }
 
 // ── Faça as contas: texto + simulador lado a lado (creme) ──
 export function SimSection() {
   return (
-    <section id="contas" className="relative z-10 bg-[#F5F0EA] px-5 py-12 md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
+    <section id="contas" className="q-paper q-paper--alt q-sheet px-5 pb-16 pt-14 md:px-[5vw] md:pb-28 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 md:grid-cols-12 md:gap-10">
         <motion.div className="md:col-span-5" {...reveal()}>
           <Kicker>Faça as contas</Kicker>
@@ -342,14 +342,14 @@ export function SimSection() {
 // ── Os defeitos antes da visita (assinatura Qamar): a imagem cresce de cartão até ao ecrã inteiro ──
 export function GrowScene() {
   return (
-    <section className="q-grow mono-root relative bg-black" style={{ fontFamily: SANS, viewTimelineName: "--grow" }}>
+    <section className="q-grow q-sheet mono-root bg-black" style={{ fontFamily: SANS, viewTimelineName: "--grow" }}>
       <div className="q-grow-stick relative h-[100svh] min-h-[600px] overflow-hidden">
         <div className="q-grow-box absolute inset-0 overflow-hidden">
           <img {...rimg("/real/defeito-fissura.jpg")} alt="Parede com uma fissura vertical e o reboco a descascar junto ao chão" className="q-grow-img absolute inset-0 h-full w-full object-cover object-[58%_50%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/10" />
         </div>
-        <div className="q-grow-text absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-[12vh] md:px-[6vw]">
-          <div className="mb-6 w-full max-w-[340px] rounded-[var(--q-r)] bg-white px-5 py-4 text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)] md:absolute md:bottom-[calc(100%+4vh)] md:right-[6vw] md:mb-0">
+        <div className="q-grow-text absolute inset-x-0 flex flex-col items-center text-center bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-[12vh] md:px-[6vw]">
+          <div className="mb-6 w-full max-w-[340px] rounded-[var(--q-r)] bg-white px-5 py-4 text-left text-[#221A16] shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-600">Relatório da casa · Exemplo</p>
             <p className="mt-2 text-[15px] font-medium leading-snug">Fissura na parede da sala</p>
             <div className="mt-3 flex items-baseline justify-between border-t border-neutral-200 pt-3 text-[13px]">

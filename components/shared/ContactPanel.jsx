@@ -84,20 +84,20 @@ export function ContactPanel() {
             transition={{ duration: 0.6, ease: EASE }}
           >
             <div className="flex min-h-full flex-col px-6 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-6 md:px-12 md:pt-12">
-              <div className="flex items-start justify-between gap-6">
+              <div className="relative flex justify-center text-center">
                 <div>
                   <p className={label}>Contacto</p>
                   <h2 id="contact-title" className="mt-4 font-sans text-[34px] font-normal leading-[1.05] tracking-[-0.02em] text-[#221A16] md:text-[44px]">
                     Fale connosco.
                   </h2>
                 </div>
-                <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" className="-mr-2 flex size-11 items-center justify-center text-neutral-600 transition-colors hover:text-[#221A16]">
+                <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" className="absolute -right-2 -top-2 flex size-11 items-center justify-center text-neutral-600 transition-colors hover:text-[#221A16]">
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                     <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" strokeWidth="1.2" />
                   </svg>
                 </button>
               </div>
-              <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-neutral-600">
+              <p className="mx-auto mt-4 max-w-sm text-center text-[15px] leading-relaxed text-neutral-600">
                 Gestores patrimoniais e parceiros imobiliários na Região de Aveiro. Respondemos no próprio dia útil.
               </p>
 
