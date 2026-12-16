@@ -673,51 +673,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 :is(.bg-black, .bg-mocha, .bg-camurca, [class*="bg-[#221A16]"], [class*="bg-[#4E3D33]"], .text-white) :is(h1, h2, h3) :is(em, .italic),
 :is(h1, h2, h3).text-white :is(em, .italic) { color: #D2A98A; }
 
-/* ── Silk: gradiente da marca, como seda (reflexo ouro rosé que passa devagar) ── */
-.silk-dark,
-.silk-light {
-  isolation: isolate;
-}
-/* o reflexo precisa de um pai posicionado: quem não é absolute fica relative */
-.silk-dark:not(.absolute):not(.fixed),
-.silk-light:not(.absolute):not(.fixed) {
-  position: relative;
-}
+/* ── Silk: gradiente escuro da marca, com luzes que nunca param (ver "Luz em movimento") ── */
 .silk-dark {
-  background:
-    radial-gradient(110% 70% at 12% 0%, rgba(210, 169, 138, 0.22), transparent 58%),
-    radial-gradient(90% 70% at 100% 100%, rgba(168, 148, 130, 0.2), transparent 62%),
-    linear-gradient(158deg, #2B211C 0%, #221A16 42%, #3A2D26 72%, #4E3D33 100%);
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(158deg, #2B211C 0%, #221A16 42%, #3A2D26 72%, #4E3D33 100%);
 }
-.silk-light {
-  background:
-    radial-gradient(100% 70% at 85% 0%, rgba(228, 186, 158, 0.42), transparent 60%),
-    radial-gradient(90% 80% at 0% 100%, rgba(210, 169, 138, 0.22), transparent 62%),
-    linear-gradient(160deg, #F8F4EF 0%, #F5F0EA 45%, #EFE4D9 100%);
-}
-/* o reflexo: uma faixa de luz larga e suave que atravessa a superfície */
-.silk-dark::before,
-.silk-light::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 30%, rgba(228, 186, 158, 0.16) 45%, rgba(255, 255, 255, 0.07) 50%, rgba(228, 186, 158, 0.12) 55%, transparent 70%);
-  background-size: 250% 250%;
-  animation: silkSheen 14s ease-in-out infinite alternate;
-}
-.silk-light::before {
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 46%, rgba(228, 186, 158, 0.25) 52%, transparent 68%);
-  background-size: 250% 250%;
-}
-@keyframes silkSheen {
-  from { background-position: 100% 0%; }
-  to { background-position: 0% 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .silk-dark::before, .silk-light::before { animation: none; }
-}
+.silk-dark:not(.absolute):not(.fixed) { position: relative; }
 
 /* ── Movimento 3D ao estilo Emaar (abaixo do topo), feito pelo browser e ligado ao scroll ──
    .q3d-media: a imagem chega inclinada e mais pequena, endireita-se e abre os cantos;
@@ -885,37 +847,61 @@ button, a { touch-action: manipulation; }
   .q-art-short svg { overflow: visible; }
 }
 
-/* ── Papel: o bege da marca com luz branca em cima e castanho em baixo ──
-   O texto pequeno em rosé fica sempre na zona clara; em baixo só texto em camurça. */
+/* ── Papel: o bege da marca com luz branca em cima e castanho em baixo ── */
 .q-paper {
-  background:
-    url("/grain.png"),
-    radial-gradient(90% 46% at 8% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(85% 42% at 104% 34%, rgba(189, 160, 134, 0.36) 0%, rgba(189, 160, 134, 0) 70%),
-    radial-gradient(80% 38% at -8% 72%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(176deg, #FFFCF8 0%, #F5F0EA 34%, #EFE6DC 66%, #D9C7B5 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: url("/grain.png"), linear-gradient(176deg, #FFFCF8 0%, #F5F0EA 34%, #EFE6DC 66%, #D9C7B5 100%);
 }
-.q-paper--alt {
-  background:
-    url("/grain.png"),
-    radial-gradient(90% 46% at 94% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(85% 42% at -6% 38%, rgba(189, 160, 134, 0.34) 0%, rgba(189, 160, 134, 0) 70%),
-    radial-gradient(80% 38% at 108% 74%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%),
-    linear-gradient(184deg, #FFFCF8 0%, #F5F0EA 34%, #EFE6DC 66%, #D9C7B5 100%);
+.q-paper--alt { background: url("/grain.png"), linear-gradient(184deg, #FFFCF8 0%, #F5F0EA 34%, #EFE6DC 66%, #D9C7B5 100%); }
+.q-paper--white { background: url("/grain.png"), linear-gradient(178deg, #FFFFFF 0%, #FDFAF6 45%, #F5F0EA 76%, #E6D9CC 100%); }
+.q-paper--long { background: url("/grain.png"), linear-gradient(180deg, #FFFDFA 0, #F5F0EA 900px, #F1E9E0 100%); }
+
+/* ── Luz em movimento: duas manchas (branca e castanha) que passeiam sem parar ──
+   Só transform, para correr na placa gráfica e não pesar no telemóvel. */
+.q-paper::before, .q-paper::after,
+.silk-dark::before, .silk-dark::after,
+.q-glow {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 130%;
+  height: min(85%, 900px);
+  pointer-events: none;
+  animation: qDriftA 13s ease-in-out infinite alternate;
 }
-.q-paper--white {
-  background:
-    url("/grain.png"),
-    radial-gradient(80% 40% at 102% 60%, rgba(205, 180, 157, 0.28) 0%, rgba(205, 180, 157, 0) 70%),
-    linear-gradient(178deg, #FFFFFF 0%, #FDFAF6 45%, #F5F0EA 76%, #E6D9CC 100%);
+.q-paper::before { left: -50%; top: -6%; background: radial-gradient(closest-side, #FFFFFF 0%, rgba(255, 255, 255, 0.75) 35%, rgba(255, 255, 255, 0) 100%); }
+.q-paper::after { right: -60%; top: 22%; background: radial-gradient(closest-side, rgba(178, 146, 118, 0.5) 0%, rgba(178, 146, 118, 0.28) 45%, rgba(178, 146, 118, 0) 100%); animation: qDriftB 16s ease-in-out infinite alternate; }
+.q-paper--alt::before { animation-direction: alternate-reverse; }
+.q-paper--alt::after { animation-direction: alternate-reverse; }
+.q-paper--white::after { opacity: 0.75; }
+.silk-dark::before { left: -50%; top: -12%; background: radial-gradient(closest-side, rgba(210, 169, 138, 0.34) 0%, rgba(210, 169, 138, 0.14) 50%, rgba(210, 169, 138, 0) 100%); }
+.silk-dark::after { right: -60%; top: 26%; background: radial-gradient(closest-side, rgba(168, 148, 130, 0.3) 0%, rgba(168, 148, 130, 0.12) 50%, rgba(168, 148, 130, 0) 100%); animation: qDriftB 15s ease-in-out infinite alternate; }
+.q-glow { z-index: 0; left: -40%; top: -10%; height: 90%; background: radial-gradient(closest-side, rgba(210, 169, 138, 0.3) 0%, rgba(210, 169, 138, 0.12) 50%, rgba(210, 169, 138, 0) 100%); }
+
+/* páginas de texto compridas: as luzes acompanham o ecrã enquanto se lê */
+.q-paper--long::before, .q-paper--long::after { position: sticky; display: block; left: auto; right: auto; width: 130%; height: 90vh; }
+.q-paper--long::before { top: 0; margin: 0 0 -90vh -50%; }
+.q-paper--long::after { top: auto; bottom: 0; margin: -90vh 0 0 30%; }
+
+@keyframes qDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(38%, 16%, 0) scale(1.18); }
+  100% { transform: translate3d(58%, -4%, 0) scale(0.95); }
 }
-/* páginas de texto compridas: o mesmo jogo de luz repete-se sem costura */
-.q-paper--long {
-  background:
-    url("/grain.png"),
-    radial-gradient(46% 420px at 4% 50%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 100%) 0 0 / 100% 1800px,
-    radial-gradient(46% 460px at 98% 50%, rgba(189, 160, 134, 0.34) 0%, rgba(189, 160, 134, 0) 100%) 0 760px / 100% 1800px,
-    linear-gradient(180deg, #FFFDFA 0, #F5F0EA 900px, #F1E9E0 100%);
+@keyframes qDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-34%, -18%, 0) scale(1.15); }
+  100% { transform: translate3d(-62%, 12%, 0) scale(0.95); }
+}
+[data-off]::before, [data-off]::after, .q-glow[data-off] { animation-play-state: paused !important; }
+
+/* botão central da barra de baixo */
+.q-flow { background-size: 240% 240%; animation: qFlow 6s ease-in-out infinite alternate; }
+@keyframes qFlow { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .q-paper::before, .q-paper::after, .silk-dark::before, .silk-dark::after, .q-glow, .q-flow { animation: none !important; }
 }
 /* folha: cada secção assenta por cima da anterior, com cantos redondos e sombra quente */
 .q-sheet {

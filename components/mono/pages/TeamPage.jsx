@@ -20,18 +20,18 @@ const NUMBERS = [
   { v: "3 meses", k: "De acompanhamento, a partir da escritura." },
 ];
 
-// equipas e responsáveis (sem fotografias por agora)
+// equipas e responsáveis (os fundadores com fotografia, as equipas com ilustração)
 const PEOPLE = [
   {
     initial: "AQ",
-    img: "/ilustracoes/equipa-financeiro.jpg",
+    img: "/real/andre.jpg",
     name: "André Barbosa Queirós",
     role: "Gestor financeiro e de processos",
     text: "Contratos, documentação, crédito e escritura. Garante que cada número e cada papel estão certos.",
   },
   {
     initial: "HM",
-    img: "/ilustracoes/equipa-compradores.jpg",
+    img: "/real/hugo.jpg",
     name: "Hugo Marques",
     role: "Gestor de compradores e visitas",
     text: "Base de compradores, visitas acompanhadas, propostas e negociação até ao CPCV.",
@@ -153,7 +153,7 @@ export function TeamPage() {
                   {...rimg(p.img)}
                   alt={`${p.role}: ${p.name}`}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
+                  className="aspect-[4/3] w-full object-cover object-[50%_8%] transition-transform duration-[1.2s] ease-out hover:scale-[1.04]"
                 />
               </div>
               <div className="border-t border-neutral-200 pt-6 mt-6">

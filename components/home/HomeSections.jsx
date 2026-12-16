@@ -231,6 +231,7 @@ function Panel({ s, i, total, id, label }) {
         <div className={`absolute inset-0 ${i > 0 ? "q3d-panel-in" : ""}`} style={i > 0 ? { animationTimeline: own } : undefined}>
           {s.art ? (
             <div className="q3d-depth absolute inset-0" style={{ background: "radial-gradient(75% 75% at 50% 40%, #5A473C 0%, #33271F 55%, #1A1411 100%)" }}>
+              <span aria-hidden="true" className="q-glow" />
               {/* telemóvel: o desenho enche o ecrã; computador: aparece inteiro, sem cortar em cima */}
               <div className="q-art-short absolute inset-0 md:hidden">
                 <s.art fit="slice" />

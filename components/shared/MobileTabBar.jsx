@@ -155,7 +155,7 @@ export function MobileTabBar() {
             {items.map((item) => {
               const content = item.main ? (
                 <span className="flex flex-col items-center gap-1">
-                  <span className="relative flex size-[42px] items-center justify-center rounded-full bg-gradient-to-br from-[#4E3D33] via-[#3A2D26] to-[#221A16] text-[#F5F0EA] shadow-[0_8px_22px_-8px_rgba(0,0,0,0.8)] ring-1 ring-[#D2A98A]/70 transition-transform duration-200 active:scale-90">
+                  <span className="relative flex size-[42px] items-center justify-center q-flow rounded-full bg-gradient-to-br from-[#6B5344] via-[#3A2D26] to-[#221A16] text-[#F5F0EA] shadow-[0_8px_22px_-8px_rgba(0,0,0,0.8)] ring-1 ring-[#D2A98A]/70 transition-transform duration-200 active:scale-90">
                     <Icon name={item.icon} />
                   </span>
                   <span className="text-[9.5px] font-medium uppercase tracking-[0.14em] text-[#E4BA9E]">{item.label}</span>

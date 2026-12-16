@@ -1,3 +1,4 @@
+import { GradientPause } from "@/components/shared/GradientPause";
 import "./globals.css";
 import { sans, serif } from "./fonts";
 import { SITE, SITE_URL } from "@/lib/site";
@@ -116,6 +117,7 @@ export default function RootLayout({ children }) {
         {children}
         {/* Espaço para a barra inferior do telemóvel não tapar o rodapé */}
         <div className="h-[calc(60px+env(safe-area-inset-bottom))] bg-[#221A16] md:hidden" aria-hidden="true" />
+        <GradientPause />
         <MobileTabBar />
         <WhatsAppButton />
         <CookiePreferences />

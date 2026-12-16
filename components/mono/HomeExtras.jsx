@@ -161,7 +161,7 @@ function MadeMobile() {
             <h2 className="mt-3 font-medium leading-[1] tracking-[-0.04em]" style={{ fontSize: 33, color: INK }}>
               Mostramos a casa
               <br />
-              <span className="text-[#8A7566]">como pode ficar.</span>
+              <span className="text-[#7A6656]">como pode ficar.</span>
             </h2>
           </>
         }
@@ -200,7 +200,7 @@ export function MonoGallery() {
             <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(33px, 6vw, 104px)", color: INK }}>
               Mostramos a casa
               <br />
-              <span className="text-[#8A7566]">como pode ficar.</span>
+              <span className="text-[#7A6656]">como pode ficar.</span>
             </h2>
           </div>
           <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
