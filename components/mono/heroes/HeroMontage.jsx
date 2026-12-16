@@ -9,11 +9,11 @@ import { img as rimg } from "@/lib/img";
 // Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 13 s em loop,
 // sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, um corredor,
 // uma cozinha e uma sala (cortes de ~2,5 s com fundido de 0,5 s).
-// Os planos filmados à mão foram estabilizados, abrandados um pouco e interpolados a 30 fps,
-// para o movimento ser contínuo e sem tremer.
-// Duas versões, cada ecrã pede só a sua: vertical no telemóvel (AV1 1080x1920 ~3,9 MB, ou
-// H.264 720x1280 ~3,5 MB nos browsers sem AV1) e horizontal 1920x1080 no computador
-// (AV1 ~5,9 MB, ou H.264 ~7,7 MB). Nunca é pedida com poupança de dados ou
+// Cada plano foi reamostrado a 30 fps com passos de movimento iguais (fluxo ótico): a sala
+// original tinha fotogramas em falta e dava saltos; agora a câmara anda sempre à mesma velocidade.
+// Duas versões, cada ecrã pede só a sua: vertical no telemóvel (AV1 1080x1920 ~3,8 MB, ou
+// H.264 720x1280 ~3,6 MB nos browsers sem AV1) e horizontal 1920x1080 no computador
+// (AV1 ~5,8 MB, ou H.264 ~8,4 MB). Nunca é pedida com poupança de dados ou
 // "reduzir movimento"; até ter imagem fica a capa (o primeiro fotograma).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
 // Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
