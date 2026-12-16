@@ -7,18 +7,18 @@ import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
 // Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 11,6 s em loop,
-// sem som, da cidade para dentro de casa: Aveiro visto do ar, um corredor, uma cozinha e uma
-// sala (cortes de ~3 s com fundido de 0,6 s).
+// sem som, da cidade para dentro de casa: Aveiro visto do ar, o Canal Central, uma cozinha e
+// uma sala (cortes de ~3 s com fundido de 0,6 s).
 // Cada plano foi reamostrado a 30 fps com passos de movimento iguais (fluxo ótico), para a
 // câmara andar sempre à mesma velocidade, e tratado em cor para a paleta do site (sombras
 // mocha, altas luzes leite, saturação contida, vinheta suave).
 // Alta qualidade em todos os browsers: AV1 primeiro, HEVC para iPhone/Safari sem AV1, H.264
-// para os restantes. Telemóvel 1080x1920 (AV1 ~5,7 MB, HEVC ~5,3 MB, H.264 ~7,7 MB);
-// computador 1920x1080 (AV1 ~8,6 MB, HEVC ~7,3 MB, H.264 ~10,5 MB). Nunca é pedida com
+// para os restantes. Telemóvel 1080x1920 (AV1 ~5,5 MB, HEVC ~5,4 MB, H.264 ~7,6 MB);
+// computador 1920x1080 (AV1 ~8,7 MB, HEVC ~7,8 MB, H.264 ~10,8 MB). Nunca é pedida com
 // poupança de dados ou "reduzir movimento"; até ter imagem fica a capa (o primeiro fotograma).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
-// Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Cá Bảo 40187585 e 41352461,
-// Abdullah 10135156.
+// Vídeos do Pexels (licença gratuita): Fábio Rocha 41404776, Maurice Supple 31384481,
+// Cá Bảo 41352461, Abdullah 10135156.
 
 const EASE = [0.16, 1, 0.3, 1];
 const POSTER_M = "/video/aveiro-mobile.jpg";

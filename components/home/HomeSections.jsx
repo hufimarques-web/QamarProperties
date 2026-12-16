@@ -223,7 +223,7 @@ function Panel({ s, i, total }) {
   const next = i < total - 1 ? `--qp${i + 1}` : null;
   return (
     <section
-      className="sticky top-0 h-[100svh] overflow-hidden bg-black md:relative md:mx-[1.5vw] md:mb-[1.5vw] md:h-[88vh] md:rounded-[var(--q-r-lg)]"
+      className="sticky top-0 h-[100svh] overflow-hidden rounded-t-[28px] bg-black md:relative md:rounded-b-[var(--q-r-lg)] md:mx-[1.5vw] md:mb-[1.5vw] md:h-[88vh] md:rounded-[var(--q-r-lg)]"
       style={{ zIndex: i + 1, viewTimelineName: own }}
       aria-label={`${s.n}. ${s.t}`}
     >

@@ -101,14 +101,14 @@ export function CompactSim({ className = "", dark = false }) {
       <label htmlFor={inputId} className={`mt-5 block text-[12px] ${sub}`}>
         Preço que pensa pedir
       </label>
-      <div className={`mt-2 flex items-center border ${dark ? "border-white/25 bg-white/5" : "border-neutral-300 bg-white"}`}>
+      <div className={`mt-2 flex items-center overflow-hidden rounded-[14px] border ${dark ? "border-white/25 bg-white/5" : "border-neutral-300 bg-white"}`}>
         <input
           id={inputId} data-csim
           type="text"
           inputMode="numeric"
           value={nf.format(preco)}
           onChange={(e) => setPreco(Math.min(Number(e.target.value.replace(/[^\d]/g, "")) || 0, 5000000))}
-          className={`h-12 w-full bg-transparent px-4 text-[20px] tabular-nums outline-none ${ink}`}
+          className={`h-14 w-full bg-transparent px-4 text-[20px] tabular-nums outline-none ${ink}`}
         />
         <span className={`pr-4 ${sub}`}>€</span>
       </div>

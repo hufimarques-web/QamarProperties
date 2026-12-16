@@ -276,7 +276,7 @@ export function MonoFounders() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] shadow-[0_30px_60px_-30px_rgba(78,61,51,0.45)] md:aspect-[5/6]">
+              <div className="q3d-media relative aspect-[4/5] overflow-hidden rounded-[var(--q-r-lg)] shadow-[0_30px_60px_-30px_rgba(78,61,51,0.45)] md:aspect-[5/6]">
                 <FounderMedia f={f} />
               </div>
               <div className="mt-5 flex flex-col gap-1">
@@ -407,12 +407,11 @@ export function MonoStats() {
           Prazo, remuneração e acompanhamento definidos à partida. Sem surpresas para quem vende nem para quem compra.
         </p>
       </motion.div>
-      <div ref={rowRef} className="mx-auto mt-12 grid max-w-[1200px] grid-cols-1 md:mt-16 md:grid-cols-3">
+      <div ref={rowRef} className="q3d-fan mx-auto mt-12 grid max-w-[1200px] grid-cols-1 gap-4 md:mt-16 md:grid-cols-3 md:gap-6">
         {STATS.map((s, i) => (
-          <motion.div
+          <div
             key={s.k}
-            className={`relative px-4 py-8 text-center md:px-[3vw] md:py-6 ${i > 0 ? "border-t border-neutral-300/70 md:border-l md:border-t-0" : ""}`}
-            {...fadeUp(i * 0.12)}
+            className="q-round-lg relative border border-[#E8DFD6] bg-white/70 px-6 py-9 text-center shadow-[0_24px_60px_-40px_rgba(34,26,22,0.45)] backdrop-blur md:px-[3vw] md:py-10"
           >
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{s.k}</p>
             <p className="mt-4 font-normal tracking-[-0.03em] text-[#221A16]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
@@ -436,7 +435,7 @@ export function MonoStats() {
                 {s.note}
               </motion.p>
             )}
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>
@@ -577,16 +576,22 @@ export function MonoLinks() {
           {cols.map((c) => (
             <div key={c.t}>
               <p className="text-[13px] font-medium text-[#221A16]">{c.t}</p>
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 border-t border-neutral-200">
+              <ul className="q3d-lift mt-4 flex flex-wrap gap-2">
                 {c.items.map((l) => (
-                  <li key={l.slug} className="q3d-rise-soft border-b border-neutral-200">
-                    <Link href={`${c.base}/${l.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]">
+                  <li key={l.slug}>
+                    <Link
+                      href={`${c.base}/${l.slug}`}
+                      className="flex min-h-[44px] items-center rounded-full border border-[#E2D6CA] bg-white/60 px-4 text-[14px] text-[#4E3D33] transition-colors duration-300 hover:border-[#221A16] hover:bg-[#221A16] hover:text-[#F5F0EA]"
+                    >
                       {l.nome}
                     </Link>
                   </li>
                 ))}
-                <li className="border-b border-neutral-200">
-                  <Link href={c.base} className="block py-2.5 text-[14px] font-medium text-[#221A16]">
+                <li>
+                  <Link
+                    href={c.base}
+                    className="flex min-h-[44px] items-center rounded-full bg-[#221A16] px-4 text-[14px] font-medium text-[#F5F0EA] transition-colors hover:bg-[#4E3D33]"
+                  >
                     {c.all} →
                   </Link>
                 </li>
@@ -595,11 +600,15 @@ export function MonoLinks() {
           ))}
           <div>
             <p className="text-[13px] font-medium text-[#221A16]">Ferramentas grátis</p>
-            <ul className="mt-4 border-t border-neutral-200">
-              {TOOLS.map((t) => (
-                <li key={t.slug} className="q3d-rise-soft border-b border-neutral-200">
-                  <Link href={`/ferramentas/${t.slug}`} className="block py-2.5 text-[14px] text-neutral-600 transition-colors hover:text-[#221A16]">
+            <ul className="q-round-lg mt-4 border border-[#E2D6CA] bg-white/60">
+              {TOOLS.map((t, i) => (
+                <li key={t.slug} className={`q3d-rise-soft ${i ? "border-t border-[#EDE4DA]" : ""}`}>
+                  <Link
+                    href={`/ferramentas/${t.slug}`}
+                    className="flex min-h-[48px] items-center justify-between gap-3 px-5 text-[14px] text-[#4E3D33] transition-colors hover:text-[#221A16]"
+                  >
                     {t.nome}
+                    <span aria-hidden="true" className="text-[#93664C]">→</span>
                   </Link>
                 </li>
               ))}
@@ -629,19 +638,19 @@ export function MonoFaq() {
             Todas as perguntas
           </Link>
         </motion.div>
-        <div className="border-t border-neutral-200 md:col-span-7 md:col-start-6">
+        <div className="flex flex-col gap-3 md:col-span-7 md:col-start-6">
           {list.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="q3d-rise-soft border-b border-neutral-200">
+              <div key={f.q} className={`q3d-rise-soft rounded-[var(--q-r)] border transition-colors duration-300 ${isOpen ? "border-[#D9CBBE] bg-white" : "border-[#E8DFD6] bg-white/50"}`}>
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 py-5 text-left md:py-6"
+                  className="flex min-h-[64px] w-full items-center justify-between gap-6 px-5 py-4 text-left md:px-7 md:py-6"
                 >
                   <span className="text-[16px] font-medium md:text-[18px] tracking-[-0.01em] text-[#221A16]">{f.q}</span>
-                  <span className={`text-2xl font-light text-neutral-500 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
+                  <span aria-hidden="true" className={`flex size-9 shrink-0 items-center justify-center rounded-full border text-[20px] font-light transition-all duration-300 ${isOpen ? "rotate-45 border-[#221A16] bg-[#221A16] text-[#F5F0EA]" : "border-[#D9CBBE] text-[#4E3D33]"}`}>+</span>
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -652,7 +661,7 @@ export function MonoFaq() {
                       transition={{ duration: 0.4, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-7 text-[16px] leading-relaxed text-neutral-600">{f.a}</p>
+                      <p className="max-w-2xl px-5 pb-6 text-[15px] leading-relaxed text-neutral-600 md:px-7 md:pb-7 md:text-[16px]">{f.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

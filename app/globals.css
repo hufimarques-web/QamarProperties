@@ -572,7 +572,12 @@ figcaption {
   .q3d-panel-shade { display: none; }
 }
 @media (max-width: 767px) {
-  .q3d-depth { animation: none !important; }
+  /* telemóvel: profundidade mais leve nas imagens das etapas */
+  .q3d-depth { animation-name: q3dDepthM; }
+}
+@keyframes q3dDepthM {
+  from { transform: scale(1.14) translateY(-3%); }
+  to { transform: scale(1.02) translateY(2%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .q3d-title, .q3d-depth { animation: none !important; }
@@ -790,3 +795,24 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 /* ── Cantos arredondados (site moderno): botões em pílula, cartões e caixas com raio suave ── */
 .btn-lux { border-radius: 999px; padding: 0 2.1rem; }
 .btn-lux--link { border-radius: 0; padding: 0.35rem 0; }
+
+/* telemóvel: o leque também roda para os lados (ímpares da esquerda, pares da direita) */
+@supports (animation-timeline: view()) {
+  @media (max-width: 767px) {
+    .q3d-fan > :nth-child(odd) { animation-name: q3dFanLeftM; transform-origin: 100% 100%; }
+    .q3d-fan > :nth-child(even) { animation-name: q3dFanRightM; transform-origin: 0% 100%; }
+    .q3d-fan > * { animation-range: entry 0% cover 34%; }
+  }
+}
+@keyframes q3dFanLeftM {
+  from { opacity: 0; transform: perspective(900px) translate3d(-10%, 60px, -90px) rotateY(16deg) rotateX(10deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes q3dFanRightM {
+  from { opacity: 0; transform: perspective(900px) translate3d(10%, 60px, -90px) rotateY(-16deg) rotateX(10deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* os cartões em leque começam deslocados para os lados: nunca podem criar scroll horizontal */
+.q3d-fan { overflow-x: clip; overflow-clip-margin: 24px; }
+html, body { overflow-x: clip; }

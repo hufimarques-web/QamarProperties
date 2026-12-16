@@ -233,7 +233,7 @@ export function HomeVip() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 1.1, ease: E }}
         >
-          <div className="q-round-lg aspect-[4/3] overflow-hidden">
+          <div className="q3d-media q-round-lg aspect-[4/3] overflow-hidden">
             <motion.img
               {...rimg("/real/sala-janelas.jpg", "(min-width: 768px) 50vw, 100vw")}
               alt="Sala com janelas grandes"
