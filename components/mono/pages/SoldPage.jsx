@@ -58,9 +58,9 @@ export function SoldPage() {
             </div>
           </>
         ) : (
-          <motion.div className="border-t border-neutral-200 py-16 text-center" {...fadeUp()}>
+          <motion.div className="border-t border-neutral-200 py-16" {...fadeUp()}>
             <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-neutral-500">Lista de vendas</p>
-            <p className="mx-auto mt-5 max-w-xl text-[22px] leading-snug tracking-[-0.02em] text-[#221A16] md:text-[28px]">
+            <p className="mt-5 max-w-xl text-[22px] leading-snug tracking-[-0.02em] text-[#221A16] md:text-[28px]">
               Peça-nos a lista das últimas vendas, com valor pedido, valor de venda e prazo.
             </p>
           </motion.div>

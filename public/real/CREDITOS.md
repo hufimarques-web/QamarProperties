@@ -8,7 +8,7 @@ Fotografias reais (licença livre):
 - real/aveiro-*.jpg, real/costa-nova.jpg e real/defeito-infiltracao.jpg — fotografias reais já existentes no projeto
 - real/etapa-estudo.jpg (Pexels 8292894), etapa-inspecao.jpg (8292785), feito-plantas.jpg (4792480), feito-obra.jpg (7937315), feito-dossier.jpg (8962523)
   — Pexels License, com tratamento de cor
-- etapas 03, 04 e 05 da página inicial: ilustrações desenhadas em SVG (components/home/StepArt.jsx)
+- etapas 01 a 05 da página inicial: ilustrações desenhadas em SVG (components/home/StepArt.jsx)
 - real/defeito-fissura.jpg — Marina Zasorina, Pexels 7717787 (Pexels License), com tratamento de cor
 
 Imagens geradas (ilustrativas):

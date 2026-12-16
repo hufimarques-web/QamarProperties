@@ -35,8 +35,8 @@ const fade = (ready, delay = 0, y = 10) => ({
 function Swiss({ ready }) {
   return (
     <div className="absolute inset-0 px-5 md:px-[4vw]" style={{ color: "#FFFFFF" }}>
-      {/* detalhe: o "+3" (propostas) em contorno, inteiro, no canto de cima */}
-      <div aria-hidden="true" className="pointer-events-none absolute right-5 top-[calc(5rem+env(safe-area-inset-top))] md:right-[4vw] md:top-[12vh]">
+      {/* detalhe: o "+3" (propostas) em contorno, inteiro, em cima, à esquerda como o resto */}
+      <div aria-hidden="true" className="pointer-events-none absolute left-5 top-[calc(5rem+env(safe-area-inset-top))] md:left-[4vw] md:top-[12vh]">
         <motion.div
           className="select-none py-[0.06em] font-light leading-none text-transparent"
           style={{ fontFamily: SERIF, fontSize: "clamp(150px, 22vw, 380px)", WebkitTextStroke: "1.2px rgba(244,239,230,0.7)" }}
@@ -62,7 +62,7 @@ function Swiss({ ready }) {
           em 30 dias.
         </Rise>
         <motion.p className="mt-6 max-w-[34ch] text-[13px] font-normal normal-case leading-relaxed tracking-normal text-white/80 md:mt-8 md:text-[15px]" {...fade(ready, 0.6)}>
-          Trazemos à sua porta compradores com crédito já simulado, sem comissão a somar.
+          Vendemos a sua casa em Aveiro pelo valor que quer receber, sem comissão a somar.
         </motion.p>
       </div>
     </div>

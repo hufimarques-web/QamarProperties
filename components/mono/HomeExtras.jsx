@@ -1,9 +1,9 @@
 "use client";
 
-import { Rail } from "./Rail";
+import { Pin } from "./Pin";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { SANS } from "./heroes/sans";
 import { img as rimg } from "@/lib/img";
 
@@ -36,10 +36,49 @@ function Eyebrow({ children, light }) {
 // Sem prender o ecrã nem molas: cada promessa entra quando chega ao ecrã (texto sobe,
 // a fotografia abre de baixo para cima), uma de cada vez.
 const PROMISE = [
-  { k: "Valor", img: "/pessoas/casal-sala.jpg", alt: "Casal na sala da sua casa, a ver o telemóvel juntos", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
-  { k: "Propostas", img: "/pessoas/casal-sofa.jpg", alt: "Casal jovem a rir no sofá da casa nova", t: "+ de 3 propostas *em 30 dias.*", d: "Estudo de mercado, fotografia, renders e compradores com crédito já simulado." },
-  { k: "Comissão", img: "/pessoas/mulher-sala.jpg", alt: "Mulher a rir, descontraída, na sala de casa", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
+  { k: "Valor", demo: "valor", img: "/real/etapa-estudo.jpg", alt: "Duas pessoas a verem um estudo com gráficos e uma calculadora em cima da mesa", t: "Diga quanto *quer receber.*", d: "Fixamos consigo o valor líquido antes de começar. É esse que recebe na escritura." },
+  { k: "Propostas", demo: "propostas", img: "/pessoas/casal-cozinha.jpg", alt: "Casal jovem a brindar na cozinha", t: "+ de 3 propostas *em 30 dias.*", d: "Preparamos a casa e trazemos compradores com o crédito já simulado. Quem decide é sempre o proprietário." },
+  { k: "Comissão", demo: "comissao", img: "/pessoas/chave-porta.jpg", alt: "Mão a segurar as chaves de casa, com a porta aberta atrás", t: "Sem comissão *a somar.*", d: "Só ganhamos se vendermos acima do valor que nos disse. Nunca à sua custa." },
 ];
+
+// O que cada promessa quer dizer, mostrado em cima da fotografia (valores de exemplo)
+const Check = () => (
+  <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" aria-hidden="true">
+    <circle cx="8" cy="8" r="8" fill="#221A16" />
+    <path d="M4.6 8.2l2.2 2.3 4.4-4.8" stroke="#F5F0EA" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+function PromiseDemo({ kind }) {
+  const row = "flex items-center justify-between gap-4 py-[7px] text-[13px] leading-tight md:py-2.5 md:text-[15px]";
+  const val = "font-medium tabular-nums text-[#221A16]";
+  const title = { valor: "O seu valor", propostas: "Propostas recebidas", comissao: "Venda de 200\u00a0000\u00a0€" }[kind];
+  return (
+    <div className="absolute inset-x-3 bottom-3 rounded-[16px] bg-[#FBF8F4]/95 px-4 py-3 text-[#4E3D33] shadow-[0_18px_40px_-18px_rgba(34,26,22,0.6)] backdrop-blur md:inset-x-auto md:bottom-6 md:left-6 md:w-[330px] md:rounded-[20px] md:p-5">
+      <p className="flex items-center justify-between gap-3 text-[12px] font-medium text-[#221A16] md:text-[13px]">
+        {title}
+        <span className="text-[11px] font-normal text-[#6B584B]">Exemplo</span>
+      </p>
+      <div className="mt-1.5 divide-y divide-[#E2D6CA]">
+        {kind === "valor" && (
+          <>
+            <p className={row}><span>Disse-nos</span><span className={val}>200&nbsp;000&nbsp;€</span></p>
+            <p className={row}><span className="flex items-center gap-2"><Check />Recebe</span><span className={val}>200&nbsp;000&nbsp;€</span></p>
+          </>
+        )}
+        {kind === "propostas" &&
+          [["A", "212"], ["B", "221"], ["C", "218"], ["D", "209"]].map(([k, v]) => (
+            <p key={k} className={`${row} !py-[5px] md:!py-2`}><span className="flex items-center gap-2"><Check />Crédito simulado</span><span className={val}>{v}&nbsp;000&nbsp;€</span></p>
+          ))}
+        {kind === "comissao" && (
+          <>
+            <p className={row}><span>Habitual, 5% + IVA</span><span className="tabular-nums line-through">12&nbsp;300&nbsp;€</span></p>
+            <p className={row}><span className="flex items-center gap-2"><Check />Qamar</span><span className={val}>0&nbsp;€</span></p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const PSERIF = "var(--font-serif, 'Cormorant Garamond'), Georgia, serif";
 // "Diga quanto *quer receber.*" → a parte entre * em itálico
@@ -56,28 +95,21 @@ const Title = ({ t }) => {
 function PromiseRow({ item, i }) {
   return (
     <li className="grid grid-cols-1 content-start gap-5 rounded-[24px] border border-[#E8DFD6] bg-white/70 p-3 pb-6 max-md:shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)] md:grid-cols-12 md:items-center md:gap-10 md:rounded-none md:border-0 md:border-t md:bg-transparent md:p-0 md:py-24">
-      <div className={`q3d-lift px-2 md:col-span-6 md:px-0 ${i % 2 ? "md:order-2 md:col-start-7 md:text-right" : "md:order-1"}`}>
-        <div className={`flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500 ${i % 2 ? "md:flex-row-reverse" : ""}`}>
+      <div className="q3d-lift px-2 md:col-span-6 md:px-0">
+        <div className="flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-500">
           <span className="tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
           <span className="h-px w-8 bg-[#D6C8BB]" />
           <span>{item.k}</span>
         </div>
-        <h3
-          className={`mt-4 max-w-[13ch] leading-[1.02] text-[#221A16] md:mt-6 ${i % 2 ? "md:ml-auto" : ""}`}
-          style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(34px, 5.4vw, 96px)" }}
-        >
+        <h3 className="mt-3 max-w-[13ch] leading-[1.02] text-[#221A16] md:mt-6" style={{ fontFamily: PSERIF, fontWeight: 400, fontSize: "clamp(32px, 5.4vw, 96px)" }}>
           <Title t={item.t} />
         </h3>
-        <p className={`mt-3 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px] ${i % 2 ? "md:ml-auto" : ""}`}>{item.d}</p>
+        <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-[#4E3D33] md:mt-8 md:text-[17px]">{item.d}</p>
       </div>
-      {/* imagem ao estilo Emaar: chega inclinada, endireita-se e a fotografia ganha profundidade */}
-      <div className={`q3d-media order-first aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E8DFD6] md:rounded-[var(--q-r-lg)] md:shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)] md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:order-2 md:col-start-8"}`}>
-        <img
-          {...rimg(item.img, "(min-width: 768px) 42vw, 100vw")}
-          alt={item.alt}
-          loading="lazy"
-          className="q3d-media-img h-full w-full object-cover"
-        />
+      {/* fotografia com a promessa explicada em cima, em números de exemplo */}
+      <div className="q3d-media relative order-first h-[38svh] max-h-[340px] overflow-hidden rounded-[18px] bg-[#E8DFD6] md:order-none md:col-span-6 md:aspect-[4/3] md:h-auto md:max-h-none md:rounded-[var(--q-r-lg)] md:shadow-[0_30px_80px_-40px_rgba(34,26,22,0.45)]">
+        <img {...rimg(item.img, "(min-width: 768px) 48vw, 80vw")} alt={item.alt} loading="lazy" className="q3d-media-img h-full w-full object-cover object-top md:object-center" />
+        <PromiseDemo kind={item.demo} />
       </div>
     </li>
   );
@@ -85,17 +117,19 @@ function PromiseRow({ item, i }) {
 
 export function MonoStatement() {
   return (
-    <section className="bg-[#F5F0EA] px-5 pt-16 md:px-[5vw] md:pt-28" style={{ fontFamily: SANS }}>
+    <section className="bg-[#F5F0EA] md:px-[5vw] md:pt-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="q3d-lift flex items-center justify-between gap-6">
-          <Eyebrow>A nossa promessa</Eyebrow>
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#93664C] md:hidden">Deslize →</span>
-        </div>
-        <Rail name="rail-promessa" as="ol" className="mt-6 md:mt-12 md:block">
+        <Pin
+          as="ol"
+          className="md:mt-12 md:block"
+          head={
+            <Eyebrow>A nossa promessa</Eyebrow>
+          }
+        >
           {PROMISE.map((item, i) => (
             <PromiseRow key={item.k} item={item} i={i} />
           ))}
-        </Rail>
+        </Pin>
       </div>
     </section>
   );
@@ -160,69 +194,39 @@ function MadeRow({ m, i, active, onActive }) {
 }
 
 // ── Telemóvel: a secção fica presa ao ecrã e o scroll para baixo puxa os cartões para o lado ──
-function MadeCardM({ m, i, n, progress }) {
-  const c = n > 1 ? i / (n - 1) : 0;
-  const w = 1 / Math.max(n - 1, 1);
-  const rotateY = useTransform(progress, [c - w, c, c + w], [-16, 0, 16]);
-  const scale = useTransform(progress, [c - w, c, c + w], [0.9, 1, 0.9]);
-  const opacity = useTransform(progress, [c - w * 1.4, c, c + w * 1.4], [0.45, 1, 0.45]);
-  return (
-    <motion.li
-      className="w-[78vw] shrink-0 rounded-[24px] border border-[#E8DFD6] bg-white/75 p-3 pb-5 shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)]"
-      style={{ rotateY, scale, opacity, transformPerspective: 1000 }}
-    >
-      <div className="aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E8DFD6]">
-        <img {...rimg(m.src, "80vw")} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
-      </div>
-      <div className="mt-4 flex items-baseline gap-3 px-2">
-        <span className="text-[13px] tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
-        <div>
-          <h3 className="font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]" style={{ fontSize: 24 }}>
-            {m.t}
-          </h3>
-          <p className="mt-2 text-[14px] leading-relaxed text-neutral-600">{m.d}</p>
-        </div>
-      </div>
-    </motion.li>
-  );
-}
-
 function MadeMobile() {
-  const ref = useRef(null);
-  const track = useRef(null);
-  const [dist, setDist] = useState(0);
-  useEffect(() => {
-    const measure = () => {
-      if (track.current) setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -dist]);
-  const bar = useTransform(scrollYProgress, [0.04, 0.96], [0.2, 1]);
   return (
-    // a altura extra é a distância que os cartões andam para o lado (1 px de scroll = 1 px de lado)
-    <div ref={ref} className="relative md:hidden" style={{ height: `calc(100svh + ${dist}px)` }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-20">
-        <div className="px-5 text-right">
-          <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
-          <h2 className="mt-3 font-medium leading-[1] tracking-[-0.04em]" style={{ fontSize: 33, color: INK }}>
-            Mostramos a casa
-            <br />
-            <span className="text-neutral-400">como pode ficar.</span>
-          </h2>
-        </div>
-        <motion.ol ref={track} className="mt-7 flex w-max gap-4 px-5" style={{ x }}>
-          {MADE.map((m, i) => (
-            <MadeCardM key={m.t} m={m} i={i} n={MADE.length} progress={scrollYProgress} />
-          ))}
-        </motion.ol>
-        <div aria-hidden="true" className="relative mx-auto mt-6 h-[3px] w-[88px] overflow-hidden rounded-full bg-[#221A16]/10">
-          <motion.span className="absolute inset-0 origin-left rounded-full bg-[#221A16]" style={{ scaleX: bar }} />
-        </div>
-      </div>
+    <div className="md:hidden">
+      <Pin
+        as="ol"
+        head={
+          <>
+            <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
+            <h2 className="mt-3 font-medium leading-[1] tracking-[-0.04em]" style={{ fontSize: 33, color: INK }}>
+              Mostramos a casa
+              <br />
+              <span className="text-[#8A7566]">como pode ficar.</span>
+            </h2>
+          </>
+        }
+      >
+        {MADE.map((m, i) => (
+          <li key={m.t} className="rounded-[24px] border border-[#E8DFD6] bg-white/75 p-3 pb-5 shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)]">
+            <div className="aspect-[4/3] max-h-[34svh] w-full overflow-hidden rounded-[18px] bg-[#E8DFD6]">
+              <img {...rimg(m.src, "80vw")} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
+            </div>
+            <div className="mt-4 flex items-baseline gap-3 px-2">
+              <span className="text-[13px] tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3 className="font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]" style={{ fontSize: 24 }}>
+                  {m.t}
+                </h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-neutral-600">{m.d}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </Pin>
     </div>
   );
 }
@@ -234,8 +238,8 @@ export function MonoGallery() {
     <section className="bg-leite md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <MadeMobile />
       <div className="mx-auto hidden max-w-[1400px] md:block">
-        <motion.div className="grid grid-cols-1 items-end gap-6 text-right md:grid-cols-12 md:gap-10" {...fadeUp()}>
-          <div className="md:col-span-7 md:col-start-6 md:row-start-1">
+        <motion.div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-7">
             <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
             <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(33px, 6vw, 104px)", color: INK }}>
               Mostramos a casa
@@ -243,7 +247,7 @@ export function MonoGallery() {
               <span className="text-neutral-400">como pode ficar.</span>
             </h2>
           </div>
-          <p className="ml-auto max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-1 md:row-start-1 md:ml-0 md:text-left">
+          <p className="max-w-sm text-[16px] leading-relaxed text-neutral-600 md:col-span-4 md:col-start-9">
             O comprador vê o potencial da casa antes da visita. Cinco peças que produzimos para cada casa.
           </p>
         </motion.div>
@@ -277,17 +281,14 @@ export function MonoGallery() {
           </div>
 
           <div className="min-w-0 md:col-span-6 md:pb-[20vh]">
-            <Rail name="rail-feito" as="ol" className="md:block">
+            <ol>
               {MADE.map((m, i) => (
                 <MadeRow key={m.t} m={m} i={i} active={active} onActive={onActive} />
               ))}
-              <li className="q-rail-skip border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
+              <li className="border-t border-neutral-200 pt-8 text-[14px] leading-relaxed text-neutral-500">
                 Fica com todo o material que produzimos: estudo de mercado, fotografias, renders, plantas e dossier.
               </li>
-            </Rail>
-            <p className="mt-6 text-right text-[14px] leading-relaxed text-neutral-500 md:hidden">
-              Fica com todo o material: estudo de mercado, fotografias, renders, plantas e dossier.
-            </p>
+            </ol>
           </div>
         </div>
       </div>

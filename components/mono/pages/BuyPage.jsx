@@ -106,7 +106,7 @@ function OptionChip({ active, children, onClick }) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`h-11 border px-3 text-[14px] transition-colors ${active ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 bg-white text-[#221A16] hover:border-[#221A16]"}`}
+      className={`h-11 min-w-0 border px-0.5 text-[clamp(11px,3.3vw,14px)] md:px-3 transition-colors ${active ? "border-[#221A16] bg-[#221A16] text-white" : "border-neutral-300 bg-white text-[#221A16] hover:border-[#221A16]"}`}
     >
       {children}
     </button>
@@ -317,16 +317,16 @@ export function BuyPage() {
                 className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${d.open ? "" : "scale-110 blur-[10px]"}`}
               />
               <div className={`absolute inset-0 ${d.open ? "bg-black/20" : "bg-black/25"}`} />
-              <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-5 text-[11px] font-medium uppercase tracking-[0.2em] text-white">
+              <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-5 text-[11px] font-medium uppercase tracking-[0.08em] text-white md:tracking-[0.2em]">
                 {d.open ? "Entrar na base →" : <><Lock /> Disponível após simulação</>}
               </div>
             </div>
-            <div className="mt-5 flex items-start justify-between gap-6">
+            <div className="mt-5 flex flex-col items-start justify-between gap-1 md:flex-row md:gap-6">
               <div>
                 <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-600">{d.zone}</p>
                 <h3 className="mt-2 text-[28px] font-medium leading-[1.08] tracking-[-0.025em] text-[#221A16]">{d.title}</h3>
               </div>
-              <p className="shrink-0 pt-6 text-[15px] font-medium text-[#221A16]">{d.type}</p>
+              <p className="shrink-0 text-[15px] md:pt-6 font-medium text-[#221A16]">{d.type}</p>
             </div>
           </button>
         ))}

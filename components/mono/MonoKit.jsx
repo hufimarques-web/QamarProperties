@@ -283,7 +283,7 @@ export function ExpandImage({ src, alt = "", caption, title }) {
       <div className="absolute inset-0 bg-black/40" />
       {title && (
         <motion.div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-white"
+          className="pointer-events-none absolute inset-0 flex items-center px-5 text-left text-white md:px-[5vw]"
           style={{ transformPerspective: 900, transformOrigin: "50% 100%" }}
           initial={{ opacity: 0, rotateX: -60, y: 30 }}
           animate={inView ? { opacity: 1, rotateX: 0, y: 0 } : {}}
@@ -337,7 +337,7 @@ export function WordReveal({ text, light, className = "" }) {
 // Frase centrada que entra com desfoque (como as frases da página inicial)
 export function Statement({ label, text, note, light }) {
   return (
-    <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+    <div className="flex max-w-5xl flex-col items-start text-left">
       {label && (
         <motion.p className={`text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/60" : "text-neutral-500"}`} {...fadeUp()}>
           {label}
@@ -589,17 +589,17 @@ export function DarkCta({ id, eyebrow, title, text, image, children }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
   return (
-    <section ref={ref} id={id} className="relative flex min-h-[86svh] items-center justify-center overflow-hidden bg-black px-6 py-24 md:min-h-[92vh]" style={{ fontFamily: SANS }}>
+    <section ref={ref} id={id} className="relative flex min-h-[86svh] items-center overflow-hidden bg-black px-5 py-24 md:px-[5vw] md:min-h-[92vh]" style={{ fontFamily: SANS }}>
       {image && <motion.img {...rimg(image)} alt="" className="absolute inset-0 h-full w-full object-cover" initial={{ scale: 1.08 }} animate={inView ? { scale: 1 } : {}} transition={{ duration: 2.2, ease: EASE }} loading="lazy" />}
       <div className="absolute inset-0 bg-black/50" />
-      <div className="relative z-10 flex max-w-4xl flex-col items-center text-center text-white">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-start text-left text-white">
         {eyebrow && <motion.div {...fadeUp()}><Eyebrow light>{eyebrow}</Eyebrow></motion.div>}
-        <motion.h2 className="mt-6 font-medium leading-[1.02] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 5.2vw, 88px)" }} {...blurIn(0.05)}>
+        <motion.h2 className="mt-6 max-w-4xl font-medium leading-[1.02] tracking-[-0.035em]" style={{ fontSize: "clamp(38px, 5.2vw, 88px)" }} {...blurIn(0.05)}>
           {title}
         </motion.h2>
         {text && <motion.p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[18px]" {...fadeUp(0.2)}>{text}</motion.p>}
         {children && (
-          <motion.div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row md:gap-4" {...fadeUp(0.3)}>
+          <motion.div className="mt-10 flex w-full flex-col items-start gap-3 sm:w-auto sm:flex-row md:gap-4" {...fadeUp(0.3)}>
             {children}
           </motion.div>
         )}

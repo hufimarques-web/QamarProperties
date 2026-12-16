@@ -72,6 +72,12 @@ export function MobileTabBar() {
     let last = window.scrollY;
     let acc = 0;
     let shown = false;
+    // secções presas ao ecrã (cartões que deslizam): a barra sai, para não tapar o texto dos cartões
+    const pinned = () =>
+      [...document.querySelectorAll(".q-pin")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < 60 && r.bottom > window.innerHeight - 60;
+      });
     const onScroll = () => {
       const y = window.scrollY;
       const threshold = pathname === "/" ? window.innerHeight * 0.9 : 120;
@@ -79,7 +85,7 @@ export function MobileTabBar() {
       last = y;
       acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
       let next = shown;
-      if (y < threshold) next = false;
+      if (y < threshold || pinned()) next = false;
       else if (acc < -24) next = true;
       else if (acc > 48) next = false;
       else if (!shown && y >= threshold && dy === 0) next = true;
@@ -95,7 +101,7 @@ export function MobileTabBar() {
       clearTimeout(idle);
       idle = setTimeout(() => {
         const threshold = pathname === "/" ? window.innerHeight * 0.9 : 120;
-        if (window.scrollY >= threshold && !shown) {
+        if (window.scrollY >= threshold && !shown && !pinned()) {
           shown = true;
           setVisible(true);
         }

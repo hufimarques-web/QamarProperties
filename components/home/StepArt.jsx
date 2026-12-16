@@ -1,4 +1,4 @@
-// Ilustrações desenhadas (SVG) para as etapas 03, 04 e 05: nada de fotografia, só o que a
+// Ilustrações desenhadas (SVG) para as cinco etapas: nada de fotografia, só o que a
 // etapa representa, nas cores da marca (mocha, camurça, taupe, leite).
 // Desenhadas numa tela de 1200x1200 com o assunto ao centro, para funcionar recortada
 // tanto no ecrã vertical do telemóvel como no horizontal do computador.
@@ -48,6 +48,124 @@ function Tag({ x, y, children, dark }) {
         {children}
       </text>
     </g>
+  );
+}
+
+// ── 01 · Estudo de mercado: casas comparáveis da zona, o preço anunciado e o preço a que se venderam ──
+export function ArtEstudo({ fit = "slice" }) {
+  // altura da casa = valor; contorno = anunciado, cheio = vendido
+  const homes = [
+    { x: 398, ask: 214, sold: 198 },
+    { x: 484, ask: 229, sold: 205 },
+    { x: 570, ask: 221, sold: 212, best: true },
+    { x: 656, ask: 236, sold: 208 },
+    { x: 742, ask: 210, sold: 201 },
+  ];
+  const base = 590;
+  const top = (v) => base - (v - 110) * 2.1;
+  const house = (x, v, w = 60) => `M${x} ${base} V${top(v) + 24} L${x + w / 2} ${top(v)} L${x + w} ${top(v) + 24} V${base} Z`;
+  return (
+    <svg viewBox="0 0 1200 1200" preserveAspectRatio={`xMidYMid ${fit}`} className="h-full w-full" role="img" aria-label="Estudo de mercado com casas da zona: o valor anunciado e o valor a que se venderam">
+      <Backdrop id={`a1${fit}`} />
+      <g className="q-art-float q-art-float--slow">
+        <g transform="rotate(6 640 440)" filter={`url(#a1${fit}-shadow)`}>
+          <rect x="390" y="180" width="460" height="510" rx="18" fill="#D9CBBE" />
+        </g>
+        <g transform="rotate(-2 600 440)" filter={`url(#a1${fit}-shadow)`}>
+          <rect x="362" y="168" width="476" height="530" rx="18" fill={`url(#a1${fit}-paper)`} />
+          <text x="396" y="218" fontSize="15" letterSpacing="3" fill="#93664C" style={{ fontFamily: SANS, fontWeight: 600 }}>ESTUDO DE MERCADO</text>
+          <Tag x={708} y={198}>EXEMPLO</Tag>
+          <text x="396" y="262" fontSize="30" fill="#221A16" style={{ fontFamily: SERIF }}>Casas iguais à sua, na sua zona</text>
+          {/* legenda */}
+          <rect x="396" y="286" width="16" height="16" rx="4" fill="#4E3D33" />
+          <text x="420" y="300" fontSize="17" fill="#4E3D33" style={{ fontFamily: SANS }}>Vendido</text>
+          <rect x="508" y="286" width="16" height="16" rx="4" fill="none" stroke="#A89482" strokeWidth="2" strokeDasharray="4 3" />
+          <text x="532" y="300" fontSize="17" fill="#4E3D33" style={{ fontFamily: SANS }}>Anunciado</text>
+          {homes.map((h) => (
+            <g key={h.x}>
+              <path d={house(h.x, h.ask)} fill="none" stroke="#A89482" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" />
+              <path d={house(h.x, h.sold)} fill={h.best ? "#221A16" : "#8A7566"} />
+              <rect x={h.x + 22} y={base - 30} width="16" height="30" rx="2" fill="#F5F0EA" fillOpacity="0.85" />
+              <text x={h.x + 30} y={base + 28} textAnchor="middle" fontSize="19" fill="#221A16" style={{ fontFamily: SANS, fontWeight: 600 }}>{h.sold}</text>
+            </g>
+          ))}
+          <line x1="390" x2="810" y1={base} y2={base} stroke="#4E3D33" strokeWidth="2" />
+          <text x="396" y="660" fontSize="17" fill="#6B584B" style={{ fontFamily: SANS }}>Valor de venda, em milhares de euros</text>
+        </g>
+      </g>
+      {/* conclusão */}
+      <g className="q-art-float" filter={`url(#a1${fit}-shadow)`}>
+        <rect x="430" y="688" width="340" height="62" rx="31" fill="#F5F0EA" />
+        <text x="600" y="726" textAnchor="middle" fontSize="20" fill="#221A16" style={{ fontFamily: SANS, fontWeight: 600 }}>Vende-se entre 198 e 212 mil €</text>
+      </g>
+    </svg>
+  );
+}
+
+// ── 02 · Relatório da casa: a casa em corte, com os pontos vistos e a lista do que encontrámos ──
+export function ArtRelatorio({ fit = "slice" }) {
+  const list = [
+    { n: 1, t: "Telhado", ok: true },
+    { n: 2, t: "Instalação elétrica", ok: true },
+    { n: 3, t: "Humidade no quarto" },
+    { n: 4, t: "Fissura na sala" },
+  ];
+  const dots = [
+    { n: 1, x: 600, y: 226, ok: true },
+    { n: 2, x: 776, y: 420, ok: true },
+    { n: 3, x: 436, y: 322 },
+    { n: 4, x: 520, y: 452 },
+  ];
+  const Dot = ({ x, y, n, ok, r = 19 }) => (
+    <g>
+      <circle cx={x} cy={y} r={r} fill={ok ? "#F5F0EA" : "#D2A98A"} stroke="#221A16" strokeWidth="2.5" />
+      <text x={x} y={y + r * 0.36} textAnchor="middle" fontSize={r} fill="#221A16" style={{ fontFamily: SANS, fontWeight: 700 }}>{n}</text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 1200 1200" preserveAspectRatio={`xMidYMid ${fit}`} className="h-full w-full" role="img" aria-label="Casa em corte com quatro pontos verificados e o relatório do que foi encontrado">
+      <Backdrop id={`a2${fit}`} />
+      <g filter={`url(#a2${fit}-shadow)`}>
+        {/* casa em corte */}
+        <path d="M352 300 L600 160 L848 300 Z" fill="#8A7566" />
+        <path d="M410 296 L600 190 L790 296 Z" fill="#E9E0D6" />
+        <rect x="376" y="296" width="448" height="290" fill="#F5F0EA" />
+        <rect x="366" y="436" width="468" height="12" fill="#8A7566" />
+        <rect x="366" y="580" width="468" height="14" fill="#8A7566" />
+        <rect x="594" y="296" width="10" height="290" fill="#8A7566" />
+        <rect x="366" y="296" width="12" height="290" fill="#8A7566" />
+        <rect x="822" y="296" width="12" height="290" fill="#8A7566" />
+        {/* quarto: humidade no canto */}
+        <path d="M378 296 h92 c-6 26 -28 22 -38 44 c-10 20 -34 18 -54 34 z" fill="#B79F8C" />
+        <path d="M378 296 h58 c-4 18 -20 18 -28 30 c-8 12 -20 10 -30 18 z" fill="#93796A" />
+        <rect x="478" y="384" width="98" height="30" rx="6" fill="#A89482" /><rect x="478" y="372" width="30" height="16" rx="5" fill="#D9CBBE" /><rect x="474" y="412" width="106" height="8" fill="#4E3D33" />
+        {/* casa de banho */}
+        <rect x="690" y="392" width="104" height="36" rx="16" fill="#D9CBBE" stroke="#8A7566" strokeWidth="3" />
+        <rect x="640" y="326" width="56" height="44" rx="4" fill="#CBB9A8" stroke="#8A7566" strokeWidth="3" />
+        {/* sala: fissura */}
+        <path d="M548 448 l-12 24 l14 20 l-16 26 l10 22" fill="none" stroke="#221A16" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+        <rect x="396" y="530" width="112" height="34" rx="8" fill="#A89482" /><rect x="396" y="508" width="112" height="28" rx="8" fill="#8A7566" /><rect x="402" y="562" width="100" height="8" fill="#4E3D33" />
+        {/* cozinha e quadro elétrico */}
+        <rect x="624" y="520" width="130" height="60" fill="#A89482" /><rect x="624" y="512" width="130" height="10" fill="#4E3D33" /><path d="M667 522 v58 M711 522 v58" stroke="#8A7566" strokeWidth="2" />
+        <rect x="772" y="466" width="36" height="46" rx="3" fill="#4E3D33" /><path d="M792 474 l-9 16 h12 l-8 15" stroke="#E4BA9E" strokeWidth="3" fill="none" strokeLinejoin="round" />
+        <line x1="790" x2="778" y1="464" y2="438" stroke="#4E3D33" strokeWidth="2.5" />
+      </g>
+      {dots.map((d) => <Dot key={d.n} {...d} />)}
+      {/* relatório */}
+      <g className="q-art-float" filter={`url(#a2${fit}-shadow)`}>
+        <rect x="408" y="548" width="384" height="234" rx="18" fill={`url(#a2${fit}-paper)`} />
+        <text x="436" y="590" fontSize="15" letterSpacing="2.6" fill="#93664C" style={{ fontFamily: SANS, fontWeight: 600 }}>RELATÓRIO DA CASA</text>
+        <Tag x={676} y={570}>EXEMPLO</Tag>
+        {list.map((l, i) => (
+          <g key={l.n}>
+            <Dot x={449} y={626 + i * 41} n={l.n} ok={l.ok} r={14} />
+            <text x="476" y={633 + i * 41} fontSize="19" fill="#221A16" style={{ fontFamily: SANS }}>{l.t}</text>
+            <text x="764" y={633 + i * 41} textAnchor="end" fontSize="17" fill={l.ok ? "#6B584B" : "#93664C"} style={{ fontFamily: SANS, fontWeight: 600 }}>{l.ok ? "Está bem" : "A reparar"}</text>
+            {i < 3 && <line x1="436" x2="764" y1={647 + i * 41} y2={647 + i * 41} stroke="#E2D6CA" />}
+          </g>
+        ))}
+      </g>
+    </svg>
   );
 }
 

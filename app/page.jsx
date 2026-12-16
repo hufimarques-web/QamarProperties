@@ -6,8 +6,8 @@ import { img as rimg } from "@/lib/img";
 
 // capa do topo, pedida logo no início do HTML (LCP): o primeiro plano da montagem
 // (Aveiro visto do ar), horizontal no computador e vertical no telemóvel (cada ecrã pede só a sua)
-const POSTER = "/video/aveiro-montagem-h.jpg";
-const POSTER_M = "/video/aveiro-mobile.jpg";
+const POSTER = "/video/aveiro-topo-h.jpg";
+const POSTER_M = "/video/aveiro-topo.jpg";
 
 // Página inicial ao estilo Emaar (igual no computador e no telemóvel), com scroll sempre nativo:
 // topo num ecrã, capítulos escuros e as etapas em painéis empilhados (sticky do próprio browser).

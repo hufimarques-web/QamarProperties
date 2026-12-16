@@ -21,17 +21,17 @@ import { img as rimg } from "@/lib/img";
 // Cá Bảo 41352461, Abdullah 10135156.
 
 const EASE = [0.16, 1, 0.3, 1];
-const POSTER_M = "/video/aveiro-mobile.jpg";
-const POSTER_D = "/video/aveiro-montagem-h.jpg";
+const POSTER_M = "/video/aveiro-topo.jpg";
+const POSTER_D = "/video/aveiro-topo-h.jpg";
 const VIDEO_M = [
-  { src: "/video/aveiro-montagem-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
-  { src: "/video/aveiro-montagem-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
-  { src: "/video/aveiro-montagem.mp4", type: "video/mp4" },
+  { src: "/video/aveiro-topo-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/aveiro-topo-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
+  { src: "/video/aveiro-topo.mp4", type: "video/mp4" },
 ];
 const VIDEO_D = [
-  { src: "/video/aveiro-montagem-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
-  { src: "/video/aveiro-montagem-h-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
-  { src: "/video/aveiro-montagem-h.mp4", type: "video/mp4" },
+  { src: "/video/aveiro-topo-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/aveiro-topo-h-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
+  { src: "/video/aveiro-topo-h.mp4", type: "video/mp4" },
 ];
 
 export function HeroMontage({ ready = true }) {
@@ -49,6 +49,17 @@ export function HeroMontage({ ready = true }) {
     if (saver || reduced) return;
     setSrc(window.matchMedia("(max-width: 767px)").matches ? VIDEO_M : VIDEO_D);
   }, [reduced]);
+
+  // fim do vídeo: em vez do corte seco do `loop` (parecia piscar), o último plano funde-se na capa,
+  // que é exatamente o primeiro fotograma; o vídeo recomeça por baixo e volta sem se notar
+  const onEnded = (e) => {
+    const v = e.currentTarget;
+    setPlaying(false);
+    setTimeout(() => {
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }, 750);
+  };
 
   const pd = rimg(POSTER_D);
 
@@ -85,11 +96,11 @@ export function HeroMontage({ ready = true }) {
               src={typeof src === "string" ? src : undefined}
               autoPlay
               muted
-              loop
               playsInline
               preload="auto"
               aria-hidden="true"
               onPlaying={() => setPlaying(true)}
+              onEnded={onEnded}
               className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
               style={{ opacity: playing ? 1 : 0 }}
             >

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { img as rimg } from "@/lib/img";
-import { ArtDossier, ArtPropostas, ArtEscritura } from "./StepArt";
+import { ArtEstudo, ArtRelatorio, ArtDossier, ArtPropostas, ArtEscritura } from "./StepArt";
 import { CompactSim, openSeller } from "@/components/mono/Conversion";
 
 // Página inicial ao estilo Emaar: scroll sempre nativo, sem nada preso ao scroll em JavaScript.
@@ -31,7 +31,7 @@ export function Kicker({ children, light, className = "" }) {
 // "Scroll para explorar" com uma linha que desce (como na Emaar)
 export function ScrollCue({ light = true, label = "Scroll para explorar", className = "" }) {
   return (
-    <div className={`pointer-events-none flex flex-col items-center gap-3 ${light ? "text-white/80" : "text-neutral-600"} ${className}`} aria-hidden="true">
+    <div className={`pointer-events-none flex flex-col items-start gap-3 ${light ? "text-white/80" : "text-neutral-600"} ${className}`} aria-hidden="true">
       <span className="text-[10px] font-medium uppercase tracking-[0.3em]">{label}</span>
       <span className={`relative block h-10 w-px overflow-hidden ${light ? "bg-white/25" : "bg-black/15"}`}>
         <span className={`absolute inset-x-0 top-0 block h-1/2 ${light ? "bg-white" : "bg-[#221A16]"} animate-[cueLine_2s_cubic-bezier(0.65,0,0.35,1)_infinite]`} />
@@ -180,14 +180,14 @@ export function PhrasesScene() {
 // ── Capítulo escuro: título centrado e "Scroll para explorar" ──
 export function Chapter({ kicker, title, text, id }) {
   return (
-    <section id={id} className="relative flex min-h-[78svh] items-center justify-center bg-[#221A16] px-6 py-24 text-center text-white md:min-h-[86vh]" style={{ fontFamily: SANS }}>
-      <div className="max-w-3xl">
+    <section id={id} className="relative flex min-h-[70svh] items-center bg-[#221A16] px-5 py-24 text-white md:min-h-[86vh] md:px-[5vw]" style={{ fontFamily: SANS }}>
+      <div className="mx-auto w-full max-w-[1400px]">
         <motion.div {...reveal(0)}>
           <Kicker light>{kicker}</Kicker>
         </motion.div>
         <div style={{ perspective: 900 }}>
           <motion.h2
-            className="mt-6 font-normal leading-[1.05] tracking-[-0.02em]"
+            className="mt-6 max-w-3xl font-normal leading-[1.05] tracking-[-0.02em]"
             style={{ fontSize: "clamp(34px, 4.4vw, 68px)", transformOrigin: "50% 100%" }}
             initial={{ opacity: 0, rotateX: -70, y: 30 }}
             whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
@@ -198,11 +198,11 @@ export function Chapter({ kicker, title, text, id }) {
           </motion.h2>
         </div>
         {text && (
-          <motion.p className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-white/75 md:text-[18px]" {...reveal(0.16)}>
+          <motion.p className="mt-6 max-w-xl text-[16px] leading-relaxed text-white/75 md:text-[18px]" {...reveal(0.16)}>
             {text}
           </motion.p>
         )}
-        <motion.div className="mt-12 flex justify-center" {...reveal(0.3)}>
+        <motion.div className="mt-12 flex" {...reveal(0.3)}>
           <ScrollCue />
         </motion.div>
       </div>
@@ -212,8 +212,8 @@ export function Chapter({ kicker, title, text, id }) {
 
 // ── Painéis empilhados (sticky nativo): cada etapa ocupa um ecrã e a seguinte desliza por cima ──
 const STEPS = [
-  { src: "/real/etapa-estudo.jpg", alt: "Consultora a mostrar um relatório com gráficos de vendas da zona", pos: "30% 50%", n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de nos dizer o seu valor." },
-  { src: "/real/etapa-inspecao.jpg", alt: "Técnico de capacete a inspecionar o teto e as paredes de uma casa", pos: "50% 40%", n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
+  { art: ArtEstudo, n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de nos dizer o seu valor." },
+  { art: ArtRelatorio, n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
   { art: ArtDossier, n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
   { art: ArtPropostas, n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
   { art: ArtEscritura, n: "05", t: "Escritura", d: "Recebe o valor que nos disse. Acompanhamos 3 meses a partir da escritura." },

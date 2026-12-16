@@ -95,7 +95,7 @@ export function CookiePreferences() {
           role="dialog"
           aria-modal={panel ? "true" : undefined}
           aria-label="Preferências de cookies"
-          className="fixed inset-x-3 bottom-[calc(72px+env(safe-area-inset-bottom))] z-[1500] mx-auto max-w-[440px] border border-black/[0.08] bg-white p-4 shadow-[0_20px_60px_rgba(0,0,0,0.18)] md:bottom-6 md:left-6 md:right-auto md:mx-0 md:p-5"
+          className="fixed inset-x-3 bottom-[calc(90px+env(safe-area-inset-bottom))] z-[1500] mx-auto max-h-[calc(100svh-110px)] max-w-[440px] overflow-y-auto rounded-[24px] border border-black/[0.08] bg-white p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)] md:bottom-6 md:left-6 md:right-auto md:mx-0 md:p-6"
           style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -119,25 +119,24 @@ export function CookiePreferences() {
             </div>
           )}
 
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-            {panel ? (
-              <button type="button" onClick={() => save({ stats, marketing })} className="btn-lux btn-lux--solid-dark btn-lux--no-arrow min-h-[44px] flex-1 px-5 text-[10px]">
-                Guardar escolhas
-              </button>
-            ) : (
-              <button type="button" onClick={() => save({ stats: true, marketing: true })} className="btn-lux btn-lux--solid-dark btn-lux--no-arrow min-h-[44px] flex-1 px-5 text-[10px]">
-                Aceitar todos
-              </button>
-            )}
-            <button type="button" onClick={() => save({ stats: false, marketing: false })} className="btn-lux btn-lux--ghost-dark btn-lux--no-arrow min-h-[44px] flex-1 px-5 text-[10px]">
+          {/* dois botões do mesmo tamanho, com o texto sempre inteiro (em ecrãs estreitos ficam um por baixo do outro) */}
+          <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => save(panel ? { stats, marketing } : { stats: true, marketing: true })}
+              className="btn-lux btn-lux--solid-dark btn-lux--no-arrow q-btn-fit"
+            >
+              {panel ? "Guardar escolhas" : "Aceitar todos"}
+            </button>
+            <button type="button" onClick={() => save({ stats: false, marketing: false })} className="btn-lux btn-lux--ghost-dark btn-lux--no-arrow q-btn-fit">
               Só essenciais
             </button>
-            {!panel && (
-              <button type="button" onClick={() => setPanel(true)} className="min-h-[44px] px-3 text-[13px] text-neutral-500 underline-offset-4 hover:text-black hover:underline">
-                Preferências
-              </button>
-            )}
           </div>
+          {!panel && (
+            <button type="button" onClick={() => setPanel(true)} className="mt-1 min-h-[44px] text-[13px] text-neutral-600 underline underline-offset-4 hover:text-black">
+              Escolher preferências
+            </button>
+          )}
         </motion.div>
       )}
     </AnimatePresence>

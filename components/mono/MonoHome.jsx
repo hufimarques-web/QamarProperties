@@ -1,6 +1,7 @@
 "use client";
 
-import { Rail } from "./Rail";
+import { Pin } from "./Pin";
+import { VENDIDOS } from "@/lib/vendidos";
 
 import React, { useEffect, useRef, useState } from "react";
 import { MonoStatement, MonoGallery as MadeGallery, HomeVip } from "./HomeExtras";
@@ -135,21 +136,24 @@ const CARDS = [
 // Três cartões lado a lado (empilhados no telemóvel): sem faixa a deslizar, tudo à vista
 export function MonoCards() {
   return (
-    <section className="silk-dark px-5 py-16 text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="silk-dark text-[#F5F0EA] md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex flex-col items-end gap-5 text-right md:flex-row-reverse md:items-end md:justify-between md:gap-10">
+        <Pin
+          light className="md:mt-16 md:grid md:grid-cols-3 md:gap-5"
+          head={
+            <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
             <Eyebrow light>Por onde começar</Eyebrow>
             <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-white" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
               Três portas de <em className="not-italic">entrada.</em>
             </h2>
           </div>
-          <p className="max-w-sm text-[15px] leading-relaxed text-[#A89482] md:text-left md:text-[16px]">
+          <p className="max-w-sm text-[15px] leading-relaxed text-[#C9B9AA] md:text-[16px]">
             Quem vende, quem compra e quem ainda está a fazer contas. Escolha a sua.
           </p>
         </div>
-
-        <Rail name="rail-portas" light className="mt-10 md:mt-16 md:grid md:grid-cols-3 md:gap-5">
+          }
+        >
           {CARDS.map((c, i) => {
             const inner = (
               <>
@@ -157,7 +161,7 @@ export function MonoCards() {
                   <span className="text-[13px] font-medium tabular-nums tracking-[0.2em] text-[#D2A98A]">{c.n}</span>
                   <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#A89482]">{c.meta}</span>
                 </div>
-                <h3 className="mt-10 font-medium leading-[1.02] tracking-[-0.025em] text-white md:mt-20" style={{ fontSize: "clamp(30px, 2.6vw, 44px)" }}>
+                <h3 className="mt-8 font-medium leading-[1.02] tracking-[-0.025em] text-white md:mt-20" style={{ fontSize: "clamp(30px, 2.6vw, 44px)" }}>
                   {c.title}
                 </h3>
                 <p className="mt-4 max-w-[34ch] text-[15px] leading-relaxed text-[#F5F0EA]/75">{c.text}</p>
@@ -172,13 +176,7 @@ export function MonoCards() {
             const cls =
               "group flex h-full w-full flex-col rounded-[18px] border border-[#A89482]/15 bg-[#4E3D33] p-6 text-left transition-[transform,border-color,background-color] duration-500 ease-out hover:-translate-y-1 hover:border-[#D2A98A]/60 hover:bg-[#56443A] md:p-8";
             return (
-              <motion.div
-                key={c.title}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
-              >
+              <div key={c.title} className="q3d-lift">
                 {c.href ? (
                   <Link href={c.href} className={cls}>
                     {inner}
@@ -188,10 +186,10 @@ export function MonoCards() {
                     {inner}
                   </button>
                 )}
-              </motion.div>
+              </div>
             );
           })}
-        </Rail>
+        </Pin>
       </div>
     </section>
   );
@@ -253,9 +251,18 @@ function FounderMedia({ f }) {
 
 export function MonoFounders() {
   return (
-    <section id="quem-somos" className="silk-light scroll-mt-20 px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section id="quem-somos" className="silk-light md:scroll-mt-20 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+        <Pin
+          foot={
+            <Link href="/equipe" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
+          <span className="block h-px w-10 bg-[#221A16]" />
+          Conhecer a equipa toda
+        </Link>
+          }
+          className="md:mt-16 md:grid md:grid-cols-2 md:gap-6"
+          head={
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
             <Eyebrow>Quem somos</Eyebrow>
             <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)" }}>
@@ -263,22 +270,14 @@ export function MonoFounders() {
             </h2>
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-[#4E3D33] md:text-[16px]">
-            Uma casa é o património de uma família. Por isso é tratada por quem dá a cara: cada venda passa pelas nossas mãos, do
-            estudo de mercado à escritura.
+            É connosco que fala. Cada venda passa pelas nossas mãos, do estudo de mercado à escritura.
           </p>
         </div>
-
-        <Rail name="rail-fundadores" className="mt-10 md:mt-16 md:grid md:grid-cols-2 md:gap-6">
+          }
+        >
           {FOUNDERS.map((f, i) => (
-            <motion.article
-              key={f.name}
-              className="group"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
-            >
-              <div className="q3d-media relative aspect-[4/5] overflow-hidden rounded-[var(--q-r-lg)] shadow-[0_30px_60px_-30px_rgba(78,61,51,0.45)] md:aspect-[5/6]">
+            <article key={f.name} className="group">
+              <div className="q3d-media relative h-[30svh] overflow-hidden rounded-[var(--q-r-lg)] shadow-[0_30px_60px_-30px_rgba(78,61,51,0.45)] md:aspect-[5/6] md:h-auto">
                 <FounderMedia f={f} />
               </div>
               <div className="mt-5 flex flex-col gap-1">
@@ -286,14 +285,9 @@ export function MonoFounders() {
                 <h3 className="text-[24px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[28px]">{f.name}</h3>
                 <p className="mt-1 max-w-[46ch] text-[15px] leading-relaxed text-[#4E3D33]">{f.text}</p>
               </div>
-            </motion.article>
+            </article>
           ))}
-        </Rail>
-
-        <Link href="/equipe" className="mt-8 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16]">
-          <span className="block h-px w-10 bg-[#221A16]" />
-          Conhecer a equipa toda
-        </Link>
+        </Pin>
       </div>
     </section>
   );
@@ -309,20 +303,24 @@ const MOMENTS = [
 export function MonoPeople() {
   // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
   return (
-    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+    <section className="bg-leite md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
       <div className="mx-auto w-full max-w-[1400px]">
-        <div className="q3d-lift flex flex-col items-end gap-4 text-right md:flex-row-reverse md:items-end md:justify-between md:gap-10">
+        <Pin
+          className="q3d-fan md:mt-20 md:grid md:grid-cols-3 md:gap-8 lg:gap-10"
+          head={
+            <div className="q3d-lift flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
           <div>
             <Eyebrow>Para quem vende e para quem compra</Eyebrow>
             <h2 className="mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
               Decisões tranquilas.
             </h2>
           </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-left md:text-[16px]">
+          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
             Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
           </p>
         </div>
-        <Rail name="rail-decisoes" className="q3d-fan mt-10 md:mt-20 md:grid md:grid-cols-3 md:gap-8 lg:gap-10">
+          }
+        >
           {MOMENTS.map((m, i) => (
             <figure key={m.src} className={i === 1 ? "md:mt-24" : ""}>
               <div className="q-round-lg bg-[#E8DFD6] shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
@@ -330,7 +328,7 @@ export function MonoPeople() {
                   {...rimg(m.src, "(min-width: 768px) 32vw, 92vw")}
                   alt={m.alt}
                   loading="lazy"
-                  className="q3d-media-img aspect-[4/5] w-full object-cover"
+                  className="q3d-media-img h-[38svh] w-full object-cover md:aspect-[4/5] md:h-auto"
                 />
               </div>
               <figcaption className="mt-5 flex gap-4">
@@ -342,7 +340,7 @@ export function MonoPeople() {
               </figcaption>
             </figure>
           ))}
-        </Rail>
+        </Pin>
       </div>
     </section>
   );
@@ -399,22 +397,26 @@ export function MonoStats() {
   const rowRef = useRef(null);
   const rowInView = useInView(rowRef, { once: true, amount: 0.6 });
   return (
-    <section ref={ref} className="bg-[#F5F0EA] px-5 py-16 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
-      <motion.div className="mx-auto max-w-2xl text-left md:text-center" {...fadeUp()}>
-        <Eyebrow>Gestores patrimoniais</Eyebrow>
+    <section ref={ref} className="bg-[#F5F0EA] md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+      <div ref={rowRef} className="mx-auto max-w-[1400px]">
+      <Pin
+          className="q3d-fan md:mt-16 md:grid md:grid-cols-3 md:gap-6"
+          head={
+            <motion.div className="max-w-2xl" {...fadeUp()}>
+        <Eyebrow>O que lhe prometemos</Eyebrow>
         <h2 className="q3d-title mt-5 font-medium leading-[1.05] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 3.8vw, 60px)" }}>
-          Uma forma diferente de vender.
+          Três números, por escrito.
         </h2>
-        <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600 md:mx-auto">
+        <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-neutral-600">
           Prazo, remuneração e acompanhamento definidos à partida. Sem surpresas para quem vende nem para quem compra.
         </p>
       </motion.div>
-      <div ref={rowRef}>
-      <Rail name="rail-numeros" className="q3d-fan mx-auto mt-8 max-w-[1200px] md:mt-16 md:grid md:grid-cols-3 md:gap-6">
+          }
+        >
         {STATS.map((s, i) => (
           <div
             key={s.k}
-            className="q-round-lg relative border border-[#E8DFD6] bg-white/70 px-6 py-9 text-center shadow-[0_24px_60px_-40px_rgba(34,26,22,0.45)] backdrop-blur md:px-[3vw] md:py-10"
+            className="q-round-lg relative border border-[#E8DFD6] bg-white/70 px-6 py-9 shadow-[0_24px_60px_-40px_rgba(34,26,22,0.45)] backdrop-blur md:px-[3vw] md:py-10"
           >
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{s.k}</p>
             <p className="mt-4 font-normal tracking-[-0.03em] text-[#221A16]" style={{ fontSize: "clamp(36px, 3.6vw, 60px)", lineHeight: 1 }}>
@@ -423,14 +425,14 @@ export function MonoStats() {
             {/* linha que se desenha por baixo do número */}
             <motion.span
               aria-hidden="true"
-              className="mx-auto mt-5 block h-px w-12 origin-left bg-[#221A16]"
+              className="mt-5 block h-px w-12 origin-left bg-[#221A16]"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: rowInView ? 1 : 0 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.18 }}
             />
             {s.note && (
               <motion.p
-                className="mx-auto mt-3 max-w-[30ch] text-[13px] leading-snug text-neutral-500"
+                className="mt-3 max-w-[30ch] text-[13px] leading-snug text-neutral-500"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: rowInView ? 1 : 0 }}
                 transition={{ duration: 0.6, delay: 1.6 + i * 0.18 }}
@@ -440,7 +442,7 @@ export function MonoStats() {
             )}
           </div>
         ))}
-      </Rail>
+      </Pin>
       </div>
     </section>
   );
@@ -490,7 +492,7 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
 }
 
 const QUOTE =
-  "Se vendermos pelo seu valor, ganhamos zero. O que conseguirmos acima é a nossa remuneração. E fica com tudo o que produzimos para a sua casa.";
+  "Diz-nos quanto quer receber. Nós vendemos a casa. Só ganhamos se vendermos acima desse valor.";
 
 // o que fica com o vendedor se não vendermos: aparece depois da frase
 const KEEP = [
@@ -507,7 +509,7 @@ export function MonoQuote() {
   const [typed, setTyped] = useState(false);
   const imgIn = useInView(ref, { once: true, amount: 0.15 });
   return (
-    <section ref={ref} data-hide-cta className="silk-dark flex min-h-[100svh] items-center justify-center overflow-hidden py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
+    <section ref={ref} data-hide-cta className="silk-dark flex min-h-[100svh] items-center overflow-hidden py-24 pb-[calc(6rem+env(safe-area-inset-bottom))] md:min-h-[100vh] md:pb-24" style={{ fontFamily: SANS }}>
       <motion.img
         {...rimg("/real/aveiro-canal-dourado.jpg")}
         alt="Canal de Aveiro com luz dourada"
@@ -518,27 +520,32 @@ export function MonoQuote() {
         loading="lazy"
       />
       <div className="absolute inset-0 bg-black/45" />
-      <div className="relative z-10 max-w-5xl px-6 text-center text-white md:px-[6vw]">
+      <div className="relative z-10 w-full px-5 text-white md:px-[5vw]">
+      <div className="mx-auto max-w-[1400px]">
+        <p className="mb-5 text-[15px] font-medium text-[#E4BA9E] md:text-[18px]">A Qamar numa frase</p>
         <Typewriter
           text={QUOTE}
           onDone={() => setTyped(true)}
           className="font-normal tracking-[-0.02em]"
-          style={{ fontSize: "clamp(24px, 2.9vw, 50px)", lineHeight: 1.25 }}
+          style={{ fontSize: "clamp(28px, 3.6vw, 60px)", lineHeight: 1.18, maxWidth: "22ch" }}
         />
+        <motion.p className="mt-8 text-[15px] text-white/80 md:mt-10" initial={{ opacity: 0 }} animate={{ opacity: typed ? 1 : 0 }} transition={{ duration: 0.8, ease: EASE }}>
+          E, mesmo que não venda, fica com tudo isto:
+        </motion.p>
         <motion.ul
-          className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2 md:mt-10"
+          className="mt-4 flex max-w-3xl flex-wrap gap-2"
           initial={{ opacity: 0, y: 16 }}
           animate={typed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.8, ease: EASE }}
         >
           {KEEP.map((k) => (
-            <li key={k} className="border border-white/30 bg-white/10 px-3 py-1.5 text-[13px] text-white/90 backdrop-blur-sm">
+            <li key={k} className="rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-[13px] text-white/90 backdrop-blur-sm">
               {k}
             </li>
           ))}
         </motion.ul>
         <motion.div
-          className={`mt-8 flex flex-col items-center justify-center gap-3 md:mt-10 md:flex-row md:gap-4 ${typed ? "" : "pointer-events-none"}`}
+          className={`mt-8 flex flex-col items-start gap-3 md:mt-10 md:flex-row md:gap-4 ${typed ? "" : "pointer-events-none"}`}
           initial={{ opacity: 0, y: 20 }}
           animate={typed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.8, ease: EASE }}
@@ -550,6 +557,7 @@ export function MonoQuote() {
             Fazer as contas
           </button>
         </motion.div>
+      </div>
       </div>
     </section>
   );
@@ -566,14 +574,14 @@ export function MonoLinks() {
   return (
     <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
       <div className="mx-auto max-w-[1400px]">
-        <motion.div className="grid grid-cols-1 gap-6 text-right md:grid-cols-12 md:gap-10" {...fadeUp()}>
-          <div className="md:col-span-5 md:col-start-8 md:row-start-1">
+        <motion.div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10" {...fadeUp()}>
+          <div className="md:col-span-6">
             <Eyebrow>Onde trabalhamos</Eyebrow>
             <h2 className="q3d-title mt-5 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 3.8vw, 60px)", color: INK }}>
               Toda a Região de Aveiro.
             </h2>
           </div>
-          <p className="ml-auto max-w-md text-[16px] leading-relaxed text-neutral-600 md:col-span-5 md:col-start-1 md:row-start-1 md:ml-0 md:self-end md:text-left">
+          <p className="max-w-md text-[16px] leading-relaxed text-neutral-600 md:col-span-5 md:col-start-8 md:self-end">
             Do centro de Aveiro às praias de Ílhavo e Vagos, da Bairrada a Ovar. Escolha a zona, ou use as ferramentas para fazer as
             contas antes de decidir.
           </p>
@@ -806,7 +814,7 @@ export function MonoFooter() {
         >
           QAMAR
         </p>
-        <div className="mt-6 flex flex-col items-center gap-3 border-t border-neutral-200 pt-6 text-center text-[12px] text-neutral-600 md:flex-row md:justify-center md:gap-6">
+        <div className="mt-6 flex flex-col items-start gap-3 border-t border-neutral-200 pt-6 text-[12px] text-neutral-600 md:flex-row md:items-center md:gap-6">
           <p>© {new Date().getFullYear()} Qamar Properties · {SITE.addressDisplay}</p>
           <span aria-hidden="true" className="hidden text-neutral-300 md:inline">·</span>
           <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="transition-colors hover:text-[#221A16]">
@@ -819,10 +827,77 @@ export function MonoFooter() {
 }
 
 // ── Página inicial (computador e telemóvel): estrutura ao estilo Emaar, scroll sempre nativo ──
+// ── 0. Quem somos e o que fazemos, em quatro respostas (logo a seguir ao topo) ──
+const ABOUT = [
+  { q: "Quem somos", a: "André Queirós e Hugo Marques, parceiros imobiliários em Aveiro. É connosco que fala, do primeiro dia à escritura." },
+  { q: "O que fazemos", a: "Estudamos o mercado, preparamos e fotografamos a casa, trazemos compradores com crédito simulado e tratamos dos documentos." },
+  { q: "Quanto recebe", a: "O valor que nos disser, fixado por escrito antes de começarmos. Sem comissão a somar." },
+  { q: "Como ganhamos", a: "Só com o que conseguirmos acima desse valor. Se vendermos exatamente pelo seu valor, ganhamos zero." },
+];
+export function MonoAbout() {
+  return (
+    <section id="o-que-fazemos" className="bg-[#F5F0EA] px-5 pb-8 pt-16 md:px-[5vw] md:pb-10 md:pt-32" style={{ fontFamily: SANS }}>
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-9 md:grid-cols-12 md:gap-10">
+        <motion.div className="md:col-span-6" {...fadeUp()}>
+          <h2 className="font-medium leading-[1.04] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 4.6vw, 76px)" }}>
+            Vendemos a sua casa. O preço é o que <span className="text-[#93664C]">quer receber.</span>
+          </h2>
+          <div className="mt-8 hidden gap-3 md:flex">
+            <button type="button" onClick={openSeller} className="btn-lux btn-lux--rose">Pedir estudo de mercado</button>
+          </div>
+        </motion.div>
+        <dl className="md:col-span-5 md:col-start-8">
+          {ABOUT.map((r, i) => (
+            <motion.div key={r.q} className={`py-5 md:py-6 ${i ? "border-t border-[#DCCFC2]" : "pt-0 md:pt-2"}`} {...fadeUp(i * 0.06)}>
+              <dt className="text-[19px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[22px]">{r.q}</dt>
+              <dd className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed text-[#4E3D33] md:text-[16px]">{r.a}</dd>
+            </motion.div>
+          ))}
+        </dl>
+        <button type="button" onClick={openSeller} className="btn-lux btn-lux--rose btn-lux--block-mobile md:hidden">Pedir estudo de mercado</button>
+      </div>
+    </section>
+  );
+}
+
+// ── Resultados: só vendas reais (lib/vendidos.js). Sem vendas registadas, a secção não aparece. ──
+export function MonoResults() {
+  if (!VENDIDOS.length) return null;
+  const eur = (n) => `${nfStat.format(n)}\u00a0€`;
+  return (
+    <section className="bg-leite md:px-[5vw] md:py-28" style={{ fontFamily: SANS }}>
+      <div className="mx-auto max-w-[1400px]">
+        <Pin
+          className="md:mt-14 md:grid md:grid-cols-3 md:gap-6"
+          head={
+            <h2 className="font-medium leading-[1] tracking-[-0.035em] text-[#221A16]" style={{ fontSize: "clamp(34px, 4.4vw, 72px)" }}>
+              O que já vendemos.
+            </h2>
+          }
+        >
+          {VENDIDOS.slice(0, 6).map((v) => (
+            <article key={`${v.zona}-${v.data}-${v.vendido}`} className="rounded-[24px] border border-[#E8DFD6] bg-white/75 p-3 pb-5">
+              {v.foto && <img {...rimg(v.foto, "(min-width: 768px) 32vw, 80vw")} alt={`${v.tipo} em ${v.zona}`} loading="lazy" className="h-[30svh] w-full rounded-[18px] object-cover md:aspect-[4/3] md:h-auto" />}
+              <h3 className="mt-4 px-2 text-[20px] font-medium text-[#221A16]">{v.tipo}, {v.zona}</h3>
+              <dl className="mt-3 space-y-2 px-2 text-[15px] text-[#4E3D33]">
+                {[["O dono pediu", eur(v.pedido)], ["Vendemos por", eur(v.vendido)], ["Demorou", `${v.dias} dias`]].map(([k, val]) => (
+                  <div key={k} className="flex justify-between gap-4"><dt>{k}</dt><dd className="font-medium tabular-nums text-[#221A16]">{val}</dd></div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </Pin>
+      </div>
+    </section>
+  );
+}
+
 export function MonoHome() {
   return (
     <div className="mono-root" style={{ fontFamily: SANS }}>
+      <MonoAbout />
       <MonoStatement />
+      <MonoResults />
       <MonoCards />
       <MonoFounders />
       <MadeGallery />
@@ -838,9 +913,9 @@ export function MonoHome() {
       <HomeVip />
       <MonoPeople />
       <MonoStats />
-      <MonoQuote />
       <MonoLinks />
       <MonoFaq />
+      <MonoQuote />
       <MonoFooter />
     </div>
   );
