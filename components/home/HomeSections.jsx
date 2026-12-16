@@ -240,11 +240,15 @@ function Panel({ s, i, total, id, label }) {
               </div>
             </div>
           ) : (
-            <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
+            <picture>
+              {/* telemóvel: fotografia ao alto, para as pessoas caberem inteiras */}
+              {s.srcM && <source media="(min-width: 768px)" srcSet={rimg(s.src).srcSet} sizes="100vw" />}
+              <img {...rimg(s.srcM || s.src)} loading="lazy" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
+            </picture>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20 md:from-black/75 md:via-black/15 md:to-black/25" />
           {/* fotografias claras: sombra mais forte atrás do texto */}
-          {s.src && <div className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent" />}
+          {s.src && <div className="absolute inset-x-0 bottom-0 h-[72%] bg-gradient-to-t from-[#1A1411] via-[#1A1411]/75 to-transparent md:h-[60%] md:via-[#1A1411]/40" />}
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-5 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
               <motion.p className="text-[11px] font-medium uppercase tracking-[0.28em] text-white/85" {...reveal(0.05, 16)}>
@@ -293,6 +297,16 @@ function Stack({ items, id, label }) {
 
 export function StackPanels() {
   return <Stack items={STEPS} id="qp" label="Etapa" />;
+}
+
+// ── Decisões tranquilas: a mesma animação, com pessoas e momentos reais ──
+const MOMENTS = [
+  { n: "01", src: "/pessoas/mulher-rir.jpg", srcM: "/pessoas/mulher-sala.jpg", alt: "Mulher a rir, em casa", pos: "58% 50%", t: "Sabe o que vai receber", d: "Antes de decidir, com os números à frente." },
+  { n: "02", src: "/pessoas/chaves-mao.jpg", alt: "Chaves de casa na mão", pos: "50% 40%", t: "As chaves no dia combinado", d: "Prazos escritos, do primeiro contacto à escritura." },
+  { n: "03", src: "/pessoas/mae-filha-cozinha.jpg", srcM: "/pessoas/casal-sofa.jpg", alt: "Pessoas a rir juntas, em casa", pos: "62% 50%", t: "Uma casa sem surpresas", d: "O estado da casa e as obras, conhecidos à partida." },
+];
+export function MomentPanels() {
+  return <Stack items={MOMENTS} id="qm" label="Decisões tranquilas ·" />;
 }
 
 // ── Três portas de entrada: a mesma animação da venda por dentro, com um botão em cada painel ──

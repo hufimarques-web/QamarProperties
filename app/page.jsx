@@ -8,14 +8,20 @@ import { img as rimg } from "@/lib/img";
 
 // capa do topo, pedida logo no início do HTML (LCP): o primeiro plano da montagem
 // (Aveiro visto do ar), horizontal no computador e vertical no telemóvel (cada ecrã pede só a sua)
-const POSTER = "/video/aveiro-topo-h.jpg";
-const POSTER_M = "/video/aveiro-topo.jpg";
+const POSTER = "/video/topo-v3-h.jpg";
+const POSTER_M = "/video/topo-v3.jpg";
 
 // vídeo de apresentação dos fundadores: aparece sozinho assim que o ficheiro existir em public/video
 function presentation() {
   const has = (f) => (fs.existsSync(path.join(process.cwd(), "public", "video", f)) ? `/video/${f}` : null);
   const src = has("apresentacao.mp4");
   return src ? { src, poster: has("apresentacao.jpg"), captions: has("apresentacao.vtt") } : null;
+}
+
+// fotografias dos fundadores: entram sozinhas assim que existirem em public/real
+function founders() {
+  const has = (f) => (fs.existsSync(path.join(process.cwd(), "public", "real", f)) ? `/real/${f}` : null);
+  return { andre: has("andre.jpg"), hugo: has("hugo.jpg") };
 }
 
 // Página inicial ao estilo Emaar (igual no computador e no telemóvel), com scroll sempre nativo:
@@ -33,7 +39,7 @@ export default function Page() {
       {/* Formulário: só o modal (abre a partir dos botões, no telemóvel e no computador) */}
       <InvestmentForm sectionClassName="hidden" />
       {/* Computador e telemóvel: a mesma página */}
-      <MonoHome video={presentation()} />
+      <MonoHome video={presentation()} photos={founders()} />
     </div>
   );
 }

@@ -10,9 +10,10 @@ import { img as rimg } from "@/lib/img";
 //   apresentacao.mp4  (obrigatório) · apresentacao.jpg (capa) · apresentacao.vtt (legendas)
 // app/page.jsx vê se existem e passa-os aqui. Sem vídeo, fica a capa com o aviso de que está a chegar.
 // Com vídeo: começa sem som quando entra no ecrã; ao tocar, recomeça do início com som.
+// As fotografias de cada um: public/real/andre.jpg e public/real/hugo.jpg (ao alto, 4:5). Até lá, o monograma.
 const PEOPLE = [
-  { name: "André Barbosa Queirós", role: "Finanças e processos", text: "Contratos, documentação, crédito e escritura." },
-  { name: "Hugo Marques", role: "Compradores e visitas", text: "Visitas acompanhadas, propostas e negociação até ao CPCV." },
+  { id: "andre", initials: "AQ", name: "André Barbosa Queirós", role: "Finanças e processos", text: "Contratos, documentação, crédito e escritura." },
+  { id: "hugo", initials: "HM", name: "Hugo Marques", role: "Compradores e visitas", text: "Visitas acompanhadas, propostas e negociação até ao CPCV." },
 ];
 
 function Player({ video }) {
@@ -68,7 +69,7 @@ function Player({ video }) {
   );
 }
 
-export function Presentation({ video }) {
+export function Presentation({ video, photos = {} }) {
   return (
     <section id="quem-somos" className="silk-dark scroll-mt-16 px-5 py-12 text-[#F5F0EA] md:px-[5vw] md:py-16" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-7 md:grid-cols-12 md:items-center md:gap-10">
@@ -96,16 +97,25 @@ export function Presentation({ video }) {
           <p className="max-w-[46ch] text-[16px] leading-relaxed text-[#DCCFC2] md:mt-6 md:text-[18px]">
             Fala sempre connosco, os fundadores. Cada venda passa pelas nossas mãos, do estudo de mercado à escritura.
           </p>
-          <dl className="mt-7 grid grid-cols-1 border-t border-[#A89482]/30 md:mt-10">
+          <ul className="mt-7 grid grid-cols-2 gap-3 md:mt-9 md:gap-5">
             {PEOPLE.map((p) => (
-              <div key={p.name} className="border-b border-[#A89482]/30 py-5">
-                <dt className="text-[21px] font-medium tracking-[-0.015em] text-white md:text-[25px]">{p.name}</dt>
-                <dd className="mt-1 text-[15px] leading-relaxed text-[#DCCFC2] md:text-[16px]">
-                  <span className="text-[#E4BA9E]">{p.role}.</span> {p.text}
-                </dd>
-              </div>
+              <li key={p.id}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--q-r)] border border-[#A89482]/25 bg-[#33271F] md:aspect-auto md:h-[min(34vh,320px)]">
+                  {photos[p.id] ? (
+                    <img {...rimg(photos[p.id], "(min-width: 768px) 24vw, 45vw")} alt={p.name} className="absolute inset-0 h-full w-full object-cover object-top" />
+                  ) : (
+                    <span aria-hidden="true" className="absolute inset-0 flex select-none items-center justify-center text-[#E4BA9E]/85" style={{ fontFamily: "var(--font-serif), Georgia, serif", fontSize: "clamp(60px, 7vw, 110px)", letterSpacing: "0.02em" }}>
+                      {p.initials}
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-4 text-[18px] font-medium leading-tight tracking-[-0.015em] text-white md:text-[23px]">{p.name}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#DCCFC2] md:text-[16px]">
+                  <span className="block text-[#E4BA9E]">{p.role}</span> {p.text}
+                </p>
+              </li>
             ))}
-          </dl>
+          </ul>
           <Link href="/equipe" className="btn-lux btn-lux--ghost-light mt-8">Conhecer a equipa</Link>
         </div>
       </div>

@@ -6,32 +6,31 @@ import { SANS } from "./sans";
 import { FILM_INTROS } from "./FilmIntros";
 import { img as rimg } from "@/lib/img";
 
-// Topo do site (telemóvel e computador), ao estilo Emaar: uma montagem de 11,6 s em loop,
-// sem som, da cidade para dentro de casa: os moliceiros no Canal Central (4K),
-// o Canal visto da ponte, uma cozinha e uma sala (cortes de ~3 s com fundido de 0,6 s).
-// Cada plano foi reamostrado a 30 fps com passos de movimento iguais (fluxo ótico), para a
-// câmara andar sempre à mesma velocidade, e tratado em cor para a paleta do site (sombras
-// mocha, altas luzes leite, saturação contida, vinheta suave).
-// Alta qualidade em todos os browsers: AV1 primeiro, HEVC para iPhone/Safari sem AV1, H.264
-// para os restantes. Telemóvel 1080x1920 (AV1 ~7,1 MB, HEVC ~6,5 MB, H.264 ~8,1 MB);
-// computador 1920x1080 (AV1 ~9,1 MB, HEVC ~8,9 MB, H.264 ~11 MB). Nunca é pedida com
-// poupança de dados ou "reduzir movimento"; até ter imagem fica a capa (o primeiro fotograma).
+// Topo do site (telemóvel e computador): uma montagem de 10,6 s, sem som, da cidade para dentro
+// de casa: os moliceiros no Canal Central (4K), o Canal visto da ponte, uma cozinha e uma sala.
+// Ciclo fechado dentro do próprio ficheiro: o último plano funde-se no primeiro, por isso o
+// `loop` do browser não se nota. Cor normal (SDR, bt709): marcado como HDR, o ecrã do iPhone e do
+// Mac mudava de brilho. Uma só imagem-chave por volta, para a nitidez não pulsar.
+// AV1 primeiro, HEVC para iPhone/Safari sem AV1, H.264 para os restantes. Telemóvel 1080x1920
+// (5,6 / 7,3 / 8,6 MB); computador 1920x1080 (6,7 / 8,9 / 10,1 MB). Só é pedido depois de a página
+// carregar, para o telemóvel mostrar logo a capa (o primeiro fotograma), e pára fora do ecrã.
+// Ao trocar o vídeo, mudar também o nome do ficheiro: fica um ano em cache (vercel.json).
 // Movimento da página: só um assentar ao abrir e parallax suave no scroll (scroll livre).
 // Vídeos do Pexels (licença gratuita): Valmir Zanellato 39611707, Maurice Supple 31384481,
 // Cá Bảo 41352461, Abdullah 10135156.
 
 const EASE = [0.16, 1, 0.3, 1];
-const POSTER_M = "/video/aveiro-topo.jpg";
-const POSTER_D = "/video/aveiro-topo-h.jpg";
+const POSTER_M = "/video/topo-v3.jpg";
+const POSTER_D = "/video/topo-v3-h.jpg";
 const VIDEO_M = [
-  { src: "/video/aveiro-topo-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
-  { src: "/video/aveiro-topo-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
-  { src: "/video/aveiro-topo.mp4", type: "video/mp4" },
+  { src: "/video/topo-v3-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/topo-v3-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
+  { src: "/video/topo-v3.mp4", type: "video/mp4" },
 ];
 const VIDEO_D = [
-  { src: "/video/aveiro-topo-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
-  { src: "/video/aveiro-topo-h-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
-  { src: "/video/aveiro-topo-h.mp4", type: "video/mp4" },
+  { src: "/video/topo-v3-h-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' },
+  { src: "/video/topo-v3-h-hevc.mp4", type: 'video/mp4; codecs="hvc1"' },
+  { src: "/video/topo-v3-h.mp4", type: "video/mp4" },
 ];
 
 export function HeroMontage({ ready = true }) {
@@ -47,20 +46,11 @@ export function HeroMontage({ ready = true }) {
   useEffect(() => {
     const saver = navigator.connection && navigator.connection.saveData;
     if (saver || reduced) return;
-    setSrc(window.matchMedia("(max-width: 767px)").matches ? VIDEO_M : VIDEO_D);
+    const start = () => setSrc(window.matchMedia("(max-width: 767px)").matches ? VIDEO_M : VIDEO_D);
+    if (document.readyState === "complete") return start();
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
   }, [reduced]);
-
-  // fim do vídeo: em vez do corte seco do `loop` (parecia piscar), o último plano funde-se na capa,
-  // que é exatamente o primeiro fotograma; o vídeo recomeça por baixo e volta sem se notar
-  const onEnded = (e) => {
-    const v = e.currentTarget;
-    setPlaying(false);
-    setTimeout(() => {
-      if (!v.isConnected) return;
-      v.currentTime = 0;
-      v.play().catch(() => {});
-    }, 750);
-  };
 
   // o vídeo dura mais de 5 s: quem quiser pode pará-lo
   const video = useRef(null);
@@ -72,6 +62,15 @@ export function HeroMontage({ ready = true }) {
     else v.pause();
     setStopped(!stopped);
   };
+
+  // fora do ecrã o vídeo pára: poupa bateria e deixa o resto da página mais fluido
+  useEffect(() => {
+    const v = video.current;
+    if (!v || stopped) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src, stopped]);
 
   const pd = rimg(POSTER_D);
 
@@ -109,11 +108,11 @@ export function HeroMontage({ ready = true }) {
               src={typeof src === "string" ? src : undefined}
               autoPlay
               muted
+              loop
               playsInline
               preload="auto"
               aria-hidden="true"
               onPlaying={() => setPlaying(true)}
-              onEnded={onEnded}
               className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
               style={{ opacity: playing ? 1 : 0 }}
             >

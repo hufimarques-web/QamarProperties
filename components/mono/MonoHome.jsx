@@ -13,7 +13,7 @@ import { CONCELHOS } from "@/lib/locais";
 import { TOOLS } from "@/lib/tools";
 import { SANS } from "./MonoHero";
 import { Presentation } from "./Presentation";
-import { Chapter, StackPanels, DoorPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
+import { Chapter, StackPanels, DoorPanels, MomentPanels, SimSection, PhrasesScene, GrowScene, HRow } from "@/components/home/HomeSections";
 import { img as rimg } from "@/lib/img";
 
 // Página inicial no computador, ao estilo do template MONO (v0):
@@ -50,134 +50,6 @@ const TILES = [
   { src: "/casas/pormenor.jpg", alt: "Pormenor de cozinha", cls: "col-span-2" },
   { src: "/casas/acabamentos.jpg", alt: "Acabamentos interiores", cls: "col-span-2" },
 ];
-
-// o que cada casa leva, além de fotografias
-const DELIVERABLES = [
-  { t: "Relatório da casa", d: "Fiscalização feita por nós: o que a casa tem, o que não tem e os problemas que pode vir a ter." },
-  { t: "Orçamentos de obra", d: "Custo real de cada reparação, pronto a apresentar se for preciso agir de imediato." },
-  { t: "Dossier completo", d: "Documentos, certidões, licenças, condomínio e pagamentos, organizados num só sítio." },
-  { t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Antes de combinarmos o seu valor." },
-  { t: "Fotografia e plantas", d: "A casa apresentada como deve ser, com as medidas certas." },
-  { t: "Compradores já qualificados", d: "Base de compradores com crédito simulado e visitas acompanhadas." },
-];
-
-export function MonoGallery() {
-  return (
-    <section className="relative z-10 bg-[#F5F0EA] pb-20 md:pb-32">
-      {/* telemóvel: o título fica e os pontos passam para o lado com o scroll; computador: grelha */}
-      <HRow
-        name="--deliv"
-        n={DELIVERABLES.length}
-        mobileOnly
-        style={{ "--k": "38svh" }}
-        head={
-          <div className="mx-auto w-full max-w-[1400px] px-4 pb-6 pt-6 md:px-[5vw] md:pb-0 md:pt-32">
-            <div className="grid grid-cols-1 items-end gap-5 md:grid-cols-12 md:gap-10">
-              <div className="md:col-span-6">
-                <Eyebrow>Valorizar</Eyebrow>
-                <h2 className="q3d-title mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
-                  Mais do que
-                  <br />
-                  fotografias.
-                </h2>
-              </div>
-              <div className="md:col-span-5 md:col-start-8">
-                <p className="q-hrow-lead text-[15px] leading-relaxed text-neutral-600 md:text-[17px]">
-                  Para além da fotografia e das plantas, cada casa leva o relatório do seu estado e os orçamentos de obra. O comprador
-                  decide com toda a informação, e a venda avança com mais segurança e rapidez. Tudo por nossa conta.
-                </p>
-                <Link href="/oportunidade" className="mt-6 inline-flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.22em] text-[#221A16] md:mt-8">
-                  <span className="block h-px w-10 bg-[#221A16]" />
-                  Ver o dossier da casa
-                </Link>
-              </div>
-            </div>
-          </div>
-        }
-      >
-        {DELIVERABLES.map((d, i) => (
-          <div
-            key={d.t}
-            className="q-hrow-item flex min-h-[180px] flex-col rounded-[var(--q-r)] border border-neutral-300/70 bg-white p-6 md:rounded-none md:min-h-0 md:flex-row md:gap-4 md:border-0 md:border-b md:border-neutral-200 md:bg-transparent md:px-0 md:py-6 md:pr-8"
-          >
-            <span className="text-[12px] font-medium tabular-nums text-neutral-600 md:mt-[3px]">{String(i + 1).padStart(2, "0")}</span>
-            <div className="mt-4 md:mt-0">
-              <p className="text-[19px] font-medium tracking-[-0.01em] text-[#221A16] md:text-[17px]">{d.t}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-neutral-600 md:mt-1.5 md:text-[14px]">{d.d}</p>
-            </div>
-          </div>
-        ))}
-      </HRow>
-
-      <div className="mx-auto max-w-[1400px] px-4 md:px-[5vw]">
-        <div className="mt-10 grid auto-rows-[150px] grid-cols-2 gap-3 md:mt-16 md:auto-rows-[clamp(200px,19vw,290px)] md:grid-cols-4 md:gap-4">
-          {TILES.map((t, i) => (
-            <figure key={t.src} className={`q3d-rise group relative overflow-hidden rounded-[2px] bg-[#E8DFD6] ${t.cls}`}>
-              <img
-                {...rimg(t.src)}
-                alt={t.alt}
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
-              />
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const MOMENTS = [
-  { src: "/pessoas/mulher-rir.jpg", alt: "Mulher a rir à mesa, em casa", t: "Sabe o que vai receber.", d: "Antes de decidir, com os números à frente." },
-  { src: "/pessoas/chaves-mao.jpg", alt: "Chaves de casa na mão", t: "As chaves no dia combinado.", d: "Prazos escritos, do primeiro contacto à escritura." },
-  { src: "/pessoas/mae-filha-cozinha.jpg", alt: "Mãe e filha a cozinhar juntas", t: "Uma casa sem surpresas.", d: "O estado da casa e as obras, conhecidos à partida." },
-];
-
-export function MonoPeople() {
-  // três cartões que abrem em leque 3D ao chegar (os de fora rodam para dentro), o do meio mais abaixo
-  return (
-    <section className="bg-leite md:px-[5vw] md:py-20" style={{ fontFamily: SANS }}>
-      <div className="mx-auto w-full max-w-[1400px]">
-        <Pin
-          className="q3d-fan md:mt-12 md:grid md:grid-cols-3 md:gap-8 lg:gap-10"
-          head={
-            <div className="q3d-lift flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
-          <div>
-            <Eyebrow>Para quem vende e para quem compra</Eyebrow>
-            <h2 className="mt-4 font-medium leading-[1] tracking-[-0.035em]" style={{ fontSize: "clamp(36px, 4.4vw, 72px)", color: INK }}>
-              Decisões tranquilas.
-            </h2>
-          </div>
-          <p className="max-w-md text-[15px] leading-relaxed text-neutral-600 md:text-[16px]">
-            Vender ou comprar casa é uma das decisões mais importantes de uma família. Tratamos dela com tempo, rigor e tudo por escrito.
-          </p>
-        </div>
-          }
-        >
-          {MOMENTS.map((m, i) => (
-            <figure key={m.src} className="max-md:flex max-md:flex-col">
-              <div className="q-round-lg bg-[#E8DFD6] max-md:min-h-0 max-md:flex-1 shadow-[0_30px_70px_-40px_rgba(34,26,22,0.5)]">
-                <img
-                  {...rimg(m.src, "(min-width: 768px) 32vw, 92vw")}
-                  alt={m.alt}
-                  loading="lazy"
-                  className="q3d-media-img h-full w-full object-cover md:aspect-[4/5] md:h-auto"
-                />
-              </div>
-              <figcaption className="mt-5 flex gap-4">
-                <span className="pt-1 text-[12px] tabular-nums text-[#855A42]">{String(i + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className="block text-[19px] font-medium tracking-[-0.015em] text-[#221A16] md:text-[21px]">{m.t}</span>
-                  <span className="mt-1 block text-[14px] leading-relaxed text-neutral-600">{m.d}</span>
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </Pin>
-      </div>
-    </section>
-  );
-}
 
 // ── 7. Frase grande sobre imagem ──
 // Escreve o texto letra a letra quando entra no ecrã, com um cursor a piscar.
@@ -624,14 +496,15 @@ export function MonoResults() {
   );
 }
 
-export function MonoHome({ video = null }) {
+export function MonoHome({ video = null, photos = {} }) {
   return (
     <main id="conteudo" className="mono-root" style={{ fontFamily: SANS }}>
       <MonoAbout />
-      <Presentation video={video} />
+      <Presentation video={video} photos={photos} />
       <MonoStatement />
       <MonoResults />
-            <MadeGallery />
+      <MomentPanels />
+      <MadeGallery />
       <Chapter
         id="processo"
         kicker="Por dentro da venda"
@@ -642,7 +515,6 @@ export function MonoHome({ video = null }) {
       <SimSection />
       <GrowScene />
       <HomeVip />
-      <MonoPeople />
       <DoorPanels />
       <MonoLinks />
       <MonoFaq />
