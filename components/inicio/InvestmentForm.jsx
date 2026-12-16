@@ -22,7 +22,7 @@ const VARIANTS = {
     ctaButton: "Pedir estudo de mercado",
     eyebrow: "Para quem vende",
     modalTitle: "Peça o estudo de mercado",
-    modalText: "Diga-nos como o contactar. Mostramos-lhe o valor a que casas como a sua se vendem de facto, antes de nos dizer o seu valor.",
+    modalText: "Diga-nos como o contactar. Mostramos-lhe o valor a que casas como a sua se vendem de facto, antes de combinarmos o seu valor.",
     panelTitle: <>Venda com <br/> <span className="italic" style={{ color: "#4E3D33CC" }}>valor líquido</span></>,
     bullets: [
       "Estudo de mercado com vendas reais, não com anúncios.",

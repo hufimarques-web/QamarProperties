@@ -56,7 +56,7 @@ const DELIVERABLES = [
   { t: "Relatório da casa", d: "Fiscalização feita por nós: o que a casa tem, o que não tem e os problemas que pode vir a ter." },
   { t: "Orçamentos de obra", d: "Custo real de cada reparação, pronto a apresentar se for preciso agir de imediato." },
   { t: "Dossier completo", d: "Documentos, certidões, licenças, condomínio e pagamentos, organizados num só sítio." },
-  { t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Antes de nos dizer o seu valor." },
+  { t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Antes de combinarmos o seu valor." },
   { t: "Fotografia e plantas", d: "A casa apresentada como deve ser, com as medidas certas." },
   { t: "Compradores já qualificados", d: "Base de compradores com crédito simulado e visitas acompanhadas." },
 ];

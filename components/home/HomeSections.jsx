@@ -209,7 +209,7 @@ export function Chapter({ kicker, title, text, id }) {
 
 // ── Painéis empilhados (sticky nativo): cada etapa ocupa um ecrã e a seguinte desliza por cima ──
 const STEPS = [
-  { art: ArtEstudo, n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de nos dizer o seu valor." },
+  { art: ArtEstudo, n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de combinarmos o valor." },
   { art: ArtRelatorio, n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
   { art: ArtDossier, n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
   { art: ArtPropostas, n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
@@ -232,7 +232,7 @@ function Panel({ s, i, total, id, label }) {
           {s.art ? (
             <div className="q3d-depth absolute inset-0" style={{ background: "radial-gradient(75% 75% at 50% 40%, #5A473C 0%, #33271F 55%, #1A1411 100%)" }}>
               {/* telemóvel: o desenho enche o ecrã; computador: aparece inteiro, sem cortar em cima */}
-              <div className="absolute inset-0 md:hidden">
+              <div className="q-art-short absolute inset-0 md:hidden">
                 <s.art fit="slice" />
               </div>
               <div className="absolute inset-0 hidden md:block">
