@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { img as rimg } from "@/lib/img";
+import { ArtDossier, ArtPropostas, ArtEscritura } from "./StepArt";
 import { CompactSim, openSeller } from "@/components/mono/Conversion";
 
 // Página inicial ao estilo Emaar: scroll sempre nativo, sem nada preso ao scroll em JavaScript.
@@ -213,9 +214,9 @@ export function Chapter({ kicker, title, text, id }) {
 const STEPS = [
   { src: "/real/etapa-estudo.jpg", alt: "Consultora a mostrar um relatório com gráficos de vendas da zona", pos: "30% 50%", n: "01", t: "Estudo de mercado", d: "Vendas reais da zona, não anúncios. Recebe-o antes de nos dizer o seu valor." },
   { src: "/real/etapa-inspecao.jpg", alt: "Técnico de capacete a inspecionar o teto e as paredes de uma casa", pos: "50% 40%", n: "02", t: "Relatório da casa", d: "Fiscalização feita por nós: o que está bem, o que não está e o que pode vir a dar problemas." },
-  { src: "/real/feito-dossier.jpg", alt: "Pasta de documentos da casa com óculos e caneta sobre a secretária", pos: "40% 50%", n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
-  { src: "/real/etapa-visita.jpg", alt: "Casal a visitar uma casa acompanhado pela consultora", pos: "6% 50%", n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
-  { src: "/real/etapa-chaves.jpg", alt: "Casal a receber as chaves da casa no dia da escritura", pos: "44% 40%", n: "05", t: "Escritura", d: "Recebe o valor que nos disse. Acompanhamos 3 meses a partir da escritura." },
+  { art: ArtDossier, n: "03", t: "Orçamentos e dossier", d: "Orçamento de cada obra, documentos, certidões e pagamentos. Tudo num só dossier." },
+  { art: ArtPropostas, n: "04", t: "Janela de propostas", d: "Compradores com crédito simulado. Com vários interessados, propostas com data limite." },
+  { art: ArtEscritura, n: "05", t: "Escritura", d: "Recebe o valor que nos disse. Acompanhamos 3 meses a partir da escritura." },
 ];
 
 function Panel({ s, i, total }) {
@@ -231,7 +232,19 @@ function Panel({ s, i, total }) {
       <div className="absolute inset-0" style={next ? { animationTimeline: next } : undefined} {...(next ? { className: "q3d-panel-out absolute inset-0" } : {})}>
         {/* sobe inclinado e endireita-se ao entrar */}
         <div className={`absolute inset-0 ${i > 0 ? "q3d-panel-in" : ""}`} style={i > 0 ? { animationTimeline: own } : undefined}>
-          <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
+          {s.art ? (
+            <div className="q3d-depth absolute inset-0" style={{ background: "radial-gradient(75% 75% at 50% 40%, #5A473C 0%, #33271F 55%, #1A1411 100%)" }}>
+              {/* telemóvel: o desenho enche o ecrã; computador: aparece inteiro, sem cortar em cima */}
+              <div className="absolute inset-0 md:hidden">
+                <s.art fit="slice" />
+              </div>
+              <div className="absolute inset-0 hidden md:block">
+                <s.art fit="meet" />
+              </div>
+            </div>
+          ) : (
+            <img {...rimg(s.src)} loading="eager" fetchPriority="low" alt={s.alt} className="q3d-depth absolute inset-0 h-full w-full object-cover md:!object-center" style={s.pos ? { objectPosition: s.pos } : undefined} />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/20 md:from-black/75 md:via-black/15 md:to-black/25" />
           <div className="absolute inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] px-4 text-white md:bottom-16 md:px-[5vw]">
             <div className="mx-auto max-w-[1400px]" style={{ perspective: 900 }}>
@@ -320,7 +333,7 @@ export function GrowScene() {
             </div>
           </div>
           <Kicker light>Transparência</Kicker>
-          <h2 className="mt-4 max-w-3xl font-normal tracking-[-0.02em]" style={{ fontSize: "clamp(38px, 4.6vw, 80px)", lineHeight: 1.02 }}>
+          <h2 className="mt-4 max-w-3xl font-normal tracking-[-0.02em]" style={{ fontSize: "clamp(29px, 4.6vw, 80px)", lineHeight: 1.04 }}>
             Mostramos os defeitos antes da visita.
           </h2>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80 md:text-[17px]">

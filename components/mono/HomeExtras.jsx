@@ -3,7 +3,7 @@
 import { Rail } from "./Rail";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { SANS } from "./heroes/sans";
 import { img as rimg } from "@/lib/img";
 
@@ -159,16 +159,85 @@ function MadeRow({ m, i, active, onActive }) {
   );
 }
 
+// ── Telemóvel: a secção fica presa ao ecrã e o scroll para baixo puxa os cartões para o lado ──
+function MadeCardM({ m, i, n, progress }) {
+  const c = n > 1 ? i / (n - 1) : 0;
+  const w = 1 / Math.max(n - 1, 1);
+  const rotateY = useTransform(progress, [c - w, c, c + w], [-16, 0, 16]);
+  const scale = useTransform(progress, [c - w, c, c + w], [0.9, 1, 0.9]);
+  const opacity = useTransform(progress, [c - w * 1.4, c, c + w * 1.4], [0.45, 1, 0.45]);
+  return (
+    <motion.li
+      className="w-[78vw] shrink-0 rounded-[24px] border border-[#E8DFD6] bg-white/75 p-3 pb-5 shadow-[0_24px_60px_-44px_rgba(34,26,22,0.5)]"
+      style={{ rotateY, scale, opacity, transformPerspective: 1000 }}
+    >
+      <div className="aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E8DFD6]">
+        <img {...rimg(m.src, "80vw")} alt={m.alt} loading="lazy" className="h-full w-full object-cover" />
+      </div>
+      <div className="mt-4 flex items-baseline gap-3 px-2">
+        <span className="text-[13px] tabular-nums text-[#93664C]">{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <h3 className="font-medium leading-[1.05] tracking-[-0.03em] text-[#221A16]" style={{ fontSize: 24 }}>
+            {m.t}
+          </h3>
+          <p className="mt-2 text-[14px] leading-relaxed text-neutral-600">{m.d}</p>
+        </div>
+      </div>
+    </motion.li>
+  );
+}
+
+function MadeMobile() {
+  const ref = useRef(null);
+  const track = useRef(null);
+  const [dist, setDist] = useState(0);
+  useEffect(() => {
+    const measure = () => {
+      if (track.current) setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -dist]);
+  const bar = useTransform(scrollYProgress, [0.04, 0.96], [0.2, 1]);
+  return (
+    // a altura extra é a distância que os cartões andam para o lado (1 px de scroll = 1 px de lado)
+    <div ref={ref} className="relative md:hidden" style={{ height: `calc(100svh + ${dist}px)` }}>
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-6 pt-20">
+        <div className="px-5 text-right">
+          <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
+          <h2 className="mt-3 font-medium leading-[1] tracking-[-0.04em]" style={{ fontSize: 33, color: INK }}>
+            Mostramos a casa
+            <br />
+            <span className="text-neutral-400">como pode ficar.</span>
+          </h2>
+        </div>
+        <motion.ol ref={track} className="mt-7 flex w-max gap-4 px-5" style={{ x }}>
+          {MADE.map((m, i) => (
+            <MadeCardM key={m.t} m={m} i={i} n={MADE.length} progress={scrollYProgress} />
+          ))}
+        </motion.ol>
+        <div aria-hidden="true" className="relative mx-auto mt-6 h-[3px] w-[88px] overflow-hidden rounded-full bg-[#221A16]/10">
+          <motion.span className="absolute inset-0 origin-left rounded-full bg-[#221A16]" style={{ scaleX: bar }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function MonoGallery() {
   const [active, setActive] = useState(0);
   const onActive = React.useCallback((i) => setActive(i), []);
   return (
-    <section className="bg-leite px-5 py-16 md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
-      <div className="mx-auto max-w-[1400px]">
+    <section className="bg-leite md:px-[5vw] md:py-32" style={{ fontFamily: SANS }}>
+      <MadeMobile />
+      <div className="mx-auto hidden max-w-[1400px] md:block">
         <motion.div className="grid grid-cols-1 items-end gap-6 text-right md:grid-cols-12 md:gap-10" {...fadeUp()}>
           <div className="md:col-span-7 md:col-start-6 md:row-start-1">
             <Eyebrow>Valorizar · Tudo por nossa conta</Eyebrow>
-            <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(44px, 6vw, 104px)", color: INK }}>
+            <h2 className="mt-5 font-medium leading-[0.98] tracking-[-0.04em]" style={{ fontSize: "clamp(33px, 6vw, 104px)", color: INK }}>
               Mostramos a casa
               <br />
               <span className="text-neutral-400">como pode ficar.</span>

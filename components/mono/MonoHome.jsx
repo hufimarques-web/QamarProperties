@@ -823,6 +823,8 @@ export function MonoHome() {
   return (
     <div className="mono-root" style={{ fontFamily: SANS }}>
       <MonoStatement />
+      <MonoCards />
+      <MonoFounders />
       <MadeGallery />
       <Chapter
         id="processo"
@@ -833,8 +835,6 @@ export function MonoHome() {
       <StackPanels />
       <SimSection />
       <GrowScene />
-      <MonoCards />
-      <MonoFounders />
       <HomeVip />
       <MonoPeople />
       <MonoStats />

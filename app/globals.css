@@ -860,3 +860,12 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .q-rail > *, .q-rail-bar > span { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
+
+/* títulos: linhas equilibradas (o que cabe em 2 linhas não fica em 3 com uma palavra sozinha) */
+h1, h2, h3 { text-wrap: balance; }
+
+/* ilustrações das etapas: flutuação muito suave */
+@keyframes qArtFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.q-art-float { animation: qArtFloat 6s ease-in-out infinite; transform-box: fill-box; }
+.q-art-float--slow { animation-duration: 8s; animation-delay: -2s; }
+@media (prefers-reduced-motion: reduce) { .q-art-float { animation: none; } }
