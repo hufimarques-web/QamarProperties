@@ -208,7 +208,7 @@ export function MonoGallery() {
                   key={m.src}
                   {...rimg(m.src, "(min-width: 768px) 50vw, 100vw")}
                   alt={m.alt}
-                  loading={i ? "lazy" : "eager"}
+                  loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover"
                   initial={false}
                   animate={{

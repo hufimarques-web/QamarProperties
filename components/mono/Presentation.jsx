@@ -16,15 +16,38 @@ const PEOPLE = [
   { id: "hugo", initials: "HM", name: "Hugo Marques", role: "Compradores e visitas", text: "Visitas acompanhadas, propostas e negociação até ao CPCV." },
 ];
 
+// Capa leve (o otimizador de imagens escolhe AVIF/WebP no tamanho certo).
+const posterUrl = (p) => (p ? `/_next/image?url=${encodeURIComponent(p)}&w=828&q=80` : undefined);
+
 function Player({ video }) {
   const ref = useRef(null);
+  const [near, setNear] = useState(false); // só pede o vídeo e a capa quando a secção se aproxima
   const [sound, setSound] = useState(false);
 
+  // 1) a um ecrã de distância: liga a capa e o ficheiro (o vídeo é o original, sem perda de qualidade)
   useEffect(() => {
     const v = ref.current;
-    if (!v || sound) return;
+    if (!v || near) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "100% 0px" });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [near]);
+
+  // 2) toca sozinho (sem som, como os browsers exigem) só quando a secção está no ecrã; pára ao sair
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !near || sound) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [near, sound]);
+
+  // com som: ao sair do ecrã também pára
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !sound) return;
+    const io = new IntersectionObserver(([e]) => !e.isIntersecting && v.pause(), { threshold: 0.15 });
     io.observe(v);
     return () => io.disconnect();
   }, [sound]);
@@ -42,13 +65,13 @@ function Player({ video }) {
     <>
       <video
         ref={ref}
-        src={video.src}
-        poster={video.poster || undefined}
+        src={near ? video.src : undefined}
+        poster={near ? posterUrl(video.poster) : undefined}
         muted={!sound}
         loop={!sound}
         controls={sound}
         playsInline
-        preload="metadata"
+        preload={near ? "auto" : "none"}
         aria-label="Vídeo de apresentação da Qamar"
         className="absolute inset-0 h-full w-full object-cover"
       >

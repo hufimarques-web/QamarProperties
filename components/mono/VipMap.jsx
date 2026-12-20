@@ -188,8 +188,10 @@ export function VipMap() {
         {all.slice(0, 8).map((c, i) => (
           <motion.img
             key={c.id}
-            src={c.foto}
+            src={/\.(jpe?g|webp)$/i.test(c.foto || "") ? `/_next/image?url=${encodeURIComponent(c.foto)}&w=256&q=60` : c.foto}
             alt=""
+            loading="lazy"
+            decoding="async"
             animate={{ y: [0, i % 2 ? 14 : -14, 0] }}
             transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
             className="absolute rounded-full object-cover blur-[14px]"

@@ -175,7 +175,8 @@ export function Navbar14() {
           <Link href="/" className="flex shrink-0 items-center overflow-visible">
             <img
               data-nav-logo
-              {...rimg(isHomepage ? "/logo/qamar-logo-light.webp" : "/logo/qamar-logo-dark.webp")}
+              src={isHomepage ? "/logo/qamar-logo-light.webp" : "/logo/qamar-logo-dark.webp"}
+              decoding="async"
               alt="Qamar Properties"
               width={912}
               height={144}
