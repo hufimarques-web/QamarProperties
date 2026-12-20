@@ -15,12 +15,7 @@ export const SANS = "var(--font-sans), system-ui, -apple-system, sans-serif";
 const SERIF = "var(--font-serif), Georgia, serif";
 const EASE = [0.16, 1, 0.3, 1];
 
-export const reveal = (delay = 0, y = 24) => ({
-  initial: { opacity: 0, y },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.35 },
-  transition: { duration: 1, ease: EASE, delay },
-});
+export const reveal = (delay = 0) => ({ "data-rv": delay > 0.2 ? "2" : delay > 0 ? "1" : "" });
 
 export function Kicker({ children, light, className = "" }) {
   return (
@@ -188,11 +183,7 @@ export function Chapter({ kicker, title, text, id }) {
         <div style={{ perspective: 900 }}>
           <motion.h2
             className="mt-6 max-w-3xl font-normal leading-[1.05] tracking-[-0.02em]"
-            style={{ fontSize: "clamp(34px, 4.4vw, 68px)", transformOrigin: "50% 100%" }}
-            initial={{ opacity: 0, rotateX: -70, y: 30 }}
-            whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 1.3, ease: EASE, delay: 0.08 }}
+            style={{ fontSize: "clamp(34px, 4.4vw, 68px)", transformOrigin: "50% 100%" }} data-rv=""
           >
             {title}
           </motion.h2>
@@ -259,11 +250,7 @@ function Panel({ s, i, total, id, label }) {
               </motion.p>
               <motion.h3
                 className={`mt-3 text-balance font-normal leading-[1.02] tracking-[-0.02em]`}
-                style={{ fontSize: "clamp(40px, 5.6vw, 96px)", transformOrigin: "50% 100%" }}
-                initial={{ opacity: 0, rotateX: -60, y: 24 }}
-                whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 1.2, ease: EASE, delay: 0.1 }}
+                style={{ fontSize: "clamp(40px, 5.6vw, 96px)", transformOrigin: "50% 100%" }} data-rv=""
               >
                 {s.t}
               </motion.h3>

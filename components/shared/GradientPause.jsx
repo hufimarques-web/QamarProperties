@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-// Os gradientes mexem-se sempre (globals.css). Fora do ecrã ficam em pausa, para poupar bateria.
+// 1. Os gradientes mexem-se sempre (globals.css); fora do ecrã ficam em pausa, para poupar bateria.
+// 2. Imagens: pedidas quando estão a dois ecrãs de distância, para já estarem prontas ao chegar.
 export function GradientPause() {
   const path = usePathname();
   useEffect(() => {
@@ -12,7 +13,25 @@ export function GradientPause() {
       { rootMargin: "150px 0px" }
     );
     document.querySelectorAll(".q-paper, .silk-dark, .q-glow").forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const warm = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.loading = "eager";
+          warm.unobserve(e.target);
+        }),
+      { rootMargin: "200% 0px" }
+    );
+    const watch = () => document.querySelectorAll('img[loading="lazy"]').forEach((im) => warm.observe(im));
+    watch();
+    // imagens que aparecem depois (cartões, separadores)
+    const mo = new MutationObserver(watch);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      warm.disconnect();
+      mo.disconnect();
+    };
   }, [path]);
   return null;
 }

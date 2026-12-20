@@ -351,13 +351,13 @@ figcaption {
   .q3d-rise {
     animation: q3dRise linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 32%;
+    animation-range: entry 0% cover 14%;
     transform-origin: 50% 100%;
   }
   .q3d-rise-soft {
     animation: q3dRiseSoft linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% cover 12%;
     transform-origin: 50% 100%;
   }
   /* topo: ao sair, a casa inclina e afasta-se, a palavra recua */
@@ -388,11 +388,11 @@ figcaption {
 }
 
 @keyframes q3dRise {
-  from { opacity: 0; transform: perspective(1200px) translate3d(0, 90px, -60px) rotateX(24deg) scale(0.94); }
+  from { opacity: 0.2; transform: perspective(1200px) translate3d(0, 90px, -60px) rotateX(24deg) scale(0.94); }
   to { opacity: 1; transform: none; }
 }
 @keyframes q3dRiseSoft {
-  from { opacity: 0; transform: perspective(1400px) translate3d(0, 50px, 0) rotateX(12deg); }
+  from { opacity: 0.2; transform: perspective(1400px) translate3d(0, 50px, 0) rotateX(12deg); }
   to { opacity: 1; transform: none; }
 }
 @keyframes q3dHeroHouse {
@@ -548,7 +548,7 @@ figcaption {
   .q3d-title {
     animation: q3dTitle linear both;
     animation-timeline: view();
-    animation-range: entry 5% cover 28%;
+    animation-range: entry 0% cover 10%;
     transform-origin: 50% 100%;
   }
   /* imagens das etapas no computador: profundidade enquanto atravessam o ecrã */
@@ -559,7 +559,7 @@ figcaption {
   }
 }
 @keyframes q3dTitle {
-  from { opacity: 0; transform: perspective(900px) translate3d(0, 34px, 0) rotateX(-58deg); }
+  from { opacity: 0.2; transform: perspective(900px) translate3d(0, 34px, 0) rotateX(-58deg); }
   to { opacity: 1; transform: none; }
 }
 @keyframes q3dDepth {
@@ -700,7 +700,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   .q3d-media {
     animation: q3dMedia linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 42%;
+    animation-range: entry 0% cover 18%;
     transform-origin: 50% 100%;
     will-change: transform;
   }
@@ -712,22 +712,22 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   .q3d-lift {
     animation: q3dLift linear both;
     animation-timeline: view();
-    animation-range: entry 10% cover 30%;
+    animation-range: entry 0% cover 10%;
   }
   .q3d-fan > * {
     animation: q3dFanMid linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 40%;
+    animation-range: entry 0% cover 16%;
     transform-origin: 50% 100%;
   }
   @media (min-width: 768px) {
     .q3d-fan > :nth-child(3n + 1) { animation-name: q3dFanLeft; transform-origin: 100% 100%; }
     .q3d-fan > :nth-child(3n + 3) { animation-name: q3dFanRight; transform-origin: 0% 100%; }
-    .q3d-fan > :nth-child(3n + 2) { animation-range: entry 10% cover 46%; }
+    .q3d-fan > :nth-child(3n + 2) { animation-range: entry 4% cover 20%; }
   }
 }
 @keyframes q3dMedia {
-  from { transform: perspective(1600px) translate3d(0, 80px, -40px) rotateX(16deg) scale(0.9); opacity: 0.35; border-radius: calc(var(--q-r-lg) * 2); }
+  from { transform: perspective(1600px) translate3d(0, 80px, -40px) rotateX(16deg) scale(0.9); opacity: 0.5; border-radius: calc(var(--q-r-lg) * 2); }
   to { transform: none; opacity: 1; }
 }
 @keyframes q3dMediaImg {
@@ -735,19 +735,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   to { transform: scale(1.04) translateY(3%); }
 }
 @keyframes q3dLift {
-  from { opacity: 0; transform: translate3d(0, 36px, 0); filter: blur(6px); }
+  from { opacity: 0.2; transform: translate3d(0, 24px, 0); }
   to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes q3dFanMid {
-  from { opacity: 0; transform: perspective(1400px) translate3d(0, 110px, -120px) rotateX(18deg); }
+  from { opacity: 0.2; transform: perspective(1400px) translate3d(0, 110px, -120px) rotateX(18deg); }
   to { opacity: 1; transform: none; }
 }
 @keyframes q3dFanLeft {
-  from { opacity: 0; transform: perspective(1400px) translate3d(-8%, 80px, -160px) rotateY(22deg) rotateX(8deg); }
+  from { opacity: 0.2; transform: perspective(1400px) translate3d(-8%, 80px, -160px) rotateY(22deg) rotateX(8deg); }
   to { opacity: 1; transform: none; }
 }
 @keyframes q3dFanRight {
-  from { opacity: 0; transform: perspective(1400px) translate3d(8%, 80px, -160px) rotateY(-22deg) rotateX(8deg); }
+  from { opacity: 0.2; transform: perspective(1400px) translate3d(8%, 80px, -160px) rotateY(-22deg) rotateX(8deg); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -765,15 +765,15 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   @media (max-width: 767px) {
     .q3d-fan > :nth-child(odd) { animation-name: q3dFanLeftM; transform-origin: 100% 100%; }
     .q3d-fan > :nth-child(even) { animation-name: q3dFanRightM; transform-origin: 0% 100%; }
-    .q3d-fan > * { animation-range: entry 0% cover 34%; }
+    .q3d-fan > * { animation-range: entry 0% cover 14%; }
   }
 }
 @keyframes q3dFanLeftM {
-  from { opacity: 0; transform: perspective(900px) translate3d(-10%, 60px, -90px) rotateY(16deg) rotateX(10deg); }
+  from { opacity: 0.2; transform: perspective(900px) translate3d(-10%, 60px, -90px) rotateY(16deg) rotateX(10deg); }
   to { opacity: 1; transform: none; }
 }
 @keyframes q3dFanRightM {
-  from { opacity: 0; transform: perspective(900px) translate3d(10%, 60px, -90px) rotateY(-16deg) rotateX(10deg); }
+  from { opacity: 0.2; transform: perspective(900px) translate3d(10%, 60px, -90px) rotateY(-16deg) rotateX(10deg); }
   to { opacity: 1; transform: none; }
 }
 
@@ -914,3 +914,13 @@ button, a { touch-action: manipulation; }
 }
 .q-paper.q-sheet { box-shadow: 0 -22px 50px -26px rgba(34, 26, 22, 0.38), inset 0 1px 0 #fff; }
 @media (min-width: 768px) { .q-sheet { --lap: 44px; } }
+
+/* ── Entradas de texto e blocos: feitas pelo browser, sem esperar pelo JavaScript ──
+   Começam quase visíveis e acabam pouco depois de entrarem no ecrã. Sem suporte: ficam paradas e visíveis. */
+@supports (animation-timeline: view()) {
+  [data-rv] { animation: qRv linear both; animation-timeline: view(); animation-range: entry 0% cover 9%; }
+  [data-rv="1"] { animation-range: entry 4% cover 12%; }
+  [data-rv="2"] { animation-range: entry 8% cover 15%; }
+}
+@keyframes qRv { from { opacity: 0.15; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-rv] { animation: none !important; } }

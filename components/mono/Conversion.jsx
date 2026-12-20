@@ -50,22 +50,14 @@ export function AskBand({ eyebrow, title, text, className = "" }) {
     <section className={`q-paper q-sheet px-4 py-16 md:px-[5vw] md:py-24 ${className}`} style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12">
         <motion.div
-          className="md:col-span-6"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.8, ease: EASE }}
+          className="md:col-span-6" data-rv=""
         >
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">{eyebrow}</p>
           <h2 className="mt-4 text-[34px] font-medium leading-[1.02] tracking-[-0.035em] text-[#221A16] md:text-[clamp(40px,4vw,64px)]">{title}</h2>
           <p className="mt-4 max-w-md text-[16px] leading-relaxed text-neutral-600">{text}</p>
         </motion.div>
         <motion.div
-          className="border border-neutral-200 bg-white p-5 md:col-span-5 md:col-start-8 md:p-8"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
+          className="border border-neutral-200 bg-white p-5 md:col-span-5 md:col-start-8 md:p-8" data-rv=""
         >
           <FirstStep />
         </motion.div>

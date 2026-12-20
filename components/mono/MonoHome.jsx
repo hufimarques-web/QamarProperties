@@ -25,12 +25,7 @@ const INK = "#221A16";
 const openSeller = () => window.dispatchEvent(new Event("open-investment-form"));
 const openSim = () => window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }));
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.9, ease: EASE, delay },
-});
+const fadeUp = (delay = 0) => ({ "data-rv": delay > 0.2 ? "2" : delay > 0 ? "1" : "" });
 
 function Eyebrow({ children, light }) {
   return (
@@ -106,7 +101,7 @@ export function MonoPeople() {
 // ── 7. Frase grande sobre imagem ──
 // Escreve o texto letra a letra quando entra no ecrã, com um cursor a piscar.
 // O resto do texto fica invisível no lugar, para a página não saltar enquanto escreve.
-function Typewriter({ text, speed = 24, onDone, className = "", style }) {
+function Typewriter({ text, speed = 14, onDone, className = "", style }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const [n, setN] = useState(0);
@@ -118,7 +113,7 @@ function Typewriter({ text, speed = 24, onDone, className = "", style }) {
       return;
     }
     let raf;
-    const start = performance.now() + 250;
+    const start = performance.now() + 80;
     const tick = (now) => {
       const k = Math.max(0, Math.min(text.length, Math.floor((now - start) / speed)));
       setN(k);

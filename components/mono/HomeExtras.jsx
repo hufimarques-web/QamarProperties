@@ -18,12 +18,7 @@ const INK = "#221A16";
 const openSeller = () => window.dispatchEvent(new Event("open-investment-form"));
 const openSim = () => window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }));
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.9, ease: EASE, delay },
-});
+const fadeUp = (delay = 0) => ({ "data-rv": delay > 0.2 ? "2" : delay > 0 ? "1" : "" });
 
 function Eyebrow({ children, light }) {
   return (
@@ -122,11 +117,7 @@ function MadeRow({ m, i, active, onActive }) {
         />
       </div>
       <motion.div
-        className="flex items-baseline gap-4 px-2 md:gap-10 md:px-0"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
+        className="flex items-baseline gap-4 px-2 md:gap-10 md:px-0" data-rv=""
       >
         <span className={`w-7 shrink-0 text-[13px] md:w-10 tabular-nums transition-colors duration-500 md:text-[14px] ${on ? "text-[#221A16]" : "text-neutral-400"}`}>
           {String(i + 1).padStart(2, "0")}
@@ -261,11 +252,7 @@ export function HomeVip() {
     <section className="q-paper q-sheet px-5 pb-20 pt-14 md:px-[5vw] md:pb-32 md:pt-24" style={{ fontFamily: SANS }}>
       <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-12 md:gap-16">
         <motion.div
-          className="md:col-span-6"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 1.1, ease: E }}
+          className="md:col-span-6" data-rv=""
         >
           <div className="q3d-media q-round-lg aspect-[4/3] overflow-hidden">
             <motion.img
@@ -281,11 +268,7 @@ export function HomeVip() {
           </div>
         </motion.div>
         <motion.div
-          className="md:col-span-5 md:col-start-8"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 1, ease: E, delay: 0.15 }}
+          className="md:col-span-5 md:col-start-8" data-rv=""
         >
           <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-600">
             <span className="h-px w-8 bg-neutral-400" />

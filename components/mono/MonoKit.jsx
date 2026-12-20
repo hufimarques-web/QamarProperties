@@ -20,20 +20,10 @@ export const openSeller = () => window.dispatchEvent(new Event("open-investment-
 export const openSim = () => window.dispatchEvent(new CustomEvent("open-investment-form", { detail: { view: "sim" } }));
 export const openBuyer = () => window.dispatchEvent(new Event("open-buyer-form"));
 
-export const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.25 },
-  transition: { duration: 0.9, ease: EASE, delay },
-});
+export const fadeUp = (delay = 0) => ({ "data-rv": delay > 0.2 ? "2" : delay > 0 ? "1" : "" });
 
 // entrada com desfoque, como as frases da página inicial
-export const blurIn = (delay = 0) => ({
-  initial: { opacity: 0, y: 40, filter: "blur(14px)" },
-  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
-  viewport: { once: true, amount: 0.4 },
-  transition: { duration: 1.1, ease: EASE, delay },
-});
+export const blurIn = (delay = 0) => ({ "data-rv": delay > 0.2 ? "2" : delay > 0 ? "1" : "" });
 
 // Mantido por compatibilidade: o destaque é feito só pelo texto (como na página inicial)
 export function Serif({ children }) {
@@ -144,7 +134,7 @@ export function StaggerTitle({ lines, as: Tag = "h1", className = "", size = "xl
 // Foto que se revela de baixo para cima como uma cortina, com ligeiro parallax
 export function RevealImage({ src, alt = "", className = "", parallax = true, delay = 0 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const inView = useInView(ref, { once: true, amount: 0.05 });
   // o observador fica na caixa de fora (sem recorte), senão nunca "entra" no ecrã
   return (
     <div ref={ref} className={`q3d-rise relative ${className}`}>
@@ -152,7 +142,7 @@ export function RevealImage({ src, alt = "", className = "", parallax = true, de
         className="absolute inset-0 overflow-hidden rounded-[3px] bg-neutral-100"
         initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
         animate={inView ? { clipPath: "inset(0% 0% 0% 0%)" } : {}}
-        transition={{ duration: 1.3, ease: EASE, delay }}
+        transition={{ duration: 0.8, ease: EASE, delay: Math.min(delay, 0.1) }}
       >
         <motion.img
           {...rimg(src)}
@@ -549,11 +539,7 @@ export function CompareTable({ head, rows, note }) {
             {rows.map((r, ri) => (
               <motion.tr
                 key={r[0]}
-                className="border-b border-neutral-200 align-top"
-                initial={{ opacity: 0, x: -16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.7, ease: EASE, delay: ri * 0.06 }}
+                className="border-b border-neutral-200 align-top" data-rv=""
               >
                 <th scope="row" className="py-5 pr-6 text-[14px] font-medium text-[#221A16] md:text-[15px]">{r[0]}</th>
                 {r.slice(1).map((c, i) => (
