@@ -114,7 +114,7 @@ export function HomeHero({ ready = true }) {
                 >
                   Vender ou comprar casa, com tudo por escrito.
                 </motion.h1>
-                <motion.div className="mt-6 grid grid-cols-3 overflow-hidden border border-white/25 bg-black/30 backdrop-blur-md md:mt-8 md:max-w-[880px]" {...show(0.85)}>
+                <motion.div className="mt-6 grid grid-cols-3 overflow-hidden border border-white/25 bg-black/45 md:bg-black/30 md:backdrop-blur-md md:mt-8 md:max-w-[880px]" {...show(0.85)}>
                   {HELP.map((h, i) => {
                     const cls = `group flex min-h-[64px] flex-col justify-center px-3 py-3 text-left text-white transition-colors duration-300 hover:bg-white hover:text-[#221A16] md:min-h-[76px] md:px-6 ${i > 0 ? "border-l border-white/20" : ""}`;
                     const inner = (

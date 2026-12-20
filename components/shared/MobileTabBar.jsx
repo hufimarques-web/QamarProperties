@@ -151,7 +151,7 @@ export function MobileTabBar() {
           exit={{ y: 110, opacity: 0, scale: 0.94 }}
           transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.8 }}
         >
-          <ul className="grid h-[64px] grid-cols-5 items-center rounded-[26px] border border-white/10 bg-[#221A16]/85 px-1.5 shadow-[0_18px_50px_-12px_rgba(34,26,22,0.7)] backdrop-blur-xl backdrop-saturate-150">
+          <ul className="grid h-[64px] grid-cols-5 items-center rounded-[26px] border border-white/10 bg-[#221A16]/[0.97] px-1.5 shadow-[0_18px_50px_-12px_rgba(34,26,22,0.7)]">
             {items.map((item) => {
               const content = item.main ? (
                 <span className="flex flex-col items-center gap-1">

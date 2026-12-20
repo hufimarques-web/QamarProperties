@@ -189,7 +189,7 @@ export function MonoQuote() {
           transition={{ duration: 0.8, ease: EASE }}
         >
           {KEEP.map((k) => (
-            <li key={k} className="rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-[13px] text-white/90 backdrop-blur-sm">
+            <li key={k} className="rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[13px] text-white/90 md:bg-white/10 md:backdrop-blur-sm">
               {k}
             </li>
           ))}

@@ -199,7 +199,7 @@ export function StickyCta() {
           transition={{ duration: 0.5, ease: EASE }}
           style={{ fontFamily: "var(--font-sans), system-ui, sans-serif" }}
         >
-          <div className="flex items-center gap-6 border border-black/[0.06] bg-white/90 py-2 pl-6 pr-2 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-md">
+          <div className="flex items-center gap-6 border border-black/[0.06] bg-white/[0.97] py-2 pl-6 pr-2 shadow-[0_12px_40px_rgba(0,0,0,0.12)] md:bg-white/90 md:backdrop-blur-md">
             <p className="text-[14px] text-[#221A16]">Quanto recebe pela sua casa?</p>
             <button type="button" onClick={() => openSeller({ view: "sim" })} className="text-[13px] text-neutral-600 underline-offset-4 hover:text-black hover:underline">
               Fazer as contas

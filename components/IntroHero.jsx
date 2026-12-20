@@ -171,9 +171,9 @@ function Intro({ onReveal, onDone }) {
 // Fundo escuro com a foto ao fundo, o logo aparece no centro, desenha-se uma linha
 // dourada e surge a frase. Depois o logo encolhe e voa até ao lugar do logo no menu
 // (canto superior esquerdo) enquanto o fundo se dissolve no topo do site.
-const M_MOVE = 1800; // o logo começa a voar para o menu
-const M_REVEAL = 2000; // o fundo começa a dissolver-se
-const M_DONE = 3000; // fim: o logo do menu toma o lugar do logo da entrada
+const M_MOVE = 650; // o logo começa a voar para o menu
+const M_REVEAL = 750; // o fundo começa a dissolver-se
+const M_DONE = 1250; // fim: o logo do menu toma o lugar do logo da entrada
 
 function IntroMobile({ onReveal, onDone }) {
   const [phase, setPhase] = useState("logo"); // logo → move → reveal
@@ -221,7 +221,7 @@ function IntroMobile({ onReveal, onDone }) {
       <motion.div
         className="pointer-events-none fixed inset-0 z-[2000] overflow-hidden bg-[#120F0E]"
         animate={{ opacity: revealing ? 0 : 1 }}
-        transition={{ duration: 1, ease: [0.65, 0, 0.35, 1] }}
+        transition={{ duration: 0.5, ease: [0.65, 0, 0.35, 1] }}
         aria-hidden="true"
       >
         <motion.img
@@ -230,7 +230,7 @@ function IntroMobile({ onReveal, onDone }) {
           className="absolute inset-0 h-full w-full object-cover"
           initial={{ opacity: 0, scale: 1.08 }}
           animate={{ opacity: 0.32, scale: 1 }}
-          transition={{ duration: 2.6, ease: "easeOut" }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/10 to-black/60" />
       </motion.div>
@@ -257,21 +257,21 @@ function IntroMobile({ onReveal, onDone }) {
             }
             transition={
               moving
-                ? { duration: 1.1, ease: [0.76, 0, 0.24, 1] }
-                : { duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }
+                ? { duration: 0.6, ease: [0.76, 0, 0.24, 1] }
+                : { duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.05 }
             }
           />
           <motion.span
             className="mt-6 block h-px w-16 origin-center bg-gold"
             initial={{ scaleX: 0 }}
             animate={moving ? { scaleX: 0, opacity: 0 } : { scaleX: 1, opacity: 1 }}
-            transition={moving ? { duration: 0.4 } : { duration: 0.8, ease: [0.65, 0, 0.35, 1], delay: 1.05 }}
+            transition={moving ? { duration: 0.2 } : { duration: 0.35, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
           />
           <motion.p
             className="mt-5 font-body text-[11px] uppercase tracking-[0.32em] text-white/80"
             initial={{ opacity: 0, y: 6 }}
             animate={moving ? { opacity: 0, y: -6 } : { opacity: 1, y: 0 }}
-            transition={moving ? { duration: 0.35 } : { duration: 0.8, ease: "easeOut", delay: 1.45 }}
+            transition={moving ? { duration: 0.2 } : { duration: 0.35, ease: "easeOut", delay: 0.25 }}
           >
             Combinamos quanto recebe
           </motion.p>

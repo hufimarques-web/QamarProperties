@@ -12,7 +12,7 @@ export function GradientPause() {
       (es) => es.forEach((e) => e.target.toggleAttribute("data-off", !e.isIntersecting)),
       { rootMargin: "150px 0px" }
     );
-    document.querySelectorAll(".q-paper, .silk-dark, .q-glow").forEach((el) => io.observe(el));
+    document.querySelectorAll(".q-paper, .silk-dark, .q-glow, svg:has(.q-art-float)").forEach((el) => io.observe(el));
     const warm = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {
@@ -25,12 +25,17 @@ export function GradientPause() {
     const watch = () => document.querySelectorAll('img[loading="lazy"]').forEach((im) => warm.observe(im));
     watch();
     // imagens que aparecem depois (cartões, separadores)
-    const mo = new MutationObserver(watch);
+    let t = 0;
+    const mo = new MutationObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(watch, 400);
+    });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
       io.disconnect();
       warm.disconnect();
       mo.disconnect();
+      clearTimeout(t);
     };
   }, [path]);
   return null;
