@@ -17,19 +17,21 @@ const WORD_RATIO = 522 / 144; // largura/altura do "QAMAR" recortado do logótip
 
 export function IntroFilm({ onReveal, onDone }) {
   const [step, setStep] = useState(0); // 0 a entrar · 1 pronto · 2 linha às pontas · 3 abrir
+  // telemóvel: a mesma entrada, em cerca de 1,2 s (o computador fica com a versão completa)
+  const [k] = useState(() => (window.matchMedia("(max-width: 767px)").matches ? 0.36 : 1));
   const logoRef = useRef(null);
   const [fly, setFly] = useState(null); // destino do logótipo (x, y, escala)
 
   useEffect(() => {
     const ts = [
-      setTimeout(() => setStep(1), 1700),
-      setTimeout(() => setStep(2), 2100),
-      setTimeout(() => setStep(3), 2450),
-      setTimeout(() => onReveal && onReveal(), 2400),
-      setTimeout(() => onDone && onDone(), 3500),
+      setTimeout(() => setStep(1), 1700 * k),
+      setTimeout(() => setStep(2), 2100 * k),
+      setTimeout(() => setStep(3), 2450 * k),
+      setTimeout(() => onReveal && onReveal(), 2400 * k),
+      setTimeout(() => onDone && onDone(), 3500 * k),
     ];
     return () => ts.forEach(clearTimeout);
-  }, [onReveal, onDone]);
+  }, [onReveal, onDone, k]);
 
   // quando abre, mede onde está o logótipo da barra e calcula o voo até lá
   useLayoutEffect(() => {
@@ -54,12 +56,12 @@ export function IntroFilm({ onReveal, onDone }) {
       <motion.div
         className="absolute inset-x-0 top-0 h-[54%] bg-[#221A16]"
         animate={{ y: open ? "-101%" : "0%" }}
-        transition={{ duration: 0.9, ease: CUT }}
+        transition={{ duration: 0.9 * k, ease: CUT }}
       />
       <motion.div
         className="absolute inset-x-0 bottom-0 h-[46%] bg-[#221A16]"
         animate={{ y: open ? "101%" : "0%" }}
-        transition={{ duration: 0.9, ease: CUT }}
+        transition={{ duration: 0.9 * k, ease: CUT }}
       />
 
       {/* linha ao centro (na junção das metades) */}
@@ -68,8 +70,8 @@ export function IntroFilm({ onReveal, onDone }) {
         initial={{ width: "0vw" }}
         animate={{ width: step >= 2 ? "100vw" : "min(70vw, 420px)", opacity: open ? 0 : 1 }}
         transition={{
-          width: { duration: step >= 2 ? 0.45 : 1.3, ease: step >= 2 ? CUT : EASE, delay: step >= 2 ? 0 : 0.1 },
-          opacity: { duration: 0.3 },
+          width: { duration: (step >= 2 ? 0.45 : 1.3) * k, ease: step >= 2 ? CUT : EASE, delay: step >= 2 ? 0 : 0.1 * k },
+          opacity: { duration: 0.3 * k },
         }}
       />
 
@@ -88,8 +90,8 @@ export function IntroFilm({ onReveal, onDone }) {
           }
           transition={
             fly
-              ? { duration: 0.95, ease: CUT, opacity: { duration: 1.05, times: [0, 0.85, 1] } }
-              : { duration: 1.3, ease: EASE, delay: 0.5 }
+              ? { duration: 0.95 * k, ease: CUT, opacity: { duration: 1.05 * k, times: [0, 0.85, 1] } }
+              : { duration: 1.3 * k, ease: EASE, delay: 0.5 * k }
           }
         />
       </div>
@@ -98,7 +100,7 @@ export function IntroFilm({ onReveal, onDone }) {
         className="absolute inset-x-0 top-[54%] mt-5 text-center text-[10px] font-medium uppercase tracking-[0.42em] text-white/60"
         initial={{ opacity: 0 }}
         animate={{ opacity: step >= 2 ? 0 : 1 }}
-        transition={{ duration: 0.6, delay: step >= 2 ? 0 : 1 }}
+        transition={{ duration: 0.6 * k, delay: step >= 2 ? 0 : k }}
       >
         Gestão patrimonial · Aveiro
       </motion.p>
@@ -106,7 +108,7 @@ export function IntroFilm({ onReveal, onDone }) {
         className="absolute inset-x-0 bottom-[8vh] text-center text-[10px] font-medium uppercase tracking-[0.42em] text-white/50"
         initial={{ opacity: 0 }}
         animate={{ opacity: step >= 2 ? 0 : 1 }}
-        transition={{ duration: 0.5, delay: step === 0 ? 0.8 : 0 }}
+        transition={{ duration: 0.5 * k, delay: step === 0 ? 0.8 * k : 0 }}
       >
         {step === 0 ? "A carregar" : "Pronto"}
       </motion.p>

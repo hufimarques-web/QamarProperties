@@ -906,7 +906,7 @@ button, a { touch-action: manipulation; }
   50% { transform: translate3d(-34%, -18%, 0) scale(1.15); }
   100% { transform: translate3d(-62%, 12%, 0) scale(0.95); }
 }
-[data-off]::before, [data-off]::after, .q-glow[data-off], [data-off] .q-art-float { animation-play-state: paused !important; }
+/* (só as luzes perto do ecrã é que existem: ver o fim do ficheiro) */
 @media (max-width: 767px) {
   .q-paper::before, .q-paper::after, .silk-dark::before, .silk-dark::after, .q-glow { width: 120%; height: min(70%, 560px); }
   .q-paper--long::before, .q-paper--long::after { height: 70vh; }
@@ -944,3 +944,12 @@ button, a { touch-action: manipulation; }
 }
 @keyframes qRv { from { opacity: 0.15; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { [data-rv] { animation: none !important; } }
+
+/* ── Memória (iPhone) ──
+   O Safari guarda uma camada gráfica por cada animação, mesmo longe do ecrã: com ~150 na página inicial
+   chegava a mais de 600 MB e o iPhone fechava a página. Cada animação só existe perto do ecrã;
+   components/shared/GradientPause.jsx põe e tira o data-near. Sem JavaScript fica tudo parado e visível.
+   Uma animação nova presa ao scroll ou em ciclo tem de entrar nesta lista e na do componente. */
+:is(.q3d-rise, .q3d-rise-soft, .q3d-title, .q3d-media, .q3d-media-img, .q3d-lift, .q3d-fan > *, .q3d-depth, .q3d-panel-in, .q3d-panel-out, .q3d-panel-shade, [data-rv], .q-art-float, .q-phr-stick > h2, .q-grow-box, .q-grow-img, .q-grow-text, .q-hrow-track):not([data-near]) { animation: none !important; will-change: auto !important; }
+:is(.q-paper, .silk-dark, .btn-lux):not([data-near])::before, :is(.q-paper, .silk-dark, .btn-lux):not([data-near])::after,
+.q-glow:not([data-near]) { animation: none !important; }
